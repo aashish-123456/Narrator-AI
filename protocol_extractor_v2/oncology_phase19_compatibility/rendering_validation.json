@@ -1,0 +1,20 @@
+{
+  "production_fill_template": "NOT_TESTED",
+  "production_reason": "fill_template uses Word COM and the production template. It was not called.",
+  "visual_inspection": "NOT_TESTED",
+  "visual_reason": "No browser session was run.",
+  "existing_pdf_text_layer_pages": 71,
+  "isolated_table_order_passed": true,
+  "isolated_pdf": {
+    "status": "PASS",
+    "pages": 2,
+    "bookmarks": [
+      "Isolated structural probe",
+      "Continuation header"
+    ],
+    "page2_text_has_value": true,
+    "scope": "Isolated PyMuPDF probe. This is not the production CSR exporter.",
+    "passed": true
+  },
+  "status": "PARTIAL"
+}

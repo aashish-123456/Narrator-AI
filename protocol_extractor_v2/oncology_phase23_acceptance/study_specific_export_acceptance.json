@@ -1,0 +1,27 @@
+{
+  "status": "EXECUTED",
+  "structural_status": "PASS",
+  "content_status": "PASS",
+  "table_status": "PASS",
+  "fill_template_called": true,
+  "template_unchanged": true,
+  "probe": {
+    "status": "BLOCKED",
+    "error": "TIMEOUT"
+  },
+  "inspection": {
+    "docx_reopened": true,
+    "pdf_reopened": true,
+    "pdf_pages": 28,
+    "heading_count": 75,
+    "table_count": 11,
+    "cover_study_id": true,
+    "title_found": true,
+    "rate_found": true,
+    "footnote_found": true,
+    "table_values_found": true,
+    "zero_event_language": false
+  },
+  "production_csr_written": false,
+  "scope": "csr_export.fill_template with an explicit cover object and a copied template"
+}

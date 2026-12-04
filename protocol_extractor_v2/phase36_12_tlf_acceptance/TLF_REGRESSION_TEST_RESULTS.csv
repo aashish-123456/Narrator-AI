@@ -1,0 +1,17 @@
+test_id,description,expected,actual,result,evidence
+T1-bordered,Synthetic bordered 2+ row table,page 1 selected,[],FAIL,synthetic_structural.pdf page 1
+T1-one-row,Single populated row only,page 2 not selected,False,PASS,synthetic_structural.pdf page 2
+T1-multi-table,Multiple tables one page,page 5 once,count=0 pages=[],FAIL,page 5
+T8-duplicates,list_document_table_pages unique,no duplicate page numbers,len=47 unique=47,PASS,RAPIDe-3
+T9-Version 1.0,TLF PDF page count for Version 1.0,33 pages,33 readable=True,PASS,TLF__.pdf
+T9-Amendment 4.1,TLF PDF page count for Amendment 4.1,10 pages,10 readable=True,PASS,TLF__.pdf
+T-slice-order,slice_pdf_page_list output order,implementation sorts ascending (documented),"input [10, 3, 7] -> 3 pages ascending [3, 7, 10]",PASS,code uses sorted()
+T4-sap-exclusion,No SAP page in CSR TLF selections,zero SAP pages in TLF lists,sap_pages=52 leak=False,PASS,plan_csr_builds pairing
+T5-front-matter,Front-matter tables first CSR only,front pages not in amendment CSR,"front=[3, 4, 5, 6, 7, 8, 9, 10, 11, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35] repeated_in_amend=False",PASS,"[3, 4, 5, 6, 7, 8, 9, 10, 11, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]"
+T6-fallback-scope,Text-heuristic fallback scope,document-level when find_tables finds zero pages,list_tlf_segments -> heuristic; plan_csr_builds uses list_document_table_pages only (no per-page fallback),PARTIAL,study_package_gate.list_tlf_segments vs plan_csr_builds
+T7-partial-structural,Partial structural detection,per-page or hybrid fallback,multi-CSR path: only find_tables pages; borderless pages omitted unless in heuristic path,PARTIAL,implementation inspection
+T-embedded-sap,embedded_tlf_view SAP exclusion,SAP pages excluded from embedded view,embedded_tlf_view uses full-document table_pages_from_extraction; NO sap_page_skip filter,FAIL,embedded_tlf_view / _TablePagesView
+T10-ui,UI describes TLF as table pages in protocol window,caption present,True,PASS,pdf_extractor_ui.py
+REG-tests_csr_dual_pairing,unittest tests_csr_dual_pairing,all tests pass,run=5 fail=1 err=0,FAIL,tests_csr_dual_pairing
+REG-tests_study_package_multi,unittest tests_study_package_multi,all tests pass,run=3 fail=0 err=0,PASS,tests_study_package_multi
+REG-tests_composite_rapide3,unittest tests_composite_rapide3,all tests pass,run=8 fail=0 err=0,PASS,tests_composite_rapide3

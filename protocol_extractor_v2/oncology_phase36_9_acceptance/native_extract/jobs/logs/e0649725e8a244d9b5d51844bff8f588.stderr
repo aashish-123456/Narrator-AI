@@ -1,0 +1,14 @@
+extraction failed for 3312b376-741e-4ad4-aaa3-7c77e4706e09
+Traceback (most recent call last):
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\pip-platform\apps\api\pip_api\services\pipeline.py", line 99, in run_extraction
+    ctx = Context(db=db, document=doc, pdf=pdf, llm=gateway())
+                                                    ^^^^^^^^^
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\pip-platform\apps\api\pip_api\adapters\llm.py", line 467, in gateway
+    return LLMGateway(build_provider(), settings.llm_max_calls_per_document)
+                      ^^^^^^^^^^^^^^^^
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\pip-platform\apps\api\pip_api\adapters\llm.py", line 377, in build_provider
+    return OllamaProvider(
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\pip-platform\apps\api\pip_api\adapters\llm.py", line 149, in __init__
+    from openai import AsyncOpenAI
+ModuleNotFoundError: No module named 'openai'

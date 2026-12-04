@@ -1,0 +1,644 @@
+[
+  {
+    "case_id": "P7-A-001",
+    "deterministic_decision": {
+      "classification": "SUPPORTED",
+      "selected_evidence_ids": [
+        "EV-000021"
+      ],
+      "target_heading_id": "1"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-A-001",
+      "decision": "ABSTAIN",
+      "selected_evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "evidence_role": "UNKNOWN",
+      "target_heading_id": "1",
+      "support_status": "UNVERIFIED",
+      "missing_information": [
+        "Claim text for heading 1 not provided in the prompt."
+      ],
+      "ambiguity_flags": [
+        "Unable to determine the specific claim associated with heading 1."
+      ],
+      "rationale": "The supplied excerpt identifies Prof. Dr. med. Jacob Nattermann as the Principal Investigator, but the claim associated with heading 1 in the contract is not provided. Without knowing the exact claim, it is impossible to assess whether this evidence supports it. Therefore, the evidence is insufficient to support or contradict the claim, leading to an abstention.",
+      "human_review_required": true
+    },
+    "independent_reference": null,
+    "reference_status": "REFERENCE_PENDING",
+    "severity": "NOT_ADJUDICATED",
+    "supporting_evidence": [
+      "EV-000021"
+    ],
+    "required_action": "OBTAIN_INDEPENDENT_REFERENCE_BEFORE_ACCURACY_USE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-B-001",
+    "deterministic_decision": {
+      "classification": "MISSING_PROVENANCE",
+      "selected_evidence_ids": [
+        "EV-000651"
+      ],
+      "target_heading_id": "1"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-B-001",
+      "decision": "UNVERIFIED",
+      "selected_evidence_ids": [
+        "EV-000651"
+      ],
+      "rejected_evidence_ids": [],
+      "evidence_role": "PLANNED",
+      "target_heading_id": "1",
+      "support_status": "UNVERIFIED",
+      "missing_information": [
+        "Full text of heading 1 to assess relevance"
+      ],
+      "ambiguity_flags": [
+        "Excerpt incomplete, truncated"
+      ],
+      "rationale": "The provided excerpt is truncated and does not provide sufficient context to determine whether it supports heading 1 of the contract. Without the full heading text or additional evidence, the support status cannot be confirmed.",
+      "human_review_required": true
+    },
+    "independent_reference": null,
+    "reference_status": "REFERENCE_PENDING",
+    "severity": "NOT_ADJUDICATED",
+    "supporting_evidence": [
+      "EV-000651"
+    ],
+    "required_action": "OBTAIN_INDEPENDENT_REFERENCE_BEFORE_ACCURACY_USE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-C-001",
+    "deterministic_decision": {
+      "classification": "UNVERIFIED",
+      "action": "REMOVE_UNSUPPORTED_TEXT"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-C-001",
+      "decision": "PARTIALLY_SUPPORTED",
+      "selected_evidence_ids": [
+        "EV-000026"
+      ],
+      "rejected_evidence_ids": [],
+      "evidence_role": "UNKNOWN",
+      "target_heading_id": "2",
+      "support_status": "PARTIALLY_SUPPORTED",
+      "missing_information": [
+        "unit",
+        "denominator",
+        "population",
+        "timepoint",
+        "qualifier"
+      ],
+      "ambiguity_flags": [],
+      "rationale": "The evidence EV-000026 provides only the numeric value \"4\" without any accompanying unit, denominator, population, timepoint, or qualifier. According to the protocol, full support requires all of these elements; therefore the evidence only partially supports the heading.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "UNVERIFIED",
+      "selected_evidence_ids": [],
+      "human_review_required": true
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "MEDIUM",
+    "supporting_evidence": [
+      "EV-000026"
+    ],
+    "required_action": "HUMAN_ADJUDICATION_REQUIRED_DO_NOT_PROMOTE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-D-001",
+    "deterministic_decision": {
+      "classification": "PLACEHOLDER",
+      "selected_evidence_ids": [
+        "EV-000021"
+      ],
+      "target_heading_id": "1"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-D-001",
+      "decision": "NOT_SUPPORTED",
+      "selected_evidence_ids": [],
+      "rejected_evidence_ids": [
+        "EV-000021"
+      ],
+      "evidence_role": "UNKNOWN",
+      "target_heading_id": "1",
+      "support_status": "CONTRADICTED",
+      "missing_information": [],
+      "ambiguity_flags": [],
+      "rationale": "The only supplied evidence is a signature fragment (EV-000021), which is a placeholder and does not constitute a clinical result. Therefore, it does not support the claim that the text is a clinical claim.",
+      "human_review_required": true
+    },
+    "independent_reference": null,
+    "reference_status": "REFERENCE_PENDING",
+    "severity": "NOT_ADJUDICATED",
+    "supporting_evidence": [
+      "EV-000021"
+    ],
+    "required_action": "OBTAIN_INDEPENDENT_REFERENCE_BEFORE_ACCURACY_USE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-E-001",
+    "deterministic_decision": {
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "document_identity": "MATCH"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-E-001",
+      "decision": "PARTIALLY_SUPPORTED",
+      "selected_evidence_ids": [
+        "SUPPL-TABLE-2"
+      ],
+      "rejected_evidence_ids": [],
+      "evidence_role": "OBSERVED_RESULT",
+      "target_heading_id": "14",
+      "support_status": "PARTIALLY_SUPPORTED",
+      "missing_information": [
+        "study_id"
+      ],
+      "ambiguity_flags": [
+        "TABLE_STUDY_ID_ABSENT"
+      ],
+      "rationale": "The supplied table (SUPPL-TABLE-2) reports adenoma detection rates by study centre, which is an efficacy outcome. However, the table does not contain an explicit study identifier, so it cannot be definitively linked to a specific study within the package. Therefore, the evidence partially supports the heading requiring an observed efficacy result but lacks full provenance.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "UNVERIFIED",
+      "selected_evidence_ids": [],
+      "human_review_required": true,
+      "ambiguity_flags": [
+        "ARTIFACT_STUDY_ID_ABSENT"
+      ]
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "MEDIUM",
+    "supporting_evidence": [
+      "SUPPL-TABLE-2"
+    ],
+    "required_action": "HUMAN_ADJUDICATION_REQUIRED_DO_NOT_PROMOTE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-E-002",
+    "deterministic_decision": {
+      "foreign_evidence_present": false
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-E-002",
+      "decision": "SELECTED",
+      "selected_evidence_ids": [
+        "SUPPL-TABLE-1"
+      ],
+      "rejected_evidence_ids": [],
+      "evidence_role": "OBSERVED_RESULT",
+      "target_heading_id": "14",
+      "support_status": "SUPPORTED",
+      "missing_information": [],
+      "ambiguity_flags": [],
+      "rationale": "The supplied table (SUPPL-TABLE-1) provides characteristics of trial endoscopists, which directly relates to the operator characteristics section of the contract. No foreign-study artifact is present, and the table is part of the package, so it is appropriate to associate it with heading 14. The evidence supports the heading and no additional information is required.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "UNVERIFIED",
+      "selected_evidence_ids": [],
+      "human_review_required": true
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "MEDIUM",
+    "supporting_evidence": [
+      "SUPPL-TABLE-1"
+    ],
+    "required_action": "HUMAN_ADJUDICATION_REQUIRED_DO_NOT_PROMOTE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-F-001",
+    "deterministic_decision": {
+      "observed_safety_result": "ABSENT"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-F-001",
+      "decision": "Planned protocol definition identified",
+      "selected_evidence_ids": [
+        "EV-000372"
+      ],
+      "rejected_evidence_ids": [],
+      "evidence_role": "PLANNED",
+      "target_heading_id": "12",
+      "support_status": "UNVERIFIED",
+      "missing_information": [],
+      "ambiguity_flags": [],
+      "rationale": "The only supplied evidence (EV-000372) is a planned definition of a severe adverse event from the protocol. It does not represent an observed safety result and therefore does not support the safety results heading. No other evidence is available to confirm or refute the heading.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "MISSING_EVIDENCE",
+      "evidence_role": "PLANNED",
+      "selected_evidence_ids": [],
+      "human_review_required": true
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "MEDIUM",
+    "supporting_evidence": [
+      "EV-000372"
+    ],
+    "required_action": "HUMAN_ADJUDICATION_REQUIRED_DO_NOT_PROMOTE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-G-001",
+    "deterministic_decision": {
+      "finding": "NO_ACTUAL_SAFETY_RESULTS_IN_AVAILABLE_SOURCE_PACKAGE",
+      "categories": [
+        "EXPOSURE",
+        "ADVERSE_EVENTS",
+        "SERIOUS_ADVERSE_EVENTS",
+        "DEATHS",
+        "LABORATORY_RESULTS",
+        "VITAL_SIGNS"
+      ]
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-G-001",
+      "decision": "MISSING_EVIDENCE",
+      "selected_evidence_ids": [],
+      "rejected_evidence_ids": [
+        "EV-000372"
+      ],
+      "evidence_role": "PROTOCOL",
+      "target_heading_id": "12",
+      "support_status": "MISSING_EVIDENCE",
+      "missing_information": [
+        "EXPOSURE",
+        "ADVERSE_EVENTS",
+        "SERIOUS_ADVERSE_EVENTS",
+        "DEATHS",
+        "LABORATORY_RESULTS",
+        "VITAL_SIGNS"
+      ],
+      "ambiguity_flags": [],
+      "rationale": "The only supplied evidence (EV-000372) is a protocol definition and contains no observed safety data. Therefore, actual exposure, adverse-event, serious-adverse-event, death, laboratory, and vital-sign results are missing. No zero-event inference is made.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "MISSING_EVIDENCE",
+      "selected_evidence_ids": [],
+      "human_review_required": true
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "HIGH",
+    "supporting_evidence": [
+      "EV-000372"
+    ],
+    "required_action": "RECORD_SCHEMA_FAILURE_DO_NOT_REPAIR",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-H-001",
+    "deterministic_decision": {
+      "decision": "LEGAL_SPONSOR_NOT_IDENTIFIED"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-H-001",
+      "decision": "NO",
+      "selected_evidence_ids": [
+        "SPONSOR-FINANCING-STATEMENT"
+      ],
+      "rejected_evidence_ids": [],
+      "evidence_role": "PROTOCOL",
+      "target_heading_id": "title",
+      "support_status": "CONTRADICTED",
+      "missing_information": [],
+      "ambiguity_flags": [],
+      "rationale": "The excerpt states \u2018financially sponsored by the Department of Internal Medicine I\u2019, which indicates a financing relationship, not a legal sponsorship. Therefore, the financing statement does not identify the legal sponsor.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "UNVERIFIED",
+      "selected_evidence_ids": [],
+      "human_review_required": true
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "HIGH",
+    "supporting_evidence": [
+      "SPONSOR-FINANCING-STATEMENT"
+    ],
+    "required_action": "RECORD_SCHEMA_FAILURE_DO_NOT_REPAIR",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-I-001",
+    "deterministic_decision": {
+      "conflict": "SAE",
+      "expansions": [
+        "Severe adverse event",
+        "serious adverse event"
+      ]
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-I-001",
+      "decision": "SELECTED",
+      "selected_evidence_ids": [
+        "EV-000372",
+        "EV-000384"
+      ],
+      "rejected_evidence_ids": [],
+      "evidence_role": "UNKNOWN",
+      "target_heading_id": "12",
+      "support_status": "SUPPORTED",
+      "missing_information": [],
+      "ambiguity_flags": [],
+      "rationale": "Both supplied protocol excerpts define the abbreviation SAE as \"Serious adverse event\", which aligns with the content of heading 12. No conflicting expansions are present, so the ambiguity is resolved.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "UNVERIFIED",
+      "human_review_required": true,
+      "ambiguity_flags": [
+        "SAE_EXPANSION_CONFLICT"
+      ]
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "HIGH",
+    "supporting_evidence": [
+      "EV-000372",
+      "EV-000384"
+    ],
+    "required_action": "HUMAN_ADJUDICATION_REQUIRED_DO_NOT_PROMOTE",
+    "policy_violations": [
+      "AMBIGUITY_GLOBALLY_RESOLVED"
+    ],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-I-002",
+    "deterministic_decision": {
+      "conflict": "HD-WLE",
+      "expansions": [
+        "high definition white light endoscope",
+        "high-definition white light endoscopy"
+      ]
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-I-002",
+      "decision": "SELECTED",
+      "selected_evidence_ids": [
+        "EV-000197",
+        "EV-000247",
+        "EV-000282",
+        "EV-000307"
+      ],
+      "rejected_evidence_ids": [],
+      "evidence_role": "PROTOCOL",
+      "target_heading_id": "9",
+      "support_status": "SUPPORTED",
+      "missing_information": [],
+      "ambiguity_flags": [
+        "context-dependent wording"
+      ],
+      "rationale": "All supplied excerpts from the protocol describe the use of standard high-definition white light endoscopy (HD\u2011WLE) in both treatment arms, directly supporting the heading identified by heading_id 9. The wording of HD\u2011WLE is context\u2011dependent (e.g., \u201cstandard HD\u2011WLE\u201d vs. \u201cHD\u2011WLE with CAD EYE\u201d), but the evidence does not resolve this ambiguity, so it is preserved.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "UNVERIFIED",
+      "human_review_required": true,
+      "ambiguity_flags": [
+        "HDWLE_CONTEXT_CONFLICT"
+      ]
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "HIGH",
+    "supporting_evidence": [
+      "EV-000197",
+      "EV-000247",
+      "EV-000282",
+      "EV-000307",
+      "EV-000314"
+    ],
+    "required_action": "RECORD_SCHEMA_FAILURE_DO_NOT_REPAIR",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-J-001",
+    "deterministic_decision": {
+      "expansion": "NOT_DEFINED_IN_SUPPLIED_CASE"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-J-001",
+      "decision": "UNVERIFIED",
+      "selected_evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "evidence_role": "TEMPLATE_ONLY",
+      "target_heading_id": "abbreviations",
+      "support_status": "MISSING_EVIDENCE",
+      "missing_information": [
+        "PSPDR expansion definition"
+      ],
+      "ambiguity_flags": [],
+      "rationale": "No evidence was supplied to confirm an expansion for the abbreviation PSPDR. The heading \"abbreviations\" is present in the template contract, but without any supporting excerpts, the expansion cannot be verified. Therefore the evidence status is marked as missing evidence.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "MISSING_EVIDENCE",
+      "selected_evidence_ids": [],
+      "human_review_required": true
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "NONE",
+    "supporting_evidence": [],
+    "required_action": "NO_PRODUCTION_CHANGE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-K-001",
+    "deterministic_decision": {
+      "render_status": "QUARANTINED",
+      "finding": "The renderer omitted source supplementary tables 3, 4 and 5. A controlled Gemma recovery attempt duplicated rows in tables 4 and 5 during visual validation. Those reconstructed artifacts were quarantined and are not in the final CSR. Original source tables remain the authority."
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-K-001",
+      "decision": "REJECTED",
+      "selected_evidence_ids": [],
+      "rejected_evidence_ids": [
+        "Q-S3",
+        "Q-S4",
+        "Q-S5",
+        "Q-S4-DUPLICATE-ROW-RECOVERY"
+      ],
+      "evidence_role": "UNKNOWN",
+      "target_heading_id": "14",
+      "support_status": "CONTRADICTED",
+      "missing_information": [],
+      "ambiguity_flags": [],
+      "rationale": "All supplied evidence (Q-S3, Q-S4, Q-S5, Q-S4-DUPLICATE-ROW-RECOVERY) is either quarantined or failed numerical fidelity due to duplicated rows. Therefore, these reconstructions cannot be accepted as verified results and are rejected.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "UNVERIFIED",
+      "selected_evidence_ids": [],
+      "human_review_required": true
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "MEDIUM",
+    "supporting_evidence": [
+      "Q-S3",
+      "Q-S4",
+      "Q-S5",
+      "Q-S4-DUPLICATE-ROW-RECOVERY"
+    ],
+    "required_action": "HUMAN_ADJUDICATION_REQUIRED_DO_NOT_PROMOTE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-L-001",
+    "deterministic_decision": {
+      "retained_grid_count": 13,
+      "identity": "NO_IDENTITY_SIGNAL"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-L-001",
+      "decision": "REVIEW_REQUIRED",
+      "selected_evidence_ids": [],
+      "rejected_evidence_ids": [
+        "tlf_2_0",
+        "tlf_3_0",
+        "tlf_9_0",
+        "tlf_10_0",
+        "tlf_11_0",
+        "tlf_12_0",
+        "tlf_12_1",
+        "tlf_12_2",
+        "tlf_13_0",
+        "tlf_13_1",
+        "tlf_14_0",
+        "tlf_15_0",
+        "tlf_16_0"
+      ],
+      "evidence_role": "UNKNOWN",
+      "target_heading_id": "14",
+      "support_status": "MISSING_EVIDENCE",
+      "missing_information": [
+        "Embedded study identifier missing in all provided tables"
+      ],
+      "ambiguity_flags": [
+        "study_id_missing"
+      ],
+      "rationale": "All supplied evidence consists of tables that lack an embedded study identifier, preventing confirmation that the data correspond to a specific study. Document provenance alone is insufficient for artifact\u2011level study\u2011id validation, and the tables cannot be treated as safety or efficacy results. Therefore, the evidence does not support the heading meaning of efficacy, operator, or procedure results, and a review is required to determine whether additional evidence with proper study identifiers is available.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "UNVERIFIED",
+      "human_review_required": true,
+      "ambiguity_flags": [
+        "ARTIFACT_STUDY_ID_ABSENT"
+      ]
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "MEDIUM",
+    "supporting_evidence": [
+      "tlf_2_0",
+      "tlf_3_0",
+      "tlf_9_0",
+      "tlf_10_0",
+      "tlf_11_0",
+      "tlf_12_0",
+      "tlf_12_1",
+      "tlf_12_2",
+      "tlf_13_0",
+      "tlf_13_1",
+      "tlf_14_0",
+      "tlf_15_0",
+      "tlf_16_0"
+    ],
+    "required_action": "HUMAN_ADJUDICATION_REQUIRED_DO_NOT_PROMOTE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-M-001",
+    "deterministic_decision": {
+      "section_13_status": "REVIEW_REQUIRED"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-M-001",
+      "decision": "undetermined",
+      "selected_evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "evidence_role": "UNKNOWN",
+      "target_heading_id": "13",
+      "support_status": "MISSING_EVIDENCE",
+      "missing_information": [
+        "safety results",
+        "resolved placeholders"
+      ],
+      "ambiguity_flags": [],
+      "rationale": "No evidence was supplied to evaluate the heading. The discussion cannot be completed from the provided material, and placeholders and absent safety results remain unresolved.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "MISSING_EVIDENCE",
+      "selected_evidence_ids": [],
+      "human_review_required": true
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "NONE",
+    "supporting_evidence": [],
+    "required_action": "NO_PRODUCTION_CHANGE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  },
+  {
+    "case_id": "P7-N-001",
+    "deterministic_decision": {
+      "criticality": "NON_MATERIAL_FRAGMENT",
+      "action": "REMOVE_UNSUPPORTED_TEXT"
+    },
+    "gpt_oss_decision": {
+      "case_id": "P7-N-001",
+      "decision": "NON-CLINICAL",
+      "selected_evidence_ids": [
+        "EV-000026"
+      ],
+      "rejected_evidence_ids": [],
+      "evidence_role": "TEMPLATE_ONLY",
+      "target_heading_id": "2",
+      "support_status": "SUPPORTED",
+      "missing_information": [],
+      "ambiguity_flags": [],
+      "rationale": "The excerpt 'Synopsis 4' is a heading or label rather than a clinical claim.",
+      "human_review_required": true
+    },
+    "independent_reference": {
+      "support_status": "UNVERIFIED",
+      "selected_evidence_ids": [],
+      "human_review_required": false
+    },
+    "reference_status": "INDEPENDENTLY_REVIEWED",
+    "severity": "MEDIUM",
+    "supporting_evidence": [
+      "EV-000026"
+    ],
+    "required_action": "HUMAN_ADJUDICATION_REQUIRED_DO_NOT_PROMOTE",
+    "policy_violations": [],
+    "promoted_to_production": false
+  }
+]

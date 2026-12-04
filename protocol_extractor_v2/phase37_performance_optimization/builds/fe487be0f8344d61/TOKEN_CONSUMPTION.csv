@@ -1,0 +1,4 @@
+build_id,model,provider,input_tokens,output_tokens,measured
+fe487be0f8344d61,nvidia/nemotron-3.5-super-vl-120b-a12b,ollama,2888,452,1
+fe487be0f8344d61,nvidia/nemotron-3.5-super-vl-120b-a12b,ollama,1093,695,1
+fe487be0f8344d61,nvidia/nemotron-3.5-super-vl-120b-a12b,ollama,5961,99,1

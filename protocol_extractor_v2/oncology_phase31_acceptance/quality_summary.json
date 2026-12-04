@@ -1,0 +1,146 @@
+{
+  "rule_version": "CSR_QUALITY_ENGINE_V1",
+  "run_id": "P31-SYN-8801",
+  "study_id": "SYN-P31-8801",
+  "executed_at": "2026-10-19T17:05:00+00:00",
+  "overall": "REVIEW_REQUIRED",
+  "submission_ready": false,
+  "clinical_approval": false,
+  "accepted_for_population": false,
+  "final_csr_authorized": false,
+  "oncology_csr_status": "REVIEW_REQUIRED",
+  "synthetic_fixture": true,
+  "authentication": "BLOCKED_NOT_CONFIGURED",
+  "model_calls": {
+    "drafting": "NOT_RUN",
+    "extraction": "NOT_RUN",
+    "embeddings": "NOT_RUN"
+  },
+  "browser": "NOT_RUN",
+  "critical_count": 3,
+  "major_count": 47,
+  "critical_findings_visible": true,
+  "not_applicable_counted_as_clinical_results": false,
+  "scores": {
+    "heading_coverage": {
+      "numerator": 75,
+      "denominator": 75,
+      "exclusions": "none",
+      "method": "Assessed template headings divided by 75.",
+      "unresolved": [],
+      "value": 1.0
+    },
+    "evidence_coverage": {
+      "numerator": 29,
+      "denominator": 75,
+      "exclusions": "NOT_APPLICABLE is counted as scoped, not as a clinical result.",
+      "method": "Headings with resolved same-study evidence, plus explicit non-applicability, divided by 75.",
+      "unresolved": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "6",
+        "7",
+        "7.1",
+        "7.2",
+        "8",
+        "9.1.2",
+        "9.2",
+        "9.3",
+        "9.3.1",
+        "9.3.2",
+        "9.3.3",
+        "9.4",
+        "9.4.1",
+        "9.4.2",
+        "9.4.3",
+        "9.4.4",
+        "9.4.5",
+        "9.4.6",
+        "9.4.7",
+        "9.4.8",
+        "9.5.2",
+        "9.6",
+        "9.7.1",
+        "9.7.2",
+        "9.8.1",
+        "10",
+        "10.1",
+        "10.2",
+        "11.1",
+        "11.3",
+        "11.5.2",
+        "11.5.2.1",
+        "12",
+        "12.7",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "value": 0.3867
+    },
+    "claim_traceability": {
+      "numerator": 0,
+      "denominator": 0,
+      "exclusions": "Tokens that are not numeric are not claims.",
+      "method": "Numeric candidate tokens found in selected source text, divided by numeric candidate tokens. A zero denominator is not a pass.",
+      "unresolved": [],
+      "value": null
+    },
+    "clinical_consistency": {
+      "numerator": 25,
+      "denominator": 28,
+      "exclusions": "NOT_APPLICABLE headings are excluded.",
+      "method": "Headings with selected evidence and one baseline value, divided by headings with selected evidence.",
+      "unresolved": [
+        "9.1.1",
+        "11.2",
+        "11.4"
+      ],
+      "value": 0.8929
+    },
+    "structural_integrity": {
+      "numerator": 1,
+      "denominator": 1,
+      "exclusions": "ICH E3 compliance is NOT_VERIFIED and is not in this ratio.",
+      "method": "Template heading count and order match.",
+      "unresolved": [],
+      "value": 1.0
+    },
+    "review_audit_readiness": {
+      "numerator": 1,
+      "denominator": 1,
+      "exclusions": "Fixture decisions are not authenticated approvals.",
+      "method": "Audit chain verifies. Stale and fixture decisions stay listed as findings.",
+      "unresolved": [],
+      "value": 1.0
+    },
+    "validated_clinical_results": {
+      "numerator": 0,
+      "denominator": 74,
+      "exclusions": "NOT_APPLICABLE headings are excluded. Fixture decisions are excluded.",
+      "method": "Current authenticated section approvals divided by headings that are not explicitly non-applicable.",
+      "unresolved": [
+        "9.1.1",
+        "11.2",
+        "11.4"
+      ],
+      "value": 0.0
+    }
+  },
+  "audit_chain": {
+    "intact": true,
+    "reason": "INTACT",
+    "event_count": 5,
+    "head": "22e55b0b51e0443740de87eeed3e8c33de0478babe378514caf897e3b70b3cb1"
+  },
+  "blocking_categories": [
+    "CLINICAL_RECONCILIATION"
+  ]
+}

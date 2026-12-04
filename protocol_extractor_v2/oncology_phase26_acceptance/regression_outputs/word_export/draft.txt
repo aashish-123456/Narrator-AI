@@ -1,0 +1,1 @@
+Primary endpoint: response rate at Week 24. This endpoint is planned. The SAP defines the efficacy analysis as the response rate at Week 24. Arm SYN. Observed rate: 12.0%.

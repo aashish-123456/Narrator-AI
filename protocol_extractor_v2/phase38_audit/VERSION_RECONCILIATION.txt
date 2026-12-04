@@ -1,0 +1,41 @@
+PHASE 38 — PROTOCOL / SAP VERSION RECONCILIATION (verified against the composite source)
+Generated 2026-11-27 · Engine: csr_version_reconcile.reconcile (run on the real document text)
+
+STUDY: PHA022121-C306 / RAPIDe-3 / Deucrictibant soft capsule 20 mg / Pharvaris Netherlands B.V.
+       EU Trial 2023-507268-37 · IND 155872 · Phase 3
+
+VERDICT: *** MISMATCH *** (a conflict to preserve for review, not an error)
+  - Protocol component in package : Amendment 4.1, 17 January 2025 (EU only)
+  - SAP (v1.0, 23 Sep 2025) declares its basis : Protocol Amendment 4, 15 January 2025
+  => The SAP is written against Amendment 4; Amendment 4.1 is a LATER, EU-only amendment.
+     Do NOT assume the SAP incorporates 4.1-specific provisions. Reconcile before using SAP
+     statements as the planned-analysis basis for anything 4.1 changed.
+
+WHAT AMENDMENT 4.1 CHANGED (relative to Amendment 4 / earlier) — verify SAP coverage per item:
+  - Adds HAE TYPE 3 (HAE with normal C1-INH) eligibility (new inclusion criterion 3b).
+  - Restricts study-drug treatment of non-severe laryngeal attacks to ADULTS ONLY
+    (adolescent laryngeal attacks are not treated with study drug).
+  - These are the provisions most at risk of SAP/protocol divergence.
+
+TWO FURTHER VERSION-DRIFT ITEMS (record and honour the APPLICABLE version):
+  1. Analysis-set NAMING drift for the acronym SEAS:
+       Protocol v1.0  : "Sensitivity Efficacy Analysis Set"
+       Amendment 4.1 + SAP : "Supportive Efficacy Analysis Set"
+     Same acronym, different word. Use the applicable term "Supportive" in the CSR.
+  2. Secondary-endpoint ORDER differs between Protocol v1.0 and Amendment 4.1 (the PGI-S /
+     AMRA endpoints were reordered). CSR §8 must use the APPLICABLE amendment's order,
+     which also matches the SAP Table 1 ordering.
+
+ANALYSIS SETS (from SAP §3.3 — the authoritative definitions):
+  PEAS  = all randomised with an attack treated in EACH of the 2 periods (2 treated attacks). N=88.
+  SEAS  = all randomised with >=1 treated attack (Supportive). ~101 deu / 100 placebo at attack level.
+  PPAS  = PEAS minus major eligibility deviations; attacks without major deviations.
+  SAFETY= all ENROLLED who received any dose of study drug.
+  PK    = adolescents with the Day-1 non-attack dose + >=1 measurable concentration.
+
+KEY ACTUALS available for the §10/§11/§12 result engines (from the appendix S-tables — ACTUAL,
+not planned; source is the published supplement, not the sponsor full TLF):
+  Randomised N=134 (S2) · PEAS N=88 (S3) · treated-attack sets 101/100 (S8)
+  Deviations (S4, all randomised): eligibility violations 24 (17.9%), on-study 37 (27.6%)
+  Primary (S9): Deucrictibant median 1.28 h (1.05-1.52) vs placebo >12 h, p<0.0001
+  Safety (S11): all mild; no serious adverse events; no deaths

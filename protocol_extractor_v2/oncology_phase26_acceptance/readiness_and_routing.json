@@ -1,0 +1,28 @@
+{
+  "prefix_rejected": true,
+  "exact_accepted": true,
+  "hosted_refusal": {
+    "status": "FAILED_CLOSED",
+    "candidate_text": "",
+    "claims": [],
+    "attempted": false,
+    "completed": false,
+    "validated_output": false,
+    "model_identifier": "gemma4:latest",
+    "endpoint_type": "refused",
+    "fallback": null,
+    "detail": "Assembly refused a non-local endpoint."
+  },
+  "unavailable_server": {
+    "status": "FAILED_CLOSED",
+    "candidate_text": "",
+    "claims": [],
+    "attempted": false,
+    "completed": false,
+    "validated_output": false,
+    "model_identifier": "gemma4:latest",
+    "endpoint_type": "local",
+    "fallback": null,
+    "detail": "The local endpoint is unavailable."
+  }
+}

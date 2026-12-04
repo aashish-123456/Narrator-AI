@@ -1,0 +1,4 @@
+subsection,variable_or_measure,source_ref,source_page,in_csr,csr_chars,match_status,validation_status
+9.5.1,Efficacy and Safety Measurements Assessed,protocol endpoints / schedule of assessments,,no,2,REVIEW,GAP
+9.5.3,Efficacy Variables,protocol endpoints / schedule of assessments,,no,2,REVIEW,GAP
+9.7.1,Statistical methods (synopsis summary vs CSR),protocol synopsis p.0,0,partial,2,NO_SOURCE,PASS

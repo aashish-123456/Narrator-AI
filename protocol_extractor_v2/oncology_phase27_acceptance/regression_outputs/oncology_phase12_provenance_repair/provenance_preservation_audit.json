@@ -1,0 +1,1678 @@
+{
+  "version": "CSR_PHASE12_PROVENANCE_V1",
+  "table_count": 19,
+  "tables": [
+    {
+      "evidence_id": "EV-000789",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 2,
+          "normalized_value": 2
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "2",
+          "normalized_value": "2"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 789,
+          "normalized_value": 789
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-001060",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 13,
+          "normalized_value": 13
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "13",
+          "normalized_value": "13"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 1060,
+          "normalized_value": 1060
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-000800",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 3,
+          "normalized_value": 3
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3",
+          "normalized_value": "3"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 800,
+          "normalized_value": 800
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-000815",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 4,
+          "normalized_value": 4
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "4",
+          "normalized_value": "4"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 815,
+          "normalized_value": 815
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-000830",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 5,
+          "normalized_value": 5
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "5",
+          "normalized_value": "5"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 830,
+          "normalized_value": 830
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-000867",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 6,
+          "normalized_value": 6
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "6",
+          "normalized_value": "6"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 867,
+          "normalized_value": 867
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-000877",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 7,
+          "normalized_value": 7
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "7",
+          "normalized_value": "7"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 877,
+          "normalized_value": 877
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-000913",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 8,
+          "normalized_value": 8
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "8",
+          "normalized_value": "8"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 913,
+          "normalized_value": 913
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-001147",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 16,
+          "normalized_value": 16
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "16",
+          "normalized_value": "16"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 1147,
+          "normalized_value": 1147
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-001150",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 17,
+          "normalized_value": 17
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "17",
+          "normalized_value": "17"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 1150,
+          "normalized_value": 1150
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-000924",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 9,
+          "normalized_value": 9
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "9",
+          "normalized_value": "9"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 924,
+          "normalized_value": 924
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-001080",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 14,
+          "normalized_value": 14
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "14",
+          "normalized_value": "14"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 1080,
+          "normalized_value": 1080
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-001041",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 12,
+          "normalized_value": 12
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "12",
+          "normalized_value": "12"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 1041,
+          "normalized_value": 1041
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-000975",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 10,
+          "normalized_value": 10
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "10",
+          "normalized_value": "10"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 975,
+          "normalized_value": 975
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-001023",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 11,
+          "normalized_value": 11
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "11",
+          "normalized_value": "11"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 1023,
+          "normalized_value": 1023
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-001047",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 12,
+          "normalized_value": 12
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "12",
+          "normalized_value": "12"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 1047,
+          "normalized_value": 1047
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-001052",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 12,
+          "normalized_value": 12
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "12",
+          "normalized_value": "12"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 1052,
+          "normalized_value": 1052
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-001074",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 13,
+          "normalized_value": 13
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "13",
+          "normalized_value": "13"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 1074,
+          "normalized_value": 1074
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    },
+    {
+      "evidence_id": "EV-001135",
+      "source_fields_found": [
+        "document_name",
+        "document_hash",
+        "page_number",
+        "page_range",
+        "original_heading",
+        "original_order",
+        "source_origin",
+        "identity_status"
+      ],
+      "fields": [
+        {
+          "field": "document_name",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Oncology study tables..pdf",
+          "normalized_value": "Oncology study tables..pdf"
+        },
+        {
+          "field": "document_hash",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+          "normalized_value": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089"
+        },
+        {
+          "field": "page_number",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 15,
+          "normalized_value": 15
+        },
+        {
+          "field": "page_range",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "15",
+          "normalized_value": "15"
+        },
+        {
+          "field": "original_heading",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "Supplementary appendix 1",
+          "normalized_value": "Supplementary appendix 1"
+        },
+        {
+          "field": "original_order",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": 1135,
+          "normalized_value": 1135
+        },
+        {
+          "field": "source_origin",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "SEPARATE_DOCUMENT",
+          "normalized_value": "SEPARATE_DOCUMENT"
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESERVED",
+          "preserved": true,
+          "source_value": "UNASSESSED",
+          "normalized_value": "UNASSESSED"
+        }
+      ],
+      "fields_absent_at_source": [
+        "footnotes",
+        "abbreviations",
+        "table_number",
+        "parent_document_id",
+        "artifact_study_id"
+      ],
+      "table_object_equal": true,
+      "table_object_state": "PRESERVED",
+      "headers_equal": true,
+      "rows_equal": true,
+      "grid_was_not_rebuilt_from_table": true,
+      "round_trip_equal": true,
+      "identity_status_before": "UNASSESSED",
+      "identity_status_after": "UNASSESSED",
+      "identity_status_changed": false,
+      "section_eligible": false
+    }
+  ]
+}

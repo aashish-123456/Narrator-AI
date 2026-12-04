@@ -1,0 +1,903 @@
+{
+  "version": "CSR_PHASE14_REVIEWER_ADJUDICATION_V1",
+  "authorized_reviewer_available": false,
+  "authorization_gap": "AUTHORIZED_REVIEWER_REQUIRED",
+  "missing_identity_rule": "No existing rule promotes an evidence row from UNASSESSED to a table-level match. study_package_gate.ACCEPTED_FOR_PACKAGE confirms a document hash for a package and does not record an authenticated reviewer or set evidence identity_status.",
+  "candidate_count": 19,
+  "candidates": [
+    {
+      "evidence_id": "EV-000789",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 2,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_02.png",
+      "visible_table_labels": [
+        "Supplementary table 1: Characteristics of trial endoscopists (n=37)"
+      ],
+      "mapped_table_label": "Supplementary table 1: Characteristics of trial endoscopists (n=37)",
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 2,
+        "page_range": "2",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 789,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "",
+        ""
+      ],
+      "table_row_count": 8,
+      "table_content_sha256": "b77d87976d3e4ab375a2f94af63665a72a4d8dd4a6e5c68b2dd559da3b50eda5",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-001060",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 13,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_13.png",
+      "visible_table_labels": [
+        "Supplementary table 10: Procedure characteristics by study arm"
+      ],
+      "mapped_table_label": null,
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "The page has 2 stored candidates and 1 visible supplementary title(s). Stored row order was not used to assign them.",
+        "ambiguity_or_missing_evidence": "Multiple stored candidates share this page, and no separate visible table label identifies each evidence id. No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 13,
+        "page_range": "13",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 1060,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "Parameter",
+        "HD-WL (n = 369)",
+        "CADe (n = 364)"
+      ],
+      "table_row_count": 11,
+      "table_content_sha256": "3a04335b1c68e6d8880045ac7e01cf7f290e5eb02273fb37a8cba1df90c249d3",
+      "phase13_unique_table_mapping": false,
+      "phase13_review_outcome": "UNRESOLVED_AMBIGUITY",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": true,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-000800",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 3,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_03.png",
+      "visible_table_labels": [
+        "Supplementary table 2: Adenoma detection rate by study centre"
+      ],
+      "mapped_table_label": "Supplementary table 2: Adenoma detection rate by study centre",
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 3,
+        "page_range": "3",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 800,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "Centre",
+        "HD-WL n/N (%) [95% CI]",
+        "CADe n/N (%) [95% CI]",
+        "Overall n/N (%) [95% CI]"
+      ],
+      "table_row_count": 10,
+      "table_content_sha256": "f402f9eebf8c7c70fed74e6c2a820bbada6c647e86264f6becdddbfb47270999",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-000815",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 4,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_04.png",
+      "visible_table_labels": [
+        "Supplementary table 3: Sessile serrated lesion detection rate by study centre"
+      ],
+      "mapped_table_label": "Supplementary table 3: Sessile serrated lesion detection rate by study centre",
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 4,
+        "page_range": "4",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 815,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "Centre",
+        "HD-WL n/N (%) [95% CI]",
+        "CADe n/N (%) [95% CI]",
+        "Overall n/N (%) [95% CI]"
+      ],
+      "table_row_count": 10,
+      "table_content_sha256": "69396ad7abe369f9c6349bc1e4a27d017c7230d4341a472572588bd487d53c5b",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-000830",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 5,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_05.png",
+      "visible_table_labels": [
+        "Supplementary table 4: Adenoma detection rates by endoscopist"
+      ],
+      "mapped_table_label": "Supplementary table 4: Adenoma detection rates by endoscopist",
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 5,
+        "page_range": "5",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 830,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "Endoscopist",
+        "Centre",
+        "HD-WL n/n [%] [95% CI]",
+        "CADe n/n [%] [95% CI]",
+        "Overall n/n [%] [95% CI]"
+      ],
+      "table_row_count": 33,
+      "table_content_sha256": "536cf3d4efc63b2c219c24f23d7601b7b179fa13293e965ca986e011fa12ee50",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-000867",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 6,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_06.png",
+      "visible_table_labels": [],
+      "mapped_table_label": null,
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "This page has no supplementary-table title line. The visible header and row text were used only to confirm the single stored candidate. No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 6,
+        "page_range": "6",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 867,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "Endoscopist",
+        "Centre",
+        "HD-WL n/N (%) [95% CI]",
+        "CADe n/N (%) [95% CI]",
+        "Overall n/N (%) [95% CI]"
+      ],
+      "table_row_count": 5,
+      "table_content_sha256": "f6690955bedce80495a65861af01ea591e93b20aaa412c61d21d3a3e55b8efed",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-000877",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 7,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_07.png",
+      "visible_table_labels": [
+        "Supplementary table 5: Sessile serrated lesion detection rates by endoscopist"
+      ],
+      "mapped_table_label": "Supplementary table 5: Sessile serrated lesion detection rates by endoscopist",
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 7,
+        "page_range": "7",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 877,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "Endoscopist",
+        "Centre",
+        "HD-WL n/n [%] [95% CI]",
+        "CADe n/n [%] [95% CI]",
+        "Overall n/n [%] [95% CI]"
+      ],
+      "table_row_count": 33,
+      "table_content_sha256": "44dc876db5d86c0294861bd8afce15cf5f298f0efb0c112ac5e6febaa5e1a955",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-000913",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 8,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_08.png",
+      "visible_table_labels": [],
+      "mapped_table_label": null,
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "This page has no supplementary-table title line. The visible header and row text were used only to confirm the single stored candidate. No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 8,
+        "page_range": "8",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 913,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "Endoscopist",
+        "Centre",
+        "HD-WL n/N (%) [95% CI]",
+        "CADe n/N (%) [95% CI]",
+        "Overall n/N (%) [95% CI]"
+      ],
+      "table_row_count": 5,
+      "table_content_sha256": "784d7b4126fb2d653e9530b60d8a2cf015f0ac9b1b32cb6a1ded6d9aa50ff559",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-001147",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 16,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_16.png",
+      "visible_table_labels": [],
+      "mapped_table_label": null,
+      "visible_identity_text": [
+        "CADLY2 investigators",
+        "The CADLY2 investigators listed below contributed to the conduct of the trial but did not meet the criteria for"
+      ],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "This page has no supplementary-table title line. The visible header and row text were used only to confirm the single stored candidate. Visible identifier text was quoted and was not accepted as a table-level match."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 16,
+        "page_range": "16",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 1147,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "First names",
+        "Surnames",
+        "Affiliations"
+      ],
+      "table_row_count": 10,
+      "table_content_sha256": "f8946b03ac0585d1a9fe61864be3ca505d79f2ac64c161c6b6a9eb3b44005e00",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-001150",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 17,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_17.png",
+      "visible_table_labels": [],
+      "mapped_table_label": null,
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "This page has no supplementary-table title line. The visible header and row text were used only to confirm the single stored candidate. No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 17,
+        "page_range": "17",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 1150,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "First names",
+        "Surnames",
+        "Affiliations"
+      ],
+      "table_row_count": 10,
+      "table_content_sha256": "905f7d2a0847fa59faf4169fb0601d511197cef1061c2f2acd5a42708c3329b3",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-000924",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 9,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_09.png",
+      "visible_table_labels": [
+        "Supplementary table 6a: Exploratory sensitivity analysis restricted to the two largest recruiting centres (Centres A and G)",
+        "Supplementary table 6b: Exploratory sensitivity analysis restricted to the seven smaller recruiting centres"
+      ],
+      "mapped_table_label": "Supplementary table 6a: Exploratory sensitivity analysis restricted to the two largest recruiting centres (Centres A and G)",
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "A stored cell appears under one visible supplementary title and not under the other title on this page.",
+        "ambiguity_or_missing_evidence": "Other visible tables on this page are not this evidence record. No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 9,
+        "page_range": "9",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 924,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "Outcome",
+        "HD-WL",
+        "CADe",
+        "Effect estimate (95% CI)",
+        "p value"
+      ],
+      "table_row_count": 4,
+      "table_content_sha256": "04f210e3d5f05e1295f6ad294ab82aab869424d37e33e4e4138ff471798cb0b6",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": true,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-001080",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 14,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_14.png",
+      "visible_table_labels": [
+        "Supplementary table 11: Adenoma and sessile serrated lesion detection rates according to propofol use"
+      ],
+      "mapped_table_label": "Supplementary table 11: Adenoma and sessile serrated lesion detection rates according to propofol use",
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 14,
+        "page_range": "14",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 1080,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "Propofol use",
+        "ADR HD-WL n/N (%) [95% CI]",
+        "ADR CADe n/N (%) [95% CI]",
+        "Overall ADR n/N (%) [95% CI]",
+        "SSL-DR HD-WL n/N (%) [95% CI]",
+        "SSL-DR CADe n/N (%) [95% CI]",
+        "Overall SSL-DR n/N (%) [95% CI]"
+      ],
+      "table_row_count": 3,
+      "table_content_sha256": "4d9d49a2a22bc69b23cd7202b9c12027c04043d3ad244fe5650ef45f1b7e44ef",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-001041",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 12,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_12.png",
+      "visible_table_labels": [
+        "Supplementary table 9: Characteristics of patients with colorectal cancer"
+      ],
+      "mapped_table_label": null,
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "The page has 3 stored candidates and 1 visible supplementary title(s). Stored row order was not used to assign them.",
+        "ambiguity_or_missing_evidence": "Multiple stored candidates share this page, and no separate visible table label identifies each evidence id. No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 12,
+        "page_range": "12",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 1041,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "",
+        "HD-WL (n = 7)",
+        "CADe (n = 5)",
+        "Total (n = 12)"
+      ],
+      "table_row_count": 3,
+      "table_content_sha256": "e7b34b048129f72092302042015f55ba9397897e91106a3605225b5983f5cdee",
+      "phase13_unique_table_mapping": false,
+      "phase13_review_outcome": "UNRESOLVED_AMBIGUITY",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": true,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-000975",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 10,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_10.png",
+      "visible_table_labels": [
+        "Supplementary table 7: Adenoma detection rates for Lynch syndrome patients with different genotypes"
+      ],
+      "mapped_table_label": "Supplementary table 7: Adenoma detection rates for Lynch syndrome patients with different genotypes",
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 10,
+        "page_range": "10",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 975,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "table_row_count": 5,
+      "table_content_sha256": "68a9117ada4a8f357c9a8cb2ab35599166fc1435c658b91b71e5c9b14ec2327c",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-001023",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 11,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_11.png",
+      "visible_table_labels": [
+        "Supplementary table 8: Sessile serrated lesions detection rates for Lynch syndrome patients with different genotypes"
+      ],
+      "mapped_table_label": "Supplementary table 8: Sessile serrated lesions detection rates for Lynch syndrome patients with different genotypes",
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 11,
+        "page_range": "11",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 1023,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "table_row_count": 5,
+      "table_content_sha256": "63e77e874f476a24763c26d4b3c898835552de7d5e6c842f37188d8d2c7c9f79",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-001047",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 12,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_12.png",
+      "visible_table_labels": [
+        "Supplementary table 9: Characteristics of patients with colorectal cancer"
+      ],
+      "mapped_table_label": null,
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "The page has 3 stored candidates and 1 visible supplementary title(s). Stored row order was not used to assign them.",
+        "ambiguity_or_missing_evidence": "Multiple stored candidates share this page, and no separate visible table label identifies each evidence id. No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 12,
+        "page_range": "12",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 1047,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "table_row_count": 3,
+      "table_content_sha256": "df201200819c0db2f4993a253720c297260848f949aea31db97faf145e533d45",
+      "phase13_unique_table_mapping": false,
+      "phase13_review_outcome": "UNRESOLVED_AMBIGUITY",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": true,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-001052",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 12,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_12.png",
+      "visible_table_labels": [
+        "Supplementary table 9: Characteristics of patients with colorectal cancer"
+      ],
+      "mapped_table_label": null,
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "The page has 3 stored candidates and 1 visible supplementary title(s). Stored row order was not used to assign them.",
+        "ambiguity_or_missing_evidence": "Multiple stored candidates share this page, and no separate visible table label identifies each evidence id. No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 12,
+        "page_range": "12",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 1052,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "table_row_count": 4,
+      "table_content_sha256": "17d99f61524483b0358303d8d8555fd67f7db8b8b2c3dc1d69451b134e39c6ce",
+      "phase13_unique_table_mapping": false,
+      "phase13_review_outcome": "UNRESOLVED_AMBIGUITY",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": true,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-001074",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 13,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_13.png",
+      "visible_table_labels": [
+        "Supplementary table 10: Procedure characteristics by study arm"
+      ],
+      "mapped_table_label": null,
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "The page has 2 stored candidates and 1 visible supplementary title(s). Stored row order was not used to assign them.",
+        "ambiguity_or_missing_evidence": "Multiple stored candidates share this page, and no separate visible table label identifies each evidence id. No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 13,
+        "page_range": "13",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 1074,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "",
+        "",
+        ""
+      ],
+      "table_row_count": 5,
+      "table_content_sha256": "6d142adbb384f18d52382c994e820be79e2a123163f7694a05b031619ca946d1",
+      "phase13_unique_table_mapping": false,
+      "phase13_review_outcome": "UNRESOLVED_AMBIGUITY",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": true,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    },
+    {
+      "evidence_id": "EV-001135",
+      "document_name": "Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 15,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_15.png",
+      "visible_table_labels": [
+        "Supplementary table 12: Histological classification of evaluable detected lesions included in diagnostic performance analyses"
+      ],
+      "mapped_table_label": "Supplementary table 12: Histological classification of evaluable detected lesions included in diagnostic performance analyses",
+      "visible_identity_text": [],
+      "source_text": {
+        "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+        "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page."
+      },
+      "provenance": {
+        "document_name": "Oncology study tables..pdf",
+        "document_hash": "3396619216b4beccf9addfd1b806f8c0b8037e479b0e3e16f91509c39b23d089",
+        "page_number": 15,
+        "page_range": "15",
+        "original_heading": "Supplementary appendix 1",
+        "original_order": 1135,
+        "source_origin": "SEPARATE_DOCUMENT",
+        "identity_status": "UNASSESSED",
+        "study_id": "MED1-202201"
+      },
+      "stored_study_id_is_proof": false,
+      "table_headers": [
+        "Histological / reference-standard classification",
+        "HD-WL n/N (%)",
+        "CADe n/N (%)",
+        "Total n/N (%)"
+      ],
+      "table_row_count": 8,
+      "table_content_sha256": "6246c872b6e4039b4fd36305b297022be7b02658a02c884b211c410b23a68339",
+      "phase13_unique_table_mapping": true,
+      "phase13_review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "phase13_identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "ambiguous_candidate": false,
+      "mapping_observation_only": false,
+      "cadly2_text_is_identity_evidence": false,
+      "identity_status": "UNASSESSED",
+      "mapping_decision": null,
+      "identity_decision": null,
+      "reviewer_rationale": null,
+      "decision_status": "PENDING"
+    }
+  ]
+}

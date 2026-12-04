@@ -1,0 +1,4 @@
+subsection,subsection_title,source_excerpt,source_ref,csr_excerpt,csr_chars,match_status,validation_status
+9.4.1,Treatments Administered,protocol §6 treatment blocks,protocol §6 investigational plan,41,2,LOW_MATCH,GAP
+9.4.6,Blinding,protocol §6 treatment blocks,protocol §6 investigational plan,42,2,LOW_MATCH,GAP
+9.4.7,Prior and Concomitant Therapy,protocol §6 treatment blocks,protocol §6 investigational plan,42,2,LOW_MATCH,GAP

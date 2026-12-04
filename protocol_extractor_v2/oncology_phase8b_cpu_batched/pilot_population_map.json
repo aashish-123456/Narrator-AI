@@ -1,0 +1,177 @@
+{
+  "run_id": "phase8b-20261016T150618Z",
+  "production_population_map_updated": false,
+  "eligible_for_population": false,
+  "critical_blockers": [
+    "NO_VALIDATED_MODEL_UNITS"
+  ],
+  "csr_status": "REVIEW_REQUIRED",
+  "headings": [
+    {
+      "heading_id": "12",
+      "unit_id": "U-91119889a4fac850",
+      "template_contract_version": "expected-contract-1",
+      "selected_evidence_ids": [],
+      "excluded_evidence_ids": [
+        "EV-000372"
+      ],
+      "candidate_narrative_units": [],
+      "claim_provenance": [],
+      "validation_findings": [
+        "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"
+      ],
+      "missing_information": [
+        "MODEL_OUTPUT"
+      ],
+      "human_review_required": true,
+      "assembly_status": "BLOCKED"
+    },
+    {
+      "heading_id": "12",
+      "unit_id": "U-b8faa3f5e314a2b6",
+      "template_contract_version": "expected-contract-1",
+      "selected_evidence_ids": [],
+      "excluded_evidence_ids": [
+        "EV-000372"
+      ],
+      "candidate_narrative_units": [],
+      "claim_provenance": [],
+      "validation_findings": [
+        "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"
+      ],
+      "missing_information": [
+        "MODEL_OUTPUT"
+      ],
+      "human_review_required": true,
+      "assembly_status": "BLOCKED"
+    },
+    {
+      "heading_id": "title",
+      "unit_id": "U-d6e35f5aae414ea4",
+      "template_contract_version": "expected-contract-1",
+      "selected_evidence_ids": [],
+      "excluded_evidence_ids": [
+        "SPONSOR-FINANCING-STATEMENT"
+      ],
+      "candidate_narrative_units": [],
+      "claim_provenance": [],
+      "validation_findings": [
+        "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"
+      ],
+      "missing_information": [
+        "MODEL_OUTPUT"
+      ],
+      "human_review_required": true,
+      "assembly_status": "BLOCKED"
+    },
+    {
+      "heading_id": "12",
+      "unit_id": "U-91c0610f32ace844",
+      "template_contract_version": "expected-contract-1",
+      "selected_evidence_ids": [],
+      "excluded_evidence_ids": [
+        "EV-000372",
+        "EV-000384"
+      ],
+      "candidate_narrative_units": [],
+      "claim_provenance": [],
+      "validation_findings": [
+        "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"
+      ],
+      "missing_information": [
+        "MODEL_OUTPUT"
+      ],
+      "human_review_required": true,
+      "assembly_status": "BLOCKED"
+    },
+    {
+      "heading_id": "14",
+      "unit_id": "U-3994fb0dc92a2930",
+      "template_contract_version": "expected-contract-1",
+      "selected_evidence_ids": [],
+      "excluded_evidence_ids": [
+        "tlf_2_0"
+      ],
+      "candidate_narrative_units": [],
+      "claim_provenance": [],
+      "validation_findings": [
+        "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"
+      ],
+      "missing_information": [
+        "MODEL_OUTPUT"
+      ],
+      "human_review_required": true,
+      "assembly_status": "BLOCKED"
+    },
+    {
+      "heading_id": "12",
+      "unit_id": "U-3cfd51586af2c7d7",
+      "template_contract_version": "expected-contract-1",
+      "selected_evidence_ids": [],
+      "excluded_evidence_ids": [
+        "EV-000372"
+      ],
+      "candidate_narrative_units": [],
+      "claim_provenance": [],
+      "validation_findings": [
+        "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"
+      ],
+      "missing_information": [
+        "MODEL_OUTPUT"
+      ],
+      "human_review_required": true,
+      "assembly_status": "BLOCKED"
+    },
+    {
+      "heading_id": "12",
+      "unit_id": "U-d37a1741d131f18b",
+      "template_contract_version": "expected-contract-1",
+      "selected_evidence_ids": [],
+      "excluded_evidence_ids": [],
+      "candidate_narrative_units": [],
+      "claim_provenance": [],
+      "validation_findings": [
+        "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"
+      ],
+      "missing_information": [
+        "MODEL_OUTPUT"
+      ],
+      "human_review_required": true,
+      "assembly_status": "BLOCKED"
+    },
+    {
+      "heading_id": "12",
+      "unit_id": "U-471d185ac90c8a7d",
+      "template_contract_version": "expected-contract-1",
+      "selected_evidence_ids": [],
+      "excluded_evidence_ids": [],
+      "candidate_narrative_units": [],
+      "claim_provenance": [],
+      "validation_findings": [
+        "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"
+      ],
+      "missing_information": [
+        "MODEL_OUTPUT"
+      ],
+      "human_review_required": true,
+      "assembly_status": "BLOCKED"
+    },
+    {
+      "heading_id": "all",
+      "unit_id": "U-79f9b93b5453bc3e",
+      "template_contract_version": "expected-contract-1",
+      "selected_evidence_ids": [],
+      "excluded_evidence_ids": [],
+      "candidate_narrative_units": [],
+      "claim_provenance": [],
+      "validation_findings": [
+        "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"
+      ],
+      "missing_information": [
+        "MODEL_OUTPUT"
+      ],
+      "human_review_required": true,
+      "assembly_status": "BLOCKED"
+    }
+  ]
+}

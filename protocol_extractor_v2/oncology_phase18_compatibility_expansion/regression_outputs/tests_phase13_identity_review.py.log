@@ -1,0 +1,14 @@
+PASS test_hash_mismatch_and_missing_pdf_stop_before_review
+PASS test_multiple_candidates_stay_unresolved_without_using_order
+PASS test_one_distinctive_cell_maps_to_one_visible_title_without_promoting_identity
+PASS test_visible_trial_name_is_quoted_and_still_not_a_match
+FAIL test_nineteen_tables_keep_prior_artifacts_and_leave_decisions_pending
+4 passed, 1 failed, 5 total
+
+Traceback (most recent call last):
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase13_identity_review.py", line 203, in <module>
+    globals()[name]()
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase13_identity_review.py", line 134, in test_nineteen_tables_keep_prior_artifacts_and_leave_decisions_pending
+    rows = [loaded[item] for item in ids]
+            ~~~~~~^^^^^^
+KeyError: 'EV-000789'

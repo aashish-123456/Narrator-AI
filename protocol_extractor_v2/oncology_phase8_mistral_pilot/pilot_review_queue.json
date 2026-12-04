@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "P8-A",
+    "reference_status": "REFERENCE_PENDING",
+    "required_action": "QUALIFIED_HUMAN_REVIEW_AFTER_A_PRACTICAL_LOCAL_RUN",
+    "model_proposal": null
+  },
+  {
+    "case_id": "P8-B",
+    "reference_status": "REFERENCE_PENDING",
+    "required_action": "QUALIFIED_HUMAN_REVIEW_AFTER_A_PRACTICAL_LOCAL_RUN",
+    "model_proposal": null
+  },
+  {
+    "case_id": "P8-C",
+    "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+    "required_action": "QUALIFIED_HUMAN_REVIEW_AFTER_A_PRACTICAL_LOCAL_RUN",
+    "model_proposal": null
+  },
+  {
+    "case_id": "P8-D",
+    "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+    "required_action": "QUALIFIED_HUMAN_REVIEW_AFTER_A_PRACTICAL_LOCAL_RUN",
+    "model_proposal": null
+  },
+  {
+    "case_id": "P8-E",
+    "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+    "required_action": "QUALIFIED_HUMAN_REVIEW_AFTER_A_PRACTICAL_LOCAL_RUN",
+    "model_proposal": null
+  }
+]

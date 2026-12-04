@@ -1,0 +1,38 @@
+---
+description: CSR generation — faithful protocol structure for §7, §8, §9 (RAPIDe-3 and all studies)
+globs: protocol_extractor_v2/csr_*.py,protocol_extractor_v2/csr_export.py
+alwaysApply: false
+---
+
+# CSR section population (source-faithful)
+
+When building or fixing CSR content from clinical protocols:
+
+## §7 Introduction
+- Preserve **7.1** and **7.2** as already split; do not duplicate their text under §7.
+- Under **§7 Introduction**, lift protocol §4 (or equivalent) with **unchanged side-heading hierarchy**, **paragraph boundaries**, bullets, and nested numbering mapped to CSR **7.3+** (not protocol §4 numbers in the Word TOC).
+- Do **not** merge unrelated subsections into one paragraph or strip markdown/`###` headings at render time.
+
+## §8 Study objectives
+- Required nested side headings (CSR numbering):
+  - **8.1** Primary objectives and endpoints
+    - **8.1.1** Primary objectives (objective text only)
+    - **8.1.2** Primary endpoints (endpoint definitions, instruments, time windows, footnotes)
+  - **8.2** Secondary objectives and endpoints
+    - **8.2.1** Secondary objectives
+    - **8.2.2** Secondary endpoints
+  - **8.3** Exploratory only when supported by source
+- Reconcile **protocol Table 3** with **synopsis** objective/eval fields; flag discrepancies, do not silently merge.
+
+## §9 Investigational plan
+- **9.1**: Keep study-design figure + caption; remaining protocol text as **numbered side headings** (map protocol §6.x → **9.1.x**), not one continuous paragraph. Insert protocol tables verbatim where they belong.
+- **9.1.2**: Use **investigator/site supplementary roster** (PI, site, location, enrolled N)—not ethics, SAP, or unrelated address tables. Do not invent street addresses.
+- **9.2**: Design rationale/discussion only, with protocol hierarchy preserved (not a duplicate of 9.1).
+- **9.3**: Complete **inclusion** and **exclusion** lists from protocol §7.1/§7.2—including last numbered items and nested lettered subpoints. Prefer deterministic §7.1/§7.2 extraction; LLM only to recover page continuations, never to invent criteria.
+- **9.4**: Map each treatment topic to the matching **9.4.x** subsection (drug, placebo, rescue, concomitant, assignment, doses, blinding, compliance).
+- **9.5.1–9.5.3**: Lift efficacy **and** safety measurements (ePRO, diary, labs, vitals, ECG, PK, schedule tables/figures). Protocol = WHAT; do not substitute full SAP text here.
+- **9.7.1**: Populate **synopsis “Statistical methods”** only—not the full SAP (SAP is a separate document; full SAP only if `CSR_971_FULL_SAP=1`).
+
+## Global
+- Never hardcode study-specific text. Preserve evidence traceability.
+- Do not modify `extract_pdf`, `pip_bridge.py`, or the original Word template; use a disposable template copy for export.

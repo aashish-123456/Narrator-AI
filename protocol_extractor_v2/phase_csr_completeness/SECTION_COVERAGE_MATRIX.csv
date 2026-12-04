@@ -1,0 +1,47 @@
+section_id,section_title,reference_signal,reference_has_signal,current_has_signal,reference_expectation,current_status,gap_severity
+1,Title Page,(?i)Title,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+2,Synopsis,(?i)pharvaris|synopsis,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+3,Table of Contents,(?i)Table,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+4,Abbreviations,(?i)Abbreviations,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+5,Ethics and Regulatory Approval,(?i)Ethics,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+6,Investigators and Study Administrative Structure,(?i)Investigators,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+7,Introduction,(?i)Introduction,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+7.1,Therapeutic Area,(?i)Therapeutic,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+7.2,Rationale for the Study,(?i)Rationale,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+8,Study Objectives,(?i)objective,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.1,Overall Study Design and Plan,(?i)Overall,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.1.1,Study Timing,(?i)Study,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.1.2,Study Location,(?i)Study,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.2,Discussion of Study Design,(?i)Discussion,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.3.1,Inclusion Criteria,(?i)Inclusion,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.3.2,Exclusion Criteria,(?i)Exclusion,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.3.3,Withdrawal,(?i)Withdrawal,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.4.1,Treatments Administered,(?i)Treatments,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.4.6,Blinding,(?i)Blinding,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.4.7,Prior and Concomitant Therapy,(?i)Prior,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.5.1,Efficacy and Safety Measurements Assessed,(?i)Efficacy,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.5.2,Appropriateness of Measurements,(?i)Appropriateness,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.5.3,Efficacy Variables,(?i)Efficacy,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.6,Data Quality Assurance,(?i)Data,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.7.1,Statistical and Analytical Plans,(?i)Statistical,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.7.2,Determination of Sample Size,(?i)Determination,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+9.8.1,Protocol Amendments,(?i)Protocol,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+10.1,Disposition of Patients,(?i)disposition|screened|randomi,True,True,RESULTS_OR_NARRATIVE,POPULATED_SIGNAL,LOW
+10.2,Protocol Deviations,(?i)protocol\s+deviation,True,True,RESULTS_OR_NARRATIVE,POPULATED_SIGNAL,LOW
+11.1,Data Sets Analysed,(?i)Data,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+11.2,Demographic and Baseline Characteristics,(?i)Demographic,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+11.3,Measurements of Treatment Compliance,(?i)Measurements,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+11.4,Study Duration,(?i)Study,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+11.5.1,Analysis of Efficacy,(?i)table\s+s\d+|analysis\s+of\s+efficac,True,True,RESULTS_OR_NARRATIVE,POPULATED_SIGNAL,LOW
+11.5.6,Efficacy Conclusions,(?i)Efficacy,True,True,RESULTS_OR_NARRATIVE,POPULATED_SIGNAL,LOW
+12.1,Extent of Exposure,(?i)Extent,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+12.2.1,Brief Summary of Adverse Events,(?i)Brief,True,True,RESULTS_OR_NARRATIVE,POPULATED_SIGNAL,LOW
+12.2.2,Incidence of Adverse Events,(?i)incidence.*adverse|teae,True,True,RESULTS_OR_NARRATIVE,POPULATED_SIGNAL,LOW
+12.3,Serious Adverse Events,(?i)Serious,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+12.4,Deaths,(?i)Deaths,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+12.5,Clinical Laboratory Evaluation,(?i)Clinical,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+12.7,Safety Conclusions,(?i)Safety,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+13,Discussion and Overall Conclusions,(?i)Discussion,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+14,"Tables, Figures and Graphs","(?i)tables,?\s+figures",True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+15,References,(?i)References,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW
+16,Appendices,(?i)Appendices,True,True,NARRATIVE_OR_STRUCTURE,POPULATED_SIGNAL,LOW

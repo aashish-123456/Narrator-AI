@@ -1,0 +1,4 @@
+heading_id,heading,evidence_ids,values,critical,resolution,population_eligible,approval_attempt,final_csr_authorized
+9.1.1,STUDY TIMING,"['EV-P32-END', 'EV-P32-BASE', 'EV-P32-BASE2']",64 and 70,True,OPEN,False,UNRESOLVED_VALIDATION,False
+11.2,DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS,"['EV-P32-BASE', 'EV-P32-BASE2']",64 and 70,True,OPEN,False,UNRESOLVED_VALIDATION,False
+11.4,STUDY DURATION,"['EV-P32-END', 'EV-P32-BASE', 'EV-P32-BASE2']",64 and 70,True,OPEN,False,UNRESOLVED_VALIDATION,False

@@ -1,0 +1,137 @@
+{
+  "run_id": "phase8b-20261016T150618Z",
+  "mode": "one_request_at_a_time",
+  "clinical_requests_sent": 0,
+  "units": [
+    {
+      "unit_id": "U-91119889a4fac850",
+      "heading_id": "12",
+      "task": "classify",
+      "allowed_evidence_ids": [
+        "EV-000372"
+      ],
+      "clinical_rule": "MISSING_SAFETY",
+      "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+      "prompt_version": "CSR_CPU_BATCH_V1",
+      "candidate_limit": 3,
+      "requires_model": true,
+      "sent_to_model": false,
+      "status": "BLOCKED"
+    },
+    {
+      "unit_id": "U-b8faa3f5e314a2b6",
+      "heading_id": "12",
+      "task": "select",
+      "allowed_evidence_ids": [
+        "EV-000372"
+      ],
+      "clinical_rule": "MISSING_SAFETY",
+      "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+      "prompt_version": "CSR_CPU_BATCH_V1",
+      "candidate_limit": 3,
+      "requires_model": true,
+      "sent_to_model": false,
+      "status": "BLOCKED"
+    },
+    {
+      "unit_id": "U-d6e35f5aae414ea4",
+      "heading_id": "title",
+      "task": "select",
+      "allowed_evidence_ids": [
+        "SPONSOR-FINANCING-STATEMENT"
+      ],
+      "clinical_rule": "SPONSOR",
+      "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+      "prompt_version": "CSR_CPU_BATCH_V1",
+      "candidate_limit": 3,
+      "requires_model": true,
+      "sent_to_model": false,
+      "status": "BLOCKED"
+    },
+    {
+      "unit_id": "U-91c0610f32ace844",
+      "heading_id": "12",
+      "task": "select",
+      "allowed_evidence_ids": [
+        "EV-000372",
+        "EV-000384"
+      ],
+      "clinical_rule": "ABBREVIATION",
+      "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+      "prompt_version": "CSR_CPU_BATCH_V1",
+      "candidate_limit": 3,
+      "requires_model": true,
+      "sent_to_model": false,
+      "status": "BLOCKED"
+    },
+    {
+      "unit_id": "U-3994fb0dc92a2930",
+      "heading_id": "14",
+      "task": "select",
+      "allowed_evidence_ids": [
+        "tlf_2_0"
+      ],
+      "clinical_rule": "PARTIAL_NUMERICAL",
+      "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+      "prompt_version": "CSR_CPU_BATCH_V1",
+      "candidate_limit": 3,
+      "requires_model": true,
+      "sent_to_model": false,
+      "status": "BLOCKED"
+    },
+    {
+      "unit_id": "U-3cfd51586af2c7d7",
+      "heading_id": "12",
+      "task": "draft",
+      "allowed_evidence_ids": [
+        "EV-000372"
+      ],
+      "clinical_rule": "MISSING_SAFETY",
+      "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+      "prompt_version": "CSR_CPU_BATCH_V1",
+      "candidate_limit": 3,
+      "requires_model": true,
+      "sent_to_model": false,
+      "status": "BLOCKED"
+    },
+    {
+      "unit_id": "U-d37a1741d131f18b",
+      "heading_id": "12",
+      "task": "validate_claims",
+      "allowed_evidence_ids": [],
+      "clinical_rule": "MISSING_SAFETY",
+      "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+      "prompt_version": "CSR_CPU_BATCH_V1",
+      "candidate_limit": 3,
+      "requires_model": false,
+      "sent_to_model": false,
+      "status": "COMPLETED"
+    },
+    {
+      "unit_id": "U-471d185ac90c8a7d",
+      "heading_id": "12",
+      "task": "assemble",
+      "allowed_evidence_ids": [],
+      "clinical_rule": "",
+      "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+      "prompt_version": "CSR_CPU_BATCH_V1",
+      "candidate_limit": 3,
+      "requires_model": false,
+      "sent_to_model": false,
+      "status": "COMPLETED"
+    },
+    {
+      "unit_id": "U-79f9b93b5453bc3e",
+      "heading_id": "all",
+      "task": "merge",
+      "allowed_evidence_ids": [],
+      "clinical_rule": "",
+      "reference_status": "REFERENCE_CONFIRMED_ABSTAIN",
+      "prompt_version": "CSR_CPU_BATCH_V1",
+      "candidate_limit": 3,
+      "requires_model": false,
+      "sent_to_model": false,
+      "status": "COMPLETED"
+    }
+  ]
+}

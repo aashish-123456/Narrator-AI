@@ -1,0 +1,13 @@
+{
+  "state": "COMPLETED",
+  "failure_class": null,
+  "exit_code": 0,
+  "coverage_pct": 100.0,
+  "intermediate_text_regions": 0,
+  "coverage_validator_ran": true,
+  "validation_passed": true,
+  "detail": "",
+  "llm_calls": 0,
+  "pipeline_status": "complete",
+  "page_count": 1
+}

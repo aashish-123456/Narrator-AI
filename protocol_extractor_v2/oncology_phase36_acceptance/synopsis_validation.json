@@ -1,0 +1,506 @@
+{
+  "SYN-P36-CARD-1001": {
+    "fields": {
+      "sponsor": {
+        "value": "Synthetic Cardiology Research Unit",
+        "evidence": [
+          {
+            "value": "Synthetic Cardiology Research Unit",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 3",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "title": {
+        "value": "Randomized Study of the SYN-P36 Cardiac Device",
+        "evidence": [
+          {
+            "value": "Randomized Study of the SYN-P36 Cardiac Device",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 2",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "phase": {
+        "value": "2",
+        "evidence": [
+          {
+            "value": "2",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 4",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "objective_primary": {
+        "value": "To estimate device response at Week 24",
+        "evidence": [
+          {
+            "value": "To estimate device response at Week 24",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 9",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "objective_secondary": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "methodology": {
+        "value": "Randomized open-label parallel-group device study",
+        "evidence": [
+          {
+            "value": "Randomized open-label parallel-group device study",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 7",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "n_planned": {
+        "value": "20",
+        "evidence": [
+          {
+            "value": "20",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 11",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "n_analysed": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "test_product": {
+        "value": "SYN-P36 cardiac device",
+        "evidence": [
+          {
+            "value": "SYN-P36 cardiac device",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 12",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "duration_treatment": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "eval_primary": {
+        "value": "Response at Week 24",
+        "evidence": [
+          {
+            "value": "Response at Week 24",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 10",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "statistical_methods": {
+        "value": "Descriptive summaries only",
+        "evidence": [
+          {
+            "value": "Descriptive summaries only",
+            "source_id": "SYN-P36-CARD-1001-2",
+            "file_name": "SYN-P36-CARD-1001_analysis-plan.docx",
+            "location": "line 4",
+            "source_hash": "5bf9cfd4c731099162e701f507ec7ffcaae2d65e28f6542fe6d1cfca8350f350"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "study_centres": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "summary_efficacy": {
+        "value": "",
+        "evidence": [
+          "EV-SYN-P36-CARD-1001-RESULT"
+        ],
+        "status": "VERIFIED"
+      },
+      "summary_safety": {
+        "value": "8/20 (40.0%)",
+        "evidence": [
+          "EV-SYN-P36-CARD-1001-RESULT"
+        ],
+        "status": "VERIFIED"
+      },
+      "conclusion": {
+        "value": "",
+        "evidence": [],
+        "status": "REVIEW_REQUIRED"
+      }
+    },
+    "findings": [
+      {
+        "field": "n_analysed",
+        "status": "REVIEW_REQUIRED"
+      }
+    ],
+    "complete": false
+  },
+  "SYN-P36-NEURO-2001": {
+    "fields": {
+      "sponsor": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "title": {
+        "value": "Double-Blind Study of SYN-N in Migraine",
+        "evidence": [
+          {
+            "value": "Double-Blind Study of SYN-N in Migraine",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 2",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "phase": {
+        "value": "3",
+        "evidence": [
+          {
+            "value": "3",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 3",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "objective_primary": {
+        "value": "To compare monthly migraine days at Week 12",
+        "evidence": [
+          {
+            "value": "To compare monthly migraine days at Week 12",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 8",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "objective_secondary": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "methodology": {
+        "value": "Randomized double-blind placebo-controlled drug study",
+        "evidence": [
+          {
+            "value": "Randomized double-blind placebo-controlled drug study",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 6",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "n_planned": {
+        "value": "60",
+        "evidence": [
+          {
+            "value": "60",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 10",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "n_analysed": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "test_product": {
+        "value": "SYN-N 50 mg orally",
+        "evidence": [
+          {
+            "value": "SYN-N 50 mg orally",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 11",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "duration_treatment": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "eval_primary": {
+        "value": "Change in monthly migraine days at Week 12",
+        "evidence": [
+          {
+            "value": "Change in monthly migraine days at Week 12",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 9",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "statistical_methods": {
+        "value": "Descriptive summaries only",
+        "evidence": [
+          {
+            "value": "Descriptive summaries only",
+            "source_id": "SYN-P36-NEURO-2001-2",
+            "file_name": "SYN-P36-NEURO-2001_analysis-plan.docx",
+            "location": "line 4",
+            "source_hash": "4cdf6e244e788bd2c3d25910193a2e8e1980719409bf2d48288771db66e4775d"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "study_centres": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "summary_efficacy": {
+        "value": "",
+        "evidence": [
+          "EV-SYN-P36-NEURO-2001-RESULT"
+        ],
+        "status": "REVIEW_REQUIRED"
+      },
+      "summary_safety": {
+        "value": "",
+        "evidence": [
+          "EV-SYN-P36-NEURO-2001-RESULT"
+        ],
+        "status": "REVIEW_REQUIRED"
+      },
+      "conclusion": {
+        "value": "",
+        "evidence": [],
+        "status": "REVIEW_REQUIRED"
+      }
+    },
+    "findings": [
+      {
+        "field": "n_analysed",
+        "status": "REVIEW_REQUIRED"
+      }
+    ],
+    "complete": false
+  },
+  "SYN-P36-ONC-3001": {
+    "fields": {
+      "sponsor": {
+        "value": "Synthetic Oncology Institute",
+        "evidence": [
+          {
+            "value": "Synthetic Oncology Institute",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 3",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "title": {
+        "value": "Open-Label Study of SYN-O in Solid Tumours",
+        "evidence": [
+          {
+            "value": "Open-Label Study of SYN-O in Solid Tumours",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 2",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "phase": {
+        "value": "1",
+        "evidence": [
+          {
+            "value": "1",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 4",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "objective_primary": {
+        "value": "To characterize safety during Cycle 1",
+        "evidence": [
+          {
+            "value": "To characterize safety during Cycle 1",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 9",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "objective_secondary": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "methodology": {
+        "value": "Open-label dose-escalation study",
+        "evidence": [
+          {
+            "value": "Open-label dose-escalation study",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 7",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "n_planned": {
+        "value": "",
+        "evidence": [
+          {
+            "value": "30",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 11",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          },
+          {
+            "value": "36",
+            "source_id": "SYN-P36-ONC-3001-2",
+            "file_name": "SYN-P36-ONC-3001_analysis-plan.docx",
+            "location": "line 5",
+            "source_hash": "afaca9daad57373a4d9f85a2cb350ded5f82a31611175a97bb4b5b07ae0bb674"
+          }
+        ],
+        "status": "CONFLICT"
+      },
+      "n_analysed": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "test_product": {
+        "value": "SYN-O intravenous infusion",
+        "evidence": [
+          {
+            "value": "SYN-O intravenous infusion",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 12",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "duration_treatment": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "eval_primary": {
+        "value": "Dose-limiting toxicities during Cycle 1",
+        "evidence": [
+          {
+            "value": "Dose-limiting toxicities during Cycle 1",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 10",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "statistical_methods": {
+        "value": "Descriptive summaries only",
+        "evidence": [
+          {
+            "value": "Descriptive summaries only",
+            "source_id": "SYN-P36-ONC-3001-2",
+            "file_name": "SYN-P36-ONC-3001_analysis-plan.docx",
+            "location": "line 4",
+            "source_hash": "afaca9daad57373a4d9f85a2cb350ded5f82a31611175a97bb4b5b07ae0bb674"
+          }
+        ],
+        "status": "VERIFIED"
+      },
+      "study_centres": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND"
+      },
+      "summary_efficacy": {
+        "value": "",
+        "evidence": [
+          "EV-SYN-P36-ONC-3001-RESULT"
+        ],
+        "status": "VERIFIED"
+      },
+      "summary_safety": {
+        "value": "2/20 (10.0%)",
+        "evidence": [
+          "EV-SYN-P36-ONC-3001-RESULT"
+        ],
+        "status": "VERIFIED"
+      },
+      "conclusion": {
+        "value": "",
+        "evidence": [],
+        "status": "REVIEW_REQUIRED"
+      }
+    },
+    "findings": [
+      {
+        "field": "n_planned",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "field": "n_analysed",
+        "status": "REVIEW_REQUIRED"
+      }
+    ],
+    "complete": false
+  }
+}

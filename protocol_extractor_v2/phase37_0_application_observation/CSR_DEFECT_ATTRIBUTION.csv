@@ -1,0 +1,6 @@
+defect_id,symptom,earliest_stage,modules,downstream,severity
+D1,TLF NOT_EMBEDDED,word_assembly,csr_export.fill_template,empty §10-§12,P0
+D2,Only 9 w:tbl in reference DOCX,word_assembly,csr_export,incomplete CSR,P0
+D3,OpenRouter 402 / LLM fail,inference,pip_bridge,empty summaries,P0
+D4,Word COM RPC fail,word_assembly,csr_export,no new docx,P0
+D5,Eligibility gaps,extraction+step1,csr_builder,§9.3 thin,P1

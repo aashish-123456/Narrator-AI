@@ -1,0 +1,19 @@
+{
+  "footnotes": {
+    "status": "PASS",
+    "absent": "ABSENT",
+    "present_empty": "PRESENT_EMPTY",
+    "scope": "direct normalizer check"
+  },
+  "clinical": {
+    "status": "PASS",
+    "scope": "synthetic direct service and heading gate; not an end-to-end CSR",
+    "missing_sae": "BLOCKED_MISSING_EVIDENCE",
+    "missing_deaths": "BLOCKED_MISSING_EVIDENCE",
+    "protocol_only_production_eligible": false,
+    "foreign_status": "BLOCKED_WRONG_STUDY",
+    "cardiology_package": "VALID",
+    "cross_study_package": "INVALID",
+    "zero_event_language": false
+  }
+}

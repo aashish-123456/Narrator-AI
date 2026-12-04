@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "guard execution; a TCP connection is not inference",
+  "hosted_url_rejected": {
+    "status": "BLOCKED",
+    "endpoint_type": "refused",
+    "url": null,
+    "fallback": null,
+    "reason": "CSR_LLM_ROUTING=local refused a non-local URL."
+  },
+  "unavailable_local_endpoint": {
+    "status": "BLOCKED",
+    "endpoint_type": "local",
+    "url": "http://127.0.0.1:11434",
+    "fallback": null,
+    "reason": "The local endpoint is unavailable. Hosted fallback is disabled."
+  },
+  "hosted_call_blocked_when_base_url_is_hosted": true,
+  "local_daemon_tcp_reachable": true,
+  "alternate_hosted_paths": [
+    "pip_bridge assigns https://ollama.com when an API key is present and CSR_LLM_ROUTING is not local.",
+    "build_provider auto uses Anthropic, then OpenAI, when local Ollama is not ready."
+  ],
+  "local_mode_sets_provider_ollama_and_removes_the_process_key": true,
+  "prompt_sent": false,
+  "inference_executed": false
+}

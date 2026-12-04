@@ -1,0 +1,63 @@
+{
+  "study_id": "SYN-P33-8801",
+  "synthetic": true,
+  "status_counts": {
+    "REVIEW_REQUIRED": 73,
+    "FAILED_VALIDATION": 1,
+    "NOT_APPLICABLE": 1
+  },
+  "drafts_planned": 11,
+  "drafts_inserted": [
+    "12.6",
+    "12.5",
+    "12.4",
+    "12.3",
+    "12.2.2",
+    "12.1",
+    "11.5.4",
+    "11.5",
+    "11.4",
+    "11.2",
+    "9.1.1"
+  ],
+  "rerun_skipped": [
+    "9.1.1",
+    "11.2",
+    "11.4",
+    "11.5",
+    "11.5.4",
+    "12.1",
+    "12.2.2",
+    "12.3",
+    "12.4",
+    "12.5",
+    "12.6"
+  ],
+  "accepted_for_population": false,
+  "populated": 0,
+  "final_csr_authorized": false,
+  "submission_ready": false,
+  "figures_inserted": 0,
+  "model_calls": {
+    "drafting_gemma4_latest": "NOT_RUN",
+    "extraction_gemma4_31b": "EXECUTED",
+    "embeddings_nomic_embed_text": "NOT_RUN"
+  },
+  "extraction": {
+    "status": "PASS",
+    "llm_calls": 4,
+    "base_url": "http://127.0.0.1:11434",
+    "model": "gemma4:31b",
+    "study_present": true,
+    "age64": true,
+    "age70": true,
+    "ae": true,
+    "model_call": "EXECUTED"
+  },
+  "candidate_kind": "deterministic_wording",
+  "export": {
+    "status": "PASS",
+    "error": ""
+  },
+  "pdf_pages": 32
+}

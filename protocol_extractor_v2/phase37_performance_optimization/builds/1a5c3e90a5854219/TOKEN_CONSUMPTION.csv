@@ -1,0 +1,4 @@
+build_id,model,provider,input_tokens,output_tokens,measured
+1a5c3e90a5854219,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,ollama,2888,365,1
+1a5c3e90a5854219,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,ollama,1093,812,1
+1a5c3e90a5854219,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,ollama,5961,118,1

@@ -1,0 +1,25 @@
+component_id,source_document_id,source_filename,document_type,document_type_display,physical_page_start,physical_page_end,printed_page_start,printed_page_end,protocol_number,version,document_date,regional_applicability,boundary_evidence,supporting_evidence,validation_status
+DOC-020,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,REFERENCE_DOCUMENT,Other supporting documents,1,36,,,,,,,pages:1-36 | signal:before_first_protocol,,PENDING
+DOC-001,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,CLINICAL_PROTOCOL,Original Protocol,37,118,,,PHA022121-C306,1.0,03 Nov 2023,EU-only (detected in text — verify),protocol_segment:version 1.0 | pages:37-118 | signal:EU_only_language,,PENDING
+DOC-002,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,PROTOCOL_AMENDMENT,Protocol Amendment,118,210,,,PHA022121-C306,amendment 4.1,03 Nov 2023,EU-only (detected in text — verify),protocol_segment:amendment 4.1 | pages:118-210 | signal:EU_only_language,,PENDING
+DOC-003,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,STATISTICAL_ANALYSIS_PLAN,Statistical Analysis Plan,211,262,,,,Sap Version 1.0,,,sap_segment:Sap Version 1.0 | pages:211-262,,PENDING
+DOC-004,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,3,11,,,,,,,signal:tlf_region | pages:3-11,,PENDING
+DOC-005,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,22,35,,,,,,,signal:tlf_region | pages:22-35,,PENDING
+DOC-006,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,56,58,,,,,,,signal:tlf_region | pages:56-58,,PENDING
+DOC-007,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,63,65,,,,,,,signal:tlf_region | pages:63-65,,PENDING
+DOC-008,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,69,70,,,,,,,signal:tlf_region | pages:69-70,,PENDING
+DOC-009,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,84,84,,,,,,,signal:tlf_region | pages:84-84,,PENDING
+DOC-010,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,102,102,,,,,,,signal:tlf_region | pages:102-102,,PENDING
+DOC-011,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,139,141,,,,,,,signal:tlf_region | pages:139-141,,PENDING
+DOC-012,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,146,147,,,,,,,signal:tlf_region | pages:146-147,,PENDING
+DOC-013,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,151,152,,,,,,,signal:tlf_region | pages:151-152,,PENDING
+DOC-014,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,168,168,,,,,,,signal:tlf_region | pages:168-168,,PENDING
+DOC-015,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,187,187,,,,,,,signal:tlf_region | pages:187-187,,PENDING
+DOC-016,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,205,205,,,,,,,signal:tlf_region | pages:205-205,,PENDING
+DOC-017,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,212,212,,,,,,,signal:tlf_region | pages:212-212,,PENDING
+DOC-018,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,218,219,,,,,,,signal:tlf_region | pages:218-219,,PENDING
+DOC-019,SRC-PROTO,A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf,TLF_PACKAGE,TLF package,240,240,,,,,,,signal:tlf_region | pages:240-240,,PENDING
+DOC-001,SRC-TLF,Tables_and_figures.pdf,PROTOCOL_AMENDMENT,Protocol Amendment,1,28,,,,protocol,,,protocol_segment:protocol | pages:1-28,,PENDING
+DOC-002,SRC-TLF,Tables_and_figures.pdf,STATISTICAL_ANALYSIS_PLAN,Statistical Analysis Plan,5,25,,,,SAP pp. 5-25,,,sap_segment:SAP pp. 5-25 | pages:5-25,,PENDING
+DOC-003,SRC-TLF,Tables_and_figures.pdf,TLF_PACKAGE,TLF package,9,13,,,,,,,signal:tlf_region | pages:9-13,,PENDING
+DOC-004,SRC-TLF,Tables_and_figures.pdf,TLF_PACKAGE,TLF package,17,28,,,,,,,signal:tlf_region | pages:17-28,,PENDING

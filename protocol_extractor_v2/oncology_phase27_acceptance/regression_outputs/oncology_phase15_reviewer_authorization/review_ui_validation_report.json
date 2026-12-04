@@ -1,0 +1,19 @@
+{
+  "browser_tested": false,
+  "render_method": "isolated_html_snapshot",
+  "preview_route": "nav=review&preview=identity-queue",
+  "extraction_invoked": false,
+  "evidence_registry_modified": false,
+  "candidates_rendered": 19,
+  "images_rendered": 19,
+  "ambiguous_candidates": [
+    "EV-001060",
+    "EV-001041",
+    "EV-001047",
+    "EV-001052",
+    "EV-001074"
+  ],
+  "identity_status": "UNASSESSED",
+  "review_mode": "READ_ONLY",
+  "csr_status": "REVIEW_REQUIRED"
+}

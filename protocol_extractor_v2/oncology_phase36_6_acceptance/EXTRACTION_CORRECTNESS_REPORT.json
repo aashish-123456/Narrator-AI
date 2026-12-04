@@ -1,0 +1,32 @@
+{
+  "status": "NOT_COMPLETED",
+  "distinction": "A cached library document is not evidence of a successful fresh extraction.",
+  "fresh_cad_extract": {
+    "status": "NOT_COMPLETED",
+    "filename": "coronary artery disease.pdf",
+    "source_pages": 60,
+    "source_text_chars": 111382,
+    "pipeline_page_count": 60,
+    "pipeline_status": "processing",
+    "text_regions_extracted": 1196,
+    "coverage": 0.0,
+    "truncated": "unknown_because_incomplete",
+    "marked_successful": false,
+    "compared_to_source": "Page count matches. Full reading-order and table comparison was not done because the run did not finish."
+  },
+  "fresh_tlf_extract": {"status": "NOT_RUN", "filename": "Tables and figures.pdf"},
+  "fresh_sap_extract": {"status": "NOT_RUN", "filename": "SAP_002(Common Warts).pdf"},
+  "text_layer_source_profile": {
+    "status": "PASS",
+    "note": "Direct PDF text-layer inspection only. Not extract_pdf output.",
+    "files": [
+      {"name": "coronary artery disease.pdf", "pages": 60, "native_estimate": 59, "scanned_estimate": 1, "study_id_on_page_1": "ELCA-1016"},
+      {"name": "Tables and figures.pdf", "pages": 28, "native_estimate": 28, "scanned_estimate": 0, "first_page": "Supplementary appendix Moraleda et al."},
+      {"name": "SAP_002(Common Warts).pdf", "pages": 16, "native_estimate": 15, "scanned_estimate": 1, "first_page_text": ""}
+    ]
+  },
+  "cached_library_not_used_as_fresh_proof": {
+    "var_v2_has_prior_extractions": true,
+    "used_as_fresh_extract_evidence": false
+  }
+}

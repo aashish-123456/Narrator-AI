@@ -1,0 +1,123 @@
+{
+  "document": {
+    "id": "a9cb8efc-3040-4bd2-8c90-8e4bb649d1ce",
+    "filename": "phase28-vision.pdf",
+    "type": "other",
+    "source_quality": "scanned_raster",
+    "page_count": 1,
+    "coverage_pct": 0.0,
+    "confidence": 0.0,
+    "metadata": {
+      "classification": {
+        "confidence": 0.0,
+        "text_page_ratio": 0.0,
+        "ocr_required": true,
+        "encrypted": false,
+        "has_outline": false
+      },
+      "index": {
+        "source": "inferred",
+        "entries": 0
+      },
+      "fields": {
+        "protocol_number": null,
+        "study_id": null,
+        "nct_number": null,
+        "eudract_number": null,
+        "version": null,
+        "phase": null,
+        "sponsor": null,
+        "title": null,
+        "author": null
+      },
+      "field_coverage_pct": 0.0,
+      "qa": {
+        "issues": [
+          {
+            "type": "incomplete_coverage",
+            "page": 1,
+            "coverage": 0.0,
+            "detail": {
+              "image_area_ratio": 1.0,
+              "chars": 0,
+              "vector_drawings": 0,
+              "text": 0.0,
+              "tables": 100.0,
+              "images": 100.0,
+              "diagrams": 100.0,
+              "captions": 100.0,
+              "orphans_recovered": 0,
+              "failed_regions": 1,
+              "basis": "ocr_regions"
+            }
+          },
+          {
+            "type": "failed_region",
+            "page": 1,
+            "region": "2b0726cd-fd48-47ff-bcfc-32a17c285ec2",
+            "kind": "unknown",
+            "notes": "scanned page and no OCR engine or LLM key available"
+          }
+        ],
+        "issue_count": 2,
+        "review_queue_size": 0,
+        "llm_calls": 1,
+        "llm_cost_usd": 0.0
+      }
+    }
+  },
+  "index": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "kind": "scanned",
+      "size": {
+        "width": 1050.0,
+        "height": 270.0
+      },
+      "coverage_pct": 0.0,
+      "coverage_detail": {
+        "image_area_ratio": 1.0,
+        "chars": 0,
+        "vector_drawings": 0,
+        "text": 0.0,
+        "tables": 100.0,
+        "images": 100.0,
+        "diagrams": 100.0,
+        "captions": 100.0,
+        "orphans_recovered": 0,
+        "failed_regions": 1,
+        "basis": "ocr_regions"
+      },
+      "confidence": 0.0,
+      "regions": [
+        {
+          "id": "2b0726cd-fd48-47ff-bcfc-32a17c285ec2",
+          "category": "text_table",
+          "kind": "unknown",
+          "status": "failed",
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "reading_order": 0,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "agent": "OCRConsensus",
+            "confidence": 0.0,
+            "escalated_to_vlm": false
+          },
+          "notes": "scanned page and no OCR engine or LLM key available"
+        }
+      ]
+    }
+  ]
+}

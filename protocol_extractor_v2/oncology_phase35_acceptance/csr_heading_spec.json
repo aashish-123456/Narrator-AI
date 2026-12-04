@@ -1,0 +1,5476 @@
+{
+  "headings": [
+    {
+      "section_id": "1",
+      "heading_number": "1",
+      "heading_title": "TITLE PAGE",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 1,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Identify the study, protocol, sponsor, report and required signatories.",
+      "expected_questions": [
+        "Identify the study, protocol, sponsor, report and required signatories."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "identity",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "protocol identity is authoritative",
+        "do not invent study dates or signatories"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "protocol identity is authoritative",
+        "do not invent study dates or signatories"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "2",
+      "heading_number": "2",
+      "heading_title": "SYNOPSIS",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 2,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Summarize planned design, methods and supported actual results using source ownership.",
+      "expected_questions": [
+        "Summarize planned design, methods and supported actual results using source ownership."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "synopsis",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "planned and analysed populations remain distinct",
+        "objectives and endpoints remain distinct"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "planned and analysed populations remain distinct",
+        "objectives and endpoints remain distinct"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "3",
+      "heading_number": "3",
+      "heading_title": "TABLE OF CONTENTS",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 3,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Deterministic navigation generated from the preserved template hierarchy.",
+      "expected_questions": [
+        "Deterministic navigation generated from the preserved template hierarchy."
+      ],
+      "content_kind": "NONE",
+      "expected_source_types": [],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "frontmatter",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "must contain every required template heading",
+        "must not be populated from study evidence"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "must contain every required template heading",
+        "must not be populated from study evidence"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "4",
+      "heading_number": "4",
+      "heading_title": "LIST OF ABBREVIATIONS & DEFINITION OF TERMS",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 4,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Define abbreviations and terms used in the rendered CSR and required artifacts.",
+      "expected_questions": [
+        "Define abbreviations and terms used in the rendered CSR and required artifacts."
+      ],
+      "content_kind": "NONE",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "abbreviations",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "every expansion requires source provenance",
+        "unresolved meanings remain flagged"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "every expansion requires source provenance",
+        "unresolved meanings remain flagged"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "5",
+      "heading_number": "5",
+      "heading_title": "ETHICS AND REGULATORY APPROVAL",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 5,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available.",
+      "expected_questions": [
+        "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "ethics",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 4,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "5.1",
+      "heading_number": "5.1",
+      "heading_title": "INDEPENDENT ETHICS COMMITTEE APPROVAL",
+      "parent_section_id": "5",
+      "parent_number": "5",
+      "depth": 2,
+      "order": 6,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available.",
+      "expected_questions": [
+        "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "ethics",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "5.2",
+      "heading_number": "5.2",
+      "heading_title": "ETHICAL CONDUCT OF THE STUDY",
+      "parent_section_id": "5",
+      "parent_number": "5",
+      "depth": 2,
+      "order": 7,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available.",
+      "expected_questions": [
+        "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "ethics",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "5.3",
+      "heading_number": "5.3",
+      "heading_title": "PATIENT INFORMATION AND CONSENT",
+      "parent_section_id": "5",
+      "parent_number": "5",
+      "depth": 2,
+      "order": 8,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Describe patient information and informed-consent requirements and documented conduct.",
+      "expected_questions": [
+        "Describe patient information and informed-consent requirements and documented conduct."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "ethics",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not turn a planned consent requirement into evidence of actual conduct"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not turn a planned consent requirement into evidence of actual conduct"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "5.4",
+      "heading_number": "5.4",
+      "heading_title": "REGULATORY APPROVAL",
+      "parent_section_id": "5",
+      "parent_number": "5",
+      "depth": 2,
+      "order": 9,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available.",
+      "expected_questions": [
+        "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "ethics",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "6",
+      "heading_number": "6",
+      "heading_title": "INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 10,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Who conducted/administered the study; preserve a real investigator/centre table if present.",
+      "expected_questions": [
+        "Who conducted/administered the study; preserve a real investigator/centre table if present."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "administrative",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "7",
+      "heading_number": "7",
+      "heading_title": "INTRODUCTION",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 11,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Disease/clinical background and study rationale from the Protocol.",
+      "expected_questions": [
+        "Disease/clinical background and study rationale from the Protocol."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "REQUIRED",
+      "domain": "introduction",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 2,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": false,
+      "requires_figure": true,
+      "expected_table_types": [],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "7.1",
+      "heading_number": "7.1",
+      "heading_title": "[THERAPEUTIC AREA]",
+      "parent_section_id": "7",
+      "parent_number": "7",
+      "depth": 2,
+      "order": 12,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Summarize the disease or clinical setting relevant to the study.",
+      "expected_questions": [
+        "Summarize the disease or clinical setting relevant to the study."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "introduction",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "exclude observed efficacy and safety results"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "exclude observed efficacy and safety results"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "7.2",
+      "heading_number": "7.2",
+      "heading_title": "RATIONALE FOR THE STUDY",
+      "parent_section_id": "7",
+      "parent_number": "7",
+      "depth": 2,
+      "order": 13,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Explain the scientific and clinical reason for conducting the study.",
+      "expected_questions": [
+        "Explain the scientific and clinical reason for conducting the study."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "introduction",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "retain cited protocol references",
+        "exclude observed results"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "retain cited protocol references",
+        "exclude observed results"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "8",
+      "heading_number": "8",
+      "heading_title": "STUDY OBJECTIVES",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 14,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Planned study objectives (Protocol statements are authoritative; not inferred from endpoints).",
+      "expected_questions": [
+        "Planned study objectives (Protocol statements are authoritative; not inferred from endpoints)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "objectives",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED",
+        "do not infer an objective from an endpoint or a result table"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED",
+        "do not infer an objective from an endpoint or a result table"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9",
+      "heading_number": "9",
+      "heading_title": "INVESTIGATIONAL PLAN",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 15,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Planned study design; use a real design schema figure if present.",
+      "expected_questions": [
+        "Planned study design; use a real design schema figure if present."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "design",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 8,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.1",
+      "heading_number": "9.1",
+      "heading_title": "OVERALL STUDY DESIGN AND PLAN",
+      "parent_section_id": "9",
+      "parent_number": "9",
+      "depth": 2,
+      "order": 16,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Planned study design; use a real design schema figure if present.",
+      "expected_questions": [
+        "Planned study design; use a real design schema figure if present."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "design",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 2,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.1.1",
+      "heading_number": "9.1.1",
+      "heading_title": "STUDY TIMING",
+      "parent_section_id": "9.1",
+      "parent_number": "9.1",
+      "depth": 3,
+      "order": 17,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Study timing / schedule of assessments.",
+      "expected_questions": [
+        "Study timing / schedule of assessments."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "timing",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.1.2",
+      "heading_number": "9.1.2",
+      "heading_title": "STUDY LOCATION",
+      "parent_section_id": "9.1",
+      "parent_number": "9.1",
+      "depth": 3,
+      "order": 18,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Study countries/centres/sites.",
+      "expected_questions": [
+        "Study countries/centres/sites."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "location",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.2",
+      "heading_number": "9.2",
+      "heading_title": "DISCUSSION OF STUDY DESIGN",
+      "parent_section_id": "9",
+      "parent_number": "9",
+      "depth": 2,
+      "order": 19,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Distinct design rationale; Not available if no separate rationale exists.",
+      "expected_questions": [
+        "Distinct design rationale; Not available if no separate rationale exists."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "design_discussion",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.3",
+      "heading_number": "9.3",
+      "heading_title": "SELECTION OF STUDY POPULATION",
+      "parent_section_id": "9",
+      "parent_number": "9",
+      "depth": 2,
+      "order": 20,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Describe the planned population and protocol-defined eligibility and withdrawal framework.",
+      "expected_questions": [
+        "Describe the planned population and protocol-defined eligibility and withdrawal framework."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "eligibility",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 3,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not replace planned eligibility with actual disposition"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not replace planned eligibility with actual disposition"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.3.1",
+      "heading_number": "9.3.1",
+      "heading_title": "INCLUSION CRITERIA",
+      "parent_section_id": "9.3",
+      "parent_number": "9.3",
+      "depth": 3,
+      "order": 21,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Eligibility criteria; preserve detailed criteria, do not over-summarize.",
+      "expected_questions": [
+        "Eligibility criteria; preserve detailed criteria, do not over-summarize."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "eligibility",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.3.2",
+      "heading_number": "9.3.2",
+      "heading_title": "EXCLUSION CRITERIA",
+      "parent_section_id": "9.3",
+      "parent_number": "9.3",
+      "depth": 3,
+      "order": 22,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Eligibility criteria; preserve detailed criteria, do not over-summarize.",
+      "expected_questions": [
+        "Eligibility criteria; preserve detailed criteria, do not over-summarize."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "eligibility",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.3.3",
+      "heading_number": "9.3.3",
+      "heading_title": "WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT",
+      "parent_section_id": "9.3",
+      "parent_number": "9.3",
+      "depth": 3,
+      "order": 23,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Report protocol-defined withdrawal criteria and procedures, not actual discontinuation counts.",
+      "expected_questions": [
+        "Report protocol-defined withdrawal criteria and procedures, not actual discontinuation counts."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "eligibility",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "actual disposition belongs in Study Population"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "actual disposition belongs in Study Population"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.4",
+      "heading_number": "9.4",
+      "heading_title": "TREATMENTS",
+      "parent_section_id": "9",
+      "parent_number": "9",
+      "depth": 2,
+      "order": 24,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_questions": [
+        "Planned treatments/dosing/assignment/blinding."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "treatments",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 8,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.4.1",
+      "heading_number": "9.4.1",
+      "heading_title": "TREATMENTS ADMINISTERED",
+      "parent_section_id": "9.4",
+      "parent_number": "9.4",
+      "depth": 3,
+      "order": 25,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_questions": [
+        "Planned treatments/dosing/assignment/blinding."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "treatment",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.4.2",
+      "heading_number": "9.4.2",
+      "heading_title": "DESCRIPTION OF INVESTIGATIONAL PRODUCTS",
+      "parent_section_id": "9.4",
+      "parent_number": "9.4",
+      "depth": 3,
+      "order": 26,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_questions": [
+        "Planned treatments/dosing/assignment/blinding."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "treatment",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.4.3",
+      "heading_number": "9.4.3",
+      "heading_title": "METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS",
+      "parent_section_id": "9.4",
+      "parent_number": "9.4",
+      "depth": 3,
+      "order": 27,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_questions": [
+        "Planned treatments/dosing/assignment/blinding."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "randomization",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.4.4",
+      "heading_number": "9.4.4",
+      "heading_title": "SELECTION OF DOSES IN THE STUDY",
+      "parent_section_id": "9.4",
+      "parent_number": "9.4",
+      "depth": 3,
+      "order": 28,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_questions": [
+        "Planned treatments/dosing/assignment/blinding."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "dose",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.4.5",
+      "heading_number": "9.4.5",
+      "heading_title": "SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS",
+      "parent_section_id": "9.4",
+      "parent_number": "9.4",
+      "depth": 3,
+      "order": 29,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Study timing / schedule of assessments.",
+      "expected_questions": [
+        "Study timing / schedule of assessments."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "dose",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.4.6",
+      "heading_number": "9.4.6",
+      "heading_title": "BLINDING",
+      "parent_section_id": "9.4",
+      "parent_number": "9.4",
+      "depth": 3,
+      "order": 30,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_questions": [
+        "Planned treatments/dosing/assignment/blinding."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "blinding",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.4.7",
+      "heading_number": "9.4.7",
+      "heading_title": "PRIOR AND CONCOMITANT THERAPY",
+      "parent_section_id": "9.4",
+      "parent_number": "9.4",
+      "depth": 3,
+      "order": 31,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_questions": [
+        "Planned treatments/dosing/assignment/blinding."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "concomitant",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.4.8",
+      "heading_number": "9.4.8",
+      "heading_title": "TREATMENT COMPLIANCE",
+      "parent_section_id": "9.4",
+      "parent_number": "9.4",
+      "depth": 3,
+      "order": 32,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_questions": [
+        "Planned treatments/dosing/assignment/blinding."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "exposure",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.5",
+      "heading_number": "9.5",
+      "heading_title": "EFFICACY AND SAFETY VARIABLES",
+      "parent_section_id": "9",
+      "parent_number": "9",
+      "depth": 2,
+      "order": 33,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF).",
+      "expected_questions": [
+        "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "efficacy",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 3,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status MIXED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status MIXED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.5.1",
+      "heading_number": "9.5.1",
+      "heading_title": "EFFICACY AND SAFETY MEASUREMENTS ASSESSED",
+      "parent_section_id": "9.5",
+      "parent_number": "9.5",
+      "depth": 3,
+      "order": 34,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF).",
+      "expected_questions": [
+        "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "measurements",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status MIXED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status MIXED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.5.2",
+      "heading_number": "9.5.2",
+      "heading_title": "APPROPRIATENESS OF MEASUREMENTS",
+      "parent_section_id": "9.5",
+      "parent_number": "9.5",
+      "depth": 3,
+      "order": 35,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF).",
+      "expected_questions": [
+        "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "measurements",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status MIXED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status MIXED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.5.3",
+      "heading_number": "9.5.3",
+      "heading_title": "EFFICACY VARIABLES",
+      "parent_section_id": "9.5",
+      "parent_number": "9.5",
+      "depth": 3,
+      "order": 36,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF).",
+      "expected_questions": [
+        "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "efficacy",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status MIXED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status MIXED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.6",
+      "heading_number": "9.6",
+      "heading_title": "DATA QUALITY ASSURANCE",
+      "parent_section_id": "9",
+      "parent_number": "9",
+      "depth": 2,
+      "order": 37,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Data-quality procedures actually described; do not fabricate.",
+      "expected_questions": [
+        "Data-quality procedures actually described; do not fabricate."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "data_quality",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.7",
+      "heading_number": "9.7",
+      "heading_title": "STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE",
+      "parent_section_id": "9",
+      "parent_number": "9",
+      "depth": 2,
+      "order": 38,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Planned sample-size methodology; never replaced by actual enrolment.",
+      "expected_questions": [
+        "Planned sample-size methodology; never replaced by actual enrolment."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "statistics",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 2,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED",
+        "actual TLF results are not statistical methodology"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED",
+        "actual TLF results are not statistical methodology"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.7.1",
+      "heading_number": "9.7.1",
+      "heading_title": "STATISTICAL AND ANALYTICAL PLANS",
+      "parent_section_id": "9.7",
+      "parent_number": "9.7",
+      "depth": 3,
+      "order": 39,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "SAP statistical methodology ONLY; SAP sub-labels stay bold labels (not CSR headings); no results.",
+      "expected_questions": [
+        "SAP statistical methodology ONLY; SAP sub-labels stay bold labels (not CSR headings); no results."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "SAP"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "statistics",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED_METHOD",
+        "actual TLF results are not statistical methodology"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED_METHOD",
+        "actual TLF results are not statistical methodology"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.7.2",
+      "heading_number": "9.7.2",
+      "heading_title": "DETERMINATION OF SAMPLE SIZE",
+      "parent_section_id": "9.7",
+      "parent_number": "9.7",
+      "depth": 3,
+      "order": 40,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Describe the planned sample-size assumptions, method and resulting target.",
+      "expected_questions": [
+        "Describe the planned sample-size assumptions, method and resulting target."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "statistics",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "actual enrolment must not replace planned sample size"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "actual enrolment must not replace planned sample size"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.8",
+      "heading_number": "9.8",
+      "heading_title": "CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES",
+      "parent_section_id": "9",
+      "parent_number": "9",
+      "depth": 2,
+      "order": 41,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Describe documented departures from planned conduct or analyses and their rationale.",
+      "expected_questions": [
+        "Describe documented departures from planned conduct or analyses and their rationale."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "amendments",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 1,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "distinguish protocol amendments, SAP changes, and observed deviations"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "distinguish protocol amendments, SAP changes, and observed deviations"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "9.8.1",
+      "heading_number": "9.8.1",
+      "heading_title": "PROTOCOL AMENDMENTS",
+      "parent_section_id": "9.8",
+      "parent_number": "9.8",
+      "depth": 3,
+      "order": 42,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Protocol amendments actually documented.",
+      "expected_questions": [
+        "Protocol amendments actually documented."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "amendments",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "10",
+      "heading_number": "10",
+      "heading_title": "STUDY POPULATION",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 43,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Report actual participant disposition, analysed populations and protocol deviations.",
+      "expected_questions": [
+        "Report actual participant disposition, analysed populations and protocol deviations."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "population",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 2,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "actual counts require TLF evidence"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "actual counts require TLF evidence"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "10.1",
+      "heading_number": "10.1",
+      "heading_title": "DISPOSITION OF PATIENTS",
+      "parent_section_id": "10",
+      "parent_number": "10",
+      "depth": 2,
+      "order": 44,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Actual disposition/population/deviations from the TLF (planned context from Protocol).",
+      "expected_questions": [
+        "Actual disposition/population/deviations from the TLF (planned context from Protocol)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "disposition",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "10.2",
+      "heading_number": "10.2",
+      "heading_title": "PROTOCOL DEVIATIONS",
+      "parent_section_id": "10",
+      "parent_number": "10",
+      "depth": 2,
+      "order": 45,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Actual disposition/population/deviations from the TLF (planned context from Protocol).",
+      "expected_questions": [
+        "Actual disposition/population/deviations from the TLF (planned context from Protocol)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "deviation",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11",
+      "heading_number": "11",
+      "heading_title": "EFFICACY EVALUATIONS",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 46,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Actual efficacy results (endpoint definition + method + observed result + artifact).",
+      "expected_questions": [
+        "Actual efficacy results (endpoint definition + method + observed result + artifact)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "efficacy",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 5,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.1",
+      "heading_number": "11.1",
+      "heading_title": "DATA SETS ANALYSED",
+      "parent_section_id": "11",
+      "parent_number": "11",
+      "depth": 2,
+      "order": 47,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Identify actual analysis populations and the participants included in each.",
+      "expected_questions": [
+        "Identify actual analysis populations and the participants included in each."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "population",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "SAP defines populations",
+        "TLF establishes actual analysed counts"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "SAP defines populations",
+        "TLF establishes actual analysed counts"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.2",
+      "heading_number": "11.2",
+      "heading_title": "DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS",
+      "parent_section_id": "11",
+      "parent_number": "11",
+      "depth": 2,
+      "order": 48,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Actual demographic/baseline results.",
+      "expected_questions": [
+        "Actual demographic/baseline results."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "demographics",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.3",
+      "heading_number": "11.3",
+      "heading_title": "MEASUREMENTS OF TREATMENT COMPLIANCE",
+      "parent_section_id": "11",
+      "parent_number": "11",
+      "depth": 2,
+      "order": 49,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_questions": [
+        "Planned treatments/dosing/assignment/blinding."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "measurements",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.4",
+      "heading_number": "11.4",
+      "heading_title": "STUDY DURATION",
+      "parent_section_id": "11",
+      "parent_number": "11",
+      "depth": 2,
+      "order": 50,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Study timing / schedule of assessments.",
+      "expected_questions": [
+        "Study timing / schedule of assessments."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "timing",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.5",
+      "heading_number": "11.5",
+      "heading_title": "EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA",
+      "parent_section_id": "11",
+      "parent_number": "11",
+      "depth": 2,
+      "order": 51,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Actual efficacy results (endpoint definition + method + observed result + artifact).",
+      "expected_questions": [
+        "Actual efficacy results (endpoint definition + method + observed result + artifact)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "efficacy",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 6,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.5.1",
+      "heading_number": "11.5.1",
+      "heading_title": "ANALYSIS OF EFFICACY",
+      "parent_section_id": "11.5",
+      "parent_number": "11.5",
+      "depth": 3,
+      "order": 52,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Actual efficacy results (endpoint definition + method + observed result + artifact).",
+      "expected_questions": [
+        "Actual efficacy results (endpoint definition + method + observed result + artifact)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "efficacy",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.5.2",
+      "heading_number": "11.5.2",
+      "heading_title": "STATISTICAL/ANALYTICAL ISSUES",
+      "parent_section_id": "11.5",
+      "parent_number": "11.5",
+      "depth": 3,
+      "order": 53,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Describe analytical issues such as sensitivity, multiplicity, assumptions, or estimand changes.",
+      "expected_questions": [
+        "Describe analytical issues such as sensitivity, multiplicity, assumptions, or estimand changes."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "statistics",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 1,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "ordinary efficacy result tables are not analytical-issue evidence merely because they contain a p-value"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "ordinary efficacy result tables are not analytical-issue evidence merely because they contain a p-value"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.5.2.1",
+      "heading_number": "11.5.2.1",
+      "heading_title": "HANDLING OF DROPOUTS OR MISSING DATA",
+      "parent_section_id": "11.5.2",
+      "parent_number": "11.5.2",
+      "depth": 4,
+      "order": 54,
+      "word_style": "Heading 4",
+      "bookmark": "",
+      "purpose": "Describe missing-data methodology and report relevant dropout or missingness results.",
+      "expected_questions": [
+        "Describe missing-data methodology and report relevant dropout or missingness results."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "statistics",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not infer imputation from result values"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not infer imputation from result values"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.5.3",
+      "heading_number": "11.5.3",
+      "heading_title": "TABULATION OF INDIVIDUAL RESPONSE DATA",
+      "parent_section_id": "11.5",
+      "parent_number": "11.5",
+      "depth": 3,
+      "order": 55,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Reference or present validated patient-level efficacy response listings.",
+      "expected_questions": [
+        "Reference or present validated patient-level efficacy response listings."
+      ],
+      "content_kind": "REFERENCE_ONLY",
+      "expected_source_types": [
+        "TLF"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "efficacy",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not reconstruct patient-level rows from summaries"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not reconstruct patient-level rows from summaries"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.5.4",
+      "heading_number": "11.5.4",
+      "heading_title": "DRUGDOSE AND RELATIONSHIP TO RESPONSE",
+      "parent_section_id": "11.5",
+      "parent_number": "11.5",
+      "depth": 3,
+      "order": 56,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Present dose- or exposure-response analyses that link dose or exposure to an efficacy response.",
+      "expected_questions": [
+        "Present dose- or exposure-response analyses that link dose or exposure to an efficacy response."
+      ],
+      "content_kind": "REFERENCE_ONLY",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "efficacy",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "a regimen or pharmacokinetic table without a response linkage is not sufficient",
+        "do not use this heading for planned dosing instructions"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "a regimen or pharmacokinetic table without a response linkage is not sufficient",
+        "do not use this heading for planned dosing instructions"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.5.5",
+      "heading_number": "11.5.5",
+      "heading_title": "BY-PATIENT DISPLAYS",
+      "parent_section_id": "11.5",
+      "parent_number": "11.5",
+      "depth": 3,
+      "order": 57,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Reference validated individual-patient efficacy displays or trajectories.",
+      "expected_questions": [
+        "Reference validated individual-patient efficacy displays or trajectories."
+      ],
+      "content_kind": "REFERENCE_ONLY",
+      "expected_source_types": [
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "efficacy",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "group summaries are not by-patient displays"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "group summaries are not by-patient displays"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "11.5.6",
+      "heading_number": "11.5.6",
+      "heading_title": "EFFICACY CONCLUSIONS",
+      "parent_section_id": "11.5",
+      "parent_number": "11.5",
+      "depth": 3,
+      "order": 58,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Actual efficacy results (endpoint definition + method + observed result + artifact).",
+      "expected_questions": [
+        "Actual efficacy results (endpoint definition + method + observed result + artifact)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "efficacy",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [
+        "9.1.1",
+        "11.2",
+        "11.4"
+      ],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12",
+      "heading_number": "12",
+      "heading_title": "SAFETY EVALUATION",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 59,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Organize actual safety results by the template's independent safety subdomains.",
+      "expected_questions": [
+        "Organize actual safety results by the template's independent safety subdomains."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "safety",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 7,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "each child safety subdomain requires independently relevant evidence"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "each child safety subdomain requires independently relevant evidence"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.1",
+      "heading_number": "12.1",
+      "heading_title": "EXTENT OF EXPOSURE",
+      "parent_section_id": "12",
+      "parent_number": "12",
+      "depth": 2,
+      "order": 60,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Actual treatment exposure/compliance.",
+      "expected_questions": [
+        "Actual treatment exposure/compliance."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "exposure",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.2",
+      "heading_number": "12.2",
+      "heading_title": "ADVERSE EVENTS (AE\u2019s)",
+      "parent_section_id": "12",
+      "parent_number": "12",
+      "depth": 2,
+      "order": 61,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Introduce the adverse-event framework and direct detailed results to the adverse-event subsections.",
+      "expected_questions": [
+        "Introduce the adverse-event framework and direct detailed results to the adverse-event subsections."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "ae",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 4,
+      "container_only": true,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not place incidence, serious-event, death, or listing tables in the parent heading"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not place incidence, serious-event, death, or listing tables in the parent heading"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.2.1",
+      "heading_number": "12.2.1",
+      "heading_title": "BRIEF SUMMARY OF ADVERSE EVENTS",
+      "parent_section_id": "12.2",
+      "parent_number": "12.2",
+      "depth": 3,
+      "order": 62,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_questions": [
+        "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "ae",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.2.2",
+      "heading_number": "12.2.2",
+      "heading_title": "INCIDENCE OFADVERSE EVENTS",
+      "parent_section_id": "12.2",
+      "parent_number": "12.2",
+      "depth": 3,
+      "order": 63,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Report actual adverse-event incidence by the template's requested groupings.",
+      "expected_questions": [
+        "Report actual adverse-event incidence by the template's requested groupings."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "ae",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "serious-event, death, laboratory, and exposure tables require their own headings"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "serious-event, death, laboratory, and exposure tables require their own headings"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.2.3",
+      "heading_number": "12.2.3",
+      "heading_title": "TREATMENT RELATED ADVERSE EVENTS",
+      "parent_section_id": "12.2",
+      "parent_number": "12.2",
+      "depth": 3,
+      "order": 64,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Report adverse events classified by the study's causal-relationship criteria.",
+      "expected_questions": [
+        "Report adverse events classified by the study's causal-relationship criteria."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "OPTIONAL",
+      "domain": "ae",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "all-event incidence is not a substitute for a relationship-classified display"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": false,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "all-event incidence is not a substitute for a relationship-classified display"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.2.4",
+      "heading_number": "12.2.4",
+      "heading_title": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+      "parent_section_id": "12.2",
+      "parent_number": "12.2",
+      "depth": 3,
+      "order": 65,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_questions": [
+        "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "ae",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.3",
+      "heading_number": "12.3",
+      "heading_title": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+      "parent_section_id": "12",
+      "parent_number": "12",
+      "depth": 2,
+      "order": 66,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_questions": [
+        "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "sae",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.4",
+      "heading_number": "12.4",
+      "heading_title": "DEATHS",
+      "parent_section_id": "12",
+      "parent_number": "12",
+      "depth": 2,
+      "order": 67,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_questions": [
+        "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "death",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.5",
+      "heading_number": "12.5",
+      "heading_title": "CLINICAL LABORATORY EVALUATION",
+      "parent_section_id": "12",
+      "parent_number": "12",
+      "depth": 2,
+      "order": 68,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_questions": [
+        "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "labs",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 1,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.5.1",
+      "heading_number": "12.5.1",
+      "heading_title": "EVALUATION OF EACH LABORATORY PARAMETER",
+      "parent_section_id": "12.5",
+      "parent_number": "12.5",
+      "depth": 3,
+      "order": 69,
+      "word_style": "Heading 3",
+      "bookmark": "",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_questions": [
+        "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "labs",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.6",
+      "heading_number": "12.6",
+      "heading_title": "VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY",
+      "parent_section_id": "12",
+      "parent_number": "12",
+      "depth": 2,
+      "order": 70,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_questions": [
+        "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF)."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "vitals",
+      "requirement_confidence": 0.85,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "12.7",
+      "heading_number": "12.7",
+      "heading_title": "SAFETY CONCLUSIONS",
+      "parent_section_id": "12",
+      "parent_number": "12",
+      "depth": 2,
+      "order": 71,
+      "word_style": "Heading 2",
+      "bookmark": "",
+      "purpose": "Synthesize only validated safety findings already presented in Section 12.",
+      "expected_questions": [
+        "Synthesize only validated safety findings already presented in Section 12."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "safety",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "introduce no new result",
+        "do not claim well tolerated without direct support"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [
+        "9.1.1",
+        "11.2",
+        "11.4"
+      ],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "introduce no new result",
+        "do not claim well tolerated without direct support"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "13",
+      "heading_number": "13",
+      "heading_title": "DISCUSSION AND OVERALL CONCLUSIONS",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 72,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Interpret validated efficacy and safety findings against objectives, with limitations.",
+      "expected_questions": [
+        "Interpret validated efficacy and safety findings against objectives, with limitations."
+      ],
+      "content_kind": "concise_cs_report_prose",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "discussion",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "introduce no new numerical result",
+        "preserve uncertainty",
+        "do not infer study success"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [
+        "9.1.1",
+        "11.2",
+        "11.4"
+      ],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "introduce no new numerical result",
+        "preserve uncertainty",
+        "do not infer study success"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "14",
+      "heading_number": "14",
+      "heading_title": "TABLES, FIGURES AND GRAPHS",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 73,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Provide the complete validated study-specific artifact registry required by the template.",
+      "expected_questions": [
+        "Provide the complete validated study-specific artifact registry required by the template."
+      ],
+      "content_kind": "NONE",
+      "expected_source_types": [
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "artifact_registry",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "include all validated artifacts, including those used in body sections",
+        "deduplicate by source artifact identity"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": false,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "include all validated artifacts, including those used in body sections",
+        "deduplicate by source artifact identity"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "15",
+      "heading_number": "15",
+      "heading_title": "REFERENCES",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 74,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "List references actually cited by the generated CSR or required by the template.",
+      "expected_questions": [
+        "List references actually cited by the generated CSR or required by the template."
+      ],
+      "content_kind": "REFERENCE_LIST",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "table_policy": "OPTIONAL",
+      "figure_policy": "OPTIONAL",
+      "domain": "references",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not fabricate bibliographic entries"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": false,
+      "requires_figure": false,
+      "expected_table_types": [],
+      "expected_figure_types": [],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not fabricate bibliographic entries"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    },
+    {
+      "section_id": "16",
+      "heading_number": "16",
+      "heading_title": "APPENDICES",
+      "parent_section_id": "",
+      "parent_number": "",
+      "depth": 1,
+      "order": 75,
+      "word_style": "Heading 1,Heading 1 Char",
+      "bookmark": "",
+      "purpose": "Preserve required supporting documents, listings and template-mandated appendices.",
+      "expected_questions": [
+        "Preserve required supporting documents, listings and template-mandated appendices."
+      ],
+      "content_kind": "REFERENCE_ONLY",
+      "expected_source_types": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "figure_policy": "REQUIRED",
+      "domain": "appendices",
+      "requirement_confidence": 0.95,
+      "requirement_uncertain": false,
+      "requirement_note": "Derived from the existing heading contract.",
+      "child_count": 0,
+      "container_only": false,
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "include only available and required supporting material"
+      ],
+      "human_review_required": true,
+      "population_status": "",
+      "review_status": "UNREVIEWED",
+      "requires_narrative": true,
+      "requires_table": true,
+      "requires_figure": true,
+      "expected_table_types": [
+        "SOURCE_TLF"
+      ],
+      "expected_figure_types": [
+        "SOURCE_FIGURE"
+      ],
+      "table_source_candidates": [],
+      "figure_source_candidates": [],
+      "expected_content_order": [
+        "heading",
+        "narrative",
+        "table_heading",
+        "table",
+        "table_footnote",
+        "table_caption",
+        "figure"
+      ],
+      "caption_requirements": "Formal caption is distinct from the source footnote.",
+      "footnote_requirements": "Source footnotes stay on the source table.",
+      "numbering_requirements": "Caption numbers restart within the destination heading.",
+      "content_dependencies": [],
+      "evidence_requirements": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "include only available and required supporting material"
+      ],
+      "validation_requirements": [
+        "same study",
+        "no foreign evidence",
+        "no invented numbers"
+      ],
+      "review_requirements": [
+        "Human review remains required.",
+        "Population gate stays closed."
+      ]
+    }
+  ]
+}

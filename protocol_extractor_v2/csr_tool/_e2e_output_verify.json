@@ -1,0 +1,18 @@
+{
+  "downloads_dir": "C:\\Users\\aashish\\Downloads",
+  "docx": {
+    "path": "C:\\Users\\aashish\\Downloads\\Deucrictibant_CSR_openrouter.docx",
+    "bytes": 134356,
+    "chars": 185485,
+    "w_tbl": 9,
+    "table_s": 0,
+    "has_pha": true
+  },
+  "pdf": {
+    "path": "C:\\Users\\aashish\\Downloads\\A_Phase_3_Randomized_Double-blind_Placebo-controlled_Cross-o_CSR_20261113_133744_review comments.pdf",
+    "bytes": 1443187,
+    "pages": 152,
+    "text_sample_len": 5470
+  },
+  "ok": true
+}

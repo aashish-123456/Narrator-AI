@@ -1,0 +1,3482 @@
+{
+  "source_hash": "e9dbe02ecff14e66",
+  "source_filename": "A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_1.pdf",
+  "records": [
+    {
+      "table_id": "TBL-0003-00-0000",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-008",
+      "component_type": "REFERENCE_DOCUMENT",
+      "component_version": "",
+      "physical_pages": [
+        3
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:3"
+      ],
+      "content_hash": "a1381505bfed5ec3",
+      "bbox": [
+        71.98447011311849,
+        89.72001139322917,
+        523.0965698242187,
+        732.3999837239584
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "component_type:REFERENCE_DOCUMENT"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0004-00-0001",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-008",
+      "component_type": "REFERENCE_DOCUMENT",
+      "component_version": "",
+      "physical_pages": [
+        4
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:4"
+      ],
+      "content_hash": "da02b88186de4eac",
+      "bbox": [
+        71.9764533996582,
+        72.19999186197917,
+        523.1045867919922,
+        751.1199544270834
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "component_type:REFERENCE_DOCUMENT"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0005-00-0002",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-008",
+      "component_type": "REFERENCE_DOCUMENT",
+      "component_version": "",
+      "physical_pages": [
+        5
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:5"
+      ],
+      "content_hash": "4dc2bcda85cba0ee",
+      "bbox": [
+        71.98447011311849,
+        72.19999186197917,
+        523.0965698242187,
+        754.1199544270834
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "component_type:REFERENCE_DOCUMENT"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0006-00-0003",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-008",
+      "component_type": "REFERENCE_DOCUMENT",
+      "component_version": "",
+      "physical_pages": [
+        6
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:6"
+      ],
+      "content_hash": "b980a53865b4d20e",
+      "bbox": [
+        71.97044086456299,
+        72.19999186197917,
+        523.1105995178223,
+        743.3199666341146
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "component_type:REFERENCE_DOCUMENT"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0007-00-0004",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-008",
+      "component_type": "REFERENCE_DOCUMENT",
+      "component_version": "",
+      "physical_pages": [
+        7
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:7"
+      ],
+      "content_hash": "7bc89d71447a3d34",
+      "bbox": [
+        71.98332486833844,
+        72.19999186197917,
+        523.0977151053293,
+        740.7999827067057
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "component_type:REFERENCE_DOCUMENT"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0008-00-0005",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-008",
+      "component_type": "REFERENCE_DOCUMENT",
+      "component_version": "",
+      "physical_pages": [
+        8
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:8"
+      ],
+      "content_hash": "c69b39b0e17e02a2",
+      "bbox": [
+        71.98046175638835,
+        72.19999186197917,
+        523.1005783081055,
+        730.5999704996744
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "component_type:REFERENCE_DOCUMENT"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0009-00-0006",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-008",
+      "component_type": "REFERENCE_DOCUMENT",
+      "component_version": "",
+      "physical_pages": [
+        9
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:9"
+      ],
+      "content_hash": "d35af6fe13a9d591",
+      "bbox": [
+        71.98332486833844,
+        72.19999186197917,
+        523.0977151053293,
+        558.3995768229166
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "component_type:REFERENCE_DOCUMENT"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0010-00-0007",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-008",
+      "component_type": "REFERENCE_DOCUMENT",
+      "component_version": "",
+      "physical_pages": [
+        10
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:10"
+      ],
+      "content_hash": "c59dfe9edc54dce8",
+      "bbox": [
+        72.22800159454346,
+        95.219970703125,
+        523.092561340332,
+        753.7799682617188
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "component_type:REFERENCE_DOCUMENT"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0011-00-0008",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-008",
+      "component_type": "REFERENCE_DOCUMENT",
+      "component_version": "",
+      "physical_pages": [
+        11
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:11"
+      ],
+      "content_hash": "d7a569905f8dd617",
+      "bbox": [
+        72.22000153859456,
+        72.17999267578125,
+        523.1005783081055,
+        293.219970703125
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "component_type:REFERENCE_DOCUMENT"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0022-00-0009",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        22
+      ],
+      "printed_pages": [],
+      "table_number": "Table S1: Primary and secondary efficacy endpoints and definitions",
+      "caption": "Primary and secondary efficacy endpoints and definitions",
+      "section_heading": "",
+      "table_category": "SUPPLEMENTARY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.7,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:22"
+      ],
+      "content_hash": "0b85e1c6b53872de",
+      "bbox": [
+        72.22500157356262,
+        107.22001266479492,
+        769.8149871826172,
+        308.2199897766113
+      ],
+      "classification_rationale": [
+        "Supplementary table identifier"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0023-00-0010",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        23
+      ],
+      "printed_pages": [],
+      "table_number": "Table S2: Participant location by country (all randomised participants)",
+      "caption": "Participant location by country (all randomised participants)",
+      "section_heading": "27 (20)",
+      "table_category": "SUPPLEMENTARY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.7,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:23"
+      ],
+      "content_hash": "265afaedf0f45b3a",
+      "bbox": [
+        72.00050354003906,
+        89.760009765625,
+        383.16001892089844,
+        413.6394805908203
+      ],
+      "classification_rationale": [
+        "Supplementary table identifier"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0024-00-0011",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        24
+      ],
+      "printed_pages": [],
+      "table_number": "Table S3: Demographics and characteristics of participants at baseline (primary",
+      "caption": "Demographics and characteristics of participants at baseline (primary efficacy analysis set)",
+      "section_heading": "41 (47)",
+      "table_category": "SUPPLEMENTARY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.7,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:24"
+      ],
+      "content_hash": "0b2354549b275747",
+      "bbox": [
+        35.994904806447586,
+        53.680013020833336,
+        475.44559922329216,
+        499.75965372721356
+      ],
+      "classification_rationale": [
+        "Supplementary table identifier"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0025-00-0012",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        25
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "Important protocol deviations (all randomised participants)",
+      "section_heading": "10 (14\u00b77)",
+      "table_category": "ELIGIBILITY_CRITERIA",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.75,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:25"
+      ],
+      "content_hash": "08159cc817acf237",
+      "bbox": [
+        36.32400054931641,
+        71.32802734375,
+        801.3959838867188,
+        269.2320190429688
+      ],
+      "classification_rationale": [
+        "Eligibility language"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0026-00-0013",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        26
+      ],
+      "printed_pages": [],
+      "table_number": "Table S5: Characteristics of attacks treated with study drug (primary efficacy a",
+      "caption": "Characteristics of attacks treated with study drug (primary efficacy analysis set and all participants with at least one treated attack)",
+      "section_heading": "14 (16)",
+      "table_category": "SUPPLEMENTARY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.7,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:26"
+      ],
+      "content_hash": "3840d847fa8ba1ff",
+      "bbox": [
+        36.22799978256226,
+        53.70001220703125,
+        805.8119873046875,
+        265.72000885009766
+      ],
+      "classification_rationale": [
+        "Supplementary table identifier"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0027-00-0014",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        27
+      ],
+      "printed_pages": [],
+      "table_number": "Table S6: Attacks treated with one or two capsules of study drug and with or wit",
+      "caption": "Attacks treated with one or two capsules of study drug and with or without conventional on-demand treatment as rescue medication (primary efficacy analysis set)*",
+      "section_heading": "73 (83)",
+      "table_category": "SUPPLEMENTARY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.7,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:27"
+      ],
+      "content_hash": "1626bdd8e11dac15",
+      "bbox": [
+        36.23294095432057,
+        53.70001220703125,
+        805.8070463292739,
+        392.33963775634766
+      ],
+      "classification_rationale": [
+        "Supplementary table identifier"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0028-00-0015",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        28
+      ],
+      "printed_pages": [],
+      "table_number": "Table S7: Secondary efficacy endpoints as measured using AMRA (primary efficacy",
+      "caption": "Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis set)*",
+      "section_heading": "",
+      "table_category": "SUPPLEMENTARY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.7,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:28"
+      ],
+      "content_hash": "ab865688f4236991",
+      "bbox": [
+        36.19999980926514,
+        53.70001220703125,
+        805.8399861653646,
+        231.05965042114258
+      ],
+      "classification_rationale": [
+        "Supplementary table identifier"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0029-00-0016",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        29
+      ],
+      "printed_pages": [],
+      "table_number": "Table S8. Sensitivity analyses for the primary and secondary endpoints in the se",
+      "caption": "Sensitivity analyses for the primary and secondary endpoints in the set of all participants with at least one treated attack",
+      "section_heading": "",
+      "table_category": "SUPPLEMENTARY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.7,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:29"
+      ],
+      "content_hash": "6e294b8718db1e1e",
+      "bbox": [
+        36.22999978065491,
+        65.22003173828125,
+        805.8099873860677,
+        498.7800178527832
+      ],
+      "classification_rationale": [
+        "Supplementary table identifier"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0030-00-0017",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        30
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "EFFICACY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:30"
+      ],
+      "content_hash": "2820ad5b5a585e77",
+      "bbox": [
+        36.23039978027344,
+        36.179344177246094,
+        805.8095874023437,
+        496.73963165283203
+      ],
+      "classification_rationale": [
+        "Efficacy/endpoint terminology"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0031-00-0018",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        31
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "56 (58\u00b73)",
+      "table_category": "EFFICACY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:31"
+      ],
+      "content_hash": "ff98443cfe7db0ff",
+      "bbox": [
+        36.230769010690544,
+        36.179344177246094,
+        805.8092181865985,
+        505.1400032043457
+      ],
+      "classification_rationale": [
+        "Efficacy/endpoint terminology"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0032-00-0019",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        32
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "EFFICACY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:32"
+      ],
+      "content_hash": "4a1d12e56408f9d2",
+      "bbox": [
+        36.205714089529856,
+        36.179344177246094,
+        805.8342721121652,
+        159.65999221801758
+      ],
+      "classification_rationale": [
+        "Efficacy/endpoint terminology"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0033-00-0020",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        33
+      ],
+      "printed_pages": [],
+      "table_number": "Table S9: Supplemental analyses for the primary endpoint*",
+      "caption": "Supplemental analyses for the primary endpoint*",
+      "section_heading": "",
+      "table_category": "ELIGIBILITY_CRITERIA",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.75,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:33"
+      ],
+      "content_hash": "d197323c78e0dc73",
+      "bbox": [
+        36.22956499846085,
+        53.70001220703125,
+        770.6504490064538,
+        275.93999099731445
+      ],
+      "classification_rationale": [
+        "Eligibility language"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0034-00-0021",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        34
+      ],
+      "printed_pages": [],
+      "table_number": "Table S10. Efficacy outcomes for participants with hereditary angioedema with no",
+      "caption": "Efficacy outcomes for participants with hereditary angioedema with normal C1 inhibitor who treated one attack with deucrictibant*",
+      "section_heading": "",
+      "table_category": "SUPPLEMENTARY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.7,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:34"
+      ],
+      "content_hash": "d4c0703f8eed4c28",
+      "bbox": [
+        36.22956499846085,
+        53.70001220703125,
+        601.810422150985,
+        311.2199897766113
+      ],
+      "classification_rationale": [
+        "Supplementary table identifier"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0035-00-0022",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-004",
+      "component_type": "SUPPLEMENTARY_APPENDIX",
+      "component_version": "",
+      "physical_pages": [
+        35
+      ],
+      "printed_pages": [],
+      "table_number": "Table S11: Adverse events within 3 days of study drug administration (safety ana",
+      "caption": "Adverse events within 3 days of study drug administration (safety analysis set)*",
+      "section_heading": "",
+      "table_category": "SUPPLEMENTARY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.7,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:35"
+      ],
+      "content_hash": "50fd3baf6109886e",
+      "bbox": [
+        36.23249977827072,
+        53.70001220703125,
+        805.807487487793,
+        366.6300220489502
+      ],
+      "classification_rationale": [
+        "Supplementary table identifier"
+      ],
+      "identity_evidence": [
+        "component_type:SUPPLEMENTARY_APPENDIX"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0056-00-0023",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-005",
+      "component_type": "TLF_PACKAGE",
+      "component_version": "",
+      "physical_pages": [
+        56
+      ],
+      "printed_pages": [],
+      "table_number": "Table 2:",
+      "caption": "Abbreviations and Specialist Terms",
+      "section_heading": "",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:56"
+      ],
+      "content_hash": "884ff46e71c967c2",
+      "bbox": [
+        72.23111272741247,
+        134.1993408203125,
+        539.768898292824,
+        709.0399983723959
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "component_type:TLF_PACKAGE"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0057-00-0024",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-005",
+      "component_type": "TLF_PACKAGE",
+      "component_version": "",
+      "physical_pages": [
+        57
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:57"
+      ],
+      "content_hash": "881b90b755488e88",
+      "bbox": [
+        72.2320016225179,
+        72.15999348958333,
+        539.7680094401042,
+        713.2396850585938
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "component_type:TLF_PACKAGE"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0058-00-0025",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-005",
+      "component_type": "TLF_PACKAGE",
+      "component_version": "",
+      "physical_pages": [
+        58
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:58"
+      ],
+      "content_hash": "2bb3290c1bf9e2b0",
+      "bbox": [
+        72.2400016784668,
+        72.239990234375,
+        539.760009765625,
+        138.59951782226562
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "component_type:TLF_PACKAGE"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0063-00-0026",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-001",
+      "component_type": "CLINICAL_PROTOCOL",
+      "component_version": "1.0",
+      "physical_pages": [
+        63
+      ],
+      "printed_pages": [],
+      "table_number": "Table 3:",
+      "caption": "Objectives and Endpoints",
+      "section_heading": "2 consecutive timepoints within",
+      "table_category": "EFFICACY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:63"
+      ],
+      "content_hash": "2063e859fdb8a198",
+      "bbox": [
+        72.20000139872234,
+        134.1993408203125,
+        539.8000081380209,
+        689.0399780273438
+      ],
+      "classification_rationale": [
+        "Efficacy/endpoint terminology"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:CLINICAL_PROTOCOL",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0064-00-0027",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-001",
+      "component_type": "CLINICAL_PROTOCOL",
+      "component_version": "1.0",
+      "physical_pages": [
+        64
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "24 hours post-treatment",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:64"
+      ],
+      "content_hash": "41a8fc856321f81c",
+      "bbox": [
+        72.20571572440011,
+        72.15999348958333,
+        539.7942940848214,
+        655.0399983723959
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:CLINICAL_PROTOCOL",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0065-00-0028",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-001",
+      "component_type": "CLINICAL_PROTOCOL",
+      "component_version": "1.0",
+      "physical_pages": [
+        65
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:65"
+      ],
+      "content_hash": "eb4f6b5045fc7c67",
+      "bbox": [
+        72.2400016784668,
+        72.239990234375,
+        539.760009765625,
+        158.75949096679688
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:CLINICAL_PROTOCOL",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0069-00-0029",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-001",
+      "component_type": "CLINICAL_PROTOCOL",
+      "component_version": "1.0",
+      "physical_pages": [
+        69
+      ],
+      "printed_pages": [],
+      "table_number": "Table 4:",
+      "caption": "Schedule of Events",
+      "section_heading": "10 days (\u00b15) after 2nd",
+      "table_category": "ELIGIBILITY_CRITERIA",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.75,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:69"
+      ],
+      "content_hash": "68247d08013da1b0",
+      "bbox": [
+        72.16000111897786,
+        92.24574497767857,
+        720.0,
+        508.2342834472656
+      ],
+      "classification_rationale": [
+        "Eligibility language"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:CLINICAL_PROTOCOL",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0070-00-0030",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-001",
+      "component_type": "CLINICAL_PROTOCOL",
+      "component_version": "1.0",
+      "physical_pages": [
+        70
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "10 days (\u00b15) after 2nd",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:70"
+      ],
+      "content_hash": "35153b183b2f4d6a",
+      "bbox": [
+        72.19200134277344,
+        72.20570591517857,
+        720.0,
+        409.1143014090402
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:CLINICAL_PROTOCOL",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0084-00-0031",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-001",
+      "component_type": "CLINICAL_PROTOCOL",
+      "component_version": "1.0",
+      "physical_pages": [
+        84
+      ],
+      "printed_pages": [],
+      "table_number": "Table 5:",
+      "caption": "Investigational Product",
+      "section_heading": "",
+      "table_category": "PROTOCOL_DESIGN",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.55,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:84"
+      ],
+      "content_hash": "0c533dbdf07b8d85",
+      "bbox": [
+        72.3000005086263,
+        162.48004150390625,
+        539.7000122070312,
+        275.4000244140625
+      ],
+      "classification_rationale": [
+        "Protocol component; design table without results signals"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:CLINICAL_PROTOCOL",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0102-00-0032",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-001",
+      "component_type": "CLINICAL_PROTOCOL",
+      "component_version": "1.0",
+      "physical_pages": [
+        102
+      ],
+      "printed_pages": [],
+      "table_number": "Table 7:",
+      "caption": "Guidance for Capturing the Study Treatment Errors Including",
+      "section_heading": "",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:102"
+      ],
+      "content_hash": "7ed25799b18194a6",
+      "bbox": [
+        72.1800012588501,
+        422.231396484375,
+        539.8200073242188,
+        517.8480224609375
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:CLINICAL_PROTOCOL",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0139-00-0033",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-006",
+      "component_type": "TLF_PACKAGE",
+      "component_version": "",
+      "physical_pages": [
+        139
+      ],
+      "printed_pages": [],
+      "table_number": "Table 2:",
+      "caption": "Abbreviations and Specialist Terms",
+      "section_heading": "17 January 2025",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:139"
+      ],
+      "content_hash": "7b83bbebff1abc25",
+      "bbox": [
+        72.23111272741247,
+        134.1993408203125,
+        539.768898292824,
+        709.0399983723959
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "component_type:TLF_PACKAGE"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0140-00-0034",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-006",
+      "component_type": "TLF_PACKAGE",
+      "component_version": "",
+      "physical_pages": [
+        140
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "17 January 2025",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "CONT-0001",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:140"
+      ],
+      "content_hash": "b72b267051045ce3",
+      "bbox": [
+        72.2320016225179,
+        72.15999348958333,
+        539.7680094401042,
+        713.2396850585938
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "component_type:TLF_PACKAGE"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0141-00-0035",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-006",
+      "component_type": "TLF_PACKAGE",
+      "component_version": "",
+      "physical_pages": [
+        141
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "17 January 2025",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "CONT-0001",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:141"
+      ],
+      "content_hash": "53fb88c1729316a3",
+      "bbox": [
+        72.2400016784668,
+        72.239990234375,
+        539.760009765625,
+        226.91998291015625
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "component_type:TLF_PACKAGE"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0146-00-0036",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-002",
+      "component_type": "PROTOCOL_AMENDMENT",
+      "component_version": "amendment 4.1",
+      "physical_pages": [
+        146
+      ],
+      "printed_pages": [],
+      "table_number": "Table 3:",
+      "caption": "Objectives and Endpoints",
+      "section_heading": "17 January 2025",
+      "table_category": "EFFICACY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:146"
+      ],
+      "content_hash": "dbeac274819755cd",
+      "bbox": [
+        72.20000139872234,
+        134.1993408203125,
+        539.8000081380209,
+        714.9600219726562
+      ],
+      "classification_rationale": [
+        "Efficacy/endpoint terminology"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:PROTOCOL_AMENDMENT",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0147-00-0037",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-002",
+      "component_type": "PROTOCOL_AMENDMENT",
+      "component_version": "amendment 4.1",
+      "physical_pages": [
+        147
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "17 January 2025",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:147"
+      ],
+      "content_hash": "b8bac029abe05230",
+      "bbox": [
+        72.21333482530382,
+        72.15999348958333,
+        539.7866753472222,
+        682.4000040690104
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:PROTOCOL_AMENDMENT",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0151-00-0038",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-002",
+      "component_type": "PROTOCOL_AMENDMENT",
+      "component_version": "amendment 4.1",
+      "physical_pages": [
+        151
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "Schedule of Events",
+      "section_heading": "17 January 2025",
+      "table_category": "ELIGIBILITY_CRITERIA",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.75,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "CONT-0002",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:151"
+      ],
+      "content_hash": "9d27d4e0b84e42e3",
+      "bbox": [
+        72.16000111897786,
+        92.24574497767857,
+        720.0,
+        518.5543038504464
+      ],
+      "classification_rationale": [
+        "Eligibility language"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:PROTOCOL_AMENDMENT",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0152-00-0039",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-002",
+      "component_type": "PROTOCOL_AMENDMENT",
+      "component_version": "amendment 4.1",
+      "physical_pages": [
+        152
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "17 January 2025",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "CONT-0002",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:152"
+      ],
+      "content_hash": "c28d276e78111cb8",
+      "bbox": [
+        72.19200134277344,
+        72.20570591517857,
+        720.0,
+        409.1143014090402
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:PROTOCOL_AMENDMENT",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0168-00-0040",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-002",
+      "component_type": "PROTOCOL_AMENDMENT",
+      "component_version": "amendment 4.1",
+      "physical_pages": [
+        168
+      ],
+      "printed_pages": [],
+      "table_number": "Table 5:",
+      "caption": "Investigational Product",
+      "section_heading": "17 January 2025",
+      "table_category": "PROTOCOL_DESIGN",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.55,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:168"
+      ],
+      "content_hash": "0c533dbdf07b8d85",
+      "bbox": [
+        72.3000005086263,
+        167.8800048828125,
+        539.7000122070312,
+        280.8000081380208
+      ],
+      "classification_rationale": [
+        "Protocol component; design table without results signals"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:PROTOCOL_AMENDMENT",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0187-00-0041",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-002",
+      "component_type": "PROTOCOL_AMENDMENT",
+      "component_version": "amendment 4.1",
+      "physical_pages": [
+        187
+      ],
+      "printed_pages": [],
+      "table_number": "Table 7:",
+      "caption": "Guidance for Capturing the Study Treatment Errors Including",
+      "section_heading": "17 January 2025",
+      "table_category": "SAFETY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:187"
+      ],
+      "content_hash": "47a698398e03b502",
+      "bbox": [
+        72.1800012588501,
+        311.6993827819824,
+        539.8200073242188,
+        407.2196235656738
+      ],
+      "classification_rationale": [
+        "Safety terminology"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:PROTOCOL_AMENDMENT",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0205-00-0042",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-002",
+      "component_type": "PROTOCOL_AMENDMENT",
+      "component_version": "amendment 4.1",
+      "physical_pages": [
+        205
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "17 January 2025",
+      "table_category": "OTHER",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.35,
+      "identity_confidence": 0.95,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:205"
+      ],
+      "content_hash": "17108b6039654856",
+      "bbox": [
+        72.2400016784668,
+        99.71951293945312,
+        539.760009765625,
+        255.59951782226562
+      ],
+      "classification_rationale": [
+        "Insufficient semantic signals"
+      ],
+      "identity_evidence": [
+        "protocol_number:PHA022121-C306",
+        "component_type:PROTOCOL_AMENDMENT",
+        "study_id_matches_component"
+      ],
+      "regional_applicability": "EU-only (detected in text \u2014 verify)",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0212-00-0043",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-003",
+      "component_type": "STATISTICAL_ANALYSIS_PLAN",
+      "component_version": "Sap Version 1.0",
+      "physical_pages": [
+        212
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "23 Sep 2025",
+      "table_category": "SAP_STATISTICAL_METHODOLOGY",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.75,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:212"
+      ],
+      "content_hash": "10d4a4061639536f",
+      "bbox": [
+        90.26400375366211,
+        94.34002685546875,
+        539.8599853515625,
+        181.10003662109375
+      ],
+      "classification_rationale": [
+        "Component type is SAP"
+      ],
+      "identity_evidence": [
+        "component_type:STATISTICAL_ANALYSIS_PLAN"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0218-00-0044",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-003",
+      "component_type": "STATISTICAL_ANALYSIS_PLAN",
+      "component_version": "Sap Version 1.0",
+      "physical_pages": [
+        218
+      ],
+      "printed_pages": [],
+      "table_number": "Table 1 Objectives and Endpoints",
+      "caption": "Objectives and Endpoints",
+      "section_heading": "2 STUDY OVERVIEW",
+      "table_category": "SAP_STATISTICAL_METHODOLOGY",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.75,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:218"
+      ],
+      "content_hash": "8295009873da8f05",
+      "bbox": [
+        90.22400347391765,
+        166.8600056966146,
+        539.8999837239584,
+        709.3760172526041
+      ],
+      "classification_rationale": [
+        "Component type is SAP"
+      ],
+      "identity_evidence": [
+        "component_type:STATISTICAL_ANALYSIS_PLAN"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0219-00-0045",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-003",
+      "component_type": "STATISTICAL_ANALYSIS_PLAN",
+      "component_version": "Sap Version 1.0",
+      "physical_pages": [
+        219
+      ],
+      "printed_pages": [],
+      "table_number": "",
+      "caption": "",
+      "section_heading": "12 hours post-treatment",
+      "table_category": "SAP_STATISTICAL_METHODOLOGY",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.75,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "NOT_RESULTS",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:219"
+      ],
+      "content_hash": "2ac1b349f92b01bd",
+      "bbox": [
+        90.23400354385376,
+        72.15999348958333,
+        539.8899841308594,
+        680.4600016276041
+      ],
+      "classification_rationale": [
+        "Component type is SAP"
+      ],
+      "identity_evidence": [
+        "component_type:STATISTICAL_ANALYSIS_PLAN"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    },
+    {
+      "table_id": "TBL-0240-00-0046",
+      "study_id": "PHA022121-C306",
+      "component_id": "DOC-007",
+      "component_type": "TLF_PACKAGE",
+      "component_version": "",
+      "physical_pages": [
+        240
+      ],
+      "printed_pages": [],
+      "table_number": "Table 3Table 3 below summaries the ICEs and corresponding strategies for the pri",
+      "caption": "3 below summaries the ICEs and corresponding strategies for the primary and",
+      "section_heading": "",
+      "table_category": "EFFICACY_RESULTS",
+      "analysis_population": "",
+      "endpoint": "",
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "extraction_confidence": 0.85,
+      "structural_confidence": 0.85,
+      "semantic_confidence": 0.72,
+      "identity_confidence": 0.65,
+      "continuation_group_id": "",
+      "results_tlf_classification": "CANDIDATE",
+      "inclusion_decision": "PENDING",
+      "exclusion_reason": "",
+      "review_status": "CLASSIFIED",
+      "evidence_locations": [
+        "physical_page:240"
+      ],
+      "content_hash": "1663a87cb8534b7e",
+      "bbox": [
+        90.21600341796875,
+        214.4000244140625,
+        539.9079833984375,
+        498.3699836730957
+      ],
+      "classification_rationale": [
+        "Efficacy/endpoint terminology"
+      ],
+      "identity_evidence": [
+        "component_type:TLF_PACKAGE"
+      ],
+      "regional_applicability": "",
+      "cross_refs_out": [],
+      "cross_refs_in": []
+    }
+  ],
+  "page_detection": [
+    {
+      "physical_page": 3,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 4,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 5,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 6,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 7,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 8,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 9,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 10,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 11,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 22,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 23,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 24,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 25,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 26,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 27,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 28,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 29,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 30,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 31,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 32,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 33,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 34,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 35,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 56,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 57,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 58,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 63,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 64,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 65,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 69,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 70,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 84,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 102,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 139,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 140,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 141,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 146,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 147,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 151,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 152,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 168,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 187,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 205,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 212,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 218,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 219,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    },
+    {
+      "physical_page": 240,
+      "table_index": 0,
+      "detection_methods": [
+        "fitz_find_tables",
+        "caption_regex",
+        "clinical_terminology"
+      ],
+      "structural_confidence": 0.85,
+      "selected_structural_inventory": true
+    }
+  ],
+  "continuation_groups": [
+    {
+      "continuation_group_id": "CONT-0001",
+      "table_number": "",
+      "physical_pages": [
+        140,
+        141
+      ],
+      "evidence": [
+        "repeated_section_header",
+        "similar_column_count"
+      ]
+    },
+    {
+      "continuation_group_id": "CONT-0002",
+      "table_number": "",
+      "physical_pages": [
+        151,
+        152
+      ],
+      "evidence": [
+        "repeated_section_header",
+        "similar_column_count"
+      ]
+    }
+  ],
+  "cross_reference_graph": {
+    "edges": [],
+    "unresolved": [
+      {
+        "from": "page:2",
+        "ref": "Table S1",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:2",
+        "ref": "Table S2",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:2",
+        "ref": "Table S3",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:2",
+        "ref": "Table S4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:2",
+        "ref": "Table S5",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:2",
+        "ref": "Table S6",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:2",
+        "ref": "Table S7",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:2",
+        "ref": "Table S8",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:2",
+        "ref": "Table S9",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:2",
+        "ref": "Table S10",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:2",
+        "ref": "Table S11",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:22",
+        "ref": "Table S1",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:23",
+        "ref": "Table S2",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:24",
+        "ref": "Table S3",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:25",
+        "ref": "Table S4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:26",
+        "ref": "Table S5",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:27",
+        "ref": "Table S6",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:28",
+        "ref": "Table S7",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:29",
+        "ref": "Table S8",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:33",
+        "ref": "Table S9",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:34",
+        "ref": "Table S10",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:35",
+        "ref": "Table S11",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:40",
+        "ref": "Table 1",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:54",
+        "ref": "Table 1",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:54",
+        "ref": "Table 2",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:54",
+        "ref": "Table 3",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:54",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:54",
+        "ref": "Table 5",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:54",
+        "ref": "Table 6",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:54",
+        "ref": "Table 7",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:56",
+        "ref": "Table 2",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:63",
+        "ref": "Table 3",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:69",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:73",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:84",
+        "ref": "presented in Table 5",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:84",
+        "ref": "Table 5",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:91",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:94",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:94",
+        "ref": "Table 6",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:95",
+        "ref": "Table 6",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:102",
+        "ref": "see Table 7",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:102",
+        "ref": "Table 7",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:121",
+        "ref": "Table 1",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:137",
+        "ref": "Table 1",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:137",
+        "ref": "Table 2",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:137",
+        "ref": "Table 3",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:137",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:137",
+        "ref": "Table 5",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:137",
+        "ref": "Table 6",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:137",
+        "ref": "Table 7",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:139",
+        "ref": "Table 2",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:146",
+        "ref": "Table 3",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:151",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:155",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:168",
+        "ref": "presented in Table 5",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:168",
+        "ref": "Table 5",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:175",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:178",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:178",
+        "ref": "Table 6",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:179",
+        "ref": "Table 6",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:187",
+        "ref": "see Table 7",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:187",
+        "ref": "Table 7",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:206",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:207",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:214",
+        "ref": "Table 1",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:214",
+        "ref": "Table 2",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:214",
+        "ref": "Table 3",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:214",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:214",
+        "ref": "Table 5",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:218",
+        "ref": "Table 1",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:227",
+        "ref": "Table 2",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:238",
+        "ref": "Table 2",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:240",
+        "ref": "Table 3",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:248",
+        "ref": "Table 4",
+        "candidates": [],
+        "reason": "no_matching_table"
+      },
+      {
+        "from": "page:248",
+        "ref": "Table 6",
+        "candidates": [],
+        "reason": "no_matching_table"
+      }
+    ],
+    "node_count": 314
+  },
+  "selection_manifest": {
+    "study_id": "PHA022121-C306",
+    "ALL_TABLE_PAGES": {
+      "description": "Every qualifying table-bearing page (structural inventory; existing TLF page rule).",
+      "physical_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        56,
+        57,
+        58,
+        63,
+        64,
+        65,
+        69,
+        70,
+        84,
+        102,
+        139,
+        140,
+        141,
+        146,
+        147,
+        151,
+        152,
+        168,
+        187,
+        205,
+        212,
+        218,
+        219,
+        240
+      ],
+      "page_count": 47,
+      "by_csr": {
+        "Version 1.0": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          56,
+          57,
+          58,
+          63,
+          64,
+          65,
+          69,
+          70,
+          84,
+          102
+        ],
+        "Amendment 4.1": [
+          139,
+          140,
+          141,
+          146,
+          147,
+          151,
+          152,
+          168,
+          187,
+          205
+        ]
+      }
+    },
+    "RESULTS_TLF": {
+      "description": "Tables classified as clinical/supplementary results with component evidence (not all grids).",
+      "physical_pages": [
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        34,
+        35,
+        56,
+        57,
+        63,
+        64,
+        70,
+        102,
+        139,
+        140,
+        141,
+        146,
+        147,
+        152,
+        187,
+        240
+      ],
+      "page_count": 26,
+      "table_ids": [
+        "TBL-0022-00-0009",
+        "TBL-0023-00-0010",
+        "TBL-0024-00-0011",
+        "TBL-0026-00-0013",
+        "TBL-0027-00-0014",
+        "TBL-0028-00-0015",
+        "TBL-0029-00-0016",
+        "TBL-0030-00-0017",
+        "TBL-0031-00-0018",
+        "TBL-0032-00-0019",
+        "TBL-0034-00-0021",
+        "TBL-0035-00-0022",
+        "TBL-0056-00-0023",
+        "TBL-0057-00-0024",
+        "TBL-0063-00-0026",
+        "TBL-0064-00-0027",
+        "TBL-0070-00-0030",
+        "TBL-0102-00-0032",
+        "TBL-0139-00-0033",
+        "TBL-0140-00-0034",
+        "TBL-0141-00-0035",
+        "TBL-0146-00-0036",
+        "TBL-0147-00-0037",
+        "TBL-0152-00-0039",
+        "TBL-0187-00-0041",
+        "TBL-0240-00-0046"
+      ]
+    },
+    "distinction": "ALL_TABLE_PAGES follows find_tables structural inventory + protocol/SAP boundaries. RESULTS_TLF is a separate semantic layer; a detected table is not automatically a results TLF."
+  },
+  "summary": {
+    "total_detected_tables": 47,
+    "results_tlf_candidates": 26,
+    "protocol_design_tables": 2,
+    "sap_methodology_tables": 3,
+    "supplementary_results_tables": 9,
+    "unresolved_tables": 12,
+    "continuation_groups": 2,
+    "review_required": 0,
+    "all_table_pages_count": 47,
+    "results_tlf_pages_count": 26
+  },
+  "acceptance": "PASS_WITH_WARNINGS"
+}

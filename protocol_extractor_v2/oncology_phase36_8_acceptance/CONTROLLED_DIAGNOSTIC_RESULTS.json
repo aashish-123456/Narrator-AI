@@ -1,0 +1,50 @@
+{
+  "model_call_this_phase": false,
+  "reason": "The Ollama server log already records the page-3 request. A new gemma4:31b call was not started. The original extractor was still running and holding the single llama slot.",
+  "endpoint": "http://127.0.0.1:11434",
+  "model": "gemma4:31b",
+  "digest": "17ba34c06c801ba22f6047bab21ced9429c6d43e0e42ecf339b0f3e5a61e8d97",
+  "configured_client_timeout_seconds": 600,
+  "timeout_scope": "One httpx timeout on one POST /api/chat. It is not a cumulative budget for the document.",
+  "page3_static_measurement": {
+    "source": "oncology_phase36_6_acceptance/sources/coronary artery disease.pdf",
+    "sha256": "b0f35fe25a1b70d477d4e9c6c79eb99adc3f76d7976d2c5eccbfb3dd590a959e",
+    "page": 3,
+    "text_chars": 0,
+    "image_xrefs": 1,
+    "drawings": 0,
+    "raster_dpi_matching_pipeline_default": 150,
+    "raster_width": 1275,
+    "raster_height": 1650,
+    "raster_png_bytes": 411378,
+    "prepare_would_emit_bands": 2,
+    "prepare_basis": "image_batch.prepare caps width at 1100 and splits height above 1300. 1275x1650 scales to 1100x1424, which is two bands. This function was not invoked against the model."
+  },
+  "tesseract": {
+    "python_binding_importable": true,
+    "binary_on_path": false,
+    "error": "TesseractNotFoundError"
+  },
+  "host_at_model_load": {
+    "source": "Ollama server.log 2026-10-20T14:59:29+05:30",
+    "system_memory_total": "15.7 GiB",
+    "system_memory_free": "7.8 GiB",
+    "free_swap": "37.6 GiB",
+    "mmap": "disabled, reason=cpu",
+    "size_vram_during_request": 0,
+    "llama_server_gpu_layers": "none in the recorded command line",
+    "model_bytes": 16981447145,
+    "load_seconds": 216.84
+  },
+  "orphan_extractor": {
+    "pid": 51348,
+    "parent_pid": 14080,
+    "command": "oncology_phase36_6_acceptance/_run_mixed_pipeline.py",
+    "started_local": "2026-10-20T14:58:43+05:30",
+    "shell_recorded_exit_utc": "2026-10-20T09:42:05.942Z",
+    "child_still_alive_when_inspected": true,
+    "stopped_this_phase": true,
+    "stop_effect": "Ollama logged POST /api/chat HTTP 500 after 5m57s and cancelled task 62. Slots then idle."
+  },
+  "cleanup_after_stop": "llama-server slots idle. No new /api/chat followed the cancel in the inspected log."
+}

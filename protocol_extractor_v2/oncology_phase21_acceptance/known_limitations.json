@@ -1,0 +1,21 @@
+{
+  "phase_status": "FAIL",
+  "full_pass": false,
+  "oncology_csr": "REVIEW_REQUIRED",
+  "oncology_csr_rewritten": false,
+  "historical_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "current_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "historical_sqlite_matches_phase17": true,
+  "byte_level_historical_restoration": "UNVERIFIABLE",
+  "historical_difference": "Phase 17 recorded csr_evidence.sqlite as 0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2. Phase 19 tests_export_bridge.prepare wrote synthetic package STUDY-1 into that file. Those rows were deleted. No byte backup exists in the Phase 17 baseline directory, so the original bytes cannot be restored. A matching row count is not restoration. The historical hash was not replaced.",
+  "isolated_copy_package_counts_before_suites": {
+    "MED1-202201": 1150,
+    "STUDY-1": 4
+  },
+  "ocr": "BLOCKED",
+  "production_word_pdf": "BLOCKED",
+  "browser_oidc": "BLOCKED_NOT_CONFIGURED",
+  "gemma_extract_pdf": "NOT_RUN",
+  "legacy_pdf_followup": "NOT_RUN. Text PDFs still reach extract_pdf only after the upload service returns legacy_extract. This run did not take that step.",
+  "footnotes_absent": "An absent footnotes field now stays ABSENT with a null list, including after a second normalization."
+}

@@ -1,0 +1,46 @@
+{
+  "synthetic_fixtures": [
+    {
+      "path": "fixtures/scanned.pdf",
+      "sha256": "a6d284841bef30028594fb56a3cbbe5eaf409378e6c0640ae9314c2948386179",
+      "origin": "synthetic"
+    },
+    {
+      "path": "fixtures/mixed.pdf",
+      "sha256": "ac13a063e3f22d034be12dc0b74c1a938b7a1c2de7c2fbed28ff9686e5bd55c6",
+      "origin": "synthetic"
+    },
+    {
+      "path": "fixtures/listing.pdf",
+      "sha256": "950a4553fe95e2c33734c294530187cf7ba7188e3ac3522f814dcedbdb1d55f6",
+      "origin": "synthetic"
+    },
+    {
+      "path": "fixtures/figure.pdf",
+      "sha256": "f69f719959a489195c93384d54d76645fa6f1c2c7482da48a8b1afdc0da197e3",
+      "origin": "synthetic"
+    },
+    {
+      "path": "fixtures/encrypted.pdf",
+      "sha256": "253faeba27d0217558b654d67f7c9434beb4201b239bd7bbcda39f955cf301b3",
+      "origin": "synthetic"
+    },
+    {
+      "path": "fixtures/protocol.docx",
+      "sha256": "9ff79128f599e1665b5e71e285a9f7279843eec321104f9d59bcb4d9579cfc22",
+      "origin": "synthetic"
+    },
+    {
+      "path": "fixtures/listing.xlsx",
+      "sha256": "2ab89b18148f0547bcad428031fd996e3fdceba5cffc51775b9e5207486452ad",
+      "origin": "synthetic"
+    },
+    {
+      "path": "fixtures/malformed.pdf",
+      "sha256": "55e6967dae43099b5d6822df808b06e30454a2be93475a3d82ba612d8dd3bf29",
+      "origin": "synthetic"
+    }
+  ],
+  "real_documents_used": [],
+  "oncology_pdf_reextracted": false
+}

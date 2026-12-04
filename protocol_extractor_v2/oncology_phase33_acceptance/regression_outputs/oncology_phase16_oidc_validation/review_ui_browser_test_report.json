@@ -1,0 +1,14 @@
+{
+  "browser_tested": false,
+  "browser_run_occurred": false,
+  "html_snapshot_used_as_browser_result": false,
+  "preview_route": "nav=review&preview=identity-queue",
+  "reason": "No OIDC provider credentials or authorized reviewer account are configured, and no browser session was started.",
+  "candidates_seen_in_browser": 0,
+  "images_seen_in_browser": 0,
+  "logged_out_submission_checked_in_browser": false,
+  "unauthorized_user_checked_in_browser": false,
+  "authorized_mapping_checked_in_browser": false,
+  "logout_checked_in_browser": false,
+  "session_expiry_checked_in_browser": false
+}

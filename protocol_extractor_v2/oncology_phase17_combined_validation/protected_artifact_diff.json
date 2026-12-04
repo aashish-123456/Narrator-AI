@@ -1,0 +1,75 @@
+{
+  "differences": [
+    {
+      "path": "oncology_phase9_validation/validation_test_report.json",
+      "before": "7a56f034db01760c7ca4050593db6b7c40133e7bda6852e4058b7a9e882b531f",
+      "during_run": "55ca3d032e9789d4e250615cb7c42f47417d617d4b61b6fe69e32ecaa36da642",
+      "restored_to_baseline": true,
+      "after": "7a56f034db01760c7ca4050593db6b7c40133e7bda6852e4058b7a9e882b531f"
+    },
+    {
+      "path": "oncology_phase10_table_integrity/validation_test_report.json",
+      "before": "df92e6b8d10e96aa5d1d25f6a097f52841f6b9326b37e81533bae4067fb3b6ed",
+      "during_run": "087d4d32ea4b13136b521cccef248ff178ace8b3a0ea684537bfc28023a52995",
+      "restored_to_baseline": true,
+      "after": "df92e6b8d10e96aa5d1d25f6a097f52841f6b9326b37e81533bae4067fb3b6ed"
+    },
+    {
+      "path": "oncology_phase10_table_integrity/PHASE10_RUN_REPORT.md",
+      "before": "ca88dc868d3ec6a8c5fc7a05be4a648575398485192f15fb35004783ea27c5b2",
+      "during_run": "95b01e92d2af15a25eb5b358ae8ce6ca4399712333213134519ab4fd77ac7574",
+      "restored_to_baseline": true,
+      "after": "ca88dc868d3ec6a8c5fc7a05be4a648575398485192f15fb35004783ea27c5b2"
+    },
+    {
+      "path": "oncology_phase12_provenance_repair/validation_test_report.json",
+      "before": "07d9c9da0afa26edde67692785b55db0960cbe075657f8b6c0efca823f839acd",
+      "during_run": "37d4d527014aa1a65a5e90613c70d7f9dc555d8c5a2b0dbaae02c40b516b25e7",
+      "restored_to_baseline": true,
+      "after": "07d9c9da0afa26edde67692785b55db0960cbe075657f8b6c0efca823f839acd"
+    },
+    {
+      "path": "oncology_phase12_provenance_repair/PHASE12_RUN_REPORT.md",
+      "before": "1c405d08d0f747c3722f7f6f7d21966b0a3c8104294659be7e4be509c89dd9bd",
+      "during_run": "74723c53050ff405054560b4a7d6130a09df426e475fff9728e9c52c5a09c381",
+      "restored_to_baseline": true,
+      "after": "1c405d08d0f747c3722f7f6f7d21966b0a3c8104294659be7e4be509c89dd9bd"
+    },
+    {
+      "path": "oncology_phase13_identity_review/validation_test_report.json",
+      "before": "e175001f3094566256117c9b72a2a54b86b68a51ac4bfea3cbfc35fd099854c7",
+      "during_run": "f39c85fa53c25607c98075e2329d7369355ee0df661065e8c0322640a800f6be",
+      "restored_to_baseline": true,
+      "after": "e175001f3094566256117c9b72a2a54b86b68a51ac4bfea3cbfc35fd099854c7"
+    },
+    {
+      "path": "oncology_phase14_reviewer_adjudication/validation_test_report.json",
+      "before": "6b44f8ce96ba8b34e6ffee9d079e7d4da54810830469d3051e4ccd1f799ed118",
+      "during_run": "bfbd8c3c7615f91bdc3d49df25173d468e56e2149d9eee178c7eb2c0d58bf373",
+      "restored_to_baseline": true,
+      "after": "6b44f8ce96ba8b34e6ffee9d079e7d4da54810830469d3051e4ccd1f799ed118"
+    },
+    {
+      "path": "oncology_phase15_reviewer_authorization/protected_artifact_hashes.json",
+      "before": "2e6145529975b4f84259fa8702bcfea5339a497c17b3269e9d79b9e8ba76ab85",
+      "during_run": "828d97e2fb15080f90e2805f8e335c7690c89605b2e7909f991d1b7b41ce3174",
+      "restored_to_baseline": true,
+      "after": "2e6145529975b4f84259fa8702bcfea5339a497c17b3269e9d79b9e8ba76ab85"
+    },
+    {
+      "path": "oncology_phase16_oidc_validation/protected_artifact_hashes.json",
+      "before": "ebfb2145380a71bdf7d614a6a6396b2a07e9c12943175500843069ec6062f8f9",
+      "during_run": "9b61efbd9d462f342de7e630a755ee69c470a766f82cd10d5fd9a6f5e6f5c9f0",
+      "restored_to_baseline": true,
+      "after": "ebfb2145380a71bdf7d614a6a6396b2a07e9c12943175500843069ec6062f8f9"
+    },
+    {
+      "path": "csr_evidence.sqlite",
+      "before": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+      "during_run": "e3c7fdf610eed8a97bacc4927952b5ce2074e59f623facc2bc3ef953c6ff68b1",
+      "restored_to_baseline": true,
+      "after": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2"
+    }
+  ],
+  "baseline_restored": true
+}

@@ -1,0 +1,1 @@
+FAST STRUCTURAL VERIFY (use_llm=False for title/sections)

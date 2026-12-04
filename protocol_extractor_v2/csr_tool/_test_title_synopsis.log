@@ -1,0 +1,5 @@
+TITLE + SYNOPSIS LLM TEST
+route=None model=gemma4:latest text=gemma3:12b
+CSR_SYNOPSIS_VERBATIM=0
+population_llm_status: ok=False detail=Ollama (gemma4:latest) not reachable — start Ollama or check OLLAMA_BASE_URL / OLLAMA_API_KEY in .env, then run Build again
+ABORT — LLM not ready

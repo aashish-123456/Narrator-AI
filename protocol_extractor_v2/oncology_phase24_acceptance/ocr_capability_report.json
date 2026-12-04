@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "ocr_executed": false,
+  "scan_detected": true,
+  "fixture": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\fixtures\\scanned.pdf",
+  "tesseract_on_path": false,
+  "prerequisite": "A local tesseract binary on PATH, with English language data, is required. pytesseract is not installed. Scan detection is not OCR success. No hosted OCR service was called."
+}

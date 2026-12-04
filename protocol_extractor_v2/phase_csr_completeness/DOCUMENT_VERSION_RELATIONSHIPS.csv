@@ -1,0 +1,4 @@
+relationship_id,parent_document_id,child_document_id,relationship_type,parent_version,child_version,evidence_text,auto_applied,notes
+REL-AMD-DOC-002,SRC-PROTO-prior-protocol,SRC-PROTO-DOC-002,PROTOCOL_AMENDMENT_SUPERSEDES,prior protocol version,Amendment 4.1,protocol_segment:amendment 4.1 | pages:118-210 | signal:EU_only_language,NO,Distinguish Amendment 4 vs 4.1 via version label; verify EU-only flags
+REL-SAP-BASIS-DOC-003,SRC-PROTO-DOC-003,,SAP_PROTOCOL_BASIS,Sap Version 1.0,Protocol Amendment 4,SAP text: based on protocol amendment 4,NO,Stated SAP basis is amendment 4 — do not auto-upgrade to Amendment 4.1 even if 4.1 is in package
+REL-AMD-DOC-001,SRC-TLF-prior-protocol,SRC-TLF-DOC-001,PROTOCOL_AMENDMENT_SUPERSEDES,prior protocol version,Amendment protocol,protocol_segment:protocol | pages:1-28,NO,Distinguish Amendment 4 vs 4.1 via version label; verify EU-only flags

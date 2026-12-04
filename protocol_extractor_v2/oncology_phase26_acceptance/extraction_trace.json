@@ -1,0 +1,9 @@
+{
+  "extract_pdf": {
+    "status": "RETURNED",
+    "document_id": "5e4265d5-201b-4e84-bf64-6faf277d26c1",
+    "llm_calls": 1,
+    "base_url": "https://integrate.api.nvidia.com"
+  },
+  "marker_and_rate_recovered": true
+}

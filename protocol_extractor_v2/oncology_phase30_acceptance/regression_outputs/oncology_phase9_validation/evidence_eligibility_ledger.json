@@ -1,0 +1,731 @@
+{
+  "gate_version": "CSR_PHASE9_GATE_V1",
+  "heading_count": 33,
+  "production_population_permitted": false,
+  "sections": [
+    {
+      "heading_id": "synopsis",
+      "heading_number": "2",
+      "heading_title": "Synopsis",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "PLANNED_SAP_MISSING",
+        "OBSERVED_COMPONENT_UNCONFIRMED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: PLANNED_SAP_MISSING, OBSERVED_COMPONENT_UNCONFIRMED.",
+      "evidence_ids": [
+        "EV-000026",
+        "EV-000045"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "ethics-and-regulatory-approval",
+      "heading_number": "5",
+      "heading_title": "Ethics and Regulatory Approval",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000088",
+        "EV-000571",
+        "EV-000572",
+        "EV-000574",
+        "EV-000774"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "investigators-and-study-administrative-structure",
+      "heading_number": "6",
+      "heading_title": "Investigators and Study Administrative Structure",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000390",
+        "EV-000392",
+        "EV-000516",
+        "EV-000546",
+        "EV-000774",
+        "EV-000652",
+        "EV-000682",
+        "EV-000737"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "introduction",
+      "heading_number": "7",
+      "heading_title": "Introduction",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000137",
+        "EV-000664",
+        "EV-000675"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "study-objectives",
+      "heading_number": "8",
+      "heading_title": "Study Objectives",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000046",
+        "EV-000161",
+        "EV-000675"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "overall-study-design-and-plan",
+      "heading_number": "9.1",
+      "heading_title": "Overall Study Design and Plan",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000372",
+        "EV-000376",
+        "EV-000387",
+        "EV-000388",
+        "EV-000675",
+        "EV-000654",
+        "EV-000665",
+        "EV-000669"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "overall-study-design-and-plan/study-timing",
+      "heading_number": "9.1.1",
+      "heading_title": "Study Timing",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "TABLE_STUDY_ID_UNASSESSED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: TABLE_STUDY_ID_UNASSESSED.",
+      "evidence_ids": [
+        "EV-000372",
+        "EV-000388",
+        "EV-000390",
+        "EV-000032",
+        "EV-000667",
+        "EV-000683",
+        "EV-000695",
+        "EV-000696",
+        "EV-000789",
+        "EV-001060"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "overall-study-design-and-plan/study-location",
+      "heading_number": "9.1.2",
+      "heading_title": "Study Location",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "TABLE_STUDY_ID_UNASSESSED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: TABLE_STUDY_ID_UNASSESSED.",
+      "evidence_ids": [
+        "EV-000062",
+        "EV-000250",
+        "EV-000484",
+        "EV-000521",
+        "EV-000774",
+        "EV-000652",
+        "EV-000653",
+        "EV-000661",
+        "EV-000800",
+        "EV-000815",
+        "EV-000830"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "discussion-of-study-design",
+      "heading_number": "9.2",
+      "heading_title": "Discussion of Study Design",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000015",
+        "EV-000046",
+        "EV-000144",
+        "EV-000154",
+        "EV-000675"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "inclusion-criteria",
+      "heading_number": "9.3.1",
+      "heading_title": "Inclusion Criteria",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000050",
+        "EV-000054",
+        "EV-000067",
+        "EV-000218",
+        "EV-000695",
+        "EV-000741",
+        "EV-000759"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "exclusion-criteria",
+      "heading_number": "9.3.2",
+      "heading_title": "Exclusion Criteria",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000054",
+        "EV-000067",
+        "EV-000224",
+        "EV-000225",
+        "EV-000741"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "treatments-administered",
+      "heading_number": "9.4.1",
+      "heading_title": "Treatments Administered",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000268",
+        "EV-000306",
+        "EV-000596"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "blinding",
+      "heading_number": "9.4.6",
+      "heading_title": "Blinding",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "prior-and-concomitant-therapy",
+      "heading_number": "9.4.7",
+      "heading_title": "Prior and Concomitant Therapy",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000387",
+        "EV-000388",
+        "EV-000390",
+        "EV-000271",
+        "EV-000682",
+        "EV-000727",
+        "EV-000728",
+        "EV-000750"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "efficacy-and-safety-variables",
+      "heading_number": "9.5.3",
+      "heading_title": "Efficacy and Safety Variables",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "HUMAN_REVIEW_REQUIRED",
+        "OBSERVED_COMPONENT_UNCONFIRMED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: HUMAN_REVIEW_REQUIRED, OBSERVED_COMPONENT_UNCONFIRMED.",
+      "evidence_ids": [
+        "EV-000376",
+        "EV-000372",
+        "EV-000387",
+        "EV-000388",
+        "EV-000774",
+        "EV-000699",
+        "EV-000675",
+        "EV-000682"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "data-quality-assurance",
+      "heading_number": "9.6",
+      "heading_title": "Data Quality Assurance",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000376",
+        "EV-000481",
+        "EV-000534",
+        "EV-000551",
+        "EV-000774",
+        "EV-000675",
+        "EV-000745",
+        "EV-000778"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "statistical-and-analytical-plans",
+      "heading_number": "9.7.1",
+      "heading_title": "Statistical and Analytical Plans",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000062",
+        "EV-000428",
+        "EV-000459",
+        "EV-000469",
+        "EV-000675",
+        "EV-000654",
+        "EV-000676",
+        "EV-000677"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "determination-of-sample-size",
+      "heading_number": "9.7.2",
+      "heading_title": "Determination of Sample Size",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000384",
+        "EV-000035",
+        "EV-000062",
+        "EV-000448",
+        "EV-000675",
+        "EV-000677",
+        "EV-000706"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "protocol-amendments",
+      "heading_number": "9.8",
+      "heading_title": "Protocol Amendments",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000388",
+        "EV-000573",
+        "EV-000576",
+        "EV-000021",
+        "EV-000675",
+        "EV-000676",
+        "EV-000682",
+        "EV-000653"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "disposition-of-patients",
+      "heading_number": "10.1",
+      "heading_title": "Disposition of Patients",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "TABLE_STUDY_ID_UNASSESSED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: OBSERVED_TLF_FIGURE_MISSING, TABLE_STUDY_ID_UNASSESSED.",
+      "evidence_ids": [
+        "EV-000046",
+        "EV-000054",
+        "EV-000062",
+        "EV-000138",
+        "EV-000680",
+        "EV-000683",
+        "EV-000727",
+        "EV-000742",
+        "EV-000789"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "protocol-deviations",
+      "heading_number": "10.2",
+      "heading_title": "Protocol Deviations",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [
+        "EV-000471",
+        "EV-000575",
+        "EV-000011",
+        "EV-000021",
+        "EV-000681",
+        "EV-000675",
+        "EV-000676",
+        "EV-000680"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "demographic-and-baseline-characteristics",
+      "heading_number": "11.2",
+      "heading_title": "Demographic and Baseline Characteristics",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "TABLE_STUDY_ID_UNASSESSED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: OBSERVED_TLF_FIGURE_MISSING, TABLE_STUDY_ID_UNASSESSED.",
+      "evidence_ids": [
+        "EV-000054",
+        "EV-000304",
+        "EV-000046",
+        "EV-000139",
+        "EV-000696",
+        "EV-000695",
+        "EV-000684",
+        "EV-000685",
+        "EV-001060",
+        "EV-001041"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "measurements-of-treatment-compliance",
+      "heading_number": "11.3",
+      "heading_title": "Measurements of Treatment Compliance",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "reason_codes": [],
+      "explanation": "Required evidence is present and observed artifacts that are required have explicit matching identity.",
+      "evidence_ids": [
+        "EV-000333",
+        "EV-000031",
+        "EV-000032",
+        "EV-000054",
+        "EV-000675",
+        "EV-000681",
+        "EV-000690"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "efficacy-results",
+      "heading_number": "11.5",
+      "heading_title": "Efficacy Results",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [
+        "EV-000372",
+        "EV-000387",
+        "EV-000388",
+        "EV-000390",
+        "EV-000774",
+        "EV-000699",
+        "EV-000676",
+        "EV-000677"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "extent-of-exposure",
+      "heading_number": "12.1",
+      "heading_title": "Extent of Exposure",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "adverse-events",
+      "heading_number": "12.2",
+      "heading_title": "Adverse Events",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "HUMAN_REVIEW_REQUIRED",
+        "OBSERVED_COMPONENT_UNCONFIRMED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: HUMAN_REVIEW_REQUIRED, OBSERVED_COMPONENT_UNCONFIRMED.",
+      "evidence_ids": [
+        "EV-000113",
+        "EV-000372",
+        "EV-000376",
+        "EV-000384",
+        "EV-000754",
+        "EV-000774",
+        "EV-000766",
+        "EV-000763"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "serious-adverse-events",
+      "heading_number": "12.3",
+      "heading_title": "Serious Adverse Events",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [
+        "EV-000113",
+        "EV-000372",
+        "EV-000384",
+        "EV-000077",
+        "EV-000754",
+        "EV-000774",
+        "EV-000670",
+        "EV-000766"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "deaths",
+      "heading_number": "12.4",
+      "heading_title": "Deaths",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [
+        "EV-000372",
+        "EV-000138",
+        "EV-000407",
+        "EV-000410",
+        "EV-000764"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "clinical-laboratory-evaluation",
+      "heading_number": "12.5",
+      "heading_title": "Clinical Laboratory Evaluation",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "PLANNED_SAP_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [
+        "EV-000372"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "vital-signs-and-physical-findings",
+      "heading_number": "12.6",
+      "heading_title": "Vital Signs and Physical Findings",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "safety-conclusions",
+      "heading_number": "12.7",
+      "heading_title": "Safety Conclusions",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "OBSERVED_COMPONENT_UNCONFIRMED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: OBSERVED_COMPONENT_UNCONFIRMED.",
+      "evidence_ids": [
+        "EV-000376",
+        "EV-000054",
+        "EV-000108",
+        "EV-000227",
+        "EV-000774",
+        "EV-000682",
+        "EV-000683"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "discussion-and-overall-conclusions",
+      "heading_number": "13",
+      "heading_title": "Discussion and Overall Conclusions",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "PLANNED_SAP_MISSING",
+        "HUMAN_REVIEW_REQUIRED",
+        "OBSERVED_COMPONENT_UNCONFIRMED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: PLANNED_SAP_MISSING, HUMAN_REVIEW_REQUIRED, OBSERVED_COMPONENT_UNCONFIRMED.",
+      "evidence_ids": [
+        "EV-000602"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "tables-figures-and-graphs",
+      "heading_number": "14",
+      "heading_title": "Tables, Figures and Graphs",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "TABLE_STUDY_ID_UNASSESSED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: OBSERVED_TLF_FIGURE_MISSING, TABLE_STUDY_ID_UNASSESSED.",
+      "evidence_ids": [
+        "EV-000730",
+        "EV-000751",
+        "EV-000789",
+        "EV-000800",
+        "EV-000815",
+        "EV-000830",
+        "EV-000867",
+        "EV-000877",
+        "EV-000913",
+        "EV-000924",
+        "EV-000975",
+        "EV-001023",
+        "EV-001041",
+        "EV-001047",
+        "EV-001052",
+        "EV-001060",
+        "EV-001074",
+        "EV-001080",
+        "EV-001135",
+        "EV-001147",
+        "EV-001150"
+      ],
+      "production_eligible": false,
+      "model_invoked": false
+    }
+  ]
+}

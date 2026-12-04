@@ -1,0 +1,16 @@
+statement,present,classification,supported_by_source,review_status,verified_study_fact,study_id
+declaration of helsinki,False,NOT_PRESENT,False,NOT_APPLICABLE,False,SYN-P36-CARD-1001
+good clinical practise,True,REQUIRED_GENERIC_TEMPLATE,False,TEMPLATE_REQUIRES_CONFIRMATION,False,SYN-P36-CARD-1001
+good clinical practice,False,NOT_PRESENT,False,NOT_APPLICABLE,False,SYN-P36-CARD-1001
+all patients provided written informed consent,True,REQUIRED_GENERIC_TEMPLATE,False,TEMPLATE_REQUIRES_CONFIRMATION,False,SYN-P36-CARD-1001
+ethics committee approval dates,True,STUDY_SPECIFIC_UNSUPPORTED,False,REVIEW_REQUIRED,False,SYN-P36-CARD-1001
+declaration of helsinki,False,NOT_PRESENT,False,NOT_APPLICABLE,False,SYN-P36-NEURO-2001
+good clinical practise,True,REQUIRED_GENERIC_TEMPLATE,False,TEMPLATE_REQUIRES_CONFIRMATION,False,SYN-P36-NEURO-2001
+good clinical practice,False,NOT_PRESENT,False,NOT_APPLICABLE,False,SYN-P36-NEURO-2001
+all patients provided written informed consent,True,REQUIRED_GENERIC_TEMPLATE,False,TEMPLATE_REQUIRES_CONFIRMATION,False,SYN-P36-NEURO-2001
+ethics committee approval dates,True,STUDY_SPECIFIC_UNSUPPORTED,False,REVIEW_REQUIRED,False,SYN-P36-NEURO-2001
+declaration of helsinki,False,NOT_PRESENT,False,NOT_APPLICABLE,False,SYN-P36-ONC-3001
+good clinical practise,True,REQUIRED_GENERIC_TEMPLATE,False,TEMPLATE_REQUIRES_CONFIRMATION,False,SYN-P36-ONC-3001
+good clinical practice,False,NOT_PRESENT,False,NOT_APPLICABLE,False,SYN-P36-ONC-3001
+all patients provided written informed consent,True,REQUIRED_GENERIC_TEMPLATE,False,TEMPLATE_REQUIRES_CONFIRMATION,False,SYN-P36-ONC-3001
+ethics committee approval dates,True,STUDY_SPECIFIC_UNSUPPORTED,False,REVIEW_REQUIRED,False,SYN-P36-ONC-3001

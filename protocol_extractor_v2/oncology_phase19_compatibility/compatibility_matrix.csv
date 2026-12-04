@@ -1,0 +1,16 @@
+input_format,study_type,ingestion_status,extraction_coverage,identity_status,evidence_integrity,heading_coverage,rendering_status,status,remaining_blockers
+text_pdf,synthetic,IMPLEMENTED_TEXT_LAYER,PASS,PACKAGE_GATE,PASS,PASS,PARTIAL,PASS,study_package_gate reads the PDF text layer. extract_pdf was not called.
+scanned_pdf,synthetic,DETECTION_ONLY,INCOMPLETE,PACKAGE_GATE,PASS,PASS,PARTIAL,PASS,Image-only pages are reported. OCR is not part of this run and extract_pdf was not called.
+mixed_pdf,synthetic,TEXT_LAYER_PLUS_DETECTION,PARTIAL,PACKAGE_GATE,PASS,PASS,PARTIAL,PASS,Selectable text is read. The scanned page is reported and not OCR-read.
+docx,synthetic,NOT_IN_UPLOAD_PATH,UNSUPPORTED,PACKAGE_GATE,PASS,PASS,PARTIAL,PASS,ensure_pdf refuses DOCX. No DOCX adapter was added.
+xlsx,synthetic,NOT_IN_UPLOAD_PATH,UNSUPPORTED,PACKAGE_GATE,PASS,PASS,PARTIAL,PASS,ensure_pdf refuses XLSX. No workbook adapter was added.
+encrypted_pdf,synthetic,DETECTION_ONLY,INCOMPLETE,PACKAGE_GATE,PASS,PASS,PARTIAL,PASS,A missing or wrong password is refused. assess_package has no password argument.
+empty_pdf,synthetic,IMPLEMENTED_TEXT_LAYER,INCOMPLETE,PACKAGE_GATE,PASS,PASS,PARTIAL,PASS,A page with no text and no image does not become a study match.
+corrupt_pdf,synthetic,IMPLEMENTED_TEXT_LAYER,INCOMPLETE,PACKAGE_GATE,PASS,PASS,PARTIAL,PASS,Unreadable bytes return INCOMPLETE.
+text_pdf,cardiology,IMPLEMENTED_TEXT_LAYER,TEXT_LAYER,SYN-CARD-1001,PASS,PASS,PARTIAL,PASS,
+text_pdf,copd,IMPLEMENTED_TEXT_LAYER,TEXT_LAYER,SYN-COPD-4401,PASS,PASS,PARTIAL,PASS,
+text_pdf,diabetes,IMPLEMENTED_TEXT_LAYER,TEXT_LAYER,SYN-DM-5502,PASS,PASS,PARTIAL,PASS,
+text_pdf,device,IMPLEMENTED_TEXT_LAYER,TEXT_LAYER,SYN-DEV-7707,PASS,PASS,PARTIAL,PASS,
+text_pdf,cross_study,IMPLEMENTED_TEXT_LAYER,QUARANTINE,INVALID,PASS,PASS,NOT_APPLICABLE,PASS,
+stored_oncology_package,oncology,NOT_REEXTRACTED,NOT_TESTED,UNASSESSED,REVIEW_REQUIRED,NOT_TESTED_ON_STORED_ROWS,NOT_TESTED,REVIEW_REQUIRED,The oncology CSR stays REVIEW_REQUIRED. Its PDF was not sent through extraction.
+live_oidc,reviewer,NOT_APPLICABLE,NOT_APPLICABLE,UNASSESSED,NOT_APPLICABLE,NOT_APPLICABLE,NOT_TESTED,BLOCKED,No OIDC provider or authorized reviewer is configured. Browser review was not run.

@@ -1,0 +1,3 @@
+content_block_id,origin,heading_number,figure_caption,validation_status,findings,accepted_for_population
+FIG-SYN-P36-CARD-1001-SOURCE-FIGURE,SOURCE_DERIVED,10.1,Figure 10.1-1. Participant disposition,VALIDATED_FOR_DISPLAY,[],False
+FIG-SYN-P36-ONC-3001-GENERATED-FIGURE,GENERATED_FROM_RECORDS,10.1,Figure 10.1-1. Participant counts,VALIDATED_FOR_DISPLAY,[],False

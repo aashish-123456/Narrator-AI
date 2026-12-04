@@ -1,0 +1,11 @@
+content_block_id,table_heading,table_summary,table_caption,table_validation_status,validation_findings
+TB-EV-P35-EFF,Table P35 Efficacy,This table reports the Arm SYN response 6/20 (30.0%).,Table 11.5-1. Table P35 Efficacy,VALIDATED_FOR_DISPLAY,[]
+TB-EV-P35-BASE,Table P35 Baseline age,This table reports the Arm ALPHA mean age of 64 years.,Table 11.2-1. Table P35 Baseline age,VALIDATED_FOR_DISPLAY,[]
+TB-EV-P35-BASE2,Table P35 Baseline age alternate,This table reports the alternate Arm ALPHA mean age of 70 years.,Table 11.2-2. Table P35 Baseline age alternate,VALIDATED_FOR_DISPLAY,[]
+TB-EV-P35-EXP,Table P35 Extent of exposure,This table reports the Arm SYN exposed count of 20.,Table 12.1-1. Table P35 Extent of exposure,VALIDATED_FOR_DISPLAY,[]
+TB-EV-P35-AE,Summary of adverse events,This table reports Arm SYN adverse events 8/20 (40.0%).,Table 12.2.2-1. Summary of adverse events,VALIDATED_FOR_DISPLAY,[]
+TB-EV-P35-SAE,Summary of serious adverse events,This table reports Arm SYN serious adverse events 2/20 (10.0%).,Table 12.3-1. Summary of serious adverse events,VALIDATED_FOR_DISPLAY,[]
+TB-EV-P35-DEATH,Table P35 Deaths,This table reports Arm SYN deaths 1/20 (5.0%).,Table 12.4-1. Table P35 Deaths,VALIDATED_FOR_DISPLAY,[]
+TB-EV-P35-LAB,Table P35 Laboratory,This table reports Arm SYN hemoglobin 13.4 g/dL.,Table 12.5-1. Table P35 Laboratory,VALIDATED_FOR_DISPLAY,[]
+TB-EV-P35-VITAL,Table P35 Vital signs,This table reports Arm SYN systolic blood pressure 128 mmHg.,Table 12.6-1. Table P35 Vital signs,VALIDATED_FOR_DISPLAY,[]
+TB-EV-P35-DISP,Disposition counts,This table lists each disposition measure and its recorded count: assigned 20 and received treatment 20. No percentage is calculated.,Table 10.1-1. Disposition counts,VALIDATED_FOR_DISPLAY,[]

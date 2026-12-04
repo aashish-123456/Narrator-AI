@@ -1,0 +1,13 @@
+order,module,function,stage,llm,external_api,file_io,db,cacheable,blocking,notes
+1,pdf_extractor_ui,_extract_batch,intake,yes,OpenRouter/Ollama,read PDF,pip.db,yes_hash,yes,Skipped if file_hash COMPLETE
+2,pip_bridge,extract_pdf,extract,yes,LLM gateway,storage write,yes,yes,yes,18-agent pipeline
+3,pdf_extractor_ui,_content_build_worker,step1,yes,same,no,no,partial,yes,Background thread
+4,csr_builder,build_csr_title_page,step1,yes,gateway,no,no,json_cache,yes,~175s in sample
+5,csr_synopsis,build_csr_synopsis,step1,yes,gateway,no,no,json_cache,yes,Within protocol stage
+6,csr_assembly,collect_tlf_items,step1,no,no,no,no,session,yes,Deterministic
+7,csr_assembly,summarize_table,step1,yes,gateway,no,no,session+json,parallel,Per table
+8,csr_figures,explain_figures,step1,yes,vision,no,no,session,parallel,CSR_FIGURE_WORKERS
+9,csr_composer_export,run_csr_word_export,step3,optional,reasoning,read template,no,no,yes,Single job queue
+10,evidence_router,route_section,step3,optional,Ollama chat,no,no,module_cache,partial,3 bundle workers
+11,csr_export,fill_template,step3,optional,Word COM,temp html,no,no,yes,Dominates wall clock
+12,csr_export,start_pdf_render,step3,no,Word,docx,no,no,async,Daemon thread

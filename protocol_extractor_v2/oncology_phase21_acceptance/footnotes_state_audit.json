@@ -1,0 +1,74 @@
+{
+  "cases": {
+    "present": {
+      "status": "PASS",
+      "footnotes_state": "PRESENT",
+      "footnotes": [
+        "a Exact footnote"
+      ],
+      "round_trip_state": "PRESENT",
+      "rendered_state": "PRESENT",
+      "reopened": {
+        "docx_has_state": true,
+        "pdf_has_rate": true,
+        "docx_has_rate": true,
+        "zero_substituted": false
+      }
+    },
+    "present_empty": {
+      "status": "PASS",
+      "footnotes_state": "PRESENT_EMPTY",
+      "footnotes": [],
+      "round_trip_state": "PRESENT_EMPTY",
+      "rendered_state": "PRESENT_EMPTY",
+      "reopened": {
+        "docx_has_state": true,
+        "pdf_has_rate": true,
+        "docx_has_rate": true,
+        "zero_substituted": false
+      }
+    },
+    "absent": {
+      "status": "PASS",
+      "footnotes_state": "ABSENT",
+      "footnotes": null,
+      "round_trip_state": "ABSENT",
+      "rendered_state": "ABSENT",
+      "reopened": {
+        "docx_has_state": true,
+        "pdf_has_rate": true,
+        "docx_has_rate": true,
+        "zero_substituted": false
+      }
+    },
+    "not_extracted": {
+      "status": "PASS",
+      "footnotes_state": "NOT_EXTRACTED",
+      "footnotes": null,
+      "round_trip_state": "NOT_EXTRACTED",
+      "rendered_state": "NOT_EXTRACTED",
+      "reopened": {
+        "docx_has_state": true,
+        "pdf_has_rate": true,
+        "docx_has_rate": true,
+        "zero_substituted": false
+      }
+    },
+    "not_reviewed": {
+      "status": "PASS",
+      "footnotes_state": "NOT_REVIEWED",
+      "footnotes": [
+        "unreviewed marker"
+      ],
+      "round_trip_state": "NOT_REVIEWED",
+      "rendered_state": "NOT_REVIEWED",
+      "reopened": {
+        "docx_has_state": true,
+        "pdf_has_rate": true,
+        "docx_has_rate": true,
+        "zero_substituted": false
+      }
+    }
+  },
+  "status": "PASS"
+}

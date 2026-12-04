@@ -1,0 +1,21 @@
+{
+  "phase_status": "FAIL",
+  "full_pass": false,
+  "oncology_csr": "REVIEW_REQUIRED",
+  "oncology_csr_rewritten": false,
+  "historical_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "current_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "historical_sqlite_matches_phase17": true,
+  "byte_level_historical_restoration": "UNVERIFIABLE",
+  "historical_difference": "Phase 17 recorded csr_evidence.sqlite as 0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2. Phase 19 wrote synthetic package STUDY-1 into that file and those rows were later deleted. No byte backup exists, so the original file cannot be restored. The historical hash was not replaced.",
+  "isolated_copy_package_counts": {
+    "MED1-202201": 1150,
+    "STUDY-1": 4
+  },
+  "browser_upload": "BLOCKED",
+  "ocr": "BLOCKED",
+  "local_assembly_model": "BLOCKED",
+  "word_export": "BLOCKED",
+  "gemma_extract_pdf": "NOT_RUN",
+  "hosted_calls": false
+}

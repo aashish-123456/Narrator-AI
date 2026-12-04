@@ -1,0 +1,103 @@
+{
+  "suites": [
+    {
+      "command": "python tests_phase9_gate.py",
+      "output_root": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs",
+      "exit_code": 1,
+      "passed": 15,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.4,
+      "status": "FAILED",
+      "log": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs\\tests_phase9_gate.py.log"
+    },
+    {
+      "command": "python tests_phase10_table_integrity.py",
+      "output_root": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs",
+      "exit_code": 1,
+      "passed": 11,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.25,
+      "status": "FAILED",
+      "log": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs\\tests_phase10_table_integrity.py.log"
+    },
+    {
+      "command": "python tests_phase11_provenance.py",
+      "output_root": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs",
+      "exit_code": 1,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.29,
+      "status": "FAILED",
+      "log": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs\\tests_phase11_provenance.py.log"
+    },
+    {
+      "command": "python tests_phase12_provenance.py",
+      "output_root": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs",
+      "exit_code": 1,
+      "passed": 10,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.21,
+      "status": "FAILED",
+      "log": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs\\tests_phase12_provenance.py.log"
+    },
+    {
+      "command": "python tests_phase13_identity_review.py",
+      "output_root": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs",
+      "exit_code": 1,
+      "passed": 4,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.22,
+      "status": "FAILED",
+      "log": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs\\tests_phase13_identity_review.py.log"
+    },
+    {
+      "command": "python tests_phase14_reviewer_adjudication.py",
+      "output_root": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs",
+      "exit_code": 1,
+      "passed": 5,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.31,
+      "status": "FAILED",
+      "log": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs\\tests_phase14_reviewer_adjudication.py.log"
+    },
+    {
+      "command": "python tests_phase15_reviewer_authorization.py",
+      "output_root": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.32,
+      "status": "PASSED",
+      "log": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs\\tests_phase15_reviewer_authorization.py.log"
+    },
+    {
+      "command": "python tests_phase16_oidc_validation.py",
+      "output_root": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.63,
+      "status": "PASSED",
+      "log": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs\\tests_phase16_oidc_validation.py.log"
+    },
+    {
+      "command": "python tests_regression.py",
+      "output_root": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs",
+      "exit_code": 0,
+      "passed": 146,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 20.15,
+      "status": "PASSED",
+      "log": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase18_compatibility_expansion\\regression_outputs\\tests_regression.py.log"
+    }
+  ]
+}

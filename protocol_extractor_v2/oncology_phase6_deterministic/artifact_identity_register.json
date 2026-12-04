@@ -1,0 +1,457 @@
+{
+  "document_identity": {
+    "status": "MATCH",
+    "basis": "SHARED_SUPPLEMENT_DOI",
+    "doi": "10.1016/s2468-1253(26)00163-9",
+    "source_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8"
+  },
+  "source_table_inventory": [
+    {
+      "artifact_id": "SUPPL-TABLE-1",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "1",
+      "title": "Characteristics of trial endoscopists (n=37)",
+      "source_pages": [
+        2
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "OPERATOR_CHARACTERISTICS",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-2",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "2",
+      "title": "Adenoma detection rate by study centre",
+      "source_pages": [
+        3
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "EFFICACY",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-3",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "3",
+      "title": "Sessile serrated lesion detection rate by study centre",
+      "source_pages": [
+        4
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "EFFICACY",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-4",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "4",
+      "title": "Adenoma detection rates by endoscopist",
+      "source_pages": [
+        5,
+        6
+      ],
+      "continuation": true,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "EFFICACY",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-5",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "5",
+      "title": "Sessile serrated lesion detection rates by endoscopist",
+      "source_pages": [
+        7,
+        8
+      ],
+      "continuation": true,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "EFFICACY",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-6a",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "6a",
+      "title": "Exploratory sensitivity analysis restricted to the two largest recruiting centres",
+      "source_pages": [
+        9
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "EFFICACY",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-7",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "7",
+      "title": "Adenoma detection rates for Lynch syndrome patients with different genotypes",
+      "source_pages": [
+        10
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "EFFICACY",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-8",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "8",
+      "title": "Sessile serrated lesions detection rates for Lynch syndrome patients with different",
+      "source_pages": [
+        11
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "EFFICACY",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-9",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "9",
+      "title": "Characteristics of patients with colorectal cancer",
+      "source_pages": [
+        12
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "EFFICACY",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-10",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "10",
+      "title": "Procedure characteristics by study arm",
+      "source_pages": [
+        13
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "PROCEDURE",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-11",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "11",
+      "title": "Adenoma and sessile serrated lesion detection rates according to propofol use",
+      "source_pages": [
+        14
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "EFFICACY",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "SUPPL-TABLE-12",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "12",
+      "title": "Histological classification of evaluable detected lesions included in diagnostic",
+      "source_pages": [
+        15
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "EFFICACY",
+      "validation_status": "VALIDATED_DOCUMENT_PROVENANCE",
+      "supports_clinical_claims": true,
+      "review_rationale": "Parent document matches the canonical study. The table does not repeat the study id. That absence is recorded. The table may support its own domain only.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "INVESTIGATOR-LIST-16",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "",
+      "title": "CADLY2 investigators",
+      "source_pages": [
+        16
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "ADMINISTRATIVE",
+      "validation_status": "ADMINISTRATIVE_LIST",
+      "supports_clinical_claims": false,
+      "review_rationale": "Investigator list. It does not support efficacy or safety results.",
+      "supports_safety_results": false
+    },
+    {
+      "artifact_id": "INVESTIGATOR-LIST-17",
+      "source_document": "Oncology study tables..pdf",
+      "source_document_hash": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "document_identity": "MATCH",
+      "original_table_number": "",
+      "title": "CADLY2 investigators",
+      "source_pages": [
+        17
+      ],
+      "continuation": false,
+      "study_id_embedded": false,
+      "identity_decision": "TABLE_STUDY_ID_ABSENT",
+      "domain": "ADMINISTRATIVE",
+      "validation_status": "ADMINISTRATIVE_LIST",
+      "supports_clinical_claims": false,
+      "review_rationale": "Investigator list. It does not support efficacy or safety results.",
+      "supports_safety_results": false
+    }
+  ],
+  "phase5_rendered_artifacts": [
+    {
+      "evidence_id": "tlf_2_0",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_3_0",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_9_0",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_10_0",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_11_0",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_12_0",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_12_1",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_12_2",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_13_0",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_13_1",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_14_0",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_15_0",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    },
+    {
+      "evidence_id": "tlf_16_0",
+      "artifact_type": "TABLE",
+      "title": "Table",
+      "source_document": "tlf",
+      "source_page": null,
+      "study_identity": "UNKNOWN",
+      "validation_status": "REVIEW_REQUIRED",
+      "render_status": "RENDERED",
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    }
+  ],
+  "missing_source_table_labels": [
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "model_recovery_enabled_in_final_export": false,
+  "identity_rule": "Document MATCH establishes package provenance. TABLE_STUDY_ID_ABSENT remains explicit and is not represented as a table-level id match.",
+  "completeness_finding": "The renderer omitted source supplementary tables 3, 4 and 5. A controlled Gemma recovery attempt duplicated rows in tables 4 and 5 during visual validation. Those reconstructed artifacts were quarantined and are not in the final CSR. Original source tables remain the authority."
+}

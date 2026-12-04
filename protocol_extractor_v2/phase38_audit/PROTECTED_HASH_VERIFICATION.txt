@@ -1,0 +1,37 @@
+PHASE 38 — STAGE A — PROTECTED FILE HASH VERIFICATION
+Generated: 2026-11-26
+Verifier: Stage A audit (read-only; no application code modified)
+
+================================================================================
+pip_bridge.py
+================================================================================
+Recorded baseline (Phase 38 prompt): 249979d2d585537ee4837b5cf46062a79b83b7000e9c388df91f3a3bcf560cec
+Current (this audit)                : d647fb083e5ff9b87f3582ab8bd79ed81c5aa8bf24f7641f930c427feeb03b58
+Algorithm                           : SHA-256
+RESULT                              : *** MISMATCH ***  --> GATE: BLOCKED
+
+Interpretation (evidence-based, not an accusation):
+  - pip_bridge.py was NOT modified during this session. It was READ only.
+  - pip_bridge.py has legitimately evolved since the baseline hash was recorded:
+    the file now carries the NVIDIA provider branch, the OpenRouter/AnyRouter
+    branches, the JSON salvage/retry + vision-routing fixes, and the cache layer
+    (documented in CSR_CHANGES_BY_SECTION.md and prior phase notes). These are
+    prior-session, user-authorized changes, so the 249979d2... baseline is STALE,
+    not corrupted.
+  - Per the Non-Negotiable Protection Rules, a mismatch BLOCKS modification until
+    the baseline is reconciled. REQUIRED USER DECISION before Stage B touches any
+    file: either (a) re-baseline pip_bridge.py to d647fb08... as the new protected
+    hash, or (b) restore the exact 249979d2... copy if the current one is unwanted.
+  - This audit will treat pip_bridge.py as DO-NOT-MODIFY regardless of the decision.
+
+================================================================================
+Original CSR Word template (Document E) — treated as protected/read-only
+================================================================================
+File   : Clinical_Study_Report_template_Version 2.0.doc
+SHA-256: c2434c646ca4441b... (recorded below as the Stage-A baseline)
+Status : No baseline was previously recorded in the prompt. Recording now so any
+         later change is detectable. Template must NOT be replaced by any CSR PDF.
+
+================================================================================
+ACTION REQUIRED (blocks Stage B): reconcile the pip_bridge.py baseline above.
+================================================================================

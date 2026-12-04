@@ -1,0 +1,34 @@
+{
+  "passed": 5,
+  "failed": 0,
+  "total": 5,
+  "tests": [
+    {
+      "name": "test_hash_mismatch_and_missing_pdf_stop_before_review",
+      "result": "PASS"
+    },
+    {
+      "name": "test_multiple_candidates_stay_unresolved_without_using_order",
+      "result": "PASS"
+    },
+    {
+      "name": "test_one_distinctive_cell_maps_to_one_visible_title_without_promoting_identity",
+      "result": "PASS"
+    },
+    {
+      "name": "test_visible_trial_name_is_quoted_and_still_not_a_match",
+      "result": "PASS"
+    },
+    {
+      "name": "test_nineteen_tables_keep_prior_artifacts_and_leave_decisions_pending",
+      "result": "PASS"
+    }
+  ],
+  "command": "python tests_phase13_identity_review.py",
+  "interpreter": "C:\\Users\\aashish\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "llm_invoked": false,
+  "network_calls": 0,
+  "csr_generated": false,
+  "csr_status": "REVIEW_REQUIRED",
+  "identity_promotions": 0
+}

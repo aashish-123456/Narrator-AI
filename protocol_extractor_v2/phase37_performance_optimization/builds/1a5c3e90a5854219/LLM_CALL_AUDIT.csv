@@ -1,0 +1,4 @@
+build_id,model,provider,input_tokens,output_tokens,duration_ms,prompt_chars,has_images,cache_hit,retry_count,status,error
+1a5c3e90a5854219,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,ollama,2888,365,0.1,18177,0,0,0,COMPLETE,
+1a5c3e90a5854219,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,ollama,1093,812,0.1,3869,0,0,0,COMPLETE,
+1a5c3e90a5854219,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,ollama,5961,118,0.2,21532,0,0,0,COMPLETE,

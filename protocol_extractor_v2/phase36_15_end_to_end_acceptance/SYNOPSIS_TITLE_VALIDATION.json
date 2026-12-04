@@ -1,0 +1,210 @@
+{
+  "source_file": "c:\\Users\\aashish\\.cursor\\projects\\c-Users-aashish-Downloads-AI-Tool-Stack\\attachments\\ceaceebc-c80b-46cf-8d57-47b138c08176\\A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_2.pdf",
+  "protocol_version_strip": {
+    "versions": 2,
+    "removed": [
+      {
+        "version": "version 1.0",
+        "pages": [
+          37,
+          118
+        ]
+      }
+    ],
+    "kept": "amendment 4.1",
+    "latest": "amendment 4.1",
+    "kept_pages": 185
+  },
+  "versions_in_file": [
+    {
+      "label": "version 1.0",
+      "date_key": [
+        2023,
+        11,
+        3
+      ],
+      "pages": [
+        37,
+        118
+      ]
+    },
+    {
+      "label": "amendment 4.1",
+      "date_key": [
+        2025,
+        1,
+        17
+      ],
+      "pages": [
+        118,
+        210
+      ]
+    }
+  ],
+  "csr_uses_amended_protocol": true,
+  "study_context": {
+    "protocol_number": "",
+    "study_id": "",
+    "sponsor": ""
+  },
+  "amendment_identity": {
+    "is_amendment": true,
+    "number": "4",
+    "version": "5",
+    "date": "17 January 2025",
+    "label": "Amendment 4 (17 January 2025), Version 5"
+  },
+  "title_page_protocol_field": "",
+  "title_page_protocol_source": "todo",
+  "cover_date": "17 January 2025",
+  "synopsis_fields": {
+    "sponsor": {
+      "label": "Name of Sponsor",
+      "filled": true,
+      "source": "protocol",
+      "note": "",
+      "preview": "Pharvaris Netherlands B.V. (Leiden, The Netherlands)"
+    },
+    "finished_product": {
+      "label": "Name of Finished Product",
+      "filled": false,
+      "source": "todo",
+      "note": "Commercial/finished-product name — usually N/A at protocol stage",
+      "preview": ""
+    },
+    "active_ingredient": {
+      "label": "Name of Active Ingredient(s)",
+      "filled": false,
+      "source": "todo",
+      "note": "Not stated in the protocol",
+      "preview": ""
+    },
+    "title": {
+      "label": "Title of Study",
+      "filled": true,
+      "source": "protocol",
+      "note": "",
+      "preview": "A Phase 3, Randomized, Double-blind, Placebo-controlled, Cross-over Study of Oral Deucrictibant Soft Capsule for On-Demand Treatment of Attacks in Adolescents and Adults with Hereditary Angioedema EU Trial Number: 2023-507268-37"
+    },
+    "investigators": {
+      "label": "Investigator(s)",
+      "filled": true,
+      "source": "protocol",
+      "note": "1 investigator(s) (verify)",
+      "preview": "Dr. Zwiener Argentina"
+    },
+    "study_centres": {
+      "label": "Study centre(s)",
+      "filled": true,
+      "source": "protocol",
+      "note": "full site roster table (verify site names and enrolment counts)",
+      "preview": "71 investigational sites in 28 countries:\n• University of Alberta, Canada — Adil Adatia (enrolled: 8)\n• Queen Mary Hospital, Hong Kong (China) — Philip H Li (enrolled: 8)\n• Azienda Ospedale, Università Padova, Italy — Mauro Cancian (enrolled: 5)\n• DCC Convex, Bulgaria — Anna Valerieva Dimitrova (enrolled: 5)\n• SP ZOZ Szpital Uniwersytecki w Krakowie, Poland — Marcin Stobiecki (enrolled: 5)\n• Centro Universitario Faculdade de Medicina do ABC (FMABC), Brazil — Anete S Grumach (enrolled: 4)\n• Unive..."
+    },
+    "publication": {
+      "label": "Publication (reference)",
+      "filled": false,
+      "source": "todo",
+      "note": "Publication reference — after results are published (often N/A)",
+      "preview": ""
+    },
+    "study_period_from": {
+      "label": "Study period — From",
+      "filled": false,
+      "source": "todo",
+      "note": "First patient enrolled (first-subject-in) — from CTMS / trial master file",
+      "preview": ""
+    },
+    "study_period_to": {
+      "label": "Study period — To",
+      "filled": false,
+      "source": "todo",
+      "note": "Last patient last visit (last-subject-out) — from CTMS / trial master file",
+      "preview": ""
+    },
+    "phase": {
+      "label": "Phase of development",
+      "filled": true,
+      "source": "protocol",
+      "note": "re-derived from protocol",
+      "preview": "Phase 3"
+    },
+    "objective_primary": {
+      "label": "Objectives — Primary",
+      "filled": true,
+      "source": "protocol",
+      "note": "",
+      "preview": "• To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on the onset of symptom relief during hereditary angioedema (HAE) attacks"
+    },
+    "objective_secondary": {
+      "label": "Objectives — Secondary",
+      "filled": true,
+      "source": "protocol",
+      "note": "",
+      "preview": "• To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on symptom relief and resolution of HAE attacks • To evaluate the safety and tolerability of deucrictibant compared with placebo for on-demand treatment of HAE attacks • To assess the pharmacokinetics (PK) of deucrictibant in adolescent participants (≥12 to <18 years) in a non-attack state Exploratory: • To evaluate participants’ quality of life (QoL)"
+    },
+    "methodology": {
+      "label": "Methodology",
+      "filled": true,
+      "source": "protocol",
+      "note": "",
+      "preview": "This is a Phase 3, multicenter, randomized, double-blind, placebo-controlled, 2-period, 2-treatment cross-over study to evaluate the efficacy and safety of orally administered deucrictibant for the on-"
+    },
+    "n_planned": {
+      "label": "Number of patients — Planned",
+      "filled": true,
+      "source": "protocol",
+      "note": "planned (from sample-size rationale)",
+      "preview": "120 planned"
+    },
+    "n_analysed": {
+      "label": "Number of patients — Analysed",
+      "filled": false,
+      "source": "todo",
+      "note": "Number of patients analysed — from the results / TLF",
+      "preview": ""
+    },
+    "diagnosis_inclusion": {
+      "label": "Diagnosis and main criteria for inclusion",
+      "filled": false,
+      "source": "todo",
+      "note": "main inclusion criteria not cleanly extracted — see Section 9.3.1",
+      "preview": ""
+    },
+    "test_product": {
+      "label": "Test product, dose and mode of administration",
+      "filled": true,
+      "source": "protocol",
+      "note": "semantic protocol section (no standard label)",
+      "preview": "10 (14·7) 10 (15·2) 20 (14·9)"
+    },
+    "duration_treatment": {
+      "label": "Duration of treatment",
+      "filled": false,
+      "source": "todo",
+      "note": "Not stated in the protocol",
+      "preview": ""
+    },
+    "eval_primary": {
+      "label": "Criteria for evaluation — Primary / Efficacy",
+      "filled": true,
+      "source": "protocol",
+      "note": "",
+      "preview": "Primary Efficacy Endpoint • Time to onset of symptom relief, defined as Patient Global Impression of Change (PGI-C) rating of at least “a little better” for 2 consecutive timepoints within 12 hours post-treatment Secondary Efficacy Endpoints\nProportion of study drug-treated attacks achieving PGI-C rating of at least “a little better” at 4 hours post-treatment"
+    },
+    "eval_secondary": {
+      "label": "Criteria for evaluation — Secondary / Safety",
+      "filled": true,
+      "source": "protocol",
+      "note": "",
+      "preview": "• Incidence of treatment-emergent adverse events (TEAEs) and serious AEs (SAEs) • Change from baseline in clinical laboratory, vital sign, and electrocardiogram (ECG) parameters Pharmacokinetic Endpoints (adolescents only) • Deucrictibant plasma concentration-time profiles • PK parameters Exploratory Endpoint • Changes in health-related quality of life (QoL)"
+    },
+    "statistical_methods": {
+      "label": "Statistical methods",
+      "filled": true,
+      "source": "protocol",
+      "note": "from protocol synopsis Statistical Methods",
+      "preview": "FOR PLANNED ANALYSES 4.1 General Principles The analyses of the primary and secondary efficacy endpoints will be primarily based on the PEAS, with supportive analyses based on the SEAS. Safety analysis will be based on Safety Analysis Set. General disposition and baseline characteristic summaries will be based on all randomized participants. PK Analysis will be based on PK Analysis set. For descriptive summaries, continuous endpoints will be summarized using descriptive statistics (number of obs..."
+    }
+  },
+  "filled_count": 12
+}

@@ -1,0 +1,104 @@
+{
+  "document": {
+    "id": "4a3c5e7b-3101-4783-bd3b-3d9f675156a3",
+    "filename": "phase23-protocol.pdf",
+    "type": "protocol",
+    "source_quality": "native_digital",
+    "page_count": 1,
+    "coverage_pct": 100.0,
+    "confidence": 99.5,
+    "metadata": {
+      "classification": {
+        "confidence": 12.5,
+        "text_page_ratio": 1.0,
+        "ocr_required": false,
+        "encrypted": false,
+        "has_outline": false
+      },
+      "index": {
+        "source": "inferred",
+        "entries": 0
+      },
+      "fields": {
+        "protocol_number": "SYN-P23-8801",
+        "study_id": null,
+        "nct_number": null,
+        "eudract_number": null,
+        "version": null,
+        "phase": null,
+        "sponsor": null,
+        "title": null,
+        "author": null
+      },
+      "field_coverage_pct": 11.1,
+      "qa": {
+        "issues": [],
+        "issue_count": 0,
+        "review_queue_size": 0,
+        "llm_calls": 0,
+        "llm_cost_usd": 0.0
+      }
+    }
+  },
+  "index": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "kind": "native",
+      "size": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "coverage_pct": 100.0,
+      "coverage_detail": {
+        "image_area_ratio": 0.0,
+        "chars": 125,
+        "vector_drawings": 0,
+        "text": 100.0,
+        "tables": 100.0,
+        "images": 100.0,
+        "diagrams": 100.0,
+        "captions": 100.0,
+        "orphans_recovered": 0,
+        "failed_regions": 0
+      },
+      "confidence": 99.5,
+      "regions": [
+        {
+          "id": "3a14106f-5dca-4f38-933a-54c079e5fbaf",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.07146674493712654,
+            0.3943074971687894,
+            0.184428742832356
+          ],
+          "reading_order": 0,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.07146674493712654,
+              0.3943074971687894,
+              0.184428742832356
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Protocol Number: SYN-P23-8801\nSYN-P23-8801 efficacy marker\nTable P23 Efficacy\nArm SYN\nRate 12.0%\nFootnote: p23 exact footnote",
+          "markdown": "Protocol Number: SYN-P23-8801 SYN-P23-8801 efficacy marker Table P23 Efficacy Arm SYN Rate 12.0% Footnote: p23 exact footnote",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

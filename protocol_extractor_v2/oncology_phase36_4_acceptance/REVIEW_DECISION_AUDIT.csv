@@ -1,0 +1,3 @@
+decision,result,persisted,reviewer_authenticated,accepted_for_population,reviewer_identity,candidate_hash,evidence_hash,approves_csr
+APPROVE_SECTION_SCOPE,BLOCKED_NOT_CONFIGURED,False,False,False,,,,
+APPROVE_SECTION_SCOPE,FIXTURE_RECORDED,True,False,False,fixture:phase36-4,799bbd58d3a808033422620e84d127a380fdfbdd8e10acdbbb6aaed2fb11e3aa,a3e26cd88041e66e6b80cbe2b251a52a8ffe4eaed00e1ac423f193e0217eee7a,False

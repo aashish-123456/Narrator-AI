@@ -1,0 +1,13 @@
+CLAUDE FILL-ONLY (root venv + pythoncom)
+========================================================================
+[      0s] pythoncom: OK
+[      4s] route=ANTHROPIC
+[      4s] extract_pdf (cached)…
+[     23s]   pages=267
+[     23s] build_csr_title_page (use_llm=False — Anthropic credits depleted)…
+[    193s]   protocol='' (structured)
+[    193s] tables…
+[    223s]   vision recover ['S1', 'S6']
+[    257s]   tables=41 dropped=3
+[    257s]   footnotes=12/41 (summaries skipped — no Anthropic credits)
+[    257s] figures (collect only, no LLM explain)…

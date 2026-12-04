@@ -1,0 +1,569 @@
+{
+  "gate_version": "CSR_PHASE9_GATE_V1",
+  "heading_count": 33,
+  "production_population_permitted": false,
+  "sections": [
+    {
+      "heading_id": "synopsis",
+      "heading_number": "2",
+      "heading_title": "Synopsis",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING",
+        "OBSERVED_COMPONENT_UNCONFIRMED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: PLANNED_PROTOCOL_MISSING, PLANNED_SAP_MISSING, NARRATIVE_PASSAGE_MISSING, OBSERVED_COMPONENT_UNCONFIRMED.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "ethics-and-regulatory-approval",
+      "heading_number": "5",
+      "heading_title": "Ethics and Regulatory Approval",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "investigators-and-study-administrative-structure",
+      "heading_number": "6",
+      "heading_title": "Investigators and Study Administrative Structure",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "introduction",
+      "heading_number": "7",
+      "heading_title": "Introduction",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "study-objectives",
+      "heading_number": "8",
+      "heading_title": "Study Objectives",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "overall-study-design-and-plan",
+      "heading_number": "9.1",
+      "heading_title": "Overall Study Design and Plan",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "overall-study-design-and-plan/study-timing",
+      "heading_number": "9.1.1",
+      "heading_title": "Study Timing",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "overall-study-design-and-plan/study-location",
+      "heading_number": "9.1.2",
+      "heading_title": "Study Location",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "discussion-of-study-design",
+      "heading_number": "9.2",
+      "heading_title": "Discussion of Study Design",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "inclusion-criteria",
+      "heading_number": "9.3.1",
+      "heading_title": "Inclusion Criteria",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "exclusion-criteria",
+      "heading_number": "9.3.2",
+      "heading_title": "Exclusion Criteria",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "treatments-administered",
+      "heading_number": "9.4.1",
+      "heading_title": "Treatments Administered",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "blinding",
+      "heading_number": "9.4.6",
+      "heading_title": "Blinding",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "prior-and-concomitant-therapy",
+      "heading_number": "9.4.7",
+      "heading_title": "Prior and Concomitant Therapy",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "efficacy-and-safety-variables",
+      "heading_number": "9.5.3",
+      "heading_title": "Efficacy and Safety Variables",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING",
+        "HUMAN_REVIEW_REQUIRED",
+        "OBSERVED_COMPONENT_UNCONFIRMED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: PLANNED_PROTOCOL_MISSING, PLANNED_SAP_MISSING, NARRATIVE_PASSAGE_MISSING, HUMAN_REVIEW_REQUIRED, OBSERVED_COMPONENT_UNCONFIRMED.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "data-quality-assurance",
+      "heading_number": "9.6",
+      "heading_title": "Data Quality Assurance",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "statistical-and-analytical-plans",
+      "heading_number": "9.7.1",
+      "heading_title": "Statistical and Analytical Plans",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "determination-of-sample-size",
+      "heading_number": "9.7.2",
+      "heading_title": "Determination of Sample Size",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "protocol-amendments",
+      "heading_number": "9.8",
+      "heading_title": "Protocol Amendments",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "disposition-of-patients",
+      "heading_number": "10.1",
+      "heading_title": "Disposition of Patients",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "protocol-deviations",
+      "heading_number": "10.2",
+      "heading_title": "Protocol Deviations",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "demographic-and-baseline-characteristics",
+      "heading_number": "11.2",
+      "heading_title": "Demographic and Baseline Characteristics",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "measurements-of-treatment-compliance",
+      "heading_number": "11.3",
+      "heading_title": "Measurements of Treatment Compliance",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "efficacy-results",
+      "heading_number": "11.5",
+      "heading_title": "Efficacy Results",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "extent-of-exposure",
+      "heading_number": "12.1",
+      "heading_title": "Extent of Exposure",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "adverse-events",
+      "heading_number": "12.2",
+      "heading_title": "Adverse Events",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING",
+        "HUMAN_REVIEW_REQUIRED",
+        "OBSERVED_COMPONENT_UNCONFIRMED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: PLANNED_PROTOCOL_MISSING, PLANNED_SAP_MISSING, NARRATIVE_PASSAGE_MISSING, HUMAN_REVIEW_REQUIRED, OBSERVED_COMPONENT_UNCONFIRMED.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "serious-adverse-events",
+      "heading_number": "12.3",
+      "heading_title": "Serious Adverse Events",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "deaths",
+      "heading_number": "12.4",
+      "heading_title": "Deaths",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "clinical-laboratory-evaluation",
+      "heading_number": "12.5",
+      "heading_title": "Clinical Laboratory Evaluation",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "vital-signs-and-physical-findings",
+      "heading_number": "12.6",
+      "heading_title": "Vital Signs and Physical Findings",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING",
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "safety-conclusions",
+      "heading_number": "12.7",
+      "heading_title": "Safety Conclusions",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING",
+        "OBSERVED_COMPONENT_UNCONFIRMED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: PLANNED_PROTOCOL_MISSING, PLANNED_SAP_MISSING, NARRATIVE_PASSAGE_MISSING, OBSERVED_COMPONENT_UNCONFIRMED.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "discussion-and-overall-conclusions",
+      "heading_number": "13",
+      "heading_title": "Discussion and Overall Conclusions",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "REVIEW_REQUIRED",
+      "reason_codes": [
+        "PLANNED_PROTOCOL_MISSING",
+        "PLANNED_SAP_MISSING",
+        "NARRATIVE_PASSAGE_MISSING",
+        "HUMAN_REVIEW_REQUIRED",
+        "OBSERVED_COMPONENT_UNCONFIRMED"
+      ],
+      "explanation": "The heading needs human review. Reason codes: PLANNED_PROTOCOL_MISSING, PLANNED_SAP_MISSING, NARRATIVE_PASSAGE_MISSING, HUMAN_REVIEW_REQUIRED, OBSERVED_COMPONENT_UNCONFIRMED.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    },
+    {
+      "heading_id": "tables-figures-and-graphs",
+      "heading_number": "14",
+      "heading_title": "Tables, Figures and Graphs",
+      "contract_version": "expected-contract-1",
+      "contract_state": "ESTABLISHED",
+      "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+      "reason_codes": [
+        "OBSERVED_TLF_RESULT_MISSING",
+        "OBSERVED_TLF_FIGURE_MISSING"
+      ],
+      "explanation": "Required planned or observed evidence is absent. Absence is not an observed zero.",
+      "evidence_ids": [],
+      "production_eligible": false,
+      "model_invoked": false
+    }
+  ]
+}

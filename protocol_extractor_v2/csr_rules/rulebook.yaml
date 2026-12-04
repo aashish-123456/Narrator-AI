@@ -1,0 +1,152 @@
+# ============================================================================
+# CSR DYNAMIC RULEBOOK  (declarative; loaded + fired at runtime by csr_dynamic_rules.py)
+# ----------------------------------------------------------------------------
+# Each rule:
+#   id            unique slug
+#   category      routing | contract | completeness | display | gate | lift
+#   priority      higher fires first (and wins on conflict)
+#   enabled       true/false (toggle a rule without deleting it)
+#   when          ALL listed conditions must match the evaluation context:
+#                   section        exact CSR section ("12.2.2") or prefix ("12.")
+#                   evidence_role  PROTOCOL | SAP | TLF
+#                   content_type   TEXT | TABLE | FIGURE | LISTING
+#                   name_matches   regex against a table/figure/heading name
+#                   study_match    true|false (item belongs to the anchor study)
+#   action        type + params; the engine returns fired actions in priority order
+#
+# Rules are ADDED by dropping more YAML files in this folder (or via the MCP
+# add_rule tool) and calling reload() — no code change, fired dynamically.
+# Study-agnostic: no drug/disease/study-id literals here.
+# ============================================================================
+rules:
+
+  # ---------------- TLF ROUTING (which section a table/figure lands in) --------
+  - id: route-ae-incidence-1222
+    category: routing
+    priority: 60
+    enabled: true
+    when: { evidence_role: TLF, content_type: TABLE, name_matches: "(?i)incidence|treatment[- ]emergent|\\bTEAE\\b|adverse event" }
+    action: { type: ROUTE_TO_SECTION, target: "12.2.2", reason: "AE incidence table" }
+
+  - id: route-sae-1232
+    category: routing
+    priority: 65
+    enabled: true
+    when: { evidence_role: TLF, content_type: TABLE, name_matches: "(?i)serious adverse|\\bSAE\\b" }
+    action: { type: ROUTE_TO_SECTION, target: "12.3", reason: "Serious AE table" }
+
+  - id: route-deaths-124
+    category: routing
+    priority: 66
+    enabled: true
+    when: { evidence_role: TLF, content_type: TABLE, name_matches: "(?i)\\bdeaths?\\b|mortality" }
+    action: { type: ROUTE_TO_SECTION, target: "12.4", reason: "Deaths table (safety)" }
+
+  - id: route-demographics-112
+    category: routing
+    priority: 55
+    enabled: true
+    when: { evidence_role: TLF, content_type: TABLE, name_matches: "(?i)demographic|baseline characteristic" }
+    action: { type: ROUTE_TO_SECTION, target: "11.2", reason: "Demographics -> efficacy population" }
+
+  - id: route-disposition-101
+    category: routing
+    priority: 55
+    enabled: true
+    when: { evidence_role: TLF, content_type: TABLE, name_matches: "(?i)disposition|patient flow|CONSORT" }
+    action: { type: ROUTE_TO_SECTION, target: "10.1", reason: "Disposition" }
+
+  - id: route-efficacy-1151
+    category: routing
+    priority: 50
+    enabled: true
+    when: { evidence_role: TLF, content_type: TABLE, name_matches: "(?i)primary|secondary|efficacy|endpoint|response" }
+    action: { type: ROUTE_TO_SECTION, target: "11.5.1", reason: "Primary/secondary efficacy result" }
+
+  - id: route-labs-1251
+    category: routing
+    priority: 52
+    enabled: true
+    when: { evidence_role: TLF, content_type: TABLE, name_matches: "(?i)laborator|hematolog|chemistr|urinalys" }
+    action: { type: ROUTE_TO_SECTION, target: "12.5.1", reason: "Lab table" }
+
+  - id: route-all-tlf-s14
+    category: routing
+    priority: 10            # low: catch-all, §14 always gets every table/figure
+    enabled: true
+    when: { evidence_role: TLF }
+    action: { type: ROUTE_TO_SECTION, target: "14", reason: "§14 lists ALL tables + figures (completeness)" }
+
+  # ---------------- CONTENT CONTRACTS (what a heading expects) -----------------
+  - id: contract-7-introduction
+    category: contract
+    priority: 40
+    enabled: true
+    when: { section: "7" }
+    action: { type: EXPECT_CONTENT, text: true, source: PROTOCOL, do: LIFT_VERBATIM_FULL, fallback: NOT_AVAILABLE, note: "FULL protocol Introduction/Background" }
+
+  - id: contract-8-objectives
+    category: contract
+    priority: 40
+    enabled: true
+    when: { section: "8" }
+    action: { type: EXPECT_CONTENT, text: true, source: PROTOCOL, do: LIFT_VERBATIM, note: "Objectives verbatim from protocol synopsis, each on its own line" }
+
+  - id: contract-951-soa
+    category: contract
+    priority: 45
+    enabled: true
+    when: { section: "9.5.1" }
+    action: { type: EXPECT_CONTENT, text: true, tables: true, source: PROTOCOL, do: USE_DIRECT_SOURCE, note: "Schedule of Assessments as a real table + footnotes" }
+
+  - id: contract-default-planned
+    category: contract
+    priority: 5
+    enabled: true
+    when: {}               # applies to any section with no more-specific contract
+    action: { type: EXPECT_CONTENT, text: true, source: PROTOCOL, do: USE_DIRECT_SOURCE, fallback: NOT_AVAILABLE }
+
+  # ---------------- COMPLETENESS (hard rules) ---------------------------------
+  - id: complete-every-table-summary
+    category: completeness
+    priority: 70
+    enabled: true
+    when: { content_type: TABLE }
+    action: { type: REQUIRE, what: SUMMARY_10_15_LINES, note: "Every table needs a 10-15 line summary" }
+
+  - id: complete-s14-all
+    category: completeness
+    priority: 70
+    enabled: true
+    when: { section: "14" }
+    action: { type: REQUIRE, what: ALL_TABLES_AND_FIGURES, note: "§14 must contain every TLF table + figure" }
+
+  # ---------------- DISPLAY FORMAT -------------------------------------------
+  - id: display-name-summary-artifact-caption
+    category: display
+    priority: 60
+    enabled: true
+    when: { content_type: TABLE }
+    action: { type: ENFORCE_FORMAT, order: ["NAME", "SUMMARY", "TABLE", "CAPTION", "FOOTNOTES"], note: "Render as real table, not image, where parseable" }
+
+  - id: display-figure-order
+    category: display
+    priority: 60
+    enabled: true
+    when: { content_type: FIGURE }
+    action: { type: ENFORCE_FORMAT, order: ["NAME", "SUMMARY", "FIGURE", "CAPTION"] }
+
+  # ---------------- STUDY GATE ------------------------------------------------
+  - id: gate-reject-foreign
+    category: gate
+    priority: 100          # highest: a foreign-study artifact is rejected before any routing
+    enabled: true
+    when: { study_match: false }
+    action: { type: REJECT, reason: "Cross-study contamination: artifact does not match the anchor study" }
+
+  - id: gate-duplicate-ok
+    category: gate
+    priority: 20
+    enabled: true
+    when: { study_match: true }
+    action: { type: ALLOW_DUPLICATE, note: "Same table/figure MAY appear under multiple headings when relevant to each" }

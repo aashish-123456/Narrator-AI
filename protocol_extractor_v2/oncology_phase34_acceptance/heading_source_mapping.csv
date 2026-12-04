@@ -1,0 +1,28 @@
+heading_number,evidence_ids,kind,candidate_kind
+5.3,"[""EV-P34-5-3""]",source_paragraph,deterministic_wording
+7.2,"[""EV-P34-7-2""]",source_paragraph,deterministic_wording
+8,"[""EV-P34-8""]",source_paragraph,deterministic_wording
+9.1,"[""EV-P34-9-1""]",source_paragraph,deterministic_wording
+9.1.1,"[""EV-P34-BASE"", ""EV-P34-BASE2""]",unresolved_conflict,deterministic_wording
+9.1.2,"[""EV-P34-9-1-2""]",source_paragraph,deterministic_wording
+9.3.1,"[""EV-P34-9-3-1""]",source_paragraph,deterministic_wording
+9.3.2,"[""EV-P34-9-3-2""]",source_paragraph,deterministic_wording
+9.4.1,"[""EV-P34-9-4-1""]",source_paragraph,deterministic_wording
+9.4.6,"[""EV-P34-9-4-6""]",source_paragraph,deterministic_wording
+9.5.1,"[""EV-P34-9-5-1""]",source_paragraph,deterministic_wording
+9.5.3,"[""EV-P34-9-5-3""]",source_paragraph,deterministic_wording
+9.7.1,"[""EV-P34-9-7-1""]",source_paragraph,deterministic_wording
+9.7.2,"[""EV-P34-9-7-2""]",source_paragraph,deterministic_wording
+10.1,"[""EV-P34-DISP"", ""EV-P34-DISP""]",source_paragraph,deterministic_wording
+11.1,"[""EV-P34-11-1""]",source_paragraph,deterministic_wording
+11.2,"[""EV-P34-BASE"", ""EV-P34-BASE2""]",unresolved_conflict,deterministic_wording
+11.4,"[""EV-P34-BASE"", ""EV-P34-BASE2""]",unresolved_conflict,deterministic_wording
+11.5,"[""EV-P34-EFF""]",source_statement,deterministic_wording
+11.5.2.1,"[""EV-P34-11-5-2-1""]",source_paragraph,deterministic_wording
+11.5.4,"[""EV-P34-NA""]",not_applicable,deterministic_wording
+12.1,"[""EV-P34-EXP""]",source_statement,deterministic_wording
+12.2.2,"[""EV-P34-AE""]",source_statement,deterministic_wording
+12.3,"[""EV-P34-SAE""]",source_statement,deterministic_wording
+12.4,"[""EV-P34-DEATH""]",source_statement,deterministic_wording
+12.5,"[""EV-P34-LAB""]",source_statement,deterministic_wording
+12.6,"[""EV-P34-VITAL""]",source_statement,deterministic_wording

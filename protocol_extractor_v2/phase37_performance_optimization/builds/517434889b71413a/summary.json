@@ -1,0 +1,50 @@
+{
+  "build_id": "517434889b71413a",
+  "label": "CSR content",
+  "total_s": 309.05,
+  "timer": {
+    "label": "CSR content",
+    "total_s": 309.0,
+    "stages": [
+      {
+        "stage": "protocol_title_synopsis",
+        "elapsed_s": 241.65,
+        "delta_s": 241.65
+      },
+      {
+        "stage": "tlf_summaries",
+        "elapsed_s": 270.06,
+        "delta_s": 28.41
+      },
+      {
+        "stage": "figures_sap_95_abbr",
+        "elapsed_s": 305.61,
+        "delta_s": 35.55
+      },
+      {
+        "stage": "content_done",
+        "elapsed_s": 308.99,
+        "delta_s": 3.38
+      }
+    ],
+    "workers": {
+      "CSR_TABLE_WORKERS": "24",
+      "CSR_FIGURE_WORKERS": "10",
+      "CSR_BUNDLE_WORKERS": "2",
+      "CSR_TLF_INSERT_BATCH": "3",
+      "CSR_LLM_CONCURRENCY": "4"
+    }
+  },
+  "meta": {
+    "session_label": "CSR content",
+    "content_total_s": 309.0,
+    "content_label": "CSR content"
+  },
+  "workers": {
+    "CSR_TABLE_WORKERS": "24",
+    "CSR_FIGURE_WORKERS": "10",
+    "CSR_BUNDLE_WORKERS": "2",
+    "CSR_TLF_INSERT_BATCH": "3",
+    "CSR_LLM_CONCURRENCY": "4"
+  }
+}

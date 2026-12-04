@@ -1,0 +1,21 @@
+{
+  "local_endpoint": "http://127.0.0.1:11434",
+  "extraction": {
+    "configured_model": "gemma4:31b",
+    "calls": 0,
+    "status": "NOT_RUN"
+  },
+  "drafting": {
+    "configured_model": "gemma4:latest",
+    "calls": 0,
+    "status": "NOT_RUN",
+    "reason": "Phase 36 reused deterministic verified fields; local drafting was independently exercised in Phase 35."
+  },
+  "embeddings": {
+    "configured_model": "nomic-embed-text:latest",
+    "calls": 0,
+    "status": "NOT_RUN",
+    "reason": "No embedding retrieval was required by the labelled synthetic packages."
+  },
+  "external_inference": false
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "numeric_cell": "12.0%",
+  "rows_after_round_trip": [
+    [
+      "SYN",
+      "12.0%"
+    ]
+  ],
+  "identity_status": "UNASSESSED",
+  "footnote_absence_becomes_empty_list": true
+}

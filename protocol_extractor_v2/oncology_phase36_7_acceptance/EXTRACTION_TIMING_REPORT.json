@@ -1,0 +1,38 @@
+{
+  "status": "NOT_COMPLETED",
+  "extract_pdf_rerun": false,
+  "model": "gemma4:31b",
+  "base_url": "http://127.0.0.1:11434",
+  "ollama_timeout_seconds": 600,
+  "source": {
+    "filename": "coronary artery disease.pdf",
+    "sha256": "b0f35fe25a1b70d477d4e9c6c79eb99adc3f76d7976d2c5eccbfb3dd590a959e",
+    "pages": 60,
+    "bytes": 1095430
+  },
+  "partial_database": "oncology_phase36_6_acceptance/pipeline_library/pip.sqlite",
+  "document_id": "fccb3d2f525c4a2caf46279f12045359",
+  "document_status": "processing",
+  "coverage": 0.0,
+  "wall_clock_until_stop_ms": 803832,
+  "stop_reason": "Process stopped after the logged Ollama timeout so another vision call was not started.",
+  "stages_with_evidence": {
+    "pdf_open_and_classification": "COMPLETE_IN_PARTIAL_DB",
+    "page_kinds_stored": {"native": 54, "hybrid": 5, "scanned": 1},
+    "native_text_extraction": "1196 TextExtractor regions extracted",
+    "scanned_ocr": {
+      "page": 3,
+      "status": "failed",
+      "model_call": "gemma4:31b local chat",
+      "observed_error": "LLM call failed (ollama): timed out",
+      "size_vram_during_phase_36_6": 0,
+      "model_size_bytes": 16981447145
+    },
+    "tables_figures_index": "PENDING_WHEN_STOPPED"
+  },
+  "model_calls_completed": 0,
+  "model_calls_timed_out": 1,
+  "per_call_latency_seconds": 600,
+  "latency_basis": "The configured Ollama timeout fired. The log does not contain a shorter measured duration for that call.",
+  "cleanup": "Document left processing. Library listing excludes it. No complete export was written."
+}

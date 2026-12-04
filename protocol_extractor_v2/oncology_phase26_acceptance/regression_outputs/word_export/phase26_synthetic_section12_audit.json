@@ -1,0 +1,258 @@
+{
+  "accepted": 0,
+  "rejected": 28,
+  "rejections": [
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P26-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P26-COMP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P26-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P26-COMP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P26-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P26-COMP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P26-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P26-COMP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P26-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P26-COMP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P26-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P26-COMP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P26-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P26-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P26-COMP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    }
+  ]
+}

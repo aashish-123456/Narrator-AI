@@ -1,0 +1,21 @@
+seq,phase,task,csr_section,agent_or_fn,model,provider,max_tokens,calls,duration_s,duration_source,input_tokens,output_tokens,downstream_used
+1,extraction,document+page classification,intake,DocumentClassifier/PageProfiler,gemma4:31b,gateway,300,~pages,NOT_MEASURED,none,NOT_MEASURED,NOT_MEASURED,yes
+2,extraction,text-layer extraction,intake,TextExtractor,n/a,none,0,0,included_in_extract,package,0,0,yes
+3,extraction,OCR consensus (scanned pages),intake,OCRConsensus,gemma4:31b,gateway,vision,scanned_pages,NOT_MEASURED,none,NOT_MEASURED,NOT_MEASURED,yes
+4,extraction,table reads (PRIMARY),§14/§12,TableIntelligence,gemma4:31b,gateway,8000,53_measured,bulk_of_5698,stage_total,NOT_MEASURED,NOT_MEASURED,yes
+5,extraction,table vision escalation,§14/§12,TableIntelligence,gemma4:31b,gateway,4000,subset_of_tables,incl_above,stage_total,NOT_MEASURED,NOT_MEASURED,yes
+6,extraction,borderless TLF recovery,§14,_recover_borderless,gemma4:31b,gateway,6000,0..n,incl_above,stage_total,NOT_MEASURED,NOT_MEASURED,yes
+7,extraction,figure description,§14,VisualExtractor,gemma4:31b,gateway,1200,n_figures,incl_above,stage_total,NOT_MEASURED,NOT_MEASURED,yes
+8,extraction,diagram/flowchart graph,§9.1,DiagramInterpreter,gemma4:31b,gateway,4000,n_diagrams,incl_above,stage_total,NOT_MEASURED,NOT_MEASURED,yes
+9,extraction,TOC/metadata,intake,Index/MetadataExtractor,gemma4:31b,gateway,900,2-4,incl_above,stage_total,NOT_MEASURED,NOT_MEASURED,yes
+10,extraction,EXTRACTION SUBTOTAL,all,18-agent pipeline,gemma4:31b,gateway,mixed,~100+,5698.2,MEASURED,NOT_MEASURED,NOT_MEASURED,yes
+11,content,title page,§1,csr_builder,gemma4:31b,gateway,3000,1,part_of_175,MEASURED_stage,NOT_MEASURED,NOT_MEASURED,yes
+12,content,synopsis enrich,§2,csr_synopsis._enrich,gemma4:31b,gateway,2200-2400,1-5,part_of_175,MEASURED_stage,NOT_MEASURED,NOT_MEASURED,yes
+13,content,protocol_title_synopsis STAGE,§1-2,csr_builder+synopsis,gemma4:31b,gateway,mixed,~5,175.2,MEASURED,NOT_MEASURED,NOT_MEASURED,yes
+14,content,table summaries,§14,csr_assembly.summarize_table,gemma4:31b,gateway,800-1000,n_tables,25.4,MEASURED,NOT_MEASURED,NOT_MEASURED,yes
+15,content,figure narratives + §9.5 + abbr STAGE,§14/§9.5/§4,csr_figures.explain_figure,gemma4:31b,gateway,1100-1200,n_figures,94.2,MEASURED,NOT_MEASURED,NOT_MEASURED,yes
+16,content,section drafters,§7-§12,csr_builder (×~10),gemma4:31b,gateway,2400-3200,~10,incl_in_stages,MEASURED_stage,NOT_MEASURED,NOT_MEASURED,yes
+17,content,CONTENT SUBTOTAL (extraction cached),§all,csr_*,gemma4:31b,gateway,mixed,~20-40,304.0,MEASURED_baseline,NOT_MEASURED,NOT_MEASURED,yes
+18,content_optional,evidence routing,§9/§11/§12,csr_reasoning,gpt-oss:20b,local Ollama,reasoning,<=3,NOT_MEASURED,none,NOT_MEASURED,NOT_MEASURED,flag_gated
+19,content_optional,RAG narratives,gap-fill,csr_rag_pipeline,gemma4:31b,Ollama,NOT_MEASURED,optional,NOT_MEASURED,none,NOT_MEASURED,NOT_MEASURED,flag_gated
+20,export_optional,QC review,sections,csr_claude_review,claude-sonnet,Anthropic,review,sections,NOT_MEASURED,none,NOT_MEASURED,NOT_MEASURED,flag_gated

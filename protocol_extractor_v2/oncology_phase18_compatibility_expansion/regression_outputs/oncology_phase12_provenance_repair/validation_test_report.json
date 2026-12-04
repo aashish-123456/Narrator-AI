@@ -1,0 +1,58 @@
+{
+  "passed": 10,
+  "failed": 1,
+  "total": 11,
+  "tests": [
+    {
+      "name": "test_original_table_object_is_preserved_without_mutating_the_source",
+      "result": "PASS"
+    },
+    {
+      "name": "test_provenance_fields_survive_normalization",
+      "result": "PASS"
+    },
+    {
+      "name": "test_absent_metadata_is_not_fabricated",
+      "result": "PASS"
+    },
+    {
+      "name": "test_repeated_normalization_does_not_drop_or_mutate_the_source",
+      "result": "PASS"
+    },
+    {
+      "name": "test_existing_grid_shapes_still_normalize_and_incomplete_tables_are_not_repaired",
+      "result": "PASS"
+    },
+    {
+      "name": "test_json_round_trip_keeps_the_table_and_provenance",
+      "result": "PASS"
+    },
+    {
+      "name": "test_identity_status_stays_unassessed",
+      "result": "PASS"
+    },
+    {
+      "name": "test_multiple_tables_on_one_page_stay_ambiguous",
+      "result": "PASS"
+    },
+    {
+      "name": "test_missing_pdf_is_reported_and_a_single_table_page_is_not_called_shared",
+      "result": "PASS"
+    },
+    {
+      "name": "test_pending_review_does_not_promote_identity",
+      "result": "PASS"
+    },
+    {
+      "name": "test_nineteen_tables_and_registered_pdf_pages_leave_prior_artifacts_unchanged",
+      "result": "FAIL",
+      "error": "'EV-000789'"
+    }
+  ],
+  "command": "python tests_phase12_provenance.py",
+  "interpreter": "C:\\Users\\aashish\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "llm_invoked": false,
+  "network_calls": 0,
+  "pdf_text_extraction": false,
+  "csr_status": "REVIEW_REQUIRED"
+}

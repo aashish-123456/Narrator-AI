@@ -1,0 +1,27 @@
+section_id,section_title,csr_docx,csr_status,csr_body_chars,source_authority,protocol_pages_note,gap_or_action,validation_status
+1,Title Page,Deucrictibant_CSR_openrouter.docx,POPULATED,2987,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",PRESERVE,PASS
+2,Synopsis,Deucrictibant_CSR_openrouter.docx,POPULATED,4125,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",Synopsis source gaps: 13 field(s),REVIEW
+3,Table of Contents,Deucrictibant_CSR_openrouter.docx,POPULATED,1284,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",PRESERVE,PASS
+4,Abbreviations,Deucrictibant_CSR_openrouter.docx,STUB,115,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+5,Ethics and Regulatory Approval,Deucrictibant_CSR_openrouter.docx,POPULATED,1371,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",PRESERVE,PASS
+6,Investigators and Study Administrative Structure,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+7,Introduction,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+7.1,Therapeutic Area,Deucrictibant_CSR_openrouter.docx,STUB,32,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+7.2,Rationale for the Study,Deucrictibant_CSR_openrouter.docx,STUB,86,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+8,Study Objectives,Deucrictibant_CSR_openrouter.docx,STUB,110,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.1,Overall Study Design and Plan,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.1.1,Study Timing,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.1.2,Study Location,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.2,Discussion of Study Design,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.3.1,Inclusion Criteria,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",Eligibility section thin or empty in CSR vs protocol,REVIEW
+9.3.2,Exclusion Criteria,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",Eligibility section thin or empty in CSR vs protocol,REVIEW
+9.3.3,Withdrawal,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.4.1,Treatments Administered,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.4.6,Blinding,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.4.7,Prior and Concomitant Therapy,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.5.1,Efficacy and Safety Measurements,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.5.3,Efficacy Variables,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.6,Data Quality Assurance,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.7.1,Statistical and Analytical Plans,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.7.2,Determination of Sample Size,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW
+9.8.1,Protocol Amendments,Deucrictibant_CSR_openrouter.docx,STUB,2,protocol_isolated_latest,"{'kept': 'amendment 4.1', 'latest': 'amendment 4.1', 'removed': 1}",RECONSTRUCT,REVIEW

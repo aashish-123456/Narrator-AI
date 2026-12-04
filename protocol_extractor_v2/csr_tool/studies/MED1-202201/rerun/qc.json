@@ -1,0 +1,337 @@
+{
+ "summary": {
+  "QC6": 66
+ },
+ "findings": [
+  {
+   "check": "QC6",
+   "section": "front",
+   "detail": "[DATA REQUIRED — report date]"
+  },
+  {
+   "check": "QC6",
+   "section": "1",
+   "detail": "[CONFIRM LEGAL SPONSOR]"
+  },
+  {
+   "check": "QC6",
+   "section": "1",
+   "detail": "[CONFIRM ACTUAL FPFV/LPLV]"
+  },
+  {
+   "check": "QC6",
+   "section": "1",
+   "detail": "[DATA REQUIRED — medical officer (study metadata)]"
+  },
+  {
+   "check": "QC6",
+   "section": "1",
+   "detail": "[DATA REQUIRED — sponsor signatory (study metadata)]"
+  },
+  {
+   "check": "QC6",
+   "section": "1",
+   "detail": "[DATA REQUIRED — report date]"
+  },
+  {
+   "check": "QC6",
+   "section": "2",
+   "detail": "[CONFIRM]"
+  },
+  {
+   "check": "QC6",
+   "section": "2",
+   "detail": "[CONFIRM ENROLLING SITES]"
+  },
+  {
+   "check": "QC6",
+   "section": "2",
+   "detail": "[CONFIRM ACTUAL DATES]"
+  },
+  {
+   "check": "QC6",
+   "section": "2",
+   "detail": "[DATA REQUIRED]"
+  },
+  {
+   "check": "QC6",
+   "section": "2",
+   "detail": "[CONFIRM]"
+  },
+  {
+   "check": "QC6",
+   "section": "2",
+   "detail": "[DATA REQUIRED — primary model TLF]"
+  },
+  {
+   "check": "QC6",
+   "section": "2",
+   "detail": "[DATA REQUIRED — AE/SAE/ADE summary by arm]"
+  },
+  {
+   "check": "QC6",
+   "section": "2",
+   "detail": "[PENDING — depends on primary adjusted result and safety tables]"
+  },
+  {
+   "check": "QC6",
+   "section": "2",
+   "detail": "[DATA REQUIRED]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — eTMF]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.1",
+   "detail": "[DATA REQUIRED — ethics committee name, chair and approval date of the final protocol and each amendment for every enrolling centre (eTMF)]"
+  },
+  {
+   "check": "QC6",
+   "section": "5.4",
+   "detail": "[DATA REQUIRED — competent authority approvals/notifications per country (dates, reference numbers)]"
+  },
+  {
+   "check": "QC6",
+   "section": "6",
+   "detail": "[CONFIRM LEGAL SPONSOR]"
+  },
+  {
+   "check": "QC6",
+   "section": "6",
+   "detail": "[DATA REQUIRED — names]"
+  },
+  {
+   "check": "QC6",
+   "section": "6",
+   "detail": "[DATA REQUIRED — sponsor medical officer]"
+  },
+  {
+   "check": "QC6",
+   "section": "9.1.1",
+   "detail": "[DATA REQUIRED — actual FPFV and LPLV dates (CTMS)]"
+  },
+  {
+   "check": "QC6",
+   "section": "9.1.2",
+   "detail": "[CONFIRM — protocol §6.3 states 9 centres (5 German) but lists 6 German sites + 4 other; map TLF centre codes A–I to sites and add patients "
+  },
+  {
+   "check": "QC6",
+   "section": "9.6",
+   "detail": "[DATA REQUIRED — audits performed (Appendix 16.1.9)]"
+  },
+  {
+   "check": "QC6",
+   "section": "9.7.2",
+   "detail": "[REVIEW — protocol §11.2.8 states '724 subjects need to be enrolled to obtain 362 evaluable per group', inconsistent with §11.2.3 (764 rando"
+  },
+  {
+   "check": "QC6",
+   "section": "9.8",
+   "detail": "[DATA REQUIRED — changes in study conduct not covered by amendments (e.g. site activation/closure — the Italian site listed in the protocol "
+  },
+  {
+   "check": "QC6",
+   "section": "9.8.1",
+   "detail": "[DATA REQUIRED — amendment history: version numbers, dates, summary and rationale of changes, patients enrolled before each amendment]"
+  },
+  {
+   "check": "QC6",
+   "section": "10.1",
+   "detail": "[DATA REQUIRED — Disposition TLF / CONSORT flow: screened, screen failures, randomised, colonoscopy performed, excluded for insufficient bow"
+  },
+  {
+   "check": "QC6",
+   "section": "10.2",
+   "detail": "[DATA REQUIRED — protocol deviation summary by category (missed evaluations, incorrect timing, non-adherence affecting rights/safety) and ar"
+  },
+  {
+   "check": "QC6",
+   "section": "11.1",
+   "detail": "[DATA REQUIRED — number randomised, safety analysis set and PPS by arm with reasons for exclusion]"
+  },
+  {
+   "check": "QC6",
+   "section": "11.2",
+   "detail": "[DATA REQUIRED — baseline table per SAP §4 by arm: age, sex, age at LS diagnosis, number of prior surveillance colonoscopies, previous CRC/s"
+  },
+  {
+   "check": "QC6",
+   "section": "11.4",
+   "detail": "[DATA REQUIRED — actual study period (FPFV–LPLV) and time from colonoscopy to follow-up call by arm]"
+  },
+  {
+   "check": "QC6",
+   "section": "11.5.1",
+   "detail": "[DATA REQUIRED — confirmatory primary analysis — adjusted logistic regression: OR (HD-WLE vs HD-WLE + CAD EYE) with 95% CI and p-value, and "
+  },
+  {
+   "check": "QC6",
+   "section": "11.5.1",
+   "detail": "[DATA REQUIRED — lesion counts per colonoscopy, size and Paris morphology, proximal adenoma and proximal serrated polyp detection rates, reg"
+  },
+  {
+   "check": "QC6",
+   "section": "11.5.1",
+   "detail": "[DATA REQUIRED — CAD EYE differentiation 2×2 tables: sensitivity, specificity, PPV, NPV (primary and SSL/TSA-as-neoplastic classifications),"
+  },
+  {
+   "check": "QC6",
+   "section": "11.5.1",
+   "detail": "[DATA REQUIRED — false positives: proportion of colonoscopies with ≥1 potential false positive and mean per patient, by arm (SAP §5.2.3)]"
+  },
+  {
+   "check": "QC6",
+   "section": "11.5.1",
+   "detail": "[DATA REQUIRED — subgroups by previous colonoscopy result, interval since previous colonoscopy and previous CAD EYE experience (SAP §6)]"
+  },
+  {
+   "check": "QC6",
+   "section": "11.5.2.1",
+   "detail": "[DATA REQUIRED — number of randomised patients excluded for insufficient bowel preparation / incomplete colonoscopy by arm; missing primary-"
+  },
+  {
+   "check": "QC6",
+   "section": "11.5.3",
+   "detail": "[DATA REQUIRED — listing identifiers]"
+  },
+  {
+   "check": "QC6",
+   "section": "11.5.5",
+   "detail": "[DATA REQUIRED — listing identifiers]"
+  },
+  {
+   "check": "QC6",
+   "section": "11.5.6",
+   "detail": "[PENDING — efficacy conclusions are generated only after the confirmatory adjusted primary result (Section 11.5.1) is available (rule: SYNTH"
+  },
+  {
+   "check": "QC6",
+   "section": "12.1",
+   "detail": "[DATA REQUIRED — safety analysis set N by arm (all randomised patients with a study colonoscopy, including those excluded from FAS)]"
+  },
+  {
+   "check": "QC6",
+   "section": "12.2.1",
+   "detail": "[DATA REQUIRED — AE overview by arm: patients with ≥1 AE, SAE, procedure-related AE, ADE/SADE, AE leading to withdrawal, deaths (SAP §7)]"
+  },
+  {
+   "check": "QC6",
+   "section": "12.2.2",
+   "detail": "[DATA REQUIRED — AEs by type (perforation, bleeding, post-polypectomy syndrome, sedation-related, other), AGREE grade I–V and outcome, by ar"
+  },
+  {
+   "check": "QC6",
+   "section": "12.2.3",
+   "detail": "[DATA REQUIRED — procedure-related and device-related events (ADE/SADE, ISO 14155) by arm]"
+  },
+  {
+   "check": "QC6",
+   "section": "12.2.4",
+   "detail": "[DATA REQUIRED — listing identifier]"
+  },
+  {
+   "check": "QC6",
+   "section": "12.3",
+   "detail": "[DATA REQUIRED — SAEs and SADEs by arm with narratives; other significant AEs (perforation, significant bleeding, post-polypectomy syndrome)"
+  },
+  {
+   "check": "QC6",
+   "section": "12.4",
+   "detail": "[DATA REQUIRED — deaths by arm with cause and relationship — state 'no deaths' only if the AE overview TLF reports zero]"
+  },
+  {
+   "check": "QC6",
+   "section": "12.7",
+   "detail": "[PENDING — safety conclusions require the AE/SAE/ADE tables (Sections 12.2–12.4)]"
+  },
+  {
+   "check": "QC6",
+   "section": "13",
+   "detail": "[PENDING — discussion and overall conclusions are generated after Sections 11.5.6 and 12.7 are complete]"
+  },
+  {
+   "check": "QC6",
+   "section": "14",
+   "detail": "[DATA REQUIRED — main TLF package: disposition, baseline characteristics, adjusted primary analysis, secondary-endpoint models, diagnostic-a"
+  },
+  {
+   "check": "QC6",
+   "section": "16",
+   "detail": "[DATA REQUIRED]"
+  }
+ ]
+}

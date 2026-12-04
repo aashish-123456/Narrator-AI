@@ -1,0 +1,11 @@
+{
+  "headers_rows_unchanged": true,
+  "json_round_trip": true,
+  "idempotent": true,
+  "source_not_mutated": true,
+  "incomplete_not_repaired": true,
+  "page_range_preserved": true,
+  "identity_remains_unassessed": true,
+  "footnotes_absent_become_empty_list": false,
+  "passed": true
+}

@@ -1,0 +1,21 @@
+PASS test_available_table_fields_survive_unchanged
+PASS test_cell_order_and_numeric_values_stay_exact
+PASS test_title_caption_footnotes_and_abbreviations_are_preserved
+PASS test_missing_optional_metadata_is_not_invented
+PASS test_incomplete_source_table_is_unverified_and_a_changed_table_fails
+PASS test_serialization_keeps_the_original_table_object
+PASS test_preserved_unassessed_table_is_not_verified_for_study_use
+PASS test_confirmed_mismatch_cannot_become_eligible
+PASS test_title_match_alone_does_not_produce_match
+PASS test_package_study_id_alone_does_not_produce_match
+PASS test_identity_metrics_count_unassessed_mismatch_and_abstention_separately
+FAIL test_phase9_and_production_files_stay_unchanged_while_nineteen_tables_are_audited
+11 passed, 1 failed, 12 total
+
+Traceback (most recent call last):
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase10_table_integrity.py", line 234, in <module>
+    globals()[name]()
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase10_table_integrity.py", line 208, in test_phase9_and_production_files_stay_unchanged_while_nineteen_tables_are_audited
+    assert len(audit["dossiers"]) == 19
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

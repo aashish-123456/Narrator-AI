@@ -1,0 +1,11 @@
+{
+  "source": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_6_acceptance\\sources\\coronary artery disease.pdf",
+  "page": 3,
+  "engine": "tesseract",
+  "binary": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+  "native_chars": 0,
+  "ocr_chars": 1485,
+  "model_call": false,
+  "library_row_changed": false,
+  "accepted_for_population": false
+}

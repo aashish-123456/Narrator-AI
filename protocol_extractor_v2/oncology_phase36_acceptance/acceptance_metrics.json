@@ -1,0 +1,34 @@
+{
+  "SYN-P36-CARD-1001": {
+    "headings_assessed": 75,
+    "sections_with_source_evidence": 10,
+    "validated_draft_narratives": 1,
+    "tables_discovered_mapped_validated_inserted": 1,
+    "figures_discovered_mapped_validated_inserted": 1,
+    "populated": 0,
+    "final_authorized": false
+  },
+  "SYN-P36-NEURO-2001": {
+    "headings_assessed": 75,
+    "sections_with_source_evidence": 2,
+    "validated_draft_narratives": 1,
+    "tables_discovered": 0,
+    "blocked_table_candidates": 1,
+    "table_placeholder_rendered": 0,
+    "figures_discovered": 0,
+    "blocked_missing_sponsor_and_results": true,
+    "populated": 0,
+    "final_authorized": false
+  },
+  "SYN-P36-ONC-3001": {
+    "headings_assessed": 75,
+    "sections_with_source_evidence": 2,
+    "validated_draft_narratives": 1,
+    "tables_discovered_mapped_validated_inserted": 1,
+    "figures_generated_mapped_validated_inserted": 1,
+    "open_planned_n_conflict": true,
+    "scanned_source_ocr": "NOT_RUN",
+    "populated": 0,
+    "final_authorized": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "tesseract_on_path": false,
+  "pytesseract_installed": false,
+  "executed": false,
+  "empty_page_substituted": false,
+  "prerequisite": "Install a local tesseract binary on PATH and its English language data. pytesseract is also absent. This phase did not install either and did not call a hosted OCR service."
+}

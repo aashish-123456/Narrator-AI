@@ -1,0 +1,65 @@
+{
+  "text_pdf": {
+    "operations": [
+      {
+        "operation": "pdf_text_layer",
+        "status": "EXECUTED",
+        "elapsed_ms": 5.3,
+        "input_artifact_id": "93fef9ef916f360b3396c9845807bfa6b0aa92566891580be243d91eb2dab94a",
+        "output_status": "TEXT_PRESENT",
+        "char_count": 126
+      },
+      {
+        "operation": "image_page_render",
+        "status": "NOT_EXECUTED",
+        "elapsed_ms": 255.4,
+        "input_artifact_id": "93fef9ef916f360b3396c9845807bfa6b0aa92566891580be243d91eb2dab94a",
+        "output_status": "0",
+        "render_count": 0
+      },
+      {
+        "operation": "gemma_model_invocation",
+        "status": "NOT_REQUIRED",
+        "elapsed_ms": 285.0,
+        "attempted": false,
+        "completed": false,
+        "validated_output": false,
+        "configured_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "invocation_count": 0,
+        "output_status": "text recovered without model inference",
+        "input_artifact_id": "93fef9ef916f360b3396c9845807bfa6b0aa92566891580be243d91eb2dab94a"
+      },
+      {
+        "operation": "ocr_invocation",
+        "status": "NOT_REQUIRED",
+        "elapsed_ms": 285.0,
+        "attempted": false,
+        "completed": false,
+        "input_artifact_id": "93fef9ef916f360b3396c9845807bfa6b0aa92566891580be243d91eb2dab94a",
+        "output_status": "text layer sufficient"
+      },
+      {
+        "operation": "postprocess_persist",
+        "status": "EXECUTED",
+        "elapsed_ms": 285.0,
+        "input_artifact_id": "93fef9ef916f360b3396c9845807bfa6b0aa92566891580be243d91eb2dab94a",
+        "output_status": "complete",
+        "document_id": "f41e5685-39d8-4ed2-b621-ee39af105a13",
+        "llm_calls": 0
+      }
+    ],
+    "counts": {
+      "gemma_attempted": 0,
+      "gemma_completed": 0,
+      "gemma_validated": 0,
+      "ocr_attempted": 0,
+      "ocr_completed": 0,
+      "deterministic_json": 2,
+      "hosted_refused": 0
+    }
+  },
+  "acceptance": "PASS",
+  "marker_found": true,
+  "rate_found": true,
+  "scope": "pip_bridge.extract_pdf on a synthetic text-layer PDF"
+}

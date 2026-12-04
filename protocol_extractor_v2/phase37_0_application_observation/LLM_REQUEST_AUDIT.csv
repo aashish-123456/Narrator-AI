@@ -1,0 +1,4 @@
+request_class,count_per_build,input_tokens,output_tokens,latency,measured
+table_summary,N_tables,NOT_MEASURED,NOT_MEASURED,~25s stage,yes stage only
+protocol_synopsis,1-10,NOT_MEASURED,NOT_MEASURED,175s,yes
+intake_vision_ocr,pages*regions,NOT_MEASURED,NOT_MEASURED,NOT_MEASURED,no

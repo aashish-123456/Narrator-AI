@@ -1,0 +1,88 @@
+{
+  "python": {
+    "version": "3.12.13",
+    "executable": "C:\\Users\\aashish\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe"
+  },
+  "streamlit": {
+    "installed": true,
+    "version": "1.56.0",
+    "apptest": true
+  },
+  "pytest": {
+    "installed": true,
+    "state": "installed"
+  },
+  "pymupdf": {
+    "installed": true
+  },
+  "openpyxl": {
+    "installed": true
+  },
+  "python_docx": {
+    "installed": true
+  },
+  "pillow": {
+    "installed": true
+  },
+  "pdfplumber": {
+    "installed": true
+  },
+  "authlib": {
+    "installed": true
+  },
+  "pytesseract": {
+    "installed": false,
+    "state": "dependency_missing"
+  },
+  "tesseract_binary": {
+    "available": false,
+    "state": "dependency_missing"
+  },
+  "pywin32": {
+    "production_word_available": true,
+    "state": "installed"
+  },
+  "microsoft_word": {
+    "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+    "present": true,
+    "state": "installed"
+  },
+  "template": {
+    "path": "C:\\Users\\aashish\\Downloads\\Clinical_Study_Report_template_Version 2.0.doc",
+    "present": true
+  },
+  "fonts": {
+    "state": "not_executed",
+    "reason": "Font files were not inventoried separately from the Word document."
+  },
+  "ollama_local": {
+    "status": "INSTALLED",
+    "binary": "C:\\Users\\aashish\\AppData\\Local\\Programs\\Ollama\\ollama.EXE",
+    "exit_code": 0,
+    "models": [
+      "gemma3:27b",
+      "gemma3:12b",
+      "gemma4:e4b",
+      "gemma4:31b",
+      "nomic-embed-text:latest"
+    ]
+  },
+  "extraction_provider": {
+    "state": "local_or_unconfigured",
+    "ollama_api_key_present": false,
+    "model_settings": {
+      "OLLAMA_LOCAL_URL": "http://localhost:11434",
+      "OLLAMA_EMBED_MODEL": "nomic-embed-text",
+      "OLLAMA_VISION_MODEL": ""
+    },
+    "bridge_behavior": "When OLLAMA_API_KEY is set, pip_bridge assigns OLLAMA_BASE_URL to https://ollama.com. This phase did not call that endpoint.",
+    "gemma_role": "Image-only page OCR in extract_pdf. CSR assembly stays deterministic unless CSR_POST_EXTRACTION_USE_LLM is enabled.",
+    "assembly_flag": "0",
+    "executed": false
+  },
+  "oidc_secrets_present": false,
+  "browser_automation": {
+    "available": false,
+    "state": "dependency_missing"
+  }
+}

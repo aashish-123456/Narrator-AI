@@ -1,0 +1,283 @@
+{
+  "study_id": null,
+  "section": "12",
+  "extractor_version": "phase3-1.0",
+  "status": "NO_RESULTS",
+  "subsections": {
+    "12.1": {
+      "section": "12.1",
+      "title": "EXTENT OF EXPOSURE",
+      "status": "NO_VALID_SOURCE_EVIDENCE",
+      "review_status": "NO_VALID_SOURCE_EVIDENCE",
+      "results": [],
+      "protocol_definitions": [],
+      "evidence_found": [],
+      "evidence_rejected": [
+        {
+          "candidate_id": "tlf_supported_table",
+          "reasons": [
+            "WRONG_TABLE_TYPE:OTHER"
+          ],
+          "validator": "SectionMembershipValidator",
+          "table_type": "OTHER"
+        }
+      ],
+      "validation": {
+        "study_identity": "PASS",
+        "section_membership": "PASS",
+        "table_type": "PASS",
+        "numeric_validation": "PASS"
+      },
+      "required_result_concepts": [
+        "exposure_duration",
+        "doses_administered",
+        "subjects_exposed"
+      ]
+    },
+    "12.2.1": {
+      "section": "12.2.1",
+      "title": "BRIEF SUMMARY OF ADVERSE EVENTS",
+      "status": "NO_VALID_SOURCE_EVIDENCE",
+      "review_status": "NO_VALID_SOURCE_EVIDENCE",
+      "results": [],
+      "protocol_definitions": [],
+      "evidence_found": [],
+      "evidence_rejected": [
+        {
+          "candidate_id": "tlf_supported_table",
+          "reasons": [
+            "WRONG_TABLE_TYPE:OTHER"
+          ],
+          "validator": "SectionMembershipValidator",
+          "table_type": "OTHER"
+        }
+      ],
+      "validation": {
+        "study_identity": "PASS",
+        "section_membership": "PASS",
+        "table_type": "PASS",
+        "numeric_validation": "PASS"
+      },
+      "required_result_concepts": [
+        "subjects_with_ae",
+        "subjects_with_sae",
+        "overall_summary"
+      ]
+    },
+    "12.2.2": {
+      "section": "12.2.2",
+      "title": "INCIDENCE OF ADVERSE EVENTS",
+      "status": "NO_VALID_SOURCE_EVIDENCE",
+      "review_status": "NO_VALID_SOURCE_EVIDENCE",
+      "results": [],
+      "protocol_definitions": [],
+      "evidence_found": [],
+      "evidence_rejected": [
+        {
+          "candidate_id": "tlf_supported_table",
+          "reasons": [
+            "WRONG_TABLE_TYPE:OTHER"
+          ],
+          "validator": "SectionMembershipValidator",
+          "table_type": "OTHER"
+        }
+      ],
+      "validation": {
+        "study_identity": "PASS",
+        "section_membership": "PASS",
+        "table_type": "PASS",
+        "numeric_validation": "PASS"
+      },
+      "required_result_concepts": [
+        "ae_incidence",
+        "soc_pt_counts"
+      ]
+    },
+    "12.2.3": {
+      "section": "12.2.3",
+      "title": "TREATMENT RELATED ADVERSE EVENTS",
+      "status": "NO_VALID_SOURCE_EVIDENCE",
+      "review_status": "NO_VALID_SOURCE_EVIDENCE",
+      "results": [],
+      "protocol_definitions": [],
+      "evidence_found": [],
+      "evidence_rejected": [
+        {
+          "candidate_id": "tlf_supported_table",
+          "reasons": [
+            "WRONG_TABLE_TYPE:OTHER"
+          ],
+          "validator": "SectionMembershipValidator",
+          "table_type": "OTHER"
+        }
+      ],
+      "validation": {
+        "study_identity": "PASS",
+        "section_membership": "PASS",
+        "table_type": "PASS",
+        "numeric_validation": "PASS"
+      },
+      "required_result_concepts": [
+        "treatment_related_ae",
+        "causality"
+      ]
+    },
+    "12.2.4": {
+      "section": "12.2.4",
+      "title": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+      "status": "NO_VALID_SOURCE_EVIDENCE",
+      "review_status": "NO_VALID_SOURCE_EVIDENCE",
+      "results": [],
+      "protocol_definitions": [],
+      "evidence_found": [],
+      "evidence_rejected": [
+        {
+          "candidate_id": "tlf_supported_table",
+          "reasons": [
+            "WRONG_TABLE_TYPE:OTHER"
+          ],
+          "validator": "SectionMembershipValidator",
+          "table_type": "OTHER"
+        }
+      ],
+      "validation": {
+        "study_identity": "PASS",
+        "section_membership": "PASS",
+        "table_type": "PASS",
+        "numeric_validation": "PASS"
+      },
+      "required_result_concepts": [
+        "patient_ae_rows"
+      ]
+    },
+    "12.3": {
+      "section": "12.3",
+      "title": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+      "status": "NO_VALID_SOURCE_EVIDENCE",
+      "review_status": "NO_VALID_SOURCE_EVIDENCE",
+      "results": [],
+      "protocol_definitions": [],
+      "evidence_found": [],
+      "evidence_rejected": [
+        {
+          "candidate_id": "tlf_supported_table",
+          "reasons": [
+            "WRONG_TABLE_TYPE:OTHER"
+          ],
+          "validator": "SectionMembershipValidator",
+          "table_type": "OTHER"
+        }
+      ],
+      "validation": {
+        "study_identity": "PASS",
+        "section_membership": "PASS",
+        "table_type": "PASS",
+        "numeric_validation": "PASS"
+      },
+      "required_result_concepts": [
+        "subjects_with_sae",
+        "sae_by_soc_pt",
+        "treatment_related_sae"
+      ]
+    },
+    "12.4": {
+      "section": "12.4",
+      "title": "DEATHS",
+      "status": "NO_VALID_SOURCE_EVIDENCE",
+      "review_status": "NO_VALID_SOURCE_EVIDENCE",
+      "results": [],
+      "protocol_definitions": [],
+      "evidence_found": [],
+      "evidence_rejected": [
+        {
+          "candidate_id": "tlf_supported_table",
+          "reasons": [
+            "WRONG_TABLE_TYPE:OTHER"
+          ],
+          "validator": "SectionMembershipValidator",
+          "table_type": "OTHER"
+        }
+      ],
+      "validation": {
+        "study_identity": "PASS",
+        "section_membership": "PASS",
+        "table_type": "PASS",
+        "numeric_validation": "PASS"
+      },
+      "required_result_concepts": [
+        "death_count",
+        "cause_of_death",
+        "treatment_relationship"
+      ]
+    }
+  },
+  "audit": {
+    "accepted": 0,
+    "rejected": 7,
+    "rejections": [
+      {
+        "section": "12.1",
+        "candidate_id": "tlf_supported_table",
+        "reasons": [
+          "WRONG_TABLE_TYPE:OTHER"
+        ],
+        "validator": "SectionMembershipValidator",
+        "table_type": "OTHER"
+      },
+      {
+        "section": "12.2.1",
+        "candidate_id": "tlf_supported_table",
+        "reasons": [
+          "WRONG_TABLE_TYPE:OTHER"
+        ],
+        "validator": "SectionMembershipValidator",
+        "table_type": "OTHER"
+      },
+      {
+        "section": "12.2.2",
+        "candidate_id": "tlf_supported_table",
+        "reasons": [
+          "WRONG_TABLE_TYPE:OTHER"
+        ],
+        "validator": "SectionMembershipValidator",
+        "table_type": "OTHER"
+      },
+      {
+        "section": "12.2.3",
+        "candidate_id": "tlf_supported_table",
+        "reasons": [
+          "WRONG_TABLE_TYPE:OTHER"
+        ],
+        "validator": "SectionMembershipValidator",
+        "table_type": "OTHER"
+      },
+      {
+        "section": "12.2.4",
+        "candidate_id": "tlf_supported_table",
+        "reasons": [
+          "WRONG_TABLE_TYPE:OTHER"
+        ],
+        "validator": "SectionMembershipValidator",
+        "table_type": "OTHER"
+      },
+      {
+        "section": "12.3",
+        "candidate_id": "tlf_supported_table",
+        "reasons": [
+          "WRONG_TABLE_TYPE:OTHER"
+        ],
+        "validator": "SectionMembershipValidator",
+        "table_type": "OTHER"
+      },
+      {
+        "section": "12.4",
+        "candidate_id": "tlf_supported_table",
+        "reasons": [
+          "WRONG_TABLE_TYPE:OTHER"
+        ],
+        "validator": "SectionMembershipValidator",
+        "table_type": "OTHER"
+      }
+    ]
+  }
+}

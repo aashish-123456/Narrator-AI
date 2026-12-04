@@ -1,0 +1,843 @@
+{
+  "version": "CSR_PHASE12_PROVENANCE_V1",
+  "pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+  "pages": [
+    {
+      "page_number": 2,
+      "page_range": "2",
+      "evidence_ids": [
+        "EV-000789"
+      ],
+      "original_orders": [
+        789
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 3,
+      "page_range": "3",
+      "evidence_ids": [
+        "EV-000800"
+      ],
+      "original_orders": [
+        800
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 4,
+      "page_range": "4",
+      "evidence_ids": [
+        "EV-000815"
+      ],
+      "original_orders": [
+        815
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 5,
+      "page_range": "5",
+      "evidence_ids": [
+        "EV-000830"
+      ],
+      "original_orders": [
+        830
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 6,
+      "page_range": "6",
+      "evidence_ids": [
+        "EV-000867"
+      ],
+      "original_orders": [
+        867
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 7,
+      "page_range": "7",
+      "evidence_ids": [
+        "EV-000877"
+      ],
+      "original_orders": [
+        877
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 8,
+      "page_range": "8",
+      "evidence_ids": [
+        "EV-000913"
+      ],
+      "original_orders": [
+        913
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 9,
+      "page_range": "9",
+      "evidence_ids": [
+        "EV-000924"
+      ],
+      "original_orders": [
+        924
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 10,
+      "page_range": "10",
+      "evidence_ids": [
+        "EV-000975"
+      ],
+      "original_orders": [
+        975
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 11,
+      "page_range": "11",
+      "evidence_ids": [
+        "EV-001023"
+      ],
+      "original_orders": [
+        1023
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 12,
+      "page_range": "12",
+      "evidence_ids": [
+        "EV-001041",
+        "EV-001047",
+        "EV-001052"
+      ],
+      "original_orders": [
+        1041,
+        1047,
+        1052
+      ],
+      "multiple_tables": true,
+      "table_boundary": "AMBIGUOUS",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 13,
+      "page_range": "13",
+      "evidence_ids": [
+        "EV-001060",
+        "EV-001074"
+      ],
+      "original_orders": [
+        1060,
+        1074
+      ],
+      "multiple_tables": true,
+      "table_boundary": "AMBIGUOUS",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 14,
+      "page_range": "14",
+      "evidence_ids": [
+        "EV-001080"
+      ],
+      "original_orders": [
+        1080
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 15,
+      "page_range": "15",
+      "evidence_ids": [
+        "EV-001135"
+      ],
+      "original_orders": [
+        1135
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 16,
+      "page_range": "16",
+      "evidence_ids": [
+        "EV-001147"
+      ],
+      "original_orders": [
+        1147
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    },
+    {
+      "page_number": 17,
+      "page_range": "17",
+      "evidence_ids": [
+        "EV-001150"
+      ],
+      "original_orders": [
+        1150
+      ],
+      "multiple_tables": false,
+      "table_boundary": "ONE_STORED_TABLE",
+      "visual_boundary_in_metadata": false,
+      "identity_shared_by_page": false
+    }
+  ],
+  "candidates": [
+    {
+      "evidence_id": "EV-000789",
+      "table_label": null,
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 2,
+      "page_range": "2",
+      "original_order": 789,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-001060",
+      "table_label": "Parameter | HD-WL (n = 369) | CADe (n = 364)",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 13,
+      "page_range": "13",
+      "original_order": 1060,
+      "multiple_candidate_tables_on_page": true,
+      "uniquely_identified_on_page": false,
+      "mapping": "AMBIGUOUS",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-000800",
+      "table_label": "Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 3,
+      "page_range": "3",
+      "original_order": 800,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-000815",
+      "table_label": "Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 4,
+      "page_range": "4",
+      "original_order": 815,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-000830",
+      "table_label": "Endoscopist | Centre | HD-WL n/n [%] [95% CI] | CADe n/n [%] [95% CI] | Overall n/n [%] [95% CI]",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 5,
+      "page_range": "5",
+      "original_order": 830,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-000867",
+      "table_label": "Endoscopist | Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 6,
+      "page_range": "6",
+      "original_order": 867,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-000877",
+      "table_label": "Endoscopist | Centre | HD-WL n/n [%] [95% CI] | CADe n/n [%] [95% CI] | Overall n/n [%] [95% CI]",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 7,
+      "page_range": "7",
+      "original_order": 877,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-000913",
+      "table_label": "Endoscopist | Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 8,
+      "page_range": "8",
+      "original_order": 913,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-001147",
+      "table_label": "First names | Surnames | Affiliations",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 16,
+      "page_range": "16",
+      "original_order": 1147,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-001150",
+      "table_label": "First names | Surnames | Affiliations",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 17,
+      "page_range": "17",
+      "original_order": 1150,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-000924",
+      "table_label": "Outcome | HD-WL | CADe | Effect estimate (95% CI) | p value",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 9,
+      "page_range": "9",
+      "original_order": 924,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-001080",
+      "table_label": "Propofol use | ADR HD-WL n/N (%) [95% CI] | ADR CADe n/N (%) [95% CI] | Overall ADR n/N (%) [95% CI] | SSL-DR HD-WL n/N ",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 14,
+      "page_range": "14",
+      "original_order": 1080,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-001041",
+      "table_label": "HD-WL (n = 7) | CADe (n = 5) | Total (n = 12)",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 12,
+      "page_range": "12",
+      "original_order": 1041,
+      "multiple_candidate_tables_on_page": true,
+      "uniquely_identified_on_page": false,
+      "mapping": "AMBIGUOUS",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-000975",
+      "table_label": null,
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 10,
+      "page_range": "10",
+      "original_order": 975,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-001023",
+      "table_label": null,
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 11,
+      "page_range": "11",
+      "original_order": 1023,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-001047",
+      "table_label": null,
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 12,
+      "page_range": "12",
+      "original_order": 1047,
+      "multiple_candidate_tables_on_page": true,
+      "uniquely_identified_on_page": false,
+      "mapping": "AMBIGUOUS",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-001052",
+      "table_label": null,
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 12,
+      "page_range": "12",
+      "original_order": 1052,
+      "multiple_candidate_tables_on_page": true,
+      "uniquely_identified_on_page": false,
+      "mapping": "AMBIGUOUS",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-001074",
+      "table_label": null,
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 13,
+      "page_range": "13",
+      "original_order": 1074,
+      "multiple_candidate_tables_on_page": true,
+      "uniquely_identified_on_page": false,
+      "mapping": "AMBIGUOUS",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    },
+    {
+      "evidence_id": "EV-001135",
+      "table_label": "Histological / reference-standard classification | HD-WL n/N (%) | CADe n/N (%) | Total n/N (%)",
+      "original_heading": "Supplementary appendix 1",
+      "source_pdf": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "page_number": 15,
+      "page_range": "15",
+      "original_order": 1135,
+      "multiple_candidate_tables_on_page": false,
+      "uniquely_identified_on_page": true,
+      "mapping": "SINGLE_STORED_TABLE_ON_PAGE",
+      "visual_table_boundary_known": false,
+      "identity_evidence_visibly_available": null,
+      "identity_evidence_note": "PAGE_TEXT_NOT_EXTRACTED",
+      "unresolved_provenance_gaps": [
+        "artifact_study_identifier",
+        "visual_table_boundary"
+      ],
+      "reviewer_decision": "PENDING",
+      "identity_status": "UNASSESSED"
+    }
+  ],
+  "images": {
+    "available": true,
+    "reason": "REGISTERED_PDF_RASTERIZED",
+    "path": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+    "sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+    "images": [
+      {
+        "page_number": 2,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_02.png",
+        "evidence_ids": [
+          "EV-000789"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 3,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_03.png",
+        "evidence_ids": [
+          "EV-000800"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 4,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_04.png",
+        "evidence_ids": [
+          "EV-000815"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 5,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_05.png",
+        "evidence_ids": [
+          "EV-000830"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 6,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_06.png",
+        "evidence_ids": [
+          "EV-000867"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 7,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_07.png",
+        "evidence_ids": [
+          "EV-000877"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 8,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_08.png",
+        "evidence_ids": [
+          "EV-000913"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 9,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_09.png",
+        "evidence_ids": [
+          "EV-000924"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 10,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_10.png",
+        "evidence_ids": [
+          "EV-000975"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 11,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_11.png",
+        "evidence_ids": [
+          "EV-001023"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 12,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_12.png",
+        "evidence_ids": [
+          "EV-001041",
+          "EV-001047",
+          "EV-001052"
+        ],
+        "multiple_tables": true,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 13,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_13.png",
+        "evidence_ids": [
+          "EV-001060",
+          "EV-001074"
+        ],
+        "multiple_tables": true,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 14,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_14.png",
+        "evidence_ids": [
+          "EV-001080"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 15,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_15.png",
+        "evidence_ids": [
+          "EV-001135"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 16,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_16.png",
+        "evidence_ids": [
+          "EV-001147"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      },
+      {
+        "page_number": 17,
+        "available": true,
+        "image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase23_acceptance\\regression_outputs\\oncology_phase12_provenance_repair\\source_pages\\page_17.png",
+        "evidence_ids": [
+          "EV-001150"
+        ],
+        "multiple_tables": false,
+        "labeled_with_study_identity": false,
+        "labeled_with_table_number": false
+      }
+    ]
+  }
+}

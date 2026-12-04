@@ -1,0 +1,104 @@
+{
+  "document": {
+    "id": "0d4f1c4b-fa21-4517-932f-69e3fc9c3184",
+    "filename": "phase26-protocol.pdf",
+    "type": "protocol",
+    "source_quality": "native_digital",
+    "page_count": 1,
+    "coverage_pct": 100.0,
+    "confidence": 99.5,
+    "metadata": {
+      "classification": {
+        "confidence": 25.0,
+        "text_page_ratio": 1.0,
+        "ocr_required": false,
+        "encrypted": false,
+        "has_outline": false
+      },
+      "index": {
+        "source": "inferred",
+        "entries": 0
+      },
+      "fields": {
+        "protocol_number": "SYN-P26-8801",
+        "study_id": null,
+        "nct_number": null,
+        "eudract_number": null,
+        "version": null,
+        "phase": null,
+        "sponsor": null,
+        "title": null,
+        "author": null
+      },
+      "field_coverage_pct": 11.1,
+      "qa": {
+        "issues": [],
+        "issue_count": 0,
+        "review_queue_size": 0,
+        "llm_calls": 4,
+        "llm_cost_usd": 0.0
+      }
+    }
+  },
+  "index": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "kind": "native",
+      "size": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "coverage_pct": 100.0,
+      "coverage_detail": {
+        "image_area_ratio": 0.0,
+        "chars": 356,
+        "vector_drawings": 0,
+        "text": 100.0,
+        "tables": 100.0,
+        "images": 100.0,
+        "diagrams": 100.0,
+        "captions": 100.0,
+        "orphans_recovered": 0,
+        "failed_regions": 0
+      },
+      "confidence": 99.5,
+      "regions": [
+        {
+          "id": "c3364b6a-4442-4037-bbcf-76a71a3e84f6",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.07146674493712654,
+            0.7951143665474002,
+            0.24143586872309233
+          ],
+          "reading_order": 0,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.07146674493712654,
+              0.7951143665474002,
+              0.24143586872309233
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Protocol Number: SYN-P26-8801\nSynthetic Phase 26 efficacy marker\nPrimary endpoint: response rate at Week 24. This endpoint is planned.\nThe SAP defines the efficacy analysis as the response rate at Week 24.\nSerious adverse event counts and deaths are not reported in this synthetic extract.\nTable P26 Efficacy\nArm SYN\nRate 12.0%\nFootnote: p26 exact footnote",
+          "markdown": "Protocol Number: SYN-P26-8801 Synthetic Phase 26 efficacy marker Primary endpoint: response rate at Week 24. This endpoint is planned.\nThe SAP defines the efficacy analysis as the response rate at Week 24.\nSerious adverse event counts and deaths are not reported in this synthetic extract.\nTable P26 Efficacy Arm SYN Rate 12.0% Footnote: p26 exact footnote",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

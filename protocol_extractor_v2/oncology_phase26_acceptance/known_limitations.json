@@ -1,0 +1,13 @@
+{
+  "phase_status": "FAIL",
+  "milestone_pass": false,
+  "oncology_csr": "REVIEW_REQUIRED",
+  "historical_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "current_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "historical_sqlite_matches_phase17": true,
+  "byte_level_backup": "UNAVAILABLE",
+  "vision_model": "gemma4:31b",
+  "vision_status": "MODEL_MISSING",
+  "selected_text_model": "gemma3:12b",
+  "extraction_module_preserved": true
+}

@@ -1,0 +1,17 @@
+csr_section,title,source_docs,source_sections,upstream_agents,downstream_consumers,needs_llm,can_be_deterministic,can_prepare_in_parallel,depends_on_other_csr_section,cacheable
+1,Title Page,Protocol,cover/synopsis,csr_builder.build_csr_title_page,export,optional,mostly(label scan),yes,no,yes
+2,Synopsis,Protocol+SAP,synopsis,csr_synopsis._enrich,export,optional,partly(verbatim table),yes,no,yes
+3,TOC,n/a,n/a,export,export,no,yes,yes,yes(all),yes
+4,Abbreviations,all,whole doc,csr_assembly.abbreviations_table,export,fill-only,yes(scan+fill undefined),yes,no,yes
+5,Ethics,Protocol,admin,csr_sections_56,export,no,yes,yes,no,yes
+6,Investigators/Admin,Protocol,admin,csr_sections_56.personnel,export,no,yes,yes,no,yes
+7,Introduction,Protocol,background,csr_builder(verbatim lift),export,no,yes(lift),yes,no,yes
+8,Objectives,Protocol,synopsis/objectives,csr_assembly.objectives_content,export,no,yes(lift),yes,no,yes
+9.1,Study Design,Protocol,design,csr_builder._extract_study_design;DiagramInterpreter,export,optional,partly,yes,no,yes
+9.3,Eligibility,Protocol,inclusion/exclusion,csr_builder._extract_criteria,export,no,yes(verbatim),yes,no,yes
+9.4,Treatments,Protocol,treatments,csr_builder.extract_treatments,export,optional,partly(pattern+LLM),yes,no,yes
+9.5,Efficacy/Safety Vars,Protocol+SAP,measurements,csr_section95;section95_model,export,optional,partly,yes,partly(SAP),yes
+10,Study Population,Protocol/TLF,disposition,csr_builder.extract_study_population,export,optional,partly,yes,no,yes
+11,Efficacy,Protocol+TLF,efficacy,csr_section11;TableIntelligence,§14,optional,partly(routing det.),yes,depends on §14 tables,yes
+12,Safety,Protocol+SAP+TLF,AE/SAE/deaths/labs,csr_builder.extract_adverse_events;section12_*,§14,optional,partly(routing det.),yes,depends on §14 tables,yes
+14,Tables & Figures,TLF+Protocol,all tables/figures,TableIntelligence;VisualExtractor;summarize_table;explain_figure,§11/§12,YES(vision+summary),no(vision needed),YES(per region),no(source),yes

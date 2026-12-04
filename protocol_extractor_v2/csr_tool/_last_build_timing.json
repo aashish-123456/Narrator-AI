@@ -1,0 +1,32 @@
+{
+  "label": "CSR content",
+  "total_s": 402.94,
+  "stages": [
+    {
+      "stage": "protocol_title_synopsis",
+      "elapsed_s": 250.3,
+      "delta_s": 250.3
+    },
+    {
+      "stage": "tlf_summaries",
+      "elapsed_s": 282.56,
+      "delta_s": 32.26
+    },
+    {
+      "stage": "figures_sap_95_abbr",
+      "elapsed_s": 392.55,
+      "delta_s": 109.99
+    },
+    {
+      "stage": "content_done",
+      "elapsed_s": 402.94,
+      "delta_s": 10.39
+    }
+  ],
+  "workers": {
+    "CSR_TABLE_WORKERS": "8",
+    "CSR_FIGURE_WORKERS": "8",
+    "CSR_BUNDLE_WORKERS": "1",
+    "CSR_LLM_CONCURRENCY": "8"
+  }
+}

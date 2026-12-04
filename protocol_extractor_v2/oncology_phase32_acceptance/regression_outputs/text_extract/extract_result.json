@@ -1,0 +1,1 @@
+{"status": "RETURNED", "llm_calls": 0, "text": "Protocol Number: SYN-P32-8801\nTable P32 Efficacy. Arm SYN. Response 6/20 (30.0%).", "base_url": "http://127.0.0.1:11434", "model": "gemma4:31b", "study_present": true, "rate_present": true}

@@ -1,0 +1,18 @@
+{
+  "status": "EXECUTED",
+  "table_status": "PASS",
+  "template_unchanged": true,
+  "inspection": {
+    "docx_reopened": true,
+    "pdf_reopened": true,
+    "pdf_pages": 31,
+    "table_status": "PASS",
+    "duplicates": [],
+    "conflict_not_collapsed": true,
+    "foreign_absent": true,
+    "zero_event_language": false,
+    "study_id_in_docx": true,
+    "study_id_in_pdf": true,
+    "ae_and_sae_both_present": true
+  }
+}

@@ -1,0 +1,76 @@
+heading_number,heading,depth,parent_section_id,diagnostic_reason,next_action,population_status,draft_kind,inserted_draft,accepted_for_population,approves_csr
+1,TITLE PAGE,1,,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+2,SYNOPSIS,1,,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+3,TABLE OF CONTENTS,1,,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+4,LIST OF ABBREVIATIONS & DEFINITION OF TERMS,1,,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+5,ETHICS AND REGULATORY APPROVAL,1,,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+5.1,INDEPENDENT ETHICS COMMITTEE APPROVAL,2,5,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+5.2,ETHICAL CONDUCT OF THE STUDY,2,5,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+5.3,PATIENT INFORMATION AND CONSENT,2,5,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+5.4,REGULATORY APPROVAL,2,5,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+6,INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE,1,,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+7,INTRODUCTION,1,,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+7.1,[THERAPEUTIC AREA],2,7,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+7.2,RATIONALE FOR THE STUDY,2,7,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+8,STUDY OBJECTIVES,1,,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9,INVESTIGATIONAL PLAN,1,,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+9.1,OVERALL STUDY DESIGN AND PLAN,2,9,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9.1.1,STUDY TIMING,3,9.1,CONFLICT_REQUIRES_REVIEW,Keep both source values. An authorized reviewer must resolve them.,REVIEW_REQUIRED,unresolved_conflict,True,False,False
+9.1.2,STUDY LOCATION,3,9.1,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9.2,DISCUSSION OF STUDY DESIGN,2,9,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+9.3,SELECTION OF STUDY POPULATION,2,9,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+9.3.1,INCLUSION CRITERIA,3,9.3,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9.3.2,EXCLUSION CRITERIA,3,9.3,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9.3.3,WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT,3,9.3,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+9.4,TREATMENTS,2,9,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+9.4.1,TREATMENTS ADMINISTERED,3,9.4,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9.4.2,DESCRIPTION OF INVESTIGATIONAL PRODUCTS,3,9.4,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+9.4.3,METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS,3,9.4,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+9.4.4,SELECTION OF DOSES IN THE STUDY,3,9.4,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+9.4.5,SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS,3,9.4,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+9.4.6,BLINDING,3,9.4,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9.4.7,PRIOR AND CONCOMITANT THERAPY,3,9.4,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+9.4.8,TREATMENT COMPLIANCE,3,9.4,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+9.5,EFFICACY AND SAFETY VARIABLES,2,9,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+9.5.1,EFFICACY AND SAFETY MEASUREMENTS ASSESSED,3,9.5,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9.5.2,APPROPRIATENESS OF MEASUREMENTS,3,9.5,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+9.5.3,EFFICACY VARIABLES,3,9.5,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9.6,DATA QUALITY ASSURANCE,2,9,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+9.7,STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE,2,9,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+9.7.1,STATISTICAL AND ANALYTICAL PLANS,3,9.7,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9.7.2,DETERMINATION OF SAMPLE SIZE,3,9.7,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+9.8,CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES,2,9,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+9.8.1,PROTOCOL AMENDMENTS,3,9.8,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+10,STUDY POPULATION,1,,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+10.1,DISPOSITION OF PATIENTS,2,10,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+10.2,PROTOCOL DEVIATIONS,2,10,EXTRACTION_INCOMPLETE,Do not treat the failed extraction as absence of content.,REVIEW_REQUIRED,,False,False,False
+11,EFFICACY EVALUATIONS,1,,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+11.1,DATA SETS ANALYSED,2,11,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+11.2,DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS,2,11,CONFLICT_REQUIRES_REVIEW,Keep both source values. An authorized reviewer must resolve them.,FAILED_VALIDATION,unresolved_conflict,True,False,False
+11.3,MEASUREMENTS OF TREATMENT COMPLIANCE,2,11,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+11.4,STUDY DURATION,2,11,CONFLICT_REQUIRES_REVIEW,Keep both source values. An authorized reviewer must resolve them.,REVIEW_REQUIRED,unresolved_conflict,True,False,False
+11.5,EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA,2,11,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_statement,True,False,False
+11.5.1,ANALYSIS OF EFFICACY,3,11.5,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+11.5.2,STATISTICAL/ANALYTICAL ISSUES,3,11.5,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+11.5.2.1,HANDLING OF DROPOUTS OR MISSING DATA,4,11.5.2,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_paragraph,True,False,False
+11.5.3,TABULATION OF INDIVIDUAL RESPONSE DATA,3,11.5,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+11.5.4,DRUGDOSE AND RELATIONSHIP TO RESPONSE,3,11.5,EXPLICITLY_NOT_APPLICABLE,Keep the statement on this heading only.,NOT_APPLICABLE,not_applicable,True,False,False
+11.5.5,BY-PATIENT DISPLAYS,3,11.5,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+11.5.6,EFFICACY CONCLUSIONS,3,11.5,DEPENDENCY_NOT_READY,A conclusion would imply that unresolved results have been accepted.,REVIEW_REQUIRED,,False,False,False
+12,SAFETY EVALUATION,1,,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+12.1,EXTENT OF EXPOSURE,2,12,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_statement,True,False,False
+12.2,ADVERSE EVENTS (AE’s),2,12,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+12.2.1,BRIEF SUMMARY OF ADVERSE EVENTS,3,12.2,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+12.2.2,INCIDENCE OFADVERSE EVENTS,3,12.2,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_statement,True,False,False
+12.2.3,TREATMENT RELATED ADVERSE EVENTS,3,12.2,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+12.2.4,LISTING OF ADVERSE EVENTS BY PATIENTS,3,12.2,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+12.3,SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS,2,12,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_statement,True,False,False
+12.4,DEATHS,2,12,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_statement,True,False,False
+12.5,CLINICAL LABORATORY EVALUATION,2,12,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_statement,True,False,False
+12.5.1,EVALUATION OF EACH LABORATORY PARAMETER,3,12.5,MAPPING_REQUIRES_REVIEW,"Retrieval returned evidence, but the source does not assign it to this heading.",REVIEW_REQUIRED,,False,False,False
+12.6,"VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY",2,12,CONTENT_READY_FOR_DRAFT,The draft is unapproved and is not a population decision.,REVIEW_REQUIRED,source_statement,True,False,False
+12.7,SAFETY CONCLUSIONS,2,12,DEPENDENCY_NOT_READY,A conclusion would imply that unresolved results have been accepted.,REVIEW_REQUIRED,,False,False,False
+13,DISCUSSION AND OVERALL CONCLUSIONS,1,,DEPENDENCY_NOT_READY,A conclusion would imply that unresolved results have been accepted.,REVIEW_REQUIRED,,False,False,False
+14,"TABLES, FIGURES AND GRAPHS",1,,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+15,REFERENCES,1,,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False
+16,APPENDICES,1,,SOURCE_NOT_PROVIDED,No same-study source statement is assigned to this heading.,REVIEW_REQUIRED,,False,False,False

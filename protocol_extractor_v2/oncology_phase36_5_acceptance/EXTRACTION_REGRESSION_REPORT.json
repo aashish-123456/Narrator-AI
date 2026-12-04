@@ -1,0 +1,8 @@
+{
+  "status": "TIMED_OUT",
+  "model": "gemma4:31b",
+  "base_url": "http://127.0.0.1:11434",
+  "model_call": "NOT_VERIFIED",
+  "document_id": "",
+  "detail": "extract_pdf on the new 7-page review protocol was started and exceeded 600 seconds. It was not retried. The text layer of that PDF was used for the review package."
+}

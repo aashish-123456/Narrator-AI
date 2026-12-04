@@ -1,0 +1,10 @@
+module,function,build_phase,provider,calls_per_build,cached,duplicate_risk
+pip_bridge,gateway JSON,intake_extract,configurable,pages*agents,json_cache,re-extract
+csr_builder,_ask_model / section LLMs,step1,gateway,~10-30,yes,overlap synopsis
+csr_synopsis,_enrich_llm,step1,gateway,1-5,yes,synopsis overlap
+csr_assembly,summarize_table,step1,gateway,N tables,yes+session,largest batch
+csr_figures,explain_figure,step1,vision+text,N figures,yes,—
+csr_reasoning,route_evidence,step3,local Ollama,≤3 sections,module cache,vs deterministic router
+csr_rag_pipeline,GemmaClient,step3 optional,Ollama,NOT_MEASURED,embed cache,optional path
+lx_tables,refine_rows,step1/assembly,LangExtract,per dense table,lx cache,after vision
+csr_claude_review,review_against,export optional,Anthropic,sections,review_qc off cache,extra pass

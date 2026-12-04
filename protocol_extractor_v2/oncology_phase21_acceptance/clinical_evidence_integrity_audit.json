@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "missing_sae": "BLOCKED_MISSING_EVIDENCE",
+  "missing_deaths": "BLOCKED_MISSING_EVIDENCE",
+  "protocol_only_status": "BLOCKED_MISSING_EVIDENCE",
+  "protocol_only_production_eligible": false,
+  "duplicate_reason_codes": [
+    "OBSERVED_TLF_FIGURE_MISSING",
+    "PLANNED_PROTOCOL_MISSING",
+    "PLANNED_SAP_MISSING",
+    "TABLE_STUDY_ID_UNASSESSED",
+    "DUPLICATE_AMBIGUOUS_PROVENANCE"
+  ],
+  "foreign_status": "BLOCKED_WRONG_STUDY",
+  "abbreviation_items": 1,
+  "abbreviation_conflict_detected": true,
+  "zero_event_language": false,
+  "scope": "synthetic heading gate; no oncology section was drafted"
+}

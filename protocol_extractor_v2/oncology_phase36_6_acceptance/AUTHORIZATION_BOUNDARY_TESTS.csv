@@ -1,0 +1,12 @@
+case,identity,expected,actual,persisted,accepted_for_population,status,evidence
+No authenticated identity,UI empty claims,BLOCKED_NOT_CONFIGURED,BLOCKED_NOT_CONFIGURED,false,false,PASS,tests_phase36_5_review.py test_gate_paths_do_not_populate
+OIDC unavailable,auth_configuration_status operational false,fail closed,BLOCKED_NOT_CONFIGURED missing redirect_uri cookie_secret client_id client_secret server_metadata_url,false,false,PASS,browser review page caption
+Unauthorized test identity,not used in UI,reject,not submitted from browser,false,false,PASS,csr_document_review UI sends authenticated empty claims only
+Permitted isolated test identity,fixture: reviewer,may persist as fixture only,fixture MARK_NOT_APPLICABLE / REQUEST_REVISION persist with reviewer_authenticated false,true_as_fixture,false,PASS,tests_phase36_5_review.py
+Stale content version,changed candidate hash,STALE_DECISION,STALE_DECISION and prior ledger kept,false,false,PASS,tests_phase36_5_review.py
+Mismatched study or section,SYN-OTHER-9999 evidence,STUDY_MISMATCH,STUDY_MISMATCH not persisted,false,false,PASS,tests_phase36_5_review.py test_other_study_evidence_is_not_applied
+Duplicate submission,same action and hashes,IDEMPOTENT_REPLAY,IDEMPOTENT_REPLAY,no_duplicate,false,PASS,tests_phase36_5_review.py
+Unresolved evidence conflict,CARD ages 64 vs 70,do not approve,fixture APPROVE returns UNRESOLVED_VALIDATION,false,false,PASS,tests_phase36_5_review.py
+Failed validation,draft cites page number,UNRESOLVED_VALIDATION,NUMBER_NOT_IN_SOURCE blocks APPROVE,false,false,PASS,tests_phase36_5_review.py
+Eligible section awaiting authorized review,OIDC blocked,cannot accept for population,browser showed BLOCKED_NOT_CONFIGURED; POPULATED remains 0,false,false,PASS,review page and tests_phase36_4_coverage.py
+Mixed CAD TLF SAP package,ELCA-1016 + foreign TLF + unknown SAP,must not assemble as one study,TLF FOREIGN; SAP UNKNOWN; CSR package INCOMPLETE,false,false,PASS,MIXED_PACKAGE_IDENTITY.json

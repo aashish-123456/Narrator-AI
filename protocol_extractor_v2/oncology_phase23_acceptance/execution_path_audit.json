@@ -1,0 +1,131 @@
+{
+  "stages": [
+    {
+      "stage": "streamlit_upload",
+      "source": "pdf_extractor_ui._intake_view",
+      "implemented": true,
+      "invokes_next": true,
+      "executed": false,
+      "status": "BLOCKED_TOOL_UNAVAILABLE",
+      "artifacts": []
+    },
+    {
+      "stage": "upload_handler",
+      "source": "pdf_extractor_ui._extract_batch",
+      "implemented": true,
+      "invokes_next": true,
+      "executed": false,
+      "status": "NOT_RUN",
+      "artifacts": []
+    },
+    {
+      "stage": "process_upload",
+      "source": "csr_upload_service.process_upload",
+      "implemented": true,
+      "invokes_next": true,
+      "executed": true,
+      "status": "PASS",
+      "artifacts": [
+        "94ef6b162f9e4c0a2e2d3c317f09dae619defea23c2b655db5d1837b9bb52719"
+      ]
+    },
+    {
+      "stage": "format_adapter",
+      "source": "csr_phase20_ingestion.ingest_pdf",
+      "implemented": true,
+      "invokes_next": false,
+      "executed": true,
+      "status": "PASS",
+      "artifacts": [
+        "94ef6b162f9e4c0a2e2d3c317f09dae619defea23c2b655db5d1837b9bb52719"
+      ]
+    },
+    {
+      "stage": "extract_pdf",
+      "source": "pip_bridge.extract_pdf",
+      "implemented": true,
+      "invokes_next": true,
+      "executed": true,
+      "status": "PASS",
+      "artifacts": [
+        "NVIDIA"
+      ]
+    },
+    {
+      "stage": "evidence_persistence",
+      "source": "evidence_store.EvidenceStore.save_registry",
+      "implemented": true,
+      "invokes_next": true,
+      "executed": true,
+      "status": "PASS",
+      "artifacts": [
+        "EV-P23-0001",
+        "EV-P23-0002"
+      ]
+    },
+    {
+      "stage": "package_validation",
+      "source": "study_package_gate.assess_package",
+      "implemented": true,
+      "invokes_next": true,
+      "executed": true,
+      "status": "PASS",
+      "artifacts": [
+        "SYN-P23-8801"
+      ]
+    },
+    {
+      "stage": "heading_retrieval",
+      "source": "csr_phase9_gate.evaluate_heading",
+      "implemented": true,
+      "invokes_next": true,
+      "executed": true,
+      "status": "REVIEW_REQUIRED",
+      "artifacts": [
+        "EV-P23-0001",
+        "EV-P23-0002"
+      ]
+    },
+    {
+      "stage": "shadow_assembly",
+      "source": "csr_phase20_shadow.run_batch",
+      "implemented": true,
+      "invokes_next": false,
+      "executed": false,
+      "status": "BLOCKED",
+      "artifacts": []
+    },
+    {
+      "stage": "fill_template",
+      "source": "csr_export.fill_template",
+      "implemented": true,
+      "invokes_next": true,
+      "executed": true,
+      "status": "EXECUTED",
+      "artifacts": [
+        null
+      ]
+    },
+    {
+      "stage": "pdf_generation",
+      "source": "csr_export.fill_template SaveAs PDF",
+      "implemented": true,
+      "invokes_next": false,
+      "executed": true,
+      "status": "PASS",
+      "artifacts": [
+        null
+      ]
+    },
+    {
+      "stage": "reviewer_workflow",
+      "source": "csr_phase15_reviewer_authorization.persist_mapping",
+      "implemented": true,
+      "invokes_next": false,
+      "executed": false,
+      "status": "BLOCKED_NOT_CONFIGURED",
+      "artifacts": []
+    }
+  ],
+  "note": "A passed isolated function is not an end-to-end pass of the chain."
+}

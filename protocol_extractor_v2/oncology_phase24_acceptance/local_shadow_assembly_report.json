@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "assembly_flag": "0",
+  "local_client_implemented": false,
+  "live_invocation_count": 0,
+  "injected_client_used": false,
+  "reason": "CSR_POST_EXTRACTION_USE_LLM is unset, and draft_section calls only an injected client. No local assembly endpoint was invoked."
+}

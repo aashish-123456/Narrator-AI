@@ -1,0 +1,69 @@
+{
+  "source": "oncology_phase3_deterministic/phase3_report.json",
+  "protocol_sha256": "4e25d093ca277e29f06574024b8fb6677931a39cd2e3e3a79758a1dea32b6806",
+  "tlf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+  "package_status": "REVIEW_REQUIRED",
+  "can_generate": [
+    false,
+    "Document(s) with unresolved study identity require review: Oncology study tables..pdf"
+  ],
+  "canonical_study_id": "MED1-202201",
+  "feature_flags": {
+    "USE_GPT_CSR_POPULATION_MAP": true,
+    "CSR_INTELLIGENCE_USE_LLM": false,
+    "CSR_REASONING_ENABLED": "",
+    "CSR_INTELLIGENCE_SECTIONS": [
+      "11",
+      "12",
+      "13",
+      "14"
+    ]
+  },
+  "model_version": "deterministic",
+  "registry_size": 1150,
+  "section_integration": {
+    "11": "ENABLED",
+    "12": "ENABLED",
+    "13": "ENABLED_VALIDATED_SYNTHESIS",
+    "14": "VALIDATED_COMPLETE_REGISTRY"
+  },
+  "claim_count": 2138,
+  "unsupported_claims": 516,
+  "legacy": {
+    "material_claim_records": 792,
+    "supported_records": 741,
+    "unverified_material_paragraphs": 51,
+    "coverage_fraction": 0.936,
+    "complete": false
+  },
+  "abbreviations": {
+    "discovered": 161,
+    "conflicts": [
+      "HD-WLE",
+      "ESGE",
+      "IMISE",
+      "SAE",
+      "PPS",
+      "HD-WL"
+    ],
+    "missing_definitions": 67,
+    "undefined_candidates": 97,
+    "unresolved_definitions_used": 69
+  },
+  "section14": {
+    "included": 13,
+    "overall": "REVIEW_REQUIRED",
+    "identity": "UNKNOWN"
+  },
+  "figures": 0,
+  "tlf_items": 13,
+  "pre_generation": {
+    "status": "REVIEW_REQUIRED",
+    "critical": 0
+  },
+  "tests_at_phase3": "267 passed, 0 failed, 0 skipped",
+  "preserved_artifacts": [
+    "oncology_phase3_deterministic/ONCOLOGY_PHASE3_DETERMINISTIC.docx",
+    "oncology_phase3_deterministic/ONCOLOGY_PHASE3_DETERMINISTIC.pdf"
+  ]
+}

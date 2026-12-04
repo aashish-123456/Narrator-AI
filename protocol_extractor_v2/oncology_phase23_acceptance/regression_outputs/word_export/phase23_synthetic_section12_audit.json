@@ -1,0 +1,69 @@
+{
+  "accepted": 0,
+  "rejected": 7,
+  "rejections": [
+    {
+      "section": "12.1",
+      "candidate_id": "T-P23",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "T-P23",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "T-P23",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "T-P23",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "T-P23",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "T-P23",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "T-P23",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    }
+  ]
+}

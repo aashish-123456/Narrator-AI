@@ -1,0 +1,21 @@
+{
+  "drafting_model": "gemma4:latest",
+  "drafting_installed": false,
+  "vision_model": "gemma4:31b",
+  "vision_installed": true,
+  "vision_status": "WRONG_MODEL",
+  "vision_result": {
+    "status": "RETURNED",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "base_url": "https://integrate.api.nvidia.com",
+    "llm_calls": 1,
+    "error": null
+  },
+  "text_extract": {
+    "status": "RETURNED",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "base_url": "https://integrate.api.nvidia.com",
+    "llm_calls": 1,
+    "document_id": "099f9b47-597a-48fa-988f-c79e13c4326f"
+  }
+}

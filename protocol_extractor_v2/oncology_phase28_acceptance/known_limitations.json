@@ -1,0 +1,19 @@
+{
+  "phase_status": "FAIL",
+  "oncology_csr": "REVIEW_REQUIRED",
+  "sections_discovered": 0,
+  "status_counts": {},
+  "populated": 0,
+  "blocked": 0,
+  "vision_status": "WRONG_MODEL",
+  "population_gate_passed": false,
+  "reviewer_approval": false,
+  "baseline_conflict_unresolved": false,
+  "historical_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "current_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "historical_sqlite_matches_phase17": true,
+  "byte_level_backup": "UNAVAILABLE",
+  "clinical_approval": false,
+  "inventory_error": "AttributeError: Open.Close",
+  "assembly_error": "AttributeError: Open.Close"
+}

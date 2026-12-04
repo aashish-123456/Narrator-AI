@@ -1,0 +1,25 @@
+study_id,field,value,status,complete
+SYN-P36-CARD-1001,study_title,Randomized Study of the SYN-P36 Cardiac Device,VERIFIED,False
+SYN-P36-CARD-1001,protocol,SYN-P36-CARD-1001,VERIFIED,False
+SYN-P36-CARD-1001,sponsors,Synthetic Cardiology Research Unit,VERIFIED,False
+SYN-P36-CARD-1001,clinical_phase,2,VERIFIED,False
+SYN-P36-CARD-1001,indication,Coronary artery disease,VERIFIED,False
+SYN-P36-CARD-1001,test_drug,SYN-P36 cardiac device,VERIFIED,False
+SYN-P36-CARD-1001,study_description,Randomized open-label parallel-group device study,VERIFIED,False
+SYN-P36-CARD-1001,report_date,,NOT_FOUND,False
+SYN-P36-NEURO-2001,study_title,Double-Blind Study of SYN-N in Migraine,VERIFIED,False
+SYN-P36-NEURO-2001,protocol,SYN-P36-NEURO-2001,VERIFIED,False
+SYN-P36-NEURO-2001,sponsors,,NOT_FOUND,False
+SYN-P36-NEURO-2001,clinical_phase,3,VERIFIED,False
+SYN-P36-NEURO-2001,indication,Migraine,VERIFIED,False
+SYN-P36-NEURO-2001,test_drug,SYN-N 50 mg orally,VERIFIED,False
+SYN-P36-NEURO-2001,study_description,Randomized double-blind placebo-controlled drug study,VERIFIED,False
+SYN-P36-NEURO-2001,report_date,,NOT_FOUND,False
+SYN-P36-ONC-3001,study_title,Open-Label Study of SYN-O in Solid Tumours,VERIFIED,False
+SYN-P36-ONC-3001,protocol,SYN-P36-ONC-3001,VERIFIED,False
+SYN-P36-ONC-3001,sponsors,Synthetic Oncology Institute,VERIFIED,False
+SYN-P36-ONC-3001,clinical_phase,1,VERIFIED,False
+SYN-P36-ONC-3001,indication,Advanced solid tumours,VERIFIED,False
+SYN-P36-ONC-3001,test_drug,SYN-O intravenous infusion,VERIFIED,False
+SYN-P36-ONC-3001,study_description,Open-label dose-escalation study,VERIFIED,False
+SYN-P36-ONC-3001,report_date,,NOT_FOUND,False

@@ -1,0 +1,152 @@
+{
+  "file": "c:\\Users\\aashish\\Downloads\\A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cro_CSR_20261126_131420.pdf",
+  "sha256": "d6c948a29ee9939a0f2f567c869dce7886b918b39277769198d0d098fa3d063b",
+  "pages": 165,
+  "chars": 394447,
+  "needle_hits": {
+    "six column": {
+      "count": 0,
+      "first_page": null,
+      "snippet": ""
+    },
+    "no data row": {
+      "count": 0,
+      "first_page": null,
+      "snippet": ""
+    },
+    "haemoglobin": {
+      "count": 1,
+      "first_page": 142,
+      "snippet": "haemoglobin, white cells, neutrophils, platelets,  creatinine, ALT, or glucose are included, as this is an operational governance table  rather than a clinical assessment. No between-group comparisons, effect estimates, "
+    },
+    "hemoglobin": {
+      "count": 12,
+      "first_page": 53,
+      "snippet": "Hemoglobin  \u2022 Mean corpuscular hemoglobin  \u2022 Mean corpuscular hemoglobin concentration  \u2022 Mean corpuscular volume  \u2022 Platelet count  \u2022 Red blood cell count  \u2022 White blood cell count with differential count (absolute and "
+    },
+    "white blood": {
+      "count": 4,
+      "first_page": 53,
+      "snippet": "White blood cell count with differential count (absolute and %) Urinalysis:  \u2022 Macroscopic:  \u2022 Bilirubin  \u2022 Color  \u2022 Glucose  \u2022 Ketones  \u2022 Leukocyte esterase  \u2022 Nitrite  \u2022 Occult blood  \u2022 pH  \u2022 Protein  \u2022 Specific gravit"
+    },
+    "creatinine": {
+      "count": 1,
+      "first_page": 142,
+      "snippet": "creatinine, ALT, or glucose are included, as this is an operational governance table  rather than a clinical assessment. No between-group comparisons, effect estimates,  confidence intervals, or p-values are presented. T"
+    },
+    "ethics committee": {
+      "count": 44,
+      "first_page": 19,
+      "snippet": "ETHICS COMMITTEE APPROVAL .......................................................... 25  5.2  ETHICAL CONDUCT OF THE STUDY ................................................................................ 28  5.3  PATIENT"
+    },
+    "laboratory assessment": {
+      "count": 1,
+      "first_page": 63,
+      "snippet": "laboratory assessment,  including safety and pregnancy testing, was clarified to allow for more frequent  pregnancy testing as per local requirements and also allow for laboratory tests to be  assessed locally in paralle"
+    },
+    "treatment emergent adverse events (teaes)": {
+      "count": 0,
+      "first_page": null,
+      "snippet": ""
+    },
+    "Table 89": {
+      "count": 0,
+      "first_page": null,
+      "snippet": ""
+    },
+    "[to be entered]": {
+      "count": 8,
+      "first_page": 3,
+      "snippet": "[to be entered]  Protocol Number  [to be entered]  Clinical Phase  3  Study dates  [to be entered]  Investigators  [to be entered]  Medical Officer  [to be entered]  Sponsor signatory  [to be entered]  GCP Statement  Thi"
+    },
+    "SUMMARY \u2013 CONCLUSIONS": {
+      "count": 1,
+      "first_page": 15,
+      "snippet": "SUMMARY \u2013 CONCLUSIONS  Efficacy  Results  Study Endpoints:  Primary Efficacy  Endpoint    \u2022   Time to onset of  symptom relief,  defined as  Patient Global  Impression of  Change (PGI-C)  rating of at least  \u201ca little be"
+    },
+    "Protocol Number": {
+      "count": 4,
+      "first_page": 3,
+      "snippet": "Protocol Number  [to be entered]  Clinical Phase  3  Study dates  [to be entered]  Investigators  [to be entered]  Medical Officer  [to be entered]  Sponsor signatory  [to be entered]  GCP Statement  This study was perfo"
+    },
+    "Amendment 4.1": {
+      "count": 2,
+      "first_page": 61,
+      "snippet": "Amendment 4.1 (dated 17  January 2025).  The primary reasons for the amendment were to allow enrollment of participants with  HAE type  3. This change is intended to help address an unmet medical need for the  developmen"
+    },
+    "TEAE": {
+      "count": 31,
+      "first_page": 5,
+      "snippet": "TEAEs) and serious  AEs (SAEs)   Clinical Study Report      Page 6 of 165     Name of  Sponsor/Company  Pharvaris Netherlands B.V. (Leiden, The Netherlands)    \u2022 Change from baseline in clinical laboratory, vital sign, a"
+    },
+    "treatment-emergent adverse event": {
+      "count": 15,
+      "first_page": 5,
+      "snippet": "treatment-emergent adverse events (TEAEs) and serious  AEs (SAEs)   Clinical Study Report      Page 6 of 165     Name of  Sponsor/Company  Pharvaris Netherlands B.V. (Leiden, The Netherlands)    \u2022 Change from baseline in"
+    }
+  },
+  "duplicate_table_captions": [
+    [
+      "table s2:",
+      4
+    ],
+    [
+      "table s2",
+      3
+    ],
+    [
+      "table footnotes:",
+      23
+    ],
+    [
+      "table \nthe",
+      9
+    ],
+    [
+      "table s1:",
+      5
+    ],
+    [
+      "table s1",
+      3
+    ],
+    [
+      "table s3:",
+      3
+    ],
+    [
+      "table s3",
+      3
+    ],
+    [
+      "table s8.",
+      5
+    ],
+    [
+      "table s8",
+      3
+    ],
+    [
+      "table 3:",
+      4
+    ],
+    [
+      "table s6:",
+      3
+    ],
+    [
+      "table s6",
+      3
+    ],
+    [
+      "table 7:",
+      3
+    ],
+    [
+      "table 6:",
+      4
+    ]
+  ],
+  "total_caption_lines": 122,
+  "degenerate_summary_snippets": []
+}

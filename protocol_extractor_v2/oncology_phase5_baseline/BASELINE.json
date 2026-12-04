@@ -1,0 +1,31 @@
+{
+  "source": "oncology_phase4_deterministic/PHASE4_REPORT.md",
+  "preserved_directory": "oncology_phase4_deterministic",
+  "run_completed_utc": "2026-10-16T07:50:22.527379+00:00",
+  "protocol_sha256": "4e25d093ca277e29f06574024b8fb6677931a39cd2e3e3a79758a1dea32b6806",
+  "tlf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+  "canonical_study_id": "MED1-202201",
+  "package_status": "REVIEW_REQUIRED",
+  "template": "Clinical_Study_Report_template_Version 2.0",
+  "prompt_version": "CSR_SELECT_V1",
+  "model_version": "deterministic",
+  "feature_flags": {
+    "CSR_USE_POPULATION_MAP": "1",
+    "CSR_INTELLIGENCE_USE_LLM": "0",
+    "CSR_INTELLIGENCE_SECTIONS": "11,12,13,14"
+  },
+  "claim_counts": {
+    "SUPPORTED": 1028,
+    "MISSING_PROVENANCE": 463,
+    "UNVERIFIED": 556,
+    "PARTIALLY_SUPPORTED": 56,
+    "PLACEHOLDER": 124,
+    "TEMPLATE_TEXT": 38
+  },
+  "critical_claims": 612,
+  "abbreviation_conflicts": ["HD-WLE", "ESGE", "IMISE", "SAE", "PPS", "HD-WL"],
+  "undefined_abbreviations": 63,
+  "safety": "absent from tables PDF",
+  "section13": "one population sentence",
+  "toc": "71 outline entries, bookmark errors 0"
+}

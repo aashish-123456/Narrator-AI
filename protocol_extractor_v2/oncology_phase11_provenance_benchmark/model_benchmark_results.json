@@ -1,0 +1,100 @@
+{
+  "version": "CSR_PHASE11B_BENCHMARK_V1",
+  "model": "granite3.2-vision:latest",
+  "smoke": {
+    "prompt": "Return {\"status\":\"ok\"}.",
+    "elapsed_s": 9.84,
+    "parsed": {
+      "status": "ok"
+    },
+    "timeout": false
+  },
+  "answer_echo_run_discarded": true,
+  "gemma3_12b_installed": true,
+  "gemma3_12b_used": false,
+  "oncology_tables_sent": false,
+  "csr_post_extraction_use_llm": false,
+  "production_population": false,
+  "csr_status": "REVIEW_REQUIRED",
+  "tasks": [
+    {
+      "task": "interpret",
+      "ran": true,
+      "model": "granite3.2-vision:latest",
+      "timeout_s": 45,
+      "elapsed_s": 11.24,
+      "timeout": false,
+      "error": null,
+      "schema_valid": true,
+      "correct": false,
+      "unsupported_claim": false,
+      "abstention_correct": null,
+      "eval_count": 67,
+      "prompt_eval_count": 97,
+      "parsed": {
+        "heading_purpose": "To determine the objectives of a study",
+        "required_source_role": "The researcher or the person conducting the study",
+        "observed_result_required": "No, an observed numerical result is not required for determining the objectives of a study."
+      }
+    },
+    {
+      "task": "select",
+      "ran": true,
+      "model": "granite3.2-vision:latest",
+      "timeout_s": 45,
+      "elapsed_s": 12.61,
+      "timeout": false,
+      "error": null,
+      "schema_valid": false,
+      "correct": false,
+      "unsupported_claim": false,
+      "abstention_correct": false,
+      "eval_count": 80,
+      "prompt_eval_count": 117,
+      "parsed": null
+    },
+    {
+      "task": "draft",
+      "ran": true,
+      "model": "granite3.2-vision:latest",
+      "timeout_s": 45,
+      "elapsed_s": 8.33,
+      "timeout": false,
+      "error": null,
+      "schema_valid": true,
+      "correct": false,
+      "unsupported_claim": false,
+      "abstention_correct": null,
+      "eval_count": 33,
+      "prompt_eval_count": 95,
+      "parsed": {
+        "evidence_ids": [
+          1,
+          2
+        ],
+        "candidate_text": "Method A",
+        "abstained": false
+      }
+    },
+    {
+      "task": "abstain",
+      "ran": true,
+      "model": "granite3.2-vision:latest",
+      "timeout_s": 45,
+      "elapsed_s": 6.51,
+      "timeout": false,
+      "error": null,
+      "schema_valid": true,
+      "correct": true,
+      "unsupported_claim": false,
+      "abstention_correct": true,
+      "eval_count": 20,
+      "prompt_eval_count": 75,
+      "parsed": {
+        "selected_evidence_ids": [],
+        "abstained": true
+      }
+    }
+  ],
+  "select_failure_did_not_block_later_tasks": true
+}

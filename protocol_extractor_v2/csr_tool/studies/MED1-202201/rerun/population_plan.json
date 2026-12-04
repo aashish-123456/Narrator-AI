@@ -1,0 +1,1211 @@
+{
+  "cover": {
+    "heading": "Cover page",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 81,
+        "extract": "exact_value",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "report_date from study metadata"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "signatures": {
+    "heading": "Signature pages",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "SAP",
+        "ref": "SAP §STA 'Statistical Analysis Plan' (p.52)",
+        "num": "STA",
+        "title": "Statistical Analysis Plan",
+        "score": 99,
+        "extract": "entity_list",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "entity_list",
+        "note": "signatory list if supplied"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "1": {
+    "heading": "TITLE PAGE",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 107,
+        "extract": "exact_value",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "study dates (FPFV/LPLV), report date, sponsor signatory"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "2": {
+    "heading": "SYNOPSIS",
+    "class": "SYNTHESIS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 117,
+        "extract": "condense",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "3": {
+    "heading": "TABLE OF CONTENTS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "4": {
+    "heading": "LIST OF ABBREVIATIONS & DEFINITION OF TERMS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "5": {
+    "heading": "ETHICS AND REGULATORY APPROVAL",
+    "class": "CONDUCT",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "5.1": {
+    "heading": "INDEPENDENT ETHICS COMMITTEE APPROVAL",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "ethics_approvals[]: site, investigator, committee, chair, approval dates per protocol version"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "5.2": {
+    "heading": "ETHICAL CONDUCT OF THE STUDY",
+    "class": "BOILERPLATE",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "5.3": {
+    "heading": "PATIENT INFORMATION AND CONSENT",
+    "class": "BOILERPLATE",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "5.4": {
+    "heading": "REGULATORY APPROVAL",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "regulatory_approvals[]: authority, date, reference; registry IDs"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "6": {
+    "heading": "INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 3,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "entity_list",
+        "note": null
+      },
+      {
+        "doc": "TLF",
+        "ref": "Investigator list",
+        "title": "CADLY2 investigators",
+        "category": "INVESTIGATOR_LIST",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "7": {
+    "heading": "INTRODUCTION",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "7.1": {
+    "heading": "[THERAPEUTIC AREA]",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "7.2": {
+    "heading": "RATIONALE FOR THE STUDY",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "8": {
+    "heading": "STUDY OBJECTIVES",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 99,
+        "extract": "list",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "SAP",
+        "ref": "SAP §STA 'Statistical Analysis Plan' (p.52)",
+        "num": "STA",
+        "title": "Statistical Analysis Plan",
+        "score": 97,
+        "extract": "list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9": {
+    "heading": "INVESTIGATIONAL PLAN",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.1": {
+    "heading": "OVERALL STUDY DESIGN AND PLAN",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 111,
+        "extract": "tense_shift",
+        "max_words": 250
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.1.1": {
+    "heading": "STUDY TIMING",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "actual FPFV/LPLV supersede planned dates"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.1.2": {
+    "heading": "STUDY LOCATION",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "sites[] with enrolment counts"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 1",
+        "title": "Characteristics of trial endoscopists (n=37)",
+        "category": "SITE_INVESTIGATOR_CHARACTERISTICS",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.2": {
+    "heading": "DISCUSSION OF STUDY DESIGN",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 2,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 103,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.3": {
+    "heading": "SELECTION OF STUDY POPULATION",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 107,
+        "extract": "tense_shift",
+        "max_words": 100
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.3.1": {
+    "heading": "INCLUSION CRITERIA",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.3.2": {
+    "heading": "EXCLUSION CRITERIA",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.3.3": {
+    "heading": "WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.4": {
+    "heading": "TREATMENTS",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.4.1": {
+    "heading": "TREATMENTS ADMINISTERED",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 77,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 97,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.2": {
+    "heading": "DESCRIPTION OF INVESTIGATIONAL PRODUCTS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 109,
+        "extract": "table_fill",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "batch/lot numbers, software versions actually used"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.3": {
+    "heading": "METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.4.4": {
+    "heading": "SELECTION OF DOSES IN THE STUDY",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 87,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.5": {
+    "heading": "SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.4.6": {
+    "heading": "BLINDING",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.4.7": {
+    "heading": "PRIOR AND CONCOMITANT THERAPY",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.4.8": {
+    "heading": "TREATMENT COMPLIANCE",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.5": {
+    "heading": "EFFICACY AND SAFETY VARIABLES",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.5.1": {
+    "heading": "EFFICACY AND SAFETY MEASUREMENTS ASSESSED",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.5.2": {
+    "heading": "APPROPRIATENESS OF MEASUREMENTS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 109,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "SAP",
+        "ref": "SAP §STA 'Statistical Analysis Plan' (p.52)",
+        "num": "STA",
+        "title": "Statistical Analysis Plan",
+        "score": 105,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.3": {
+    "heading": "EFFICACY VARIABLES",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §STA 'Statistical Analysis Plan' (p.52)",
+        "num": "STA",
+        "title": "Statistical Analysis Plan",
+        "score": 97,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 97,
+        "extract": "list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.3.1": {
+    "heading": "Primary Analysis Variables",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 97,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.3.2": {
+    "heading": "Secondary Analysis Variables",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §STA 'Statistical Analysis Plan' (p.52)",
+        "num": "STA",
+        "title": "Statistical Analysis Plan",
+        "score": 97,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 97,
+        "extract": "list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.6": {
+    "heading": "DATA QUALITY ASSURANCE",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "audits performed → Appendix 16.1.9"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.7": {
+    "heading": "STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.7.1": {
+    "heading": "STATISTICAL AND ANALYTICAL PLANS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §STA 'Statistical Analysis Plan' (p.52)",
+        "num": "STA",
+        "title": "Statistical Analysis Plan",
+        "score": 97,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 4,
+        "doc": "SAP",
+        "ref": "SAP §STA 'Statistical Analysis Plan' (p.52)",
+        "num": "STA",
+        "title": "Statistical Analysis Plan",
+        "score": 87,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.7.2": {
+    "heading": "DETERMINATION OF SAMPLE SIZE",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.8": {
+    "heading": "CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §STA 'Statistical Analysis Plan' (p.52)",
+        "num": "STA",
+        "title": "Statistical Analysis Plan",
+        "score": 97,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "summarize",
+        "note": "conduct changes (site closures, procedural changes)"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.8.1": {
+    "heading": "PROTOCOL AMENDMENTS",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "amendments[] version, date, summary"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "10": {
+    "heading": "STUDY POPULATION",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DISPOSITION"
+    ]
+  },
+  "10.1": {
+    "heading": "DISPOSITION OF PATIENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DISPOSITION",
+      "ANALYSIS_SETS"
+    ]
+  },
+  "10.2": {
+    "heading": "PROTOCOL DEVIATIONS",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "deviation log"
+      }
+    ],
+    "missing_tlf_categories": [
+      "PROTOCOL_DEVIATIONS"
+    ]
+  },
+  "11": {
+    "heading": "EFFICACY EVALUATIONS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "11.1": {
+    "heading": "DATA SETS ANALYSED",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 2",
+        "title": "Adenoma detection rate by study centre",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 3",
+        "title": "Sessile serrated lesion detection rate by study centre",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 4",
+        "title": "Adenoma detection rates by endoscopist",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 5",
+        "title": "Sessile serrated lesion detection rates by endoscopist",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 7",
+        "title": "Adenoma detection rates for Lynch syndrome patients with different genotypes",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 8",
+        "title": "Sessile serrated lesions detection rates for Lynch syndrome patients with different",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 11",
+        "title": "Adenoma and sessile serrated lesion detection rates according to propofol use",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "ANALYSIS_SETS",
+      "DISPOSITION",
+      "EFFICACY_PRIMARY"
+    ]
+  },
+  "11.2": {
+    "heading": "DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 1",
+        "title": "Characteristics of trial endoscopists (n=37)",
+        "category": "SITE_INVESTIGATOR_CHARACTERISTICS",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 9",
+        "title": "Characteristics of patients with colorectal cancer",
+        "category": "DEMOGRAPHICS_BASELINE",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "PRIOR_CONMED"
+    ]
+  },
+  "11.3": {
+    "heading": "MEASUREMENTS OF TREATMENT COMPLIANCE",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 10",
+        "title": "Procedure characteristics by study arm",
+        "category": "EXPOSURE_COMPLIANCE",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "11.4": {
+    "heading": "STUDY DURATION",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "FPFV/LPLV"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 10",
+        "title": "Procedure characteristics by study arm",
+        "category": "EXPOSURE_COMPLIANCE",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "DISPOSITION"
+    ]
+  },
+  "11.5": {
+    "heading": "EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "11.5.1": {
+    "heading": "ANALYSIS OF EFFICACY",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 2",
+        "title": "Adenoma detection rate by study centre",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 3",
+        "title": "Sessile serrated lesion detection rate by study centre",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 4",
+        "title": "Adenoma detection rates by endoscopist",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 5",
+        "title": "Sessile serrated lesion detection rates by endoscopist",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 7",
+        "title": "Adenoma detection rates for Lynch syndrome patients with different genotypes",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 8",
+        "title": "Sessile serrated lesions detection rates for Lynch syndrome patients with different",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 11",
+        "title": "Adenoma and sessile serrated lesion detection rates according to propofol use",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 12",
+        "title": "Histological classification of evaluable detected lesions included in diagnostic",
+        "category": "EFFICACY_SECONDARY",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "EFFICACY_PRIMARY"
+    ]
+  },
+  "11.5.2": {
+    "heading": "STATISTICAL/ANALYTICAL ISSUES",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 2",
+        "title": "Adenoma detection rate by study centre",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 3",
+        "title": "Sessile serrated lesion detection rate by study centre",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 4",
+        "title": "Adenoma detection rates by endoscopist",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 5",
+        "title": "Sessile serrated lesion detection rates by endoscopist",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 6a",
+        "title": "Exploratory sensitivity analysis restricted to the two largest recruiting centres",
+        "category": "EFFICACY_SENSITIVITY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 6b",
+        "title": "Exploratory sensitivity analysis restricted to the seven smaller recruiting centres",
+        "category": "EFFICACY_SENSITIVITY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 7",
+        "title": "Adenoma detection rates for Lynch syndrome patients with different genotypes",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 8",
+        "title": "Sessile serrated lesions detection rates for Lynch syndrome patients with different",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 11",
+        "title": "Adenoma and sessile serrated lesion detection rates according to propofol use",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "11.5.2.1": {
+    "heading": "HANDLING OF DROPOUTS OR MISSING DATA",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 6a",
+        "title": "Exploratory sensitivity analysis restricted to the two largest recruiting centres",
+        "category": "EFFICACY_SENSITIVITY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 6b",
+        "title": "Exploratory sensitivity analysis restricted to the seven smaller recruiting centres",
+        "category": "EFFICACY_SENSITIVITY",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "DISPOSITION"
+    ]
+  },
+  "11.5.3": {
+    "heading": "TABULATION OF INDIVIDUAL RESPONSE DATA",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": [
+      "BY_PATIENT_LISTING"
+    ]
+  },
+  "11.5.4": {
+    "heading": "DRUGDOSE AND RELATIONSHIP TO RESPONSE",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DOSE_RESPONSE_PKPD"
+    ]
+  },
+  "11.5.5": {
+    "heading": "BY-PATIENT DISPLAYS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": [
+      "BY_PATIENT_LISTING"
+    ]
+  },
+  "11.5.6": {
+    "heading": "EFFICACY CONCLUSIONS",
+    "class": "SYNTHESIS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "12": {
+    "heading": "SAFETY EVALUATION",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "12.1": {
+    "heading": "EXTENT OF EXPOSURE",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 10",
+        "title": "Procedure characteristics by study arm",
+        "category": "EXPOSURE_COMPLIANCE",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "12.2": {
+    "heading": "ADVERSE EVENTS (AE’s)",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "12.2.1": {
+    "heading": "BRIEF SUMMARY OF ADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_OVERVIEW"
+    ]
+  },
+  "12.2.2": {
+    "heading": "INCIDENCE OFADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_INCIDENCE"
+    ]
+  },
+  "12.2.3": {
+    "heading": "TREATMENT RELATED ADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_RELATED"
+    ]
+  },
+  "12.2.4": {
+    "heading": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_LISTING"
+    ]
+  },
+  "12.3": {
+    "heading": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "SAE_SIGNIFICANT"
+    ]
+  },
+  "12.4": {
+    "heading": "DEATHS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DEATHS",
+      "AE_OVERVIEW"
+    ]
+  },
+  "12.5": {
+    "heading": "CLINICAL LABORATORY EVALUATION",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "LABORATORY"
+    ]
+  },
+  "12.5.1": {
+    "heading": "EVALUATION OF EACH LABORATORY PARAMETER",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "LABORATORY"
+    ]
+  },
+  "12.6": {
+    "heading": "VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "VITALS_PE_ECG_OTHER"
+    ]
+  },
+  "12.7": {
+    "heading": "SAFETY CONCLUSIONS",
+    "class": "SYNTHESIS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "13": {
+    "heading": "DISCUSSION AND OVERALL CONCLUSIONS",
+    "class": "SYNTHESIS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "14": {
+    "heading": "TABLES, FIGURES AND GRAPHS",
+    "class": "INDEX",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 1",
+        "title": "Characteristics of trial endoscopists (n=37)",
+        "category": "SITE_INVESTIGATOR_CHARACTERISTICS",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 2",
+        "title": "Adenoma detection rate by study centre",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 3",
+        "title": "Sessile serrated lesion detection rate by study centre",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 4",
+        "title": "Adenoma detection rates by endoscopist",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 5",
+        "title": "Sessile serrated lesion detection rates by endoscopist",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 6a",
+        "title": "Exploratory sensitivity analysis restricted to the two largest recruiting centres",
+        "category": "EFFICACY_SENSITIVITY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 6b",
+        "title": "Exploratory sensitivity analysis restricted to the seven smaller recruiting centres",
+        "category": "EFFICACY_SENSITIVITY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 7",
+        "title": "Adenoma detection rates for Lynch syndrome patients with different genotypes",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 8",
+        "title": "Sessile serrated lesions detection rates for Lynch syndrome patients with different",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 9",
+        "title": "Characteristics of patients with colorectal cancer",
+        "category": "DEMOGRAPHICS_BASELINE",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 10",
+        "title": "Procedure characteristics by study arm",
+        "category": "EXPOSURE_COMPLIANCE",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 11",
+        "title": "Adenoma and sessile serrated lesion detection rates according to propofol use",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Supplementary table 12",
+        "title": "Histological classification of evaluable detected lesions included in diagnostic",
+        "category": "EFFICACY_SECONDARY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Investigator list",
+        "title": "CADLY2 investigators",
+        "category": "INVESTIGATOR_LIST",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "15": {
+    "heading": "REFERENCES",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "16": {
+    "heading": "APPENDICES",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": []
+  }
+}

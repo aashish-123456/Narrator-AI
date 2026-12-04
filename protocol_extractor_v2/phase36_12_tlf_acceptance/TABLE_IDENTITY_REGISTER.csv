@@ -1,0 +1,48 @@
+table_id,physical_page,table_number,caption_snippet,component,study_identity,table_category,population_analysis_set,identity_status,reviewer_status
+T-0001,3,,Page 2 of 35 RAPIDe-3 investigators and study sites Principal investigator name Sub-investigator or site staff name,REFERENCE_DOCUMENT,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0002,4,,Page 3 of 35 Principal investigator name Sub-investigator or site staff names Study Site Site location Number of,REFERENCE_DOCUMENT,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0003,5,,Page 4 of 35 Principal investigator name Sub-investigator or site staff names Study Site Site location Number of,REFERENCE_DOCUMENT,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0004,6,,Page 5 of 35 Principal investigator name Sub-investigator or site staff names Study Site Site location Number of,REFERENCE_DOCUMENT,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0005,7,,Page 6 of 35 Principal investigator name Sub-investigator or site staff names Study Site Site location Number of,REFERENCE_DOCUMENT,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0006,8,,Page 7 of 35 Principal investigator name Sub-investigator or site staff names Study Site Site location Number of,REFERENCE_DOCUMENT,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0007,9,,Page 8 of 35 Principal investigator name Sub-investigator or site staff names Study Site Site location Number of,REFERENCE_DOCUMENT,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0008,10,,Page 9 of 35 RAPIDe-3 ethics committee/institutional review board approval numbers by country Country Name of Ethi,REFERENCE_DOCUMENT,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0009,11,,"Page 10 of 35 Romania WIRB/Copernicus Group (WCG) IRB 2023-507268-37 Saudi Arabia Research Ethics Committee, KFSHR",REFERENCE_DOCUMENT,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0010,22,,Page 21 of 35 Supplementary tables Table S1: Primary and secondary efficacy endpoints and definitions Endpoint Inst,SUPPLEMENTARY_APPENDIX,,supplementary_results,,UNRESOLVED,NOT_REVIEWED
+T-0011,23,,"Page 22 of 35 Table S2: Participant location by country (all randomised participants) Country, n (%) Total (N=134) ",SUPPLEMENTARY_APPENDIX,,supplementary_results,,UNRESOLVED,NOT_REVIEWED
+T-0012,24,,Page 23 of 35 Table S3: Demographics and characteristics of participants at baseline (primary efficacy analysis set) ,SUPPLEMENTARY_APPENDIX,,supplementary_results,,UNRESOLVED,NOT_REVIEWED
+T-0013,25,,Page 24 of 35 Table S4: Important protocol deviations (all randomised participants) Category Deviation Category ,SUPPLEMENTARY_APPENDIX,,eligibility,,UNRESOLVED,NOT_REVIEWED
+T-0014,26,,Page 25 of 35 Table S5: Characteristics of attacks treated with study drug (primary efficacy analysis set and all part,SUPPLEMENTARY_APPENDIX,,supplementary_results,,UNRESOLVED,NOT_REVIEWED
+T-0015,27,,Page 26 of 35 Table S6: Attacks treated with one or two capsules of study drug and with or without conventional on-dem,SUPPLEMENTARY_APPENDIX,,supplementary_results,,UNRESOLVED,NOT_REVIEWED
+T-0016,28,,Page 27 of 35 Table S7: Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis set)* Endpoint,SUPPLEMENTARY_APPENDIX,,supplementary_results,,UNRESOLVED,NOT_REVIEWED
+T-0017,29,,Page 28 of 35 Table S8. Sensitivity analyses for the primary and secondary endpoints in the set of all participants wi,SUPPLEMENTARY_APPENDIX,,supplementary_results,,UNRESOLVED,NOT_REVIEWED
+T-0018,30,,"Page 29 of 35 Endpoint Deucrictibant (N=101) Placebo (N=100) Median time (95% CI), hours 2·53 (1·70–2·98) >12 ",SUPPLEMENTARY_APPENDIX,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0019,31,,Page 30 of 35 Endpoint Deucrictibant (N=101) Placebo (N=100) N’ 96 99 n (%) 56 (58·3) 17 (17·2) Odds ratio,SUPPLEMENTARY_APPENDIX,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0020,32,,"Page 31 of 35 Endpoint Deucrictibant (N=101) Placebo (N=100) Median time (95% CI), minutes 25·25 (18·03–29·38) ",SUPPLEMENTARY_APPENDIX,,other_or_unresolved,,UNRESOLVED,NOT_REVIEWED
+T-0021,33,,Page 32 of 35 Table S9: Supplemental analyses for the primary endpoint* Deucrictibant Placebo Primary analysis m,SUPPLEMENTARY_APPENDIX,,eligibility,,UNRESOLVED,NOT_REVIEWED
+T-0022,34,,Page 33 of 35 Table S10. Efficacy outcomes for participants with hereditary angioedema with normal C1 inhibitor who tr,SUPPLEMENTARY_APPENDIX,,supplementary_results,,UNRESOLVED,NOT_REVIEWED
+T-0023,35,,Page 34 of 35 Table S11: Adverse events within 3 days of study drug administration (safety analysis set)* Non-attac,SUPPLEMENTARY_APPENDIX,,supplementary_results,,UNRESOLVED,NOT_REVIEWED
+T-0024,56,,"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 20 3. LIST OF ABBREVIATIONS AND DEFINITIONS OF TERMS The f",TLF_PACKAGE,,safety,,UNRESOLVED,NOT_REVIEWED
+T-0025,57,,"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 21 Abbreviation Definition ICF informed consent form ICH",TLF_PACKAGE,,safety,,UNRESOLVED,NOT_REVIEWED
+T-0026,58,,"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 22 Abbreviation Definition VAS-3 visual analogue scale-3 ",TLF_PACKAGE,,protocol_design,,UNRESOLVED,NOT_REVIEWED
+T-0027,63,,"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 27 5. STUDY OBJECTIVES AND PURPOSE The study objectives an",CLINICAL_PROTOCOL,PHA022121-C306,efficacy,,COMPONENT_BOUND,NOT_REVIEWED
+T-0028,64,,"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 28 Objectives Endpoints item scores in AMRA having a value",CLINICAL_PROTOCOL,PHA022121-C306,safety,,COMPONENT_BOUND,NOT_REVIEWED
+T-0029,65,,"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 29 Objectives Endpoints Exploratory: To evaluate partic",CLINICAL_PROTOCOL,PHA022121-C306,protocol_design,,COMPONENT_BOUND,NOT_REVIEWED
+T-0030,69,,"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 33 Table 4: Schedule of Events Screening Phase a Day 1 ",CLINICAL_PROTOCOL,PHA022121-C306,eligibility,,COMPONENT_BOUND,NOT_REVIEWED
+T-0031,70,,"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 34 Screening Phase a Day 1 Visit Treatment Phase (First",CLINICAL_PROTOCOL,PHA022121-C306,safety,,COMPONENT_BOUND,NOT_REVIEWED
+T-0032,84,,"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 48 8. TREATMENT OF PARTICIPANTS 8.1. Description of Stu",CLINICAL_PROTOCOL,PHA022121-C306,protocol_design,,COMPONENT_BOUND,NOT_REVIEWED
+T-0033,102,,"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 66 Some pregnancy findings and outcomes (e.g., spontaneous",CLINICAL_PROTOCOL,PHA022121-C306,safety,,COMPONENT_BOUND,NOT_REVIEWED
+T-0034,139,,Deucrictibant Pharvaris Netherlands B.V. Protocol Amendment 4.1: PHA022121-C306 17 January 2025 Confidential P,TLF_PACKAGE,,safety,,UNRESOLVED,NOT_REVIEWED
+T-0035,140,,Deucrictibant Pharvaris Netherlands B.V. Protocol Amendment 4.1: PHA022121-C306 17 January 2025 Confidential P,TLF_PACKAGE,,safety,,UNRESOLVED,NOT_REVIEWED
+T-0036,141,,Deucrictibant Pharvaris Netherlands B.V. Protocol Amendment 4.1: PHA022121-C306 17 January 2025 Confidential P,TLF_PACKAGE,,safety,,UNRESOLVED,NOT_REVIEWED
+T-0037,146,,Deucrictibant Pharvaris Netherlands B.V. Protocol Amendment 4.1: PHA022121-C306 17 January 2025 Confidential P,PROTOCOL_AMENDMENT,PHA022121-C306,efficacy,,COMPONENT_BOUND,NOT_REVIEWED
+T-0038,147,,Deucrictibant Pharvaris Netherlands B.V. Protocol Amendment 4.1: PHA022121-C306 17 January 2025 Confidential P,PROTOCOL_AMENDMENT,PHA022121-C306,safety,,COMPONENT_BOUND,NOT_REVIEWED
+T-0039,151,,Deucrictibant Pharvaris Netherlands B.V. Protocol Amendment 4.1: PHA022121-C306 17 January 2025 Confidential Pa,PROTOCOL_AMENDMENT,PHA022121-C306,eligibility,,COMPONENT_BOUND,NOT_REVIEWED
+T-0040,152,,Deucrictibant Pharvaris Netherlands B.V. Protocol Amendment 4.1: PHA022121-C306 17 January 2025 Confidential Pa,PROTOCOL_AMENDMENT,PHA022121-C306,safety,,COMPONENT_BOUND,NOT_REVIEWED
+T-0041,168,,Deucrictibant Pharvaris Netherlands B.V. Protocol Amendment 4.1: PHA022121-C306 17 January 2025 Confidential ,PROTOCOL_AMENDMENT,PHA022121-C306,protocol_design,,COMPONENT_BOUND,NOT_REVIEWED
+T-0042,187,,Deucrictibant Pharvaris Netherlands B.V. Protocol Amendment 4.1: PHA022121-C306 17 January 2025 Confidential ,PROTOCOL_AMENDMENT,PHA022121-C306,safety,,COMPONENT_BOUND,NOT_REVIEWED
+T-0043,205,,Deucrictibant Pharvaris Netherlands B.V. Protocol Amendment 4.1: PHA022121-C306 17 January 2025 Confidential ,PROTOCOL_AMENDMENT,PHA022121-C306,protocol_design,,COMPONENT_BOUND,NOT_REVIEWED
+T-0044,212,,"PHA-022121 (PHVS416) Pharvaris Netherlands B.V. Statistical Analysis Plan for PHA022121-C306 SAP Version 1.0, 23 Sep ",STATISTICAL_ANALYSIS_PLAN,,sap_methodology,,UNRESOLVED,NOT_REVIEWED
+T-0045,218,,"PHA-022121 (PHVS416) Pharvaris Netherlands B.V. Statistical Analysis Plan for PHA022121-C306 SAP Version 1.0, 23 Sep ",STATISTICAL_ANALYSIS_PLAN,,efficacy,,UNRESOLVED,NOT_REVIEWED
+T-0046,219,,"PHA-022121 (PHVS416) Pharvaris Netherlands B.V. Statistical Analysis Plan for PHA022121-C306 SAP Version 1.0, 23 Sep ",STATISTICAL_ANALYSIS_PLAN,,safety,,UNRESOLVED,NOT_REVIEWED
+T-0047,240,,"PHA-022121 (PHVS416) Pharvaris Netherlands B.V. Statistical Analysis Plan for PHA022121-C306 SAP Version 1.0, 23 Sep ",TLF_PACKAGE,,efficacy,,UNRESOLVED,NOT_REVIEWED

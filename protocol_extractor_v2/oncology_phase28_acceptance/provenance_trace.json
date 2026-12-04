@@ -1,0 +1,15 @@
+{
+  "source_document_id": "099f9b47-597a-48fa-988f-c79e13c4326f",
+  "study_id": "SYN-P28-8801",
+  "text_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "drafting_model": "gemma4:latest",
+  "model_calls": [],
+  "foreign_selected": false,
+  "vision": {
+    "status": "WRONG_MODEL",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "llm_calls": 1,
+    "base_url": "https://integrate.api.nvidia.com",
+    "marker_recovered": false
+  }
+}

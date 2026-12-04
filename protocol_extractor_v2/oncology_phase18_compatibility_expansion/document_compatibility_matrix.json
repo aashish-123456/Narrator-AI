@@ -1,0 +1,166 @@
+{
+  "entries": [
+    {
+      "category": "scanned_pdf",
+      "status": "PASSED",
+      "support": "partially_supported",
+      "fixture": "fixtures/scanned.pdf",
+      "result": "image-only page reported and SYN-SCAN-1001 not read from the image",
+      "passed": true,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "mixed_text_and_scanned_pdf",
+      "status": "PASSED",
+      "support": "partially_supported",
+      "fixture": "fixtures/mixed.pdf",
+      "result": "page 1 text retained, page 2 reported as image-only",
+      "passed": true,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "docx_ingestion",
+      "status": "PASSED",
+      "support": "unsupported",
+      "fixture": [
+        "fixtures/protocol.docx",
+        "fixtures/listing.xlsx"
+      ],
+      "result": "DOCX and XLSX are refused by ensure_pdf",
+      "passed": true,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "xlsx_ingestion",
+      "status": "PASSED",
+      "support": "unsupported",
+      "fixture": [
+        "fixtures/protocol.docx",
+        "fixtures/listing.xlsx"
+      ],
+      "result": "DOCX and XLSX are refused by ensure_pdf",
+      "passed": true,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "encrypted_pdf",
+      "status": "PASSED",
+      "support": "partially_supported",
+      "fixture": "fixtures/encrypted.pdf",
+      "result": "missing and wrong passwords are refused; the test password reveals the synthetic study id",
+      "passed": true,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "patient_listing",
+      "status": "FAILED",
+      "support": "supported",
+      "fixture": "fixtures/listing.pdf",
+      "result": null,
+      "passed": false,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "figure",
+      "status": "FAILED",
+      "support": "partially_supported",
+      "fixture": "fixtures/figure.pdf",
+      "result": null,
+      "passed": false,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "protocol_amendment",
+      "status": "PASSED",
+      "support": "supported",
+      "fixture": "synthetic SYN-DERM-2204 amendment",
+      "result": "a changed primary endpoint stays visible and blocks generation",
+      "passed": true,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "therapeutic_area_dermatology_and_respiratory",
+      "status": "PASSED",
+      "support": "supported_for_two_synthetic_areas",
+      "fixture": [
+        "synthetic atopic dermatitis SYN-DERM-2204",
+        "synthetic asthma SYN-RESP-3308"
+      ],
+      "result": null,
+      "passed": true,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "duplicate_sap_content",
+      "status": "PASSED",
+      "support": "partially_supported",
+      "fixture": null,
+      "result": "identical SAP files stay separate; same title and provenance require review",
+      "passed": true,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "missing_footnote_field",
+      "status": "FAILED",
+      "support": "supported",
+      "fixture": "fixtures/listing.pdf",
+      "result": null,
+      "passed": false,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "multipage_listing",
+      "status": "FAILED",
+      "support": "supported",
+      "fixture": "fixtures/listing.pdf",
+      "result": null,
+      "passed": false,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "malformed_pdf",
+      "status": "PASSED",
+      "support": "supported",
+      "fixture": "fixtures/malformed.pdf",
+      "result": "INCOMPLETE",
+      "passed": null,
+      "tests": [
+        "test_phase18_compatibility_expansion"
+      ]
+    },
+    {
+      "category": "live_oidc_and_browser_review",
+      "status": "BLOCKED",
+      "support": "blocked",
+      "fixture": null,
+      "result": "BLOCKED_EXTERNAL_CONFIGURATION",
+      "tests": [
+        "review_ui_authorization"
+      ]
+    }
+  ]
+}

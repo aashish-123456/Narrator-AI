@@ -1,0 +1,2 @@
+route,study_fixture,document_id,actions,expected,actual,evidence
+"/?nav=library then /?nav=review",SYN-P365-CARD-1001 and copied cardiology_protocol_v1.pdf,8a9383c33768445f8181facad81a38ca,"Open library, open document, open review, select section, submit decision","Library lists the extracted protocol and the review page shows source text, draft text, and a fail-closed decision.","Browser reached the Streamlit shell at http://127.0.0.1:8766/?nav=library. Health check returned ok. The study list and review widgets did not render.",browser_library/pip.sqlite

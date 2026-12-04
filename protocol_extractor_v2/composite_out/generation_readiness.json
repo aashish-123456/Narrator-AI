@@ -1,0 +1,55 @@
+{
+  "status": {
+    "PACKAGE_IDENTITY_READY": {
+      "ready": false,
+      "blockers": []
+    },
+    "DOCUMENT_CLASSIFICATION_READY": {
+      "ready": true,
+      "blockers": []
+    },
+    "PROTOCOL_VERSION_READY": {
+      "ready": true,
+      "blockers": []
+    },
+    "SAP_LINKAGE_READY": {
+      "ready": true,
+      "blockers": []
+    },
+    "EXTRACTION_READY": {
+      "ready": false,
+      "blockers": []
+    },
+    "EVIDENCE_READY": {
+      "ready": false,
+      "blockers": [
+        "Phase C evidence registry not run."
+      ]
+    },
+    "RESULTS_SOURCE_READY": {
+      "ready": true,
+      "blockers": []
+    },
+    "TABLE_FIGURE_READY": {
+      "ready": false,
+      "blockers": []
+    },
+    "CSR_ASSEMBLY_READY": {
+      "ready": false,
+      "blockers": [
+        "Full evidence-driven assembly not enabled until Phases C\u2013D pass."
+      ]
+    },
+    "CLINICAL_REVIEW_READY": {
+      "ready": false,
+      "blockers": []
+    },
+    "COMPOSITE_ANALYSIS_READY": {
+      "ready": true,
+      "blockers": []
+    }
+  },
+  "allow_csr_build": false,
+  "advisory_blockers": [],
+  "summary": "Partial drafting may be possible; complete final-results CSR requires RESULTS_SOURCE_READY."
+}

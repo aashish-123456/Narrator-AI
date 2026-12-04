@@ -1,0 +1,14 @@
+build_id,model,provider,input_tokens,output_tokens,measured
+743471f933e348c0,google/gemma-4-31b-it,ollama,10948,169,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,6688,387,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,2555,302,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,7129,610,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,5997,520,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,3125,413,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,1324,7,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,2976,258,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,1068,675,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,5892,121,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,457,34,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,985,98,1
+743471f933e348c0,google/gemma-4-31b-it,ollama,2703,2958,1

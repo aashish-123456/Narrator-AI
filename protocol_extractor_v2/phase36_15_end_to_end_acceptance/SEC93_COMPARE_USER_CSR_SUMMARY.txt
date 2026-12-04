@@ -1,0 +1,35 @@
+## 9.3.1 Inclusion (protocol 7.1)
+Protocol chars 4671 (10 numbered) | CSR chars 4420 (9 numbered) | Overall: FULL
+  1: MISSING in CSR
+  2: OK (FULL)
+  3: OK (FULL)
+  4: OK (FULL)
+  5: OK (FULL)
+  6: OK (FULL)
+  7: OK (FULL)
+  8: OK (FULL)
+  9: PARTIAL
+    proto: Female participants of childbearing potential (or who become of childbearing potential  during the study) must agree to the protocol specified pregnancy testing and to be   Deucrictibant     Pharvaris Netherlands B.V.  Protocol Amendment 4.1: PHA022121-C306    17 January 2025    Confidential  Page 4
+    csr: Female participants of childbearing potential (or who become of childbearing  potential during the study) must agree to the protocol specified pregnancy testing and  to be abstinent from heterosexual intercourse or to use an acceptable contraception  method, as defined in the protocol and as availab
+  10: OK (FULL)
+## 9.3.2 Exclusion (protocol 7.2)
+Protocol chars 1875 (12 numbered) | CSR chars 1846 (11 numbered) | Overall: FULL
+  1: MISSING in CSR
+  2: OK (FULL)
+  3: OK (FULL)
+  4: OK (FULL)
+  5: OK (FULL)
+  6: OK (FULL)
+  7: OK (FULL)
+  8: OK (FULL)
+  9: OK (FULL)
+  10: OK (FULL)
+  11: OK (FULL)
+  12: OK (FULL)
+## 9.3.3 Withdrawal (protocol 7.3)
+Protocol chars 1597 | CSR chars 1300 | Overall: FULL
+Protocol bullets: 8 | CSR bullets: 8
+ bullet 8 DIFF
+   P: • Participant request 
+   C: • Participant request A participant will be considered lost to follow-up if he or she fails 
+ Replacement Policy: present both

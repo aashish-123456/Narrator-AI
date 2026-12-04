@@ -1,0 +1,512 @@
+{
+  "document": {
+    "id": "62eecedf-9ca3-4466-ad4d-d2b45c856b3f",
+    "filename": "cardiology_protocol_v1.pdf",
+    "type": "protocol",
+    "source_quality": "native_digital",
+    "page_count": 1,
+    "coverage_pct": 100.0,
+    "confidence": 99.5,
+    "metadata": {
+      "classification": {
+        "confidence": 25.0,
+        "text_page_ratio": 1.0,
+        "ocr_required": false,
+        "encrypted": false,
+        "has_outline": false
+      },
+      "index": {
+        "source": "inferred",
+        "entries": 0
+      },
+      "fields": {
+        "protocol_number": null,
+        "study_id": "SYN-P36-CARD-1001",
+        "nct_number": null,
+        "eudract_number": null,
+        "version": null,
+        "phase": "2",
+        "sponsor": "Synthetic Cardiology Research Unit",
+        "title": null,
+        "author": null
+      },
+      "field_coverage_pct": 33.3,
+      "qa": {
+        "issues": [],
+        "issue_count": 0,
+        "review_queue_size": 0,
+        "llm_calls": 0,
+        "llm_cost_usd": 0.0
+      }
+    }
+  },
+  "index": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "kind": "native",
+      "size": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "coverage_pct": 100.0,
+      "coverage_detail": {
+        "image_area_ratio": 0.0,
+        "chars": 483,
+        "vector_drawings": 0,
+        "text": 100.0,
+        "tables": 100.0,
+        "images": 100.0,
+        "diagrams": 100.0,
+        "captions": 100.0,
+        "orphans_recovered": 0,
+        "failed_regions": 0
+      },
+      "confidence": 99.5,
+      "regions": [
+        {
+          "id": "05272b48-39c3-4eff-b70d-80350746a027",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.07146674493712654,
+            0.385045335272781,
+            0.08941686634779543
+          ],
+          "reading_order": 0,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.07146674493712654,
+              0.385045335272781,
+              0.08941686634779543
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Study ID: SYN-P36-CARD-1001",
+          "markdown": "Study ID: SYN-P36-CARD-1001",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "da17ff43-65a2-4ef2-b0a6-b76c2edcfce4",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.11422209388569811,
+            0.49192094562434346,
+            0.13217221076584768
+          ],
+          "reading_order": 1,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.11422209388569811,
+              0.49192094562434346,
+              0.13217221076584768
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Sponsor: Synthetic Cardiology Research Unit",
+          "markdown": "Sponsor: Synthetic Cardiology Research Unit",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "9721efdc-e0f9-4d16-a86d-6145538df73c",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.13559976609472424,
+            0.19397812530774028,
+            0.15354988297487382
+          ],
+          "reading_order": 2,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.13559976609472424,
+              0.19397812530774028,
+              0.15354988297487382
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Phase: 2",
+          "markdown": "Phase: 2",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "d316a91d-96a0-40d1-89b9-f78382c53a16",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.15697743830375038,
+            0.4076738373572085,
+            0.17492755518389994
+          ],
+          "reading_order": 3,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.15697743830375038,
+              0.4076738373572085,
+              0.17492755518389994
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Indication: Coronary artery disease",
+          "markdown": "Indication: Coronary artery disease",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "2bcc9ea7-0538-469c-a41d-3780994cef96",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.1783551105127765,
+            0.36143691119025734,
+            0.19630522739292608
+          ],
+          "reading_order": 4,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.1783551105127765,
+              0.36143691119025734,
+              0.19630522739292608
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Therapeutic Area: Cardiology",
+          "markdown": "Therapeutic Area: Cardiology",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "496397e5-73c1-4e06-9349-2b608893154c",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.22111045493082876,
+            0.4528571120831145,
+            0.2390605718109783
+          ],
+          "reading_order": 5,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.22111045493082876,
+              0.4528571120831145,
+              0.2390605718109783
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Treatment Arms: Device A and Device B",
+          "markdown": "Treatment Arms: Device A and Device B",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "f9cb75b8-46ec-4408-99dd-7c064abdbe02",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.263865799348881,
+            0.4549461557083771,
+            0.28181591622903057
+          ],
+          "reading_order": 6,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.263865799348881,
+              0.4549461557083771,
+              0.28181591622903057
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Primary Endpoint: Response at Week 24",
+          "markdown": "Primary Endpoint: Response at Week 24",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "5360a3f4-52b0-49a8-8803-2f23d1d42f75",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.28524347155790714,
+            0.32858481527376576,
+            0.3031935884380567
+          ],
+          "reading_order": 7,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.28524347155790714,
+              0.32858481527376576,
+              0.3031935884380567
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Planned Sample Size: 20",
+          "markdown": "Planned Sample Size: 20",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "53d54195-c321-4924-9a9b-a146de348c67",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.306621125644856,
+            0.4364402963333771,
+            0.32457126064708286
+          ],
+          "reading_order": 8,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.306621125644856,
+              0.4364402963333771,
+              0.32457126064708286
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Test Product: SYN-P36 cardiac device",
+          "markdown": "Test Product: SYN-P36 cardiac device",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "f5221d1c-f40c-4e5e-97f6-1bb45181d35b",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.32799879785388214,
+            0.2828655082638524,
+            0.34594893285610895
+          ],
+          "reading_order": 9,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.32799879785388214,
+              0.2828655082638524,
+              0.34594893285610895
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "AE = adverse event",
+          "markdown": "AE = adverse event",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "83f840e9-30ea-4d77-a4c1-d081086c7fd4",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.09284442167667199,
+            0.6388586733521534,
+            0.11079453855682156
+          ],
+          "reading_order": 10,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.09284442167667199,
+              0.6388586733521534,
+              0.11079453855682156
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Study Title: Randomized Study of the SYN-P36 Cardiac Device",
+          "markdown": "Study Title: Randomized Study of the SYN-P36 Cardiac Device",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "fb4c45b6-a61f-4f72-b988-b437b3893283",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.19973278272180262,
+            0.662504000623687,
+            0.2176828996019522
+          ],
+          "reading_order": 11,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.19973278272180262,
+              0.662504000623687,
+              0.2176828996019522
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Study Design: Randomized open-label parallel-group device study",
+          "markdown": "Study Design: Randomized open-label parallel-group device study",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        },
+        {
+          "id": "472096ab-02df-432e-b932-6816124161bc",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.24248812713985488,
+            0.6121260442653624,
+            0.26043824402000443
+          ],
+          "reading_order": 12,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.24248812713985488,
+              0.6121260442653624,
+              0.26043824402000443
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Primary Objective: To estimate device response at Week 24",
+          "markdown": "Primary Objective: To estimate device response at Week 24",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

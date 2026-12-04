@@ -1,0 +1,32 @@
+content_block_id,content_type,origin,study_id,heading_number,parent_heading_id,table_heading,table_summary,table_caption,table_number,source_table_id,source_document_id,source_version,source_location,markdown,footnote,summary_evidence_refs,transformation,caption_numbering_status,table_validation_status,validation_findings,mapping_status,review_status,accepted_for_population,populated
+TB-EV-P35-EFF,TABLE,SOURCE_DERIVED,SYN-P35-8801,11.5,11.5,Table P35 Efficacy,This table reports the Arm SYN response 6/20 (30.0%).,Table 11.5-1. Table P35 Efficacy,11.5-1,EV-P35-EFF,results.pdf,synthetic-1,results.pdf page 4,"| Arm | Value |
+| --- | --- |
+| SYN | 6/20 (30.0%) |",p35 efficacy footnote,"[""EV-P35-EFF""]",reproduced_from_source,ASSIGNED,VALIDATED_FOR_DISPLAY,[],SUPPORTED_MAPPING,UNREVIEWED,False,False
+TB-EV-P35-BASE,TABLE,SOURCE_DERIVED,SYN-P35-8801,11.2,11.2,Table P35 Baseline age,This table reports the Arm ALPHA mean age of 64 years.,Table 11.2-1. Table P35 Baseline age,11.2-1,EV-P35-BASE,results.pdf,synthetic-1,results.pdf page 4,"| Arm | Mean age |
+| --- | --- |
+| ALPHA | 64 years |",p35 baseline footnote,"[""EV-P35-BASE""]",reproduced_from_source,ASSIGNED,VALIDATED_FOR_DISPLAY,[],SUPPORTED_MAPPING,UNREVIEWED,False,False
+TB-EV-P35-BASE2,TABLE,SOURCE_DERIVED,SYN-P35-8801,11.2,11.2,Table P35 Baseline age alternate,This table reports the alternate Arm ALPHA mean age of 70 years.,Table 11.2-2. Table P35 Baseline age alternate,11.2-2,EV-P35-BASE2,results.pdf,synthetic-1,results.pdf page 4,"| Arm | Mean age |
+| --- | --- |
+| ALPHA | 70 years |",p35 conflict footnote,"[""EV-P35-BASE2""]",reproduced_from_source,ASSIGNED,VALIDATED_FOR_DISPLAY,[],SUPPORTED_MAPPING,UNREVIEWED,False,False
+TB-EV-P35-EXP,TABLE,SOURCE_DERIVED,SYN-P35-8801,12.1,12.1,Table P35 Extent of exposure,This table reports the Arm SYN exposed count of 20.,Table 12.1-1. Table P35 Extent of exposure,12.1-1,EV-P35-EXP,results.pdf,synthetic-1,,"| Arm | Exposed |
+| --- | --- |
+| SYN | 20 |",p35 exposure footnote,"[""EV-P35-EXP""]",reproduced_from_source,ASSIGNED,VALIDATED_FOR_DISPLAY,[],SUPPORTED_MAPPING,UNREVIEWED,False,False
+TB-EV-P35-AE,TABLE,SOURCE_DERIVED,SYN-P35-8801,12.2.2,12.2.2,Summary of adverse events,This table reports Arm SYN adverse events 8/20 (40.0%).,Table 12.2.2-1. Summary of adverse events,12.2.2-1,EV-P35-AE,results.pdf,synthetic-1,,"| Arm | Numerator | Denominator | Percent | Population | Time point | Unit |
+| --- | --- | --- | --- | --- | --- | --- |
+| SYN | 8 | 20 | 40.0 | Arm SYN | Week 24 | % |",p35 ae footnote,"[""EV-P35-AE""]",reproduced_from_source,ASSIGNED,VALIDATED_FOR_DISPLAY,[],SUPPORTED_MAPPING,UNREVIEWED,False,False
+TB-EV-P35-SAE,TABLE,SOURCE_DERIVED,SYN-P35-8801,12.3,12.3,Summary of serious adverse events,This table reports Arm SYN serious adverse events 2/20 (10.0%).,Table 12.3-1. Summary of serious adverse events,12.3-1,EV-P35-SAE,results.pdf,synthetic-1,,"| Arm | Value |
+| --- | --- |
+| SYN | 2/20 (10.0%) |",p35 sae footnote,"[""EV-P35-SAE""]",reproduced_from_source,ASSIGNED,VALIDATED_FOR_DISPLAY,[],SUPPORTED_MAPPING,UNREVIEWED,False,False
+TB-EV-P35-DEATH,TABLE,SOURCE_DERIVED,SYN-P35-8801,12.4,12.4,Table P35 Deaths,This table reports Arm SYN deaths 1/20 (5.0%).,Table 12.4-1. Table P35 Deaths,12.4-1,EV-P35-DEATH,results.pdf,synthetic-1,,"| Arm | Value |
+| --- | --- |
+| SYN | 1/20 (5.0%) |",p35 death footnote,"[""EV-P35-DEATH""]",reproduced_from_source,ASSIGNED,VALIDATED_FOR_DISPLAY,[],SUPPORTED_MAPPING,UNREVIEWED,False,False
+TB-EV-P35-LAB,TABLE,SOURCE_DERIVED,SYN-P35-8801,12.5,12.5,Table P35 Laboratory,This table reports Arm SYN hemoglobin 13.4 g/dL.,Table 12.5-1. Table P35 Laboratory,12.5-1,EV-P35-LAB,results.pdf,synthetic-1,,"| Arm | Hemoglobin |
+| --- | --- |
+| SYN | 13.4 g/dL |",p35 lab footnote,"[""EV-P35-LAB""]",reproduced_from_source,ASSIGNED,VALIDATED_FOR_DISPLAY,[],SUPPORTED_MAPPING,UNREVIEWED,False,False
+TB-EV-P35-VITAL,TABLE,SOURCE_DERIVED,SYN-P35-8801,12.6,12.6,Table P35 Vital signs,This table reports Arm SYN systolic blood pressure 128 mmHg.,Table 12.6-1. Table P35 Vital signs,12.6-1,EV-P35-VITAL,results.pdf,synthetic-1,,"| Arm | Systolic blood pressure |
+| --- | --- |
+| SYN | 128 mmHg |",p35 vital footnote,"[""EV-P35-VITAL""]",reproduced_from_source,ASSIGNED,VALIDATED_FOR_DISPLAY,[],SUPPORTED_MAPPING,UNREVIEWED,False,False
+TB-EV-P35-DISP,TABLE,GENERATED_FROM_RECORDS,SYN-P35-8801,10.1,10.1,Disposition counts,This table lists each disposition measure and its recorded count: assigned 20 and received treatment 20. No percentage is calculated.,Table 10.1-1. Disposition counts,10.1-1,EV-P35-DISP,disposition.csv,synthetic-1,disposition.csv,"| Measure | Count |
+| --- | --- |
+| assigned | 20 |
+| received treatment | 20 |",Counts are the disposition records. No percentage is calculated.,"[""EV-P35-DISP""]",one_row_per_csv_record_no_aggregation,ASSIGNED,VALIDATED_FOR_DISPLAY,[],SUPPORTED_MAPPING,UNREVIEWED,False,False

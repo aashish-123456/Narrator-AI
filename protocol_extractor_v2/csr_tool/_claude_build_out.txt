@@ -1,0 +1,18 @@
+CSR BUILD  text=claude-sonnet-5-5  vision=claude-opus-4-8
+Vision used for uncaptured tables / figures / footnotes only
+========================================================================
+[      0s] pythoncom: OK
+[      6s] route=ANTHROPIC; text=claude-sonnet-5-5; vision=claude-opus-4-8; OLLAMA_VISION_MODEL=''
+[      6s] extract_pdf…
+[     31s] extract_pdf DONE pages=267
+[     31s] build_csr_title_page (Sonnet)…
+[    302s]   protocol='PHA022121-C306'
+[    302s] tlf_items (layout)…
+[    315s]   layout tables: 44
+[    318s]   Opus vision recover missed tables: ['S1', 'S6']
+[    333s]   tables after dedupe+enrich: 41 (dropped 3)
+[    333s]   29 tables missing footnotes — Opus vision re-read where labeled…
+[    447s]   footnotes present: 12/41
+[    457s]   summaries 5/41 (Sonnet)
+[    463s]   summaries 10/41 (Sonnet)
+[    469s]   summaries 15/41 (Sonnet)

@@ -1,0 +1,8 @@
+{
+  "study_id": "SYN-P29-8801",
+  "source_document_id": "0375b375-2613-4f9b-af1a-80dc230d51bb",
+  "text_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "drafting_model": "gemma4:latest",
+  "model_calls": [],
+  "foreign_selected": false
+}

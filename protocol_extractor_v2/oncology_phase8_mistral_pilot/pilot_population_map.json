@@ -1,0 +1,64 @@
+{
+  "run_id": "phase8-20261016T110653Z",
+  "production_population_map_updated": false,
+  "evidence_registry_updated": false,
+  "csr_status": "REVIEW_REQUIRED",
+  "eligible_for_population": [],
+  "sections": [
+    {
+      "case_id": "P8-A",
+      "heading_id": "1",
+      "model_selected_evidence_ids": null,
+      "deterministically_accepted_evidence_ids": [],
+      "candidate_narrative": null,
+      "rejected_claims": [],
+      "unresolved_claims": [],
+      "human_review_required": true,
+      "reason": "NOT_SENT_SMOKE_TEST_FAILED"
+    },
+    {
+      "case_id": "P8-B",
+      "heading_id": "11",
+      "model_selected_evidence_ids": null,
+      "deterministically_accepted_evidence_ids": [],
+      "candidate_narrative": null,
+      "rejected_claims": [],
+      "unresolved_claims": [],
+      "human_review_required": true,
+      "reason": "NOT_SENT_SMOKE_TEST_FAILED"
+    },
+    {
+      "case_id": "P8-C",
+      "heading_id": "12",
+      "model_selected_evidence_ids": null,
+      "deterministically_accepted_evidence_ids": [],
+      "candidate_narrative": null,
+      "rejected_claims": [],
+      "unresolved_claims": [],
+      "human_review_required": true,
+      "reason": "NOT_SENT_SMOKE_TEST_FAILED"
+    },
+    {
+      "case_id": "P8-D",
+      "heading_id": "12",
+      "model_selected_evidence_ids": null,
+      "deterministically_accepted_evidence_ids": [],
+      "candidate_narrative": null,
+      "rejected_claims": [],
+      "unresolved_claims": [],
+      "human_review_required": true,
+      "reason": "NOT_SENT_SMOKE_TEST_FAILED"
+    },
+    {
+      "case_id": "P8-E",
+      "heading_id": "14",
+      "model_selected_evidence_ids": null,
+      "deterministically_accepted_evidence_ids": [],
+      "candidate_narrative": null,
+      "rejected_claims": [],
+      "unresolved_claims": [],
+      "human_review_required": true,
+      "reason": "NOT_SENT_SMOKE_TEST_FAILED"
+    }
+  ]
+}

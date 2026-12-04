@@ -1,0 +1,6 @@
+{
+  "run_id": "phase8b-20261016T150618Z",
+  "critical_checks_passed": false,
+  "eligible_for_population": false,
+  "blocker": "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"
+}

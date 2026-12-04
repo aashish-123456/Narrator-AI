@@ -1,0 +1,291 @@
+{
+  "SYN-P36-CARD-1001": {
+    "fields": {
+      "study_title": {
+        "value": "Randomized Study of the SYN-P36 Cardiac Device",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Randomized Study of the SYN-P36 Cardiac Device",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 2",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ]
+      },
+      "protocol": {
+        "value": "SYN-P36-CARD-1001",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "SYN-P36-CARD-1001",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 1",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ]
+      },
+      "sponsors": {
+        "value": "Synthetic Cardiology Research Unit",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Synthetic Cardiology Research Unit",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 3",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ]
+      },
+      "clinical_phase": {
+        "value": "2",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "2",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 4",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ]
+      },
+      "indication": {
+        "value": "Coronary artery disease",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Coronary artery disease",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 5",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ]
+      },
+      "test_drug": {
+        "value": "SYN-P36 cardiac device",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "SYN-P36 cardiac device",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 12",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ]
+      },
+      "study_description": {
+        "value": "Randomized open-label parallel-group device study",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Randomized open-label parallel-group device study",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 7",
+            "source_hash": "3acc1ec39cbc6a4d2b9b515b1a62d4c8399eea72225660995a5a75549e78284b"
+          }
+        ]
+      }
+    },
+    "findings": [],
+    "complete": true
+  },
+  "SYN-P36-NEURO-2001": {
+    "fields": {
+      "study_title": {
+        "value": "Double-Blind Study of SYN-N in Migraine",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Double-Blind Study of SYN-N in Migraine",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 2",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ]
+      },
+      "protocol": {
+        "value": "SYN-P36-NEURO-2001",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "SYN-P36-NEURO-2001",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 1",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ]
+      },
+      "sponsors": {
+        "value": "",
+        "status": "NOT_FOUND",
+        "provenance": []
+      },
+      "clinical_phase": {
+        "value": "3",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "3",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 3",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ]
+      },
+      "indication": {
+        "value": "Migraine",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Migraine",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 4",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ]
+      },
+      "test_drug": {
+        "value": "SYN-N 50 mg orally",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "SYN-N 50 mg orally",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 11",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ]
+      },
+      "study_description": {
+        "value": "Randomized double-blind placebo-controlled drug study",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Randomized double-blind placebo-controlled drug study",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 6",
+            "source_hash": "41f08d1200ac5d115e38f443062b67e71d70911ecad389f0ac0c8b6dbc0152d4"
+          }
+        ]
+      }
+    },
+    "findings": [
+      {
+        "field": "sponsor",
+        "severity": "MAJOR",
+        "status": "REVIEW_REQUIRED"
+      }
+    ],
+    "complete": false
+  },
+  "SYN-P36-ONC-3001": {
+    "fields": {
+      "study_title": {
+        "value": "Open-Label Study of SYN-O in Solid Tumours",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Open-Label Study of SYN-O in Solid Tumours",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 2",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ]
+      },
+      "protocol": {
+        "value": "SYN-P36-ONC-3001",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "SYN-P36-ONC-3001",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 1",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ]
+      },
+      "sponsors": {
+        "value": "Synthetic Oncology Institute",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Synthetic Oncology Institute",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 3",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ]
+      },
+      "clinical_phase": {
+        "value": "1",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "1",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 4",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ]
+      },
+      "indication": {
+        "value": "Advanced solid tumours",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Advanced solid tumours",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 5",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ]
+      },
+      "test_drug": {
+        "value": "SYN-O intravenous infusion",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "SYN-O intravenous infusion",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 12",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ]
+      },
+      "study_description": {
+        "value": "Open-label dose-escalation study",
+        "status": "VERIFIED",
+        "provenance": [
+          {
+            "value": "Open-label dose-escalation study",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 7",
+            "source_hash": "d3d77ed9be5eb0a8b0ced77729a6e5ee3622ced4e4b3a22852ee31db1bcc12df"
+          }
+        ]
+      }
+    },
+    "findings": [],
+    "complete": true
+  }
+}

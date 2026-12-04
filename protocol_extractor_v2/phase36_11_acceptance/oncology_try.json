@@ -1,0 +1,94 @@
+{
+  "protocol_pages": 65,
+  "protocol_kinds": {
+    "native": 62,
+    "hybrid": 2,
+    "scanned_or_blank": 1
+  },
+  "protocol_chars": 152739,
+  "tables_pages": 17,
+  "tables_kinds": {
+    "native": 17
+  },
+  "tables_chars": 22761,
+  "scanned_protocol_pages": [
+    3
+  ],
+  "scanned_table_pages": [],
+  "canonical_study_id": "MED1-202201",
+  "canonical_protocol_number": "MED1-202201",
+  "strict_status": "VALID",
+  "strict_can_generate": true,
+  "strict_reason": "",
+  "advisory_status": "VALID",
+  "advisory_can_generate": true,
+  "dependency": {
+    "canonical_study_id": "MED1-202201",
+    "package_status": "VALID",
+    "verified_protocol": true,
+    "matched_sap": false,
+    "matched_tlf": true,
+    "unresolved_conflicts": [],
+    "can_generate": true,
+    "can_generate_reason": "",
+    "enforcement_mode": "HARD_BLOCK",
+    "hard_block_active": true,
+    "accepted_for_population": false
+  },
+  "logical_sources": [
+    {
+      "role": "PROTOCOL",
+      "origin": "SEPARATE_DOCUMENT",
+      "pages": [
+        1,
+        51
+      ],
+      "confidence": 0.0,
+      "signals": [],
+      "study_id": "MED1-202201"
+    },
+    {
+      "role": "SAP",
+      "origin": "EMBEDDED",
+      "pages": [
+        52,
+        65
+      ],
+      "confidence": 0.92,
+      "signals": [
+        "STATISTICAL_ANALYSIS_PLAN",
+        "analysis_sets",
+        "statistical_methods",
+        "missing_data",
+        "endpoints"
+      ],
+      "study_id": "MED1-202201"
+    },
+    {
+      "role": "TLF",
+      "origin": "SEPARATE_DOCUMENT",
+      "pages": [
+        0,
+        0
+      ],
+      "confidence": 0.9,
+      "signals": [],
+      "study_id": "MED1-202201"
+    }
+  ],
+  "documents": [
+    {
+      "filename": "Oncology study tables..pdf",
+      "source_type": "TLF",
+      "identity_status": "MATCH",
+      "candidates": [],
+      "reasons": [
+        "SHARED_SUPPLEMENT_DOI:10.1016/s2468-1253(26)00163-9"
+      ]
+    }
+  ],
+  "quarantine": [],
+  "model_call": false,
+  "extract_pdf": false,
+  "accepted_for_population": false
+}

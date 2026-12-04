@@ -1,0 +1,10 @@
+field,canonical_value,extracted_value,source,match_status,resolution,evidence
+study_id,PHA022121-C306,PHA022121-C306,protocol_anchor,MATCH,RAPIDe-3 verified identifier PHA022121-C306,
+protocol_number,PHA022121-C306,,study_context + gate,REVIEW,Do not place amendment number in study-number field,
+logical_source:PROTOCOL,PHA022121-C306,PHA022121-C306,DOC_PROTO_PROTO_VERSION_1.0,ANCHORED,SEPARATE_DOCUMENT pages 37-118 precedence=PRIMARY,version 1.0
+logical_source:PROTOCOL,PHA022121-C306,PHA022121-C306,DOC_PROTO_PROTO_AMENDMENT_4.1,ANCHORED,SEPARATE_DOCUMENT pages 118-210 precedence=PRIMARY,amendment 4.1
+logical_source:SAP,PHA022121-C306,PHA022121-C306,DOC_PROTO_SAP_EMB,ANCHORED,EMBEDDED pages 211-267 precedence=PRIMARY,"STATISTICAL_ANALYSIS_PLAN, analysis_sets, statistical_methods, missing_data, endpoints, interim_samplesize"
+logical_source:TLF,PHA022121-C306,PHA022121-C306,DOC_PROTO_TLF_EMB,ANCHORED,EMBEDDED pages 1-36 precedence=PRIMARY,"TABLES_LISTINGS_FIGURES, tlf_output_grids, supplementary_block"
+upload:TLF,PHA022121-C306,,Tables_and_figures.pdf,MATCH,TLF titling consistent with RAPIDe-3 package (no conflicting study id); anchored to protocol upload; sponsor TLF not published supplement,product='' indication=''
+sap_protocol_basis,Stated in SAP (not inferred),Protocol Amendment 4,SRC-PROTO-DOC-003,DOCUMENTED,SAP basis may differ from latest protocol amendment in package (e.g. 4 vs 4.1),
+amendment_region,Amendment 4.1,amendment 4.1,SRC-PROTO-DOC-002,DISTINCT,Separate from Amendment 4 — SAP basis must cite stated amendment,EU-only (detected in text — verify)

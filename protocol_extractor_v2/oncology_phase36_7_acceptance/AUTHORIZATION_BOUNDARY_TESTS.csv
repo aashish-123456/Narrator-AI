@@ -1,0 +1,15 @@
+case,expected,actual,accepted_for_population,status,evidence
+OIDC unconfigured,fail closed,BLOCKED_NOT_CONFIGURED,false,PASS,tests_phase36_5_review.py
+Unauthenticated acceptance,not stored as approval,fixture decisions stay reviewer_authenticated false,false,PASS,tests_phase36_5_review.py
+Stale content version,STALE_DECISION,STALE_DECISION,false,PASS,tests_phase36_5_review.py
+Cross-study evidence id,STUDY_MISMATCH,STUDY_MISMATCH,false,PASS,tests_phase36_5_review.py
+Foreign TLF,quarantine and can_generate false,Tables and figures.pdf FOREIGN,false,PASS,tests_phase36_7_package.py
+Foreign SAP label Protocol colon id,FOREIGN not UNKNOWN or MATCH,SAP_002 classified FOREIGN with A-101-WART-303,false,PASS,tests_phase36_7_package.py
+Unknown id-less boilerplate,not MATCH,existing regression still not a match,false,PASS,test_pkg_idless_boilerplate_never_false_matches
+Duplicate submission,IDEMPOTENT_REPLAY,IDEMPOTENT_REPLAY,false,PASS,tests_phase36_5_review.py
+Unresolved contradiction,approval blocked,UNRESOLVED_VALIDATION,false,PASS,tests_phase36_5_review.py
+Incomplete extraction,not library-ready and not complete,status processing coverage 0 and absent from list_library,false,PASS,tests_phase36_7_package.py
+Validation failure,approval blocked,NUMBER_NOT_IN_SOURCE blocks APPROVE,false,PASS,tests_phase36_5_review.py
+Enforced composition,StudyPackageBlocked before a file is written,StudyPackageBlocked INVALID,false,PASS,tests_phase36_7_package.py and test_fill_template_blocks_invalid_package_WHEN_ENFORCED
+Default composition flag,advisory unless CSR_ENFORCE_STUDY_PACKAGE=1,foreign package is not blocked by default,false,PASS,test_fill_template_foreign_package_NOT_blocked_by_default
+Confirmation of a foreign SAP,cannot rescue FOREIGN,test_pkg_confirmation_cannot_rescue_foreign,false,PASS,tests_regression.py

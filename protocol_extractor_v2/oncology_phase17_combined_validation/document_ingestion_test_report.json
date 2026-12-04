@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "case": "protocol_plus_matching_sap",
+      "fixture": "synthetic ELCA-1016 text PDF",
+      "expected": "VALID",
+      "actual": "VALID",
+      "passed": true
+    },
+    {
+      "case": "mixed_study_upload",
+      "fixture": "synthetic ELCA protocol with A-101 and VGCV documents",
+      "expected": "INVALID and quarantined",
+      "actual": "INVALID",
+      "quarantine": [
+        "foreign-sap.pdf",
+        "foreign-tlf.pdf"
+      ],
+      "passed": true
+    },
+    {
+      "case": "missing_protocol",
+      "fixture": "synthetic SAP only",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "passed": true
+    },
+    {
+      "case": "missing_sap",
+      "fixture": "synthetic protocol only",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "passed": true
+    },
+    {
+      "case": "duplicate_sap_text",
+      "fixture": "two synthetic SAP files with the same text",
+      "expected": "existing gate classifies both; it has no separate duplicate-file rejection",
+      "actual": "VALID",
+      "document_count": 2,
+      "passed": true,
+      "limitation": "Duplicate content was not rejected. Both files remained in the package."
+    },
+    {
+      "case": "malformed_pdf",
+      "fixture": "bytes that are not a PDF",
+      "expected": "actionable package error",
+      "actual": "INCOMPLETE",
+      "error": null,
+      "passed": true
+    }
+  ]
+}

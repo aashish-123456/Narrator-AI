@@ -1,0 +1,212 @@
+csr_section,content_class,source,content_excerpt,mode
+1,ADMIN,Study title:,[DATA REQUIRED — study title (study metadata)],exact_value
+1,ADMIN,Name of Test Drug:,[DATA REQUIRED — test product (study metadata)],exact_value
+1,ADMIN,Indication studied:,[DATA REQUIRED — indication (study metadata)],exact_value
+1,ADMIN,Study description:,[DATA REQUIRED — study description (study metadata)],exact_value
+1,ADMIN,Sponsors:,[DATA REQUIRED — sponsor (study metadata)],exact_value
+1,ADMIN,Protocol number:,[DATA REQUIRED — protocol number (study metadata)],exact_value
+1,ADMIN,Clinical Phase:,[DATA REQUIRED — phase (study metadata)],exact_value
+1,ADMIN,Study dates:,[DATA REQUIRED — study dates (study metadata)],exact_value
+1,ADMIN,Investigators:,[DATA REQUIRED — investigators (study metadata)],exact_value
+1,ADMIN,Medical Officer:,[DATA REQUIRED — medical officer (study metadata)],exact_value
+1,ADMIN,Sponsor signatory:,[DATA REQUIRED — sponsor signatory (study metadata)],exact_value
+1,ADMIN,Date of report:,[DATA REQUIRED — report date (study metadata)],exact_value
+5.1,CONDUCT,PROTOCOL §17.2 'ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD' (p.51),Protocol §17.2 ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD,tense_shift
+5.1,CONDUCT,PROTOCOL §17.2 'ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD' (p.51),The clinical investigation plan as well as other relevant study documents required were su,tense_shift
+5.2,BOILERPLATE,PROTOCOL §17.1 'COMPLIANCE STATEMENT' (p.51),Protocol §17.1 COMPLIANCE STATEMENT,tense_shift
+5.2,BOILERPLATE,PROTOCOL §17.1 'COMPLIANCE STATEMENT' (p.51),The clinical trial were conducted as per the principles and requirements of Declaration of,tense_shift
+5.3,BOILERPLATE,PROTOCOL §16.1 'INFORMED CONSENT PROCESS' (p.45),Protocol §16.1 INFORMED CONSENT PROCESS,tense_shift
+5.3,BOILERPLATE,PROTOCOL §16.1 'INFORMED CONSENT PROCESS' (p.45),The investigator or a person designated by the investigator was to completely inform the p,tense_shift
+5.3,BOILERPLATE,PROTOCOL §16.1 'INFORMED CONSENT PROCESS' (p.45),"All the patients was to be informed to the complete extent possible about the study, in la",tense_shift
+5.4,CONDUCT,,[DATA REQUIRED — regulatory approval/notification dates per country (eTMF)],fallback
+7.1,METHODS,,[DATA REQUIRED — protocol introduction],fallback
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),Ischemic Heart Disease (IHD) has been recognized as a leading cause of death globally. Acc,intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),"Since its inception in 1977, balloon angioplasty has undergone major improvements but has ",intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),Various available techniques for atherectomy are:,intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),"1. Directional atherectomy where the direction could be adjusted, which is useful for ecce",intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),"When excimer laser irradiation is used in the setting of PTCA, the major advantage of this",intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),As opposed to the mandatory fissuring and cracking of the plaque and over distending the a,intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),LASER is an acronym for Light Amplification by Stimulated Emission of Radiation. Although ,intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),Figure 1: ELCA® Mode of Action Confidential Page 16 of 60 Study Protocol Number: ELCA-1016,intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),"Laser could be used in both coronary and peripheral applications. In coronaries, excimer l",intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),patients with a large thrombus burden with a relatively low rate (8.6%) of major cardiac a,intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),The original excimer laser coronary angioplasty (ELCA) devices Model numbers PC1014 and PC,intro_full
+7.2,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),Confidential Page 17 of 60 Study Protocol Number: ELCA-1016 Version 1.0 Dated: 12 Oct 2016,intro_full
+9.1,METHODS,PROTOCOL §12.1 'STUDY DESIGN' (p.26),Protocol §12.1 STUDY DESIGN,tense_shift
+9.1,METHODS,PROTOCOL §12.1 'STUDY DESIGN' (p.26),"This is a Prospective, Open label, Non-randomized, Single-Arm, Multicenter Study to Evalua",tense_shift
+9.1.1,METHODS,PROTOCOL §12.3 'STUDY DURATION' (p.26),Protocol §12.3 STUDY DURATION,tense_shift
+9.1.1,METHODS,PROTOCOL §12.3 'STUDY DURATION' (p.26),"Duration of this clinical study is up to 12 months which includes trial set-up, enrollment",tense_shift
+9.1.1,METHODS,PROTOCOL §12.3 'STUDY DURATION' (p.26),Study started upon the receipt of the central Indian regulatory authority’s approval as we,tense_shift
+9.3,METHODS,PROTOCOL §12.2 'STUDY POPULATION' (p.26),Protocol §12.2 STUDY POPULATION,tense_shift
+9.3,METHODS,PROTOCOL §12.2 'STUDY POPULATION' (p.26),Up to 30 patients were enrolled at up to 05 Indian study sites. Patients were followed fro,tense_shift
+9.3,METHODS,PROTOCOL §12.2 'STUDY POPULATION' (p.26),The center’s compliance to the clinical investigation plan were assessed on an ongoing bas,tense_shift
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Protocol §13 CLINICAL INVESTIGATION PROCEDURES,summarize
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"Up to 30 patients with documented clinical symptoms, ECG changes and study lesion identifi",summarize
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),A written informed consent form were obtained for enrollment. Each patient was assigned a ,summarize
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.1 SCREEN FAILURE:,summarize
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),There may be a provisionally enrolled patient who withdraws consent prior to the index pro,summarize
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.2 ENROLLED:,summarize
+9.4.4,METHODS,,Device/no-dose study: 'Not applicable. [Device] was used within its intended purpose as de,fallback
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Protocol §13 CLINICAL INVESTIGATION PROCEDURES,summarize
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"Up to 30 patients with documented clinical symptoms, ECG changes and study lesion identifi",summarize
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),A written informed consent form were obtained for enrollment. Each patient was assigned a ,summarize
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.1 SCREEN FAILURE:,summarize
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),There may be a provisionally enrolled patient who withdraws consent prior to the index pro,summarize
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.2 ENROLLED:,summarize
+9.4.6,METHODS,,'This was an open-label study.' + any masked assessors,fallback
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Protocol §13 CLINICAL INVESTIGATION PROCEDURES,summarize
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"Up to 30 patients with documented clinical symptoms, ECG changes and study lesion identifi",summarize
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),A written informed consent form were obtained for enrollment. Each patient was assigned a ,summarize
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.1 SCREEN FAILURE:,summarize
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),There may be a provisionally enrolled patient who withdraws consent prior to the index pro,summarize
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.2 ENROLLED:,summarize
+9.4.8,METHODS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),Protocol §16.6 PROTOCOL COMPLIANCE,tense_shift
+9.4.8,METHODS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),The investigator was required to conduct the study in accordance with the signed investiga,tense_shift
+9.4.8,METHODS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),The investigator shall notify Sponsor or Sponsor’s designee and the reviewing IRB/IEC in w,tense_shift
+9.4.8,METHODS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),Sponsor or Sponsor’s designee categorizes instances of protocol non-compliance as either v,tense_shift
+9.5.3,METHODS,SAP §3.10 'Efficacy Endpoints' (p.11),SAP §3.10 Efficacy Endpoints,tense_shift
+9.5.3,METHODS,SAP §3.10 'Efficacy Endpoints' (p.11),The primary and secondary efficacy analyses were carried out on the Safety Population. Eff,tense_shift
+9.5.3,METHODS,SAP §3.10 'Efficacy Endpoints' (p.11),Primary Efficacy Endpoint: Proportion of patients who achieve complete clearance (PWA-0) o,tense_shift
+9.5.3,METHODS,SAP §3.10 'Efficacy Endpoints' (p.11),Four secondary efficacy endpoints are:,tense_shift
+9.5.3,METHODS,SAP §3.10 'Efficacy Endpoints' (p.11),"Durability of response: For patients with all warts achieving a status of Clear (PWA=0), t",tense_shift
+9.5.3,METHODS,SAP §3.10 'Efficacy Endpoints' (p.11),Mean per-patient percent of treated warts that are Clear (PWA=0) at each analysis visit by,tense_shift
+9.5.3,METHODS,SAP §3.10 'Efficacy Endpoints' (p.11),Proportion of patients with a single wart at baseline whose wart is Clear (PWA=0) by analy,tense_shift
+9.5.3,METHODS,SAP §3.10 'Efficacy Endpoints' (p.11),Median time to achieve onset of Clearance (PWA=0) for all treated warts by treatment group,tense_shift
+9.6,METHODS,PROTOCOL §16.2 'MONITORING' (p.45),Protocol §16.2 MONITORING,summarize
+9.6,METHODS,PROTOCOL §16.2 'MONITORING' (p.45),"Monitoring were performed by Sponsor or Sponsor designees, to ensure that the investigator",summarize
+9.6,METHODS,PROTOCOL §16.2 'MONITORING' (p.45),Periodic monitoring visits assured that the facilities are still acceptable; that the CIP ,summarize
+9.6,METHODS,PROTOCOL §16.2 'MONITORING' (p.45),If a monitor becomes aware that an investigator is not complying with the requirements as ,summarize
+9.6,METHODS,PROTOCOL §16.4 'DATA COLLECTION' (p.47),Protocol §16.4 DATA COLLECTION,summarize
+9.6,METHODS,PROTOCOL §16.4 'DATA COLLECTION' (p.47),The investigator or an individual designated by the investigator is responsible for record,summarize
+9.6,METHODS,PROTOCOL §16.4 'DATA COLLECTION' (p.47),"The data were entered in an electronic Case Record Form (CRF), compliant with the 21 CFR P",summarize
+9.6,METHODS,PROTOCOL §16.4 'DATA COLLECTION' (p.47),"Patients were identified in the CRFs by a unique reference number only, a composition of l",summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47),Protocol §16.5 DATA MANAGEMENT,summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47),The data manager is responsible for providing a clean data set at the end of the clinical ,summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47),include:,summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47), Missing value checks  Range checks  Consistency checks  Sequence checks  Probabilist,summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47),It is the responsibility of the study site and investigator to resolve all data queries th,summarize
+9.7.1,METHODS,SAP §3.1 'Analysis Populations' (p.9),SAP §3.1 Analysis Populations,summarize
+9.7.1,METHODS,SAP §3.1 'Analysis Populations' (p.9),The populations used for analyses are defined as follows:,summarize
+9.7.1,METHODS,SAP §3.1 'Analysis Populations' (p.9),All Enrolled Population: The All Enrolled population includes all patients that signed inf,summarize
+9.7.1,METHODS,SAP §3.1 'Analysis Populations' (p.9),Safety Population: The Safety population includes all patients who received at least one a,summarize
+9.7.1,METHODS,SAP §3.4 'Baseline and Analysis Visit' (p.10),SAP §3.4 Baseline and Analysis Visit,summarize
+9.7.1,METHODS,SAP §3.4 'Baseline and Analysis Visit' (p.10),"For the analysis of efficacy data, data were assigned to an analysis visit within a treatm",summarize
+9.7.1,METHODS,SAP §3.6 'Demographics and Other Baseline Characteristics' (p.10),SAP §3.6 Demographics and Other Baseline Characteristics,summarize
+9.7.1,METHODS,SAP §3.6 'Demographics and Other Baseline Characteristics' (p.10),"Descriptive summary statistics of demographic and other characteristics (Age, Sex, Race, E",summarize
+9.7.1,METHODS,SAP §3.10.2.3 'Complete Clearance in Subjects With a Single Wart at Baseline' (p.13),SAP §3.10.2.3 Complete Clearance in Subjects With a Single Wart at Baseline,summarize
+9.7.1,METHODS,SAP §3.10.2.3 'Complete Clearance in Subjects With a Single Wart at Baseline' (p.13),Proportion of patients with a single wart at baseline whose wart is Clear (PWA=0) were sum,summarize
+9.7.1,METHODS,SAP §3 'STATISTICAL METHODS' (p.9),SAP §3 STATISTICAL METHODS,summarize
+9.7.1,METHODS,SAP §3.10.2 'Secondary Efficacy Analyses' (p.12),SAP §3.10.2 Secondary Efficacy Analyses,summarize
+9.7.1,METHODS,SAP §3.10.2 'Secondary Efficacy Analyses' (p.12),Difference in time to recurrence of wart by treatment group is summarized using Kaplan Mei,summarize
+9.7.1,METHODS,SAP §3.10.2 'Secondary Efficacy Analyses' (p.12),Overall Study Level: Time to recurrence were presented graphically with a Kaplan Meier cur,summarize
+9.7.1,METHODS,SAP §3.10.2 'Secondary Efficacy Analyses' (p.12),"By Treatment Cycle: For this analysis, time to first recurrence in the treatment cycle onl",summarize
+9.7.1,METHODS,SAP §3.10.2 'Secondary Efficacy Analyses' (p.12),Kaplan-Meier estimates and associated confidence intervals are obtained using SAS,summarize
+9.7.1,METHODS,SAP §3.10.2 'Secondary Efficacy Analyses' (p.12),statements consistent with the following syntax:,summarize
+9.7.1,METHODS,SAP §3.10.2 'Secondary Efficacy Analyses' (p.12),PROC LIFETEST ALPHA=.05; TIME DAYS*CENSOR(1); SURVIVAL OUT=SURV CONFTYPE=LOGLOG; STRATA TR,summarize
+9.7.1,METHODS,SAP §3.11.2 'Adverse Events' (p.14),SAP §3.11.2 Adverse Events,summarize
+9.7.1,METHODS,SAP §3.11.2 'Adverse Events' (p.14),Adverse events are coded using the MedDRA (Version 22) and are categorized by system organ,summarize
+9.7.1,METHODS,SAP §3.11.2 'Adverse Events' (p.14),"To allow differentiation as to which study period an Adverse Event occurred, three categor",summarize
+9.7.1,METHODS,SAP §3.11 'Safety Analyses' (p.13),SAP §3.11 Safety Analyses,summarize
+9.7.1,METHODS,SAP §3.11 'Safety Analyses' (p.13),Safety summaries were conducted on the Safety Population.,summarize
+9.7.1,METHODS,SAP §3.11 'Safety Analyses' (p.13),The following sections detail the summaries performed on the safety data. Additional data ,summarize
+9.7.1,METHODS,SAP §3.11 'Safety Analyses' (p.13),The baseline scores for laboratory assessments and local skin reactions were the last non-,summarize
+9.7.2,METHODS,SAP §3.13 'Sample Size' (p.15),SAP §3.13 Sample Size,tense_shift
+9.7.2,METHODS,SAP §3.13 'Sample Size' (p.15),The sample size is based on an estimate of how many patients were required to provide at l,tense_shift
+9.7.2,METHODS,SAP §3.13 'Sample Size' (p.15),"By recruiting 400 patients, the investigators estimate 200 patients had received active tr",tense_shift
+9.7.2,METHODS,SAP §3.13 'Sample Size' (p.15),The investigators expected approximately 26% of warts treated in A-101-WART- 301/302 studi,tense_shift
+9.7.2,METHODS,SAP §3.13 'Sample Size' (p.15),"Based on the assumption that 26% of warts were clear, at least 148 patients required expos",tense_shift
+9.7.2,METHODS,SAP §3.13 'Sample Size' (p.15),The investigators anticipate that some patients originally randomized to vehicle (in doubl,tense_shift
+9.8.1,CONDUCT,,State final protocol version/date from title page + '[DATA REQUIRED — amendment history (v,fallback
+10.1,RESULTS,,"[DATA REQUIRED — Disposition TLF: screened, screen failures, randomised, examined, complet",fallback
+10.2,RESULTS,,[DATA REQUIRED — protocol deviation summary by category and arm],fallback
+11.1,RESULTS,SAP §3.1 'Analysis Populations' (p.9),SAP §3.1 Analysis Populations,one_line_pointer
+11.1,RESULTS,SAP §3.1 'Analysis Populations' (p.9),The populations used for analyses are defined as follows:,one_line_pointer
+11.1,RESULTS,SAP §3.1 'Analysis Populations' (p.9),All Enrolled Population: The All Enrolled population includes all patients that signed inf,one_line_pointer
+11.1,RESULTS,SAP §3.1 'Analysis Populations' (p.9),Safety Population: The Safety population includes all patients who received at least one a,one_line_pointer
+11.1,RESULTS,Figure s3,Figure s3: Subgroup analysis                                                              ,table_rebuild
+11.1,RESULTS,Figure s3,table 1 rows,table_rebuild
+11.1,RESULTS,Figure s3,Source: Figure s3 (TLF category EFFICACY_SUBGROUP).,xref
+11.1,RESULTS,Table s7,Table s7: Primary endpoint: coefficients of the time to event (mortality) analysis        ,table_rebuild
+11.1,RESULTS,Table s7,table 0 rows,table_rebuild
+11.1,RESULTS,Table s7,Source: Table s7 (TLF category EFFICACY_PRIMARY).,xref
+11.1,RESULTS,Table s8,Table s8: Primary endpoint: coefficients of the short-term (15-days mortality) analysis. L,table_rebuild
+11.1,RESULTS,Table s8,table 1 rows,table_rebuild
+11.1,RESULTS,Table s8,Source: Table s8 (TLF category EFFICACY_PRIMARY).,xref
+11.1,RESULTS,Table s15,Table s15: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.1,RESULTS,Table s15,table 1 rows,table_rebuild
+11.1,RESULTS,Table s15,Source: Table s15 (TLF category EFFICACY_PRIMARY).,xref
+11.1,RESULTS,Table s22,Table s22: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.1,RESULTS,Table s22,table 1 rows,table_rebuild
+11.1,RESULTS,Table s22,Source: Table s22 (TLF category EFFICACY_PRIMARY).,xref
+11.2,RESULTS,,[AUTO-EXTRACT — LLM rewrite pending (prompt RESULTS_NARRATIVE)],gap
+11.2,RESULTS,Table s3,Table s3: Demographic and Clinical Characteristics at Baseline (factorial-group analyses) ,table_rebuild
+11.2,RESULTS,Table s3,table 0 rows,table_rebuild
+11.2,RESULTS,Table s3,Source: Table s3 (TLF category DEMOGRAPHICS_BASELINE).,xref
+11.2,RESULTS,Table s5,Table s5: Characteristics of patients who died                                            ,table_rebuild
+11.2,RESULTS,Table s5,table 0 rows,table_rebuild
+11.2,RESULTS,Table s5,Source: Table s5 (TLF category DEMOGRAPHICS_BASELINE).,xref
+11.3,RESULTS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),Protocol §16.6 PROTOCOL COMPLIANCE,one_line_pointer
+11.3,RESULTS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),The investigator was required to conduct the study in accordance with the signed investiga,one_line_pointer
+11.3,RESULTS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),The investigator shall notify Sponsor or Sponsor’s designee and the reviewing IRB/IEC in w,one_line_pointer
+11.3,RESULTS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),Sponsor or Sponsor’s designee categorizes instances of protocol non-compliance as either v,one_line_pointer
+11.4,RESULTS,,Report FPFV–LPLV from CONDUCT; '[DATA REQUIRED — time on study by arm]',fallback
+11.5.1,RESULTS,,[AUTO-EXTRACT — LLM rewrite pending (prompt RESULTS_NARRATIVE)],gap
+11.5.1,RESULTS,Figure s3,Figure s3: Subgroup analysis                                                              ,table_rebuild
+11.5.1,RESULTS,Figure s3,table 1 rows,table_rebuild
+11.5.1,RESULTS,Figure s3,Source: Figure s3 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.1,RESULTS,Table s7,Table s7: Primary endpoint: coefficients of the time to event (mortality) analysis        ,table_rebuild
+11.5.1,RESULTS,Table s7,table 0 rows,table_rebuild
+11.5.1,RESULTS,Table s7,Source: Table s7 (TLF category EFFICACY_PRIMARY).,xref
+11.5.1,RESULTS,Table s8,Table s8: Primary endpoint: coefficients of the short-term (15-days mortality) analysis. L,table_rebuild
+11.5.1,RESULTS,Table s8,table 1 rows,table_rebuild
+11.5.1,RESULTS,Table s8,Source: Table s8 (TLF category EFFICACY_PRIMARY).,xref
+11.5.1,RESULTS,Table s15,Table s15: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.1,RESULTS,Table s15,table 1 rows,table_rebuild
+11.5.1,RESULTS,Table s15,Source: Table s15 (TLF category EFFICACY_PRIMARY).,xref
+11.5.1,RESULTS,Table s22,Table s22: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.1,RESULTS,Table s22,table 1 rows,table_rebuild
+11.5.1,RESULTS,Table s22,Source: Table s22 (TLF category EFFICACY_PRIMARY).,xref
+11.5.2,RESULTS,Figure s3,Figure s3: Subgroup analysis                                                              ,table_rebuild
+11.5.2,RESULTS,Figure s3,table 1 rows,table_rebuild
+11.5.2,RESULTS,Figure s3,Source: Figure s3 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.2,RESULTS,Table s11,Table s11: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.2,RESULTS,Table s11,table 0 rows,table_rebuild
+11.5.2,RESULTS,Table s11,Source: Table s11 (TLF category EFFICACY_SENSITIVITY).,xref
+11.5.2,RESULTS,Table s14,Table s14: Variables included in the imputation models                                    ,table_rebuild
+11.5.2,RESULTS,Table s14,table 0 rows,table_rebuild
+11.5.2,RESULTS,Table s14,Source: Table s14 (TLF category EFFICACY_SENSITIVITY).,xref
+11.5.2,RESULTS,Table s21.,Table s21.: Sensitivity analysis for landmark time-specific analysis with all the loss to ,table_rebuild
+11.5.2,RESULTS,Table s21.,table 1 rows,table_rebuild
+11.5.2,RESULTS,Table s21.,Source: Table s21. (TLF category EFFICACY_SENSITIVITY).,xref
+11.5.2.1,RESULTS,Table s11,Table s11: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.2.1,RESULTS,Table s11,table 0 rows,table_rebuild
+11.5.2.1,RESULTS,Table s11,Source: Table s11 (TLF category EFFICACY_SENSITIVITY).,xref
+11.5.2.1,RESULTS,Table s14,Table s14: Variables included in the imputation models                                    ,table_rebuild
+11.5.2.1,RESULTS,Table s14,table 0 rows,table_rebuild
+11.5.2.1,RESULTS,Table s14,Source: Table s14 (TLF category EFFICACY_SENSITIVITY).,xref
+11.5.2.1,RESULTS,Table s21.,Table s21.: Sensitivity analysis for landmark time-specific analysis with all the loss to ,table_rebuild
+11.5.2.1,RESULTS,Table s21.,table 1 rows,table_rebuild
+11.5.2.1,RESULTS,Table s21.,Source: Table s21. (TLF category EFFICACY_SENSITIVITY).,xref
+11.5.4,RESULTS,,'Not applicable — the study did not include different doses/levels of exposure.' (only whe,fallback
+11.5.6,SYNTHESIS,,Generate only when 11.5.1 primary result is present; else '[PENDING — depends on primary e,fallback
+12.1,RESULTS,,[DATA REQUIRED — exposure TLF by arm],fallback
+12.2.1,RESULTS,,"[DATA REQUIRED — AE overview table by arm (patients with ≥1 AE/SAE/ADE/SADE, deaths)]",fallback
+12.2.2,RESULTS,,[DATA REQUIRED — AE incidence by type/SOC/PT and severity (AGREE grade for endoscopy) by a,fallback
+12.2.3,RESULTS,,[DATA REQUIRED — related AEs/ADEs by arm],fallback
+12.3,RESULTS,,[DATA REQUIRED — SAE/SADE table and narratives],fallback
+12.4,RESULTS,Table s9,Table s9: Primary endpoint: coefficients of the time to event (mortality) analysis excludi,table_rebuild
+12.4,RESULTS,Table s9,table 1 rows,table_rebuild
+12.4,RESULTS,Table s9,Source: Table s9 (TLF category DEATHS).,xref
+12.4,RESULTS,Table s10,Table s10: Primary endpoint: coefficients of the short-term (15-days mortality) analysis e,table_rebuild
+12.4,RESULTS,Table s10,table 1 rows,table_rebuild
+12.4,RESULTS,Table s10,Source: Table s10 (TLF category DEATHS).,xref
+12.4,RESULTS,Figure s2,Figure s2: Kaplan–Meier Event Curves for Death excluding participants who died before 48h ,table_rebuild
+12.4,RESULTS,Figure s2,table 0 rows,table_rebuild
+12.4,RESULTS,Figure s2,Source: Figure s2 (TLF category DEATHS).,xref
+12.5,RESULTS,Table s4,Table s4: Laboratory characteristics at baseline                                          ,table_rebuild
+12.5,RESULTS,Table s4,table 0 rows,table_rebuild
+12.5,RESULTS,Table s4,Source: Table s4 (TLF category LABORATORY).,xref
+12.5.1,RESULTS,Table s4,Table s4: Laboratory characteristics at baseline                                          ,table_rebuild
+12.5.1,RESULTS,Table s4,table 0 rows,table_rebuild
+12.5.1,RESULTS,Table s4,Source: Table s4 (TLF category LABORATORY).,xref
+12.7,SYNTHESIS,,'[PENDING — depends on AE results]',fallback

@@ -1,0 +1,542 @@
+csr_section,content_class,source,content_excerpt,mode
+1,ADMIN,Study title:,[DATA REQUIRED — study title (study metadata)],exact_value
+1,ADMIN,Name of Test Drug:,[DATA REQUIRED — test product (study metadata)],exact_value
+1,ADMIN,Indication studied:,[DATA REQUIRED — indication (study metadata)],exact_value
+1,ADMIN,Study description:,[DATA REQUIRED — study description (study metadata)],exact_value
+1,ADMIN,Sponsors:,[DATA REQUIRED — sponsor (study metadata)],exact_value
+1,ADMIN,Protocol number:,[DATA REQUIRED — protocol number (study metadata)],exact_value
+1,ADMIN,Clinical Phase:,[DATA REQUIRED — phase (study metadata)],exact_value
+1,ADMIN,Study dates:,[DATA REQUIRED — study dates (study metadata)],exact_value
+1,ADMIN,Investigators:,[DATA REQUIRED — investigators (study metadata)],exact_value
+1,ADMIN,Medical Officer:,[DATA REQUIRED — medical officer (study metadata)],exact_value
+1,ADMIN,Sponsor signatory:,[DATA REQUIRED — sponsor signatory (study metadata)],exact_value
+1,ADMIN,Date of report:,[DATA REQUIRED — report date (study metadata)],exact_value
+5.1,CONDUCT,PROTOCOL §16.2 'Ethics Committee' (p.44),"The study protocol and amendments, the patient information and informed consent, and any o",tense_shift
+5.2,BOILERPLATE,PROTOCOL §16 'Ethics and Good Clinical Practice' (p.44),"The trial was conducted in accordance with the ICH Guideline for Good Clinical Practice, t",tense_shift
+5.3,BOILERPLATE,PROTOCOL §16.7 'Subject Information and Informed Consent' (p.45),"According to ISO Norm 14155 every participating patient were informed of nature, importanc",tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),authority (CA) The Sponsor is responsible to report to the Belgian EC’s where the clinical,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),"Any SAE that has a causal relationship with the device, the comparator or the investigatio",tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),Any Device Deficiency that might have led to a SAE if: a) Appropriate action had not been ,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),New findings/update in relation to already reported reportable events. *a study-specific p,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),These ‘reportable events’ had to be reported within the following timelines to EC:,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),"A reportable event which results in imminent risk of death, serious injury, or serious ill",tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),"Any other reportable event or a new finding/update to it had to be reported immediately, b",tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),Serious incidents or potential serious incidents related to the use of a CE marked device ,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),using a Meddev report form:,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),"Any dysfunction or any change of the characteristics and/or performance of a device, and a",tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),Any incident that might have resulted in one of the following clinical implications:,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),death,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),life-threatening injury,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),permanent or significant impairment of a body structure or a body function,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),hospitalisation or prolongation of patient hospitalization,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),need for medical or surgical intervention,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),"congenital physical or mental impairment, foetal distress or foetal death",tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),delayed or incorrect diagnosis or treatment,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),transfusion of improper materials,tense_shift
+5.4,CONDUCT,PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35),This also includes any risk of a serious incident that could be prevented by the actions a,tense_shift
+6,ADMIN,Investigator list,Investigator list: CADLY2 investigators,table_rebuild
+6,ADMIN,Investigator list,table 109 rows,table_rebuild
+6,ADMIN,Investigator list,Source: Investigator list (TLF category INVESTIGATOR_LIST).,xref
+7.1,METHODS,,[DATA REQUIRED — protocol introduction],fallback
+7.2,METHODS,PROTOCOL §5 'Introduction' (p.18),"Colorectal cancer (CRC) is one of the most common cancers, with ~61.000 new diagnoses and ",intro_full
+7.2,METHODS,PROTOCOL §5 'Introduction' (p.18),Carriers of pathogenic variants are at high risk of CRC with a cumulative incidence of up ,intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),For patients with LS it has been suggested to undergo surveillance colonoscopy every 1 to ,intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),Adenomas are considered to represent the main precursors of colorectal cancer in Lynch syn,intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),Epidemiological studies have reported that the cumulative CRC rate at 70 years among indiv,intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),"Furthermore, high miss rates for colorectal neoplasia (12%–74 %) have been reported in sev",intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),Almost one third (28%) of these small adenomas are missed according to a recently publishe,intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),Several approaches have been made to enhance endoscopic detection of adenomas by using new,intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),"Several trials have studied the effect of virtual chromoendoscopy (Narrow-Band-Imaging, Fu",intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),"Limitations in human visual perception and other human biases such as fatigue, distraction",intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),Fujifilm has developed a technology known as “CAD EYE” to support colonic polyp detection ,intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),"The investigators have recently conducted a randomized controlled pilot trial, where Lynch",intro_full
+7.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),"In this study, the investigators aimed to confirm these results that the adenoma detection",intro_full
+7.2,METHODS,PROTOCOL §5.2 'Risk Benefit Assessment of the Investigational device and the Clinical Study' (p.19),Current European Guidelines by the European Society of Gastrointestinal Endoscopy (ESGE) r,intro_full
+7.2,METHODS,PROTOCOL §5.2 'Risk Benefit Assessment of the Investigational device and the Clinical Study' (p.19),Fujifilm has developed a technology known as “CAD EYE” to support colonic polyp detection ,intro_full
+7.2,METHODS,PROTOCOL §5.2 'Risk Benefit Assessment of the Investigational device and the Clinical Study' (p.19),"In the trial, patients were either examined by high-definition white-light endoscopes, whi",intro_full
+7.2,METHODS,PROTOCOL §5.2 'Risk Benefit Assessment of the Investigational device and the Clinical Study' (p.19),Potential risks of the study are just procedure related. There is no additional risk by th,intro_full
+9.1,METHODS,PROTOCOL §6.1 'Trial Design' (p.22),"The study is a prospective, international, multicenter, randomized, controlled, open-label",tense_shift
+9.1,METHODS,PROTOCOL §6.2 'Treatment Groups' (p.22),Asymptomatic patients with a diagnosis of Lynch syndrome were enrolled in this trial. All ,list
+9.1,METHODS,PROTOCOL §6.2 'Treatment Groups' (p.22),Arm 1: standard high-definition white light endoscopy (HD-WLE),list
+9.1,METHODS,PROTOCOL §6.2 'Treatment Groups' (p.22),Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD ,list
+9.1.1,METHODS,PROTOCOL §6.5 'Time Schedule' (p.22),Per Patient:,tense_shift
+9.1.1,METHODS,PROTOCOL §6.5 'Time Schedule' (p.22),Screening: 90 - 0 days,tense_shift
+9.1.1,METHODS,PROTOCOL §6.5 'Time Schedule' (p.22),Treatment: 1 day,tense_shift
+9.1.1,METHODS,PROTOCOL §6.5 'Time Schedule' (p.22),Follow-up: 1 - 30 days,tense_shift
+9.1.1,METHODS,PROTOCOL §6.5 'Time Schedule' (p.22),Duration of Study: 2 - 120 days (+/- 118 days),tense_shift
+9.1.1,METHODS,PROTOCOL §6.5 'Time Schedule' (p.22),Trial duration:,tense_shift
+9.1.1,METHODS,PROTOCOL §6.5 'Time Schedule' (p.22),Recruiting Period: 32 months,tense_shift
+9.1.1,METHODS,PROTOCOL §6.5 'Time Schedule' (p.22),Start Date (FPFV): May 2023,tense_shift
+9.1.1,METHODS,PROTOCOL §6.5 'Time Schedule' (p.22),Planned End Date (LPLV): December 2025,tense_shift
+9.2,METHODS,,[AUTO-EXTRACT — LLM rewrite pending (prompt DESIGN_DISCUSSION)],gap
+9.2,METHODS,PROTOCOL §7.5 'Randomization' (p.24),"Randomization were used to avoid bias in the assignment of patients to treatment arms, to ",summarize
+9.2,METHODS,PROTOCOL §7.5 'Randomization' (p.24),randomly assigned to one of the following treatment Arms:,summarize
+9.2,METHODS,PROTOCOL §7.5 'Randomization' (p.24),Arm 1: standard high-definition white light endoscopy (HD-WLE),summarize
+9.2,METHODS,PROTOCOL §7.5 'Randomization' (p.24),Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD ,summarize
+9.2,METHODS,PROTOCOL §5.4 'Primary Endpoint' (p.20),"Primary endpoint is the adenoma detection rate (ADR), which is a widely used and well-acce",summarize
+9.3,METHODS,PROTOCOL §7 'Trial Population and Selection Criteria' (p.23),Patients of both sexes are included in the study. There were no selection with regard to g,tense_shift
+9.3,METHODS,PROTOCOL §7 'Trial Population and Selection Criteria' (p.23),Patients had to meet all of the following inclusion criteria to be eligible for enrolment ,tense_shift
+9.3,METHODS,PROTOCOL §7 'Trial Population and Selection Criteria' (p.23),General inclusion criteria:,tense_shift
+9.3,METHODS,PROTOCOL §7 'Trial Population and Selection Criteria' (p.23),Age ≥18 years,tense_shift
+9.3,METHODS,PROTOCOL §7 'Trial Population and Selection Criteria' (p.23),Written informed consent of the patient for voluntary participation in the study,tense_shift
+9.3,METHODS,PROTOCOL §7 'Trial Population and Selection Criteria' (p.23),Patients with the ability to follow study instructions and likely to attend and complete a,tense_shift
+9.3,METHODS,PROTOCOL §7 'Trial Population and Selection Criteria' (p.23),Indication-specific inclusion criteria:,tense_shift
+9.3.1,METHODS,PROTOCOL §7.2 'Inclusion Criteria' (p.23),Patients had to meet all of the following inclusion criteria to be eligible for enrolment ,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.2 'Inclusion Criteria' (p.23),General inclusion criteria:,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.2 'Inclusion Criteria' (p.23),Age ≥18 years,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.2 'Inclusion Criteria' (p.23),Written informed consent of the subject for voluntary participation in the study,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.2 'Inclusion Criteria' (p.23),Subjects with the ability to follow study instructions and likely to attend and complete a,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.2 'Inclusion Criteria' (p.23),Indication-specific inclusion criteria:,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.2 'Inclusion Criteria' (p.23),"Diagnosis of Lynch-syndrome (presence of a (likely-) pathogenic germline variant in MLH1, ",verbatim_list
+9.3.1,METHODS,PROTOCOL §7.2 'Inclusion Criteria' (p.23),Surveillance colonoscopy,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),Patients were not included in the study if any of the following criteria applied:,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),General exclusion criteria:,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),"Subject without legal capacity who is unable to understand the nature, scope, significance",verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),Patients with a physical or psychiatric condition/ a systemic disease which at the investi,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),Simultaneously participation in any clinical trial involving administration of an investig,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),Exclusion criteria regarding special restrictions for females:,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),Current pregnancy,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),Indication specific exclusion criteria:,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),Previous extensive colorectal surgery (proctocolectomy or colectomy with ileorectal anasto,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),Recent surveillance colonoscopy within 12 months from current examination,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),"Symptoms such as rectal bleeding, change in bowel habits, unexplained weight loss, anemia",verbatim_list
+9.3.2,METHODS,PROTOCOL §7.3 'Exclusion Criteria' (p.23),Concomitant inflammatory bowel disease,verbatim_list
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),"If the study is prematurely terminated or suspended for any reason, the investigator was t",tense_shift
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),Patients may withdraw from the trial at any time at their own request without stating the ,tense_shift
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),Patients may also be withdrawn at any time at the discretion of the investigator for safet,tense_shift
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),"administrative reasons, e. g.:",tense_shift
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),Medically indicated e.g. because it is found that inclusion/ exclusion criteria were viola,tense_shift
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),Continuation is unacceptable because risks outweigh the benefits,tense_shift
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),Lack of compliance of the patient,tense_shift
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),Significant protocol violations,tense_shift
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),Logistical reasons (e.g. patient changes his/her doctor or hospital or moves to another lo,tense_shift
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),"Whenever a patient is withdrawn from the trial, the circumstances of the withdrawal or dis",tense_shift
+9.3.3,METHODS,PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41),"In any circumstance, every effort was to be made to document patient outcome, if possible.",tense_shift
+9.4.1,METHODS,PROTOCOL §6.2 'Treatment Groups' (p.22),Asymptomatic patients with a diagnosis of Lynch syndrome were enrolled in this trial. All ,tense_shift
+9.4.1,METHODS,PROTOCOL §6.2 'Treatment Groups' (p.22),Arm 1: standard high-definition white light endoscopy (HD-WLE),tense_shift
+9.4.1,METHODS,PROTOCOL §6.2 'Treatment Groups' (p.22),Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD ,tense_shift
+9.4.1,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),"Screening Phase At the screening visit, written informed consent had to be obtained from t",summarize
+9.4.1,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Treatment (Intervention) Phase,summarize
+9.4.1,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Patients were randomized to two different intervention arms:,summarize
+9.4.1,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Arm 1: standard high-definition white light endoscopy (HD-WLE),summarize
+9.4.1,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD ,summarize
+9.4.1,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Follow-up (FU) The patient is contacted by telephone 1 - 30 days after the endoscopic exam,summarize
+9.4.1,METHODS,PROTOCOL §9.1.2 'Endoscopic examination' (p.28),All patients were prepared with standard bowel preparation according to local standards. T,summarize
+9.4.1,METHODS,PROTOCOL §4 'Trial Administration structure' (p.15),Principal Investigator: Prof. Dr. med. Jacob Nattermann Department of Internal Medicine I ,summarize
+9.4.1,METHODS,PROTOCOL §4 'Trial Administration structure' (p.15),Representative of Dr. med. Robert Hüneburg Principal Investigator: Department of Internal ,summarize
+9.4.1,METHODS,PROTOCOL §4 'Trial Administration structure' (p.15),"Coordinating Research Center Clinical Study Core Unit, Study Center Bonn (SCB/SZB) of the ",summarize
+9.4.1,METHODS,PROTOCOL §4 'Trial Administration structure' (p.15),Participating Trial Sites:,summarize
+9.4.1,METHODS,PROTOCOL §4 'Trial Administration structure' (p.15),Germany:,summarize
+9.4.1,METHODS,PROTOCOL §4 'Trial Administration structure' (p.15),Prof. Dr. med. Jacob Nattermann / Dr. med. Robert Hüneburg Medizinische Klinik und Polikli,summarize
+9.4.1,METHODS,PROTOCOL §4 'Trial Administration structure' (p.15),Prof. Dr. med. Jochen Weigt / Prof. Dr. med. Alexander Link Universitätsklinik für Gastroe,summarize
+9.4.1,METHODS,PROTOCOL §4 'Trial Administration structure' (p.15),Dr. med. Deepak Vangala / Dr. med. Michael Steckstor Interdisziplinäres Zentrum für famili,summarize
+9.4.3,METHODS,PROTOCOL §7.5 'Randomization' (p.24),"Randomization were used to avoid bias in the assignment of patients to treatment arms, to ",tense_shift
+9.4.3,METHODS,PROTOCOL §7.5 'Randomization' (p.24),randomly assigned to one of the following treatment Arms:,tense_shift
+9.4.3,METHODS,PROTOCOL §7.5 'Randomization' (p.24),Arm 1: standard high-definition white light endoscopy (HD-WLE),tense_shift
+9.4.3,METHODS,PROTOCOL §7.5 'Randomization' (p.24),Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD ,tense_shift
+9.4.3,METHODS,PROTOCOL §7.5 'Randomization' (p.24),Randomization was carried out according to a predefined randomization procedure provided b,tense_shift
+9.4.4,METHODS,PROTOCOL §8.2 'Description of Investigational device under investigation' (p.25),The Endoscopy Support Program - CAD EYE is used in this study within its intended purpose.,summarize
+9.4.5,METHODS,PROTOCOL §9.1.2 'Endoscopic examination' (p.28),All patients were prepared with standard bowel preparation according to local standards. T,summarize
+9.4.5,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),"Screening Phase At the screening visit, written informed consent had to be obtained from t",summarize
+9.4.5,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Treatment (Intervention) Phase,summarize
+9.4.5,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Patients were randomized to two different intervention arms:,summarize
+9.4.5,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Arm 1: standard high-definition white light endoscopy (HD-WLE),summarize
+9.4.5,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD ,summarize
+9.4.5,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Follow-up (FU) The patient is contacted by telephone 1 - 30 days after the endoscopic exam,summarize
+9.4.6,METHODS,PROTOCOL §7.5 'Randomization' (p.24),"Randomization were used to avoid bias in the assignment of patients to treatment arms, to ",tense_shift
+9.4.6,METHODS,PROTOCOL §7.5 'Randomization' (p.24),randomly assigned to one of the following treatment Arms:,tense_shift
+9.4.6,METHODS,PROTOCOL §7.5 'Randomization' (p.24),Arm 1: standard high-definition white light endoscopy (HD-WLE),tense_shift
+9.4.6,METHODS,PROTOCOL §7.5 'Randomization' (p.24),Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD ,tense_shift
+9.4.6,METHODS,PROTOCOL §7.5 'Randomization' (p.24),Randomization was carried out according to a predefined randomization procedure provided b,tense_shift
+9.4.7,METHODS,PROTOCOL §8.4.2 'Concomitant therapy / medication for trial specific illness' (p.26),Not applicable,tense_shift
+9.4.7,METHODS,PROTOCOL §9.1.2 'Endoscopic examination' (p.28),All patients were prepared with standard bowel preparation according to local standards. T,summarize
+9.4.7,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),"Screening Phase At the screening visit, written informed consent had to be obtained from t",summarize
+9.4.7,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Treatment (Intervention) Phase,summarize
+9.4.7,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Patients were randomized to two different intervention arms:,summarize
+9.4.7,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Arm 1: standard high-definition white light endoscopy (HD-WLE),summarize
+9.4.7,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD ,summarize
+9.4.7,METHODS,PROTOCOL §9 'Trial Procedures' (p.27),Follow-up (FU) The patient is contacted by telephone 1 - 30 days after the endoscopic exam,summarize
+9.4.8,METHODS,PROTOCOL §8.3 'Subject Compliance' (p.25),As the Investigational device were used during the endoscopic procedure by the investigato,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),The following section gave an overview and adequate explanations to the examinations and p,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Adenoma (or sessile serrated lesion) detection rate:,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Number of examinations in which at least one adenoma (or sessile serrated lesion) was dete,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),"Size and total number of polyps (adenomas, sessile serrated lesions):",tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Number of adenomas were counted and documented. Size of polyps were estimated by an endosc,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Examination and procedure times:,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Procedure time is defined as the time from endoscope insertion to extraction through the a,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Histopathology assessment:,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),All biopsy specimen were sent in for histopathological analysis. All lesions were assessed,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Sensitivity/Specificity of differentiation mode:,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),"After polyp detection, the differentiation mode were switched on. The differentiation mode",tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),False positives of CAD EYE per colonoscopy:,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Combination of:,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Lesions detected by CAD (>2s bounding box) after an adequate inspection with a high confid,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),or,tense_shift
+9.5.1,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Lesions detected by CAD (>2s bounding box) after an adequate inspection resected by the en,tense_shift
+9.5.1,METHODS,PROTOCOL §10.3 'Documentation and Reporting of AEs and SAEs' (p.34),With the randomisation of the patient in the clinical study until the last study-specific ,summarize
+9.5.1,METHODS,PROTOCOL §10.3 'Documentation and Reporting of AEs and SAEs' (p.34),"German study sites: According to § 3 MPAMIV, incidents (definition “Vorkommnis” see 11.1.1",summarize
+9.5.1,METHODS,PROTOCOL §9.1.3 'AEs' (p.30),AEs may be reported spontaneously by the patient or discovered as a result of general non-,summarize
+9.5.2,METHODS,,[AUTO-EXTRACT — LLM rewrite pending (prompt APPROPRIATENESS)],gap
+9.5.2,METHODS,PROTOCOL §5.4 'Primary Endpoint' (p.20),"Primary endpoint is the adenoma detection rate (ADR), which is a widely used and well-acce",summarize
+9.5.2,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),The following section gave an overview and adequate explanations to the examinations and p,summarize
+9.5.2,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Adenoma (or sessile serrated lesion) detection rate:,summarize
+9.5.2,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Number of examinations in which at least one adenoma (or sessile serrated lesion) was dete,summarize
+9.5.2,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),"Size and total number of polyps (adenomas, sessile serrated lesions):",summarize
+9.5.2,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Number of adenomas were counted and documented. Size of polyps were estimated by an endosc,summarize
+9.5.2,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Examination and procedure times:,summarize
+9.5.2,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Procedure time is defined as the time from endoscope insertion to extraction through the a,summarize
+9.5.2,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Histopathology assessment:,summarize
+9.5.2,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),All biopsy specimen were sent in for histopathological analysis. All lesions were assessed,summarize
+9.5.2,METHODS,PROTOCOL §9.1 'Methods of Assessment' (p.27),Sensitivity/Specificity of differentiation mode:,summarize
+9.5.2,METHODS,PROTOCOL §5.1 'Background and trial rationale' (p.18),For patients with LS it has been suggested to undergo surveillance colonoscopy every 1 to ,summarize
+9.5.2,METHODS,SAP §1 'Introduction and General Considerations' (p.55),The purpose of this document is to provide a detailed elaboration of the statistical analy,summarize
+9.5.3,METHODS,SAP §5.1 'Primary Endpoint' (p.57),Primary endpoint is the adenoma detection rate (ADR). The ADR is defined as the proportion,tense_shift
+9.5.3,METHODS,SAP §5.1 'Primary Endpoint' (p.57),"(categorical: MLH1, MSH2/EPCAM, MSH6, PMS2), study center, sex (binary: male/female) and i",tense_shift
+9.5.3,METHODS,SAP §5.1 'Primary Endpoint' (p.57),ADR: H0: Odds RatioHD-WLE vs HD-WLE + CAD EYE = 1 vs HA: Odds RatioHD-WLE vs HD-WLE + CAD ,tense_shift
+9.5.3,METHODS,SAP §5.1 'Primary Endpoint' (p.57),The ADR is considered to be statistically significantly different between trial arms if th,tense_shift
+9.5.3,METHODS,PROTOCOL §5.4 'Primary Endpoint' (p.20),"Primary endpoint is the adenoma detection rate (ADR), which is a widely used and well-acce",list
+9.5.3.1,METHODS,SAP §5.1 'Primary Endpoint' (p.57),Primary endpoint is the adenoma detection rate (ADR). The ADR is defined as the proportion,tense_shift
+9.5.3.1,METHODS,SAP §5.1 'Primary Endpoint' (p.57),"(categorical: MLH1, MSH2/EPCAM, MSH6, PMS2), study center, sex (binary: male/female) and i",tense_shift
+9.5.3.1,METHODS,SAP §5.1 'Primary Endpoint' (p.57),ADR: H0: Odds RatioHD-WLE vs HD-WLE + CAD EYE = 1 vs HA: Odds RatioHD-WLE vs HD-WLE + CAD ,tense_shift
+9.5.3.1,METHODS,SAP §5.1 'Primary Endpoint' (p.57),The ADR is considered to be statistically significantly different between trial arms if th,tense_shift
+9.5.3.1,METHODS,PROTOCOL §5.4 'Primary Endpoint' (p.20),"Primary endpoint is the adenoma detection rate (ADR), which is a widely used and well-acce",tense_shift
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),The investigators define the following types of lesions:,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),1) Polyps (all types),summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),2) Adenomas,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),3) Advanced Adenomas (defined as adenoma ≥10 mm and/or high-grade dysplasia (HGD) accordin,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),"4) Proximal adenomas (Adenomas located in the cecum, ascending colon, or transverse colon;",summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),"5) Distal adenomas (Adenomas located in the descending colon, sigmoid colon, or rectum; i.",summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),6) Sessile Serrated Lesions ± dysplasia,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),7) Traditional Serrated Adenoma (TSA),summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),8) Hyperplastic Polyps,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),"9) Proximal serrated polyps (serrated lesions located in the cecum, ascending colon, or tr",summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),10) Colorectal Carcinomas,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),The following characteristics were analyses for each above lesion:,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),"detection rate (proportion of patients having at least one lesion of the respective type),",summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),"number of lesions per study colonoscopy,",summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),size per lesion (for polyps and adenomas),summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),TNM (for colorectal carcinomas),summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),The detection rate of adenomas represents the primary endpoint and were not analyzed as a ,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),The analysis of the above lesions additionallied be stratified by:,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),Morphology (Paris classification):,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),0-Ip (pedunculated),summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),0-Is (sessile),summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),0-IIa (flat elevated),summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),0-IIb (flat),summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),0-IIc (depressed),summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),mixed types; particular focus on 0-IIb (flat).,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),Location (colon segment):,summarize
+9.5.3.2,METHODS,SAP §5.2.1 'Lesions' (p.58),Cecum,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),The investigators define the following types of lesions:,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),1) Polyps (all types),summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),2) Adenomas,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),3) Advanced Adenomas (defined as adenoma ≥10 mm and/or high-grade dysplasia (HGD) accordin,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),"4) Proximal adenomas (Adenomas located in the cecum, ascending colon, or transverse colon;",summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),"5) Distal adenomas (Adenomas located in the descending colon, sigmoid colon, or rectum; i.",summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),6) Sessile Serrated Lesions ± dysplasia,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),7) Traditional Serrated Adenoma (TSA),summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),8) Hyperplastic Polyps,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),"9) Proximal serrated polyps (serrated lesions located in the cecum, ascending colon, or tr",summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),10) Colorectal Carcinomas,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),The following characteristics were analyses for each above lesion:,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),"detection rate (proportion of patients having at least one lesion of the respective type),",summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),"number of lesions per study colonoscopy,",summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),size per lesion (for polyps and adenomas),summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),TNM (for colorectal carcinomas),summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),The detection rate of adenomas represents the primary endpoint and were not analyzed as a ,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),The analysis of the above lesions additionallied be stratified by:,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),Morphology (Paris classification):,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),0-Ip (pedunculated),summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),0-Is (sessile),summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),0-IIa (flat elevated),summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),0-IIb (flat),summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),0-IIc (depressed),summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),mixed types; particular focus on 0-IIb (flat).,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),Location (colon segment):,summarize
+9.5.3.2,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),Cecum,summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),The following endpoints are defined:,summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),Total procedure time (time from insertion of the colonoscope into the anus until complete ,summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),"Cecal intubation time (time from scope insertion to successful cecal intubation, confirmed",summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),Withdrawal time (inspection time from cecal intubation to complete withdrawal from the rec,summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),"Intervention time (cumulative time spent performing polypectomy, biopsy, or other endoscop",summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),"Boston Bowel Preparation Score (BBPS) per segment, dichotomized as ""sufficient"" vs ""insuff",summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),for analysis:,summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),"o Each segment (right, transverse, left colon) is scored from 0 to 3:",summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),"0 = unprepared, mucosa not visible;",summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),"1 = portions of mucosa visible, other areas obscured;",summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),"2 = minor residual staining or stool, mucosa well seen;",summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),3 = entire mucosa well visualized with no residual stool or staining.,summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),"For analysis, the total BBPS score (range 0–9) were dichotomized as follows:",summarize
+9.5.3.2,METHODS,SAP §5.2.2 'Procedure Times & Characteristics' (p.59),Sufficient: all segmental scores ≥ 2,summarize
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),Secondary endpoints are:,list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),Total/mean number and size of detected adenomas,list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),"Detection rate, mean and total number of polyps",list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),"Detection rate, mean and total number of advanced adenomas",list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),"Detection rate, number of adenomas in relation to morphology (according to Paris classific",list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),Detection rate and number of colorectal carcinomas,list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),"Detection rate, mean and total number of sessile serrated lesions",list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),"Detection rate, total and mean number of proximal serrated polyps",list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),"Detection rate, total and mean number of proximal adenomas",list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),"Detection rate, total and mean number of sessile serrated lesions, adenomas and carcinomas",list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),"Detection rate, total and mean number of sessile serrated lesions, adenomas and carcinomas",list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),Mean examination/procedure time with and without CAD EYE system (examination time and time,list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),Specificity and sensitivity of the polyp differentiation mode of the CAD EYE system,list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),Occurrence of (serious) adverse events,list
+9.5.3.2,METHODS,PROTOCOL §5.6 'Secondary Endpoints' (p.20),Rate of false positives of the CADEYE system,list
+9.6,METHODS,PROTOCOL §15.1 'Monitoring' (p.43),"To ensure accurate, complete, consistent, and reliable data, the investigator’s site(s) an",summarize
+9.6,METHODS,PROTOCOL §15.1 'Monitoring' (p.43),the site:,summarize
+9.6,METHODS,PROTOCOL §15.1 'Monitoring' (p.43),"to evaluate the progress and recruitment of the study,",summarize
+9.6,METHODS,PROTOCOL §15.1 'Monitoring' (p.43),"to review the source documents and eCRFs for protocol compliance, accuracy and validation,",summarize
+9.6,METHODS,PROTOCOL §15.1 'Monitoring' (p.43),"to assess facilities and equipment,",summarize
+9.6,METHODS,PROTOCOL §15.1 'Monitoring' (p.43),"to check for protocol compliance,",summarize
+9.6,METHODS,PROTOCOL §15.1 'Monitoring' (p.43),to assure the AE/SAE reporting.,summarize
+9.6,METHODS,PROTOCOL §15.1 'Monitoring' (p.43),Frequency and scope of the monitoring visits were defined in the Monitoring Plan for this ,summarize
+9.6,METHODS,PROTOCOL §15 'Monitoring' (p.43),"During the study, quality control and quality assurance was ensured through monitoring.",summarize
+9.6,METHODS,PROTOCOL §15 'Monitoring' (p.43),"To ensure accurate, complete, consistent, and reliable data, the investigator’s site(s) an",summarize
+9.6,METHODS,PROTOCOL §15 'Monitoring' (p.43),the site:,summarize
+9.6,METHODS,PROTOCOL §15 'Monitoring' (p.43),"to evaluate the progress and recruitment of the study,",summarize
+9.6,METHODS,PROTOCOL §15 'Monitoring' (p.43),"to review the source documents and eCRFs for protocol compliance, accuracy and validation,",summarize
+9.6,METHODS,PROTOCOL §15 'Monitoring' (p.43),"to assess facilities and equipment,",summarize
+9.6,METHODS,PROTOCOL §15 'Monitoring' (p.43),"to check for protocol compliance,",summarize
+9.6,METHODS,PROTOCOL §15 'Monitoring' (p.43),to assure the AE/SAE reporting.,summarize
+9.6,METHODS,PROTOCOL §15 'Monitoring' (p.43),Frequency and scope of the monitoring visits were defined in the Monitoring Plan for this ,summarize
+9.6,METHODS,PROTOCOL §15.2 'Source Data Verification' (p.43),Source data verification (SDV) were performed in order to verify the accuracy and complete,summarize
+9.7.1,METHODS,SAP §1 'Introduction and General Considerations' (p.55),The purpose of this document is to provide a detailed elaboration of the statistical analy,summarize
+9.7.1,METHODS,SAP §3.1 'Full Analysis Set (FAS)' (p.56),"The Full Analysis Set (FAS, also called intention-to-treat (ITT) population) includes all ",summarize
+9.7.1,METHODS,SAP §3 'Analysis populations' (p.56),"The Full Analysis Set (FAS, also called intention-to-treat (ITT) population) includes all ",summarize
+9.7.1,METHODS,SAP §3 'Analysis populations' (p.56),The Per-Protocol Set (PPS) is a subset of the FAS consisting of patients without protocol ,summarize
+9.7.1,METHODS,SAP §3 'Analysis populations' (p.56),"As specified in the protocol, the following protocol deviations are defined:",summarize
+9.7.1,METHODS,SAP §3 'Analysis populations' (p.56),missed evaluations,summarize
+9.7.1,METHODS,SAP §3 'Analysis populations' (p.56),incorrect timing of evaluations,summarize
+9.7.1,METHODS,SAP §3 'Analysis populations' (p.56),"any non-adherence to the protocol that would have an impact to the patient’s rights, safet",summarize
+9.7.1,METHODS,SAP §3.2 'Per Protocol Set (PPS)' (p.56),The Per-Protocol Set (PPS) is a subset of the FAS consisting of patients without protocol ,summarize
+9.7.1,METHODS,SAP §3.2 'Per Protocol Set (PPS)' (p.56),"As specified in the protocol, the following protocol deviations are defined:",summarize
+9.7.1,METHODS,SAP §3.2 'Per Protocol Set (PPS)' (p.56),missed evaluations,summarize
+9.7.1,METHODS,SAP §3.2 'Per Protocol Set (PPS)' (p.56),incorrect timing of evaluations,summarize
+9.7.1,METHODS,SAP §3.2 'Per Protocol Set (PPS)' (p.56),"any non-adherence to the protocol that would have an impact to the patient’s rights, safet",summarize
+9.7.1,METHODS,SAP §3.2 'Per Protocol Set (PPS)' (p.56),"After a patient has been enrolled, it is the investigator’s responsibility to make a reaso",summarize
+9.7.1,METHODS,SAP §3.2 'Per Protocol Set (PPS)' (p.56),"If there are no protocol violations, no analyses based on the PPS were performed.",summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),"The following patients characteristics at baseline were descriptively reported, in total a",summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),for each study arm (HD-WLE vs HD-WLE + CAD EYE) for all randomized patients:,summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),Demographics,summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),Age (years),summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),Sex (male / female),summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),Study center,summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),Genetic and clinical background,summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),"Underlying (likely) pathogenic germline variant (MLH1, MSH2 / EPCAM, MSH6, PMS2)",summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),age at Lynch syndrome diagnosis and years since Lynch syndrome diagnosis,summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),Number of previous surveillance colonoscopies,summarize
+9.7.1,METHODS,SAP §4 'Baseline patients characteristics' (p.56),Colorectal history,summarize
+9.7.1,METHODS,SAP §5.1 'Primary Endpoint' (p.57),Primary endpoint is the adenoma detection rate (ADR). The ADR is defined as the proportion,tense_shift
+9.7.1,METHODS,SAP §5.1 'Primary Endpoint' (p.57),"(categorical: MLH1, MSH2/EPCAM, MSH6, PMS2), study center, sex (binary: male/female) and i",tense_shift
+9.7.1,METHODS,SAP §5.1 'Primary Endpoint' (p.57),ADR: H0: Odds RatioHD-WLE vs HD-WLE + CAD EYE = 1 vs HA: Odds RatioHD-WLE vs HD-WLE + CAD ,tense_shift
+9.7.1,METHODS,SAP §5.1 'Primary Endpoint' (p.57),The ADR is considered to be statistically significantly different between trial arms if th,tense_shift
+9.7.1,METHODS,SAP §5.2.4 'Statistical Methods' (p.62),Secondary endpoints were analysed descriptively and by appropriate multivariable regressio,summarize
+9.7.1,METHODS,SAP §5.2.4 'Statistical Methods' (p.62),Binary data: logistic regression,summarize
+9.7.1,METHODS,SAP §5.2.4 'Statistical Methods' (p.62),Count data: Negative Binomial or Poisson regression (depending on possible overdispersion),summarize
+9.7.1,METHODS,SAP §5.2.4 'Statistical Methods' (p.62),"Continuous data: linear regression (with appropriate transformation, if necessary)",summarize
+9.7.1,METHODS,SAP §5.2.4 'Statistical Methods' (p.62),Coefficients of all variables entered in the models were reported together with their 95% ,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),The investigators define the following types of lesions:,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),1) Polyps (all types),summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),2) Adenomas,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),3) Advanced Adenomas (defined as adenoma ≥10 mm and/or high-grade dysplasia (HGD) accordin,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),"4) Proximal adenomas (Adenomas located in the cecum, ascending colon, or transverse colon;",summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),"5) Distal adenomas (Adenomas located in the descending colon, sigmoid colon, or rectum; i.",summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),6) Sessile Serrated Lesions ± dysplasia,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),7) Traditional Serrated Adenoma (TSA),summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),8) Hyperplastic Polyps,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),"9) Proximal serrated polyps (serrated lesions located in the cecum, ascending colon, or tr",summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),10) Colorectal Carcinomas,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),The following characteristics were analyses for each above lesion:,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),"detection rate (proportion of patients having at least one lesion of the respective type),",summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),"number of lesions per study colonoscopy,",summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),size per lesion (for polyps and adenomas),summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),TNM (for colorectal carcinomas),summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),The detection rate of adenomas represents the primary endpoint and were not analyzed as a ,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),The analysis of the above lesions additionallied be stratified by:,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),Morphology (Paris classification):,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),0-Ip (pedunculated),summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),0-Is (sessile),summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),0-IIa (flat elevated),summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),0-IIb (flat),summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),0-IIc (depressed),summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),mixed types; particular focus on 0-IIb (flat).,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),Location (colon segment):,summarize
+9.7.1,METHODS,SAP §5.2 'Secondary Endpoints' (p.58),Cecum,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),No confirmatory subgroup analyses were planned. Only exploratory subgroup analyses were co,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),1) Result of previous colonoscopy:,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),a. Normal findings: no adenomas or sessile serrated lesions documented.,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),b. Non-advanced adenomas and/or sessile serrated lesions: only non-advanced lesions (< 10 ,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),c. Advanced adenomas and/or advanced sessile serrated lesions: at least one lesion ≥ 10 mm,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),d. Colorectal cancer: invasive carcinoma detected at last colonoscopy.,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),"e. If multiple findings are present, the most advanced category applied in hierarchical or",summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),2) Time interval between study colonoscopy and previous colonoscopy: Categorization (as de,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),for randomization strata):,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),a. 12–23 months,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),b. 24–36 months,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),c. > 36 months,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),d. Index colonoscopy (no prior surveillance recorded),summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),"3) Underlying pathogenic variant: MLH1, MSH2/EPCAM, MSH6, PMS2",summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),"4) Study center: Each participating site constituted one subgroup (Bonn, Magdeburg, Bochum",summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),"5) Previous CAD EYE experience: For exploratory subgroup analyses, previous CAD EYE",summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),experience were categorized as follows:,summarize
+9.7.1,METHODS,SAP §6 'Planned subgroup analyses' (p.62),a. Experienced: ≥ 20 prior CAD EYE-assisted colonoscopies,summarize
+9.7.1,METHODS,SAP §7 'Adverse and serious adverse events' (p.63),"Adverse events (AEs) and serious adverse events (SAEs) were summarized descriptively, over",summarize
+9.7.1,METHODS,SAP §7 'Adverse and serious adverse events' (p.63),Total number of AEs / SAEs,summarize
+9.7.1,METHODS,SAP §7 'Adverse and serious adverse events' (p.63),"Type of event (e.g., perforation, bleeding, post-polypectomy syndrome, sedation-related ev",summarize
+9.7.1,METHODS,SAP §7 'Adverse and serious adverse events' (p.63),"Relationship to the procedure and/or investigational device (not related, possibly related",summarize
+9.7.1,METHODS,SAP §7 'Adverse and serious adverse events' (p.63),Severity according to the classification for AEs in gastrointestinal endoscopy (AGREE) [7],summarize
+9.7.1,METHODS,SAP §7 'Adverse and serious adverse events' (p.63),"Outcome (resolved, resolved with sequelae, ongoing, death) Events were categorized as proc",summarize
+9.7.1,METHODS,SAP §7 'Adverse and serious adverse events' (p.63),investigator’s assessment in the CRF fields:,summarize
+9.7.1,METHODS,SAP §7 'Adverse and serious adverse events' (p.63),"“Appearance of AE/SAE?”, “Procedure-related AE?”, “Perforation?”, “Significant bleeding?”,",summarize
+9.7.1,METHODS,SAP §3.3 'Safety Analysis Set' (p.56),The Safety Analysis Set consists of all randomised patients who had a study colonoscopy. P,summarize
+9.7.1,METHODS,PROTOCOL §11.2.6 'Interim Analysis' (p.38),No interim analyses were planned.,tense_shift
+9.7.2,METHODS,PROTOCOL §11.2.3 'Sample Size Calculation' (p.37),Sample size calculation is based on the findings from the CADLY pilot trial. In this pilot,tense_shift
+9.8,CONDUCT,SAP §2 'Changes in the planned analysis' (p.55),Compared to the original statistical analysis plan outlined in the approved study protocol,tense_shift
+9.8,CONDUCT,SAP §2 'Changes in the planned analysis' (p.55),Results are presented in total and by study arm (HD-WLE vs HD-WLE + CAD EYE). This modific,tense_shift
+9.8.1,CONDUCT,,State final protocol version/date from title page + '[DATA REQUIRED — amendment history (v,fallback
+10.1,RESULTS,,"[DATA REQUIRED — Disposition TLF: screened, screen failures, randomised, examined, complet",fallback
+10.2,RESULTS,,[DATA REQUIRED — protocol deviation summary by category and arm],fallback
+11.1,RESULTS,SAP §3 'Analysis populations' (p.56),"The Full Analysis Set (FAS, also called intention-to-treat (ITT) population) includes all ",one_line_pointer
+11.1,RESULTS,Supplementary table 2,Supplementary table 2: Adenoma detection rate by study centre,table_rebuild
+11.1,RESULTS,Supplementary table 2,table 11 rows,table_rebuild
+11.1,RESULTS,Supplementary table 2,HD-WL=high-definition white light; CADe=computer-aided detection.,footnote
+11.1,RESULTS,Supplementary table 2,Source: Supplementary table 2 (TLF category EFFICACY_SUBGROUP).,xref
+11.1,RESULTS,Supplementary table 3,Supplementary table 3: Sessile serrated lesion detection rate by study centre,table_rebuild
+11.1,RESULTS,Supplementary table 3,table 11 rows,table_rebuild
+11.1,RESULTS,Supplementary table 3,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,footnote
+11.1,RESULTS,Supplementary table 3,Source: Supplementary table 3 (TLF category EFFICACY_SUBGROUP).,xref
+11.1,RESULTS,Supplementary table 4,Supplementary table 4: Adenoma detection rates by endoscopist,table_rebuild
+11.1,RESULTS,Supplementary table 4,table 40 rows,table_rebuild
+11.1,RESULTS,Supplementary table 4,HD-WL=high-definition white light; CADe=computer-aided detection.,footnote
+11.1,RESULTS,Supplementary table 4,Source: Supplementary table 4 (TLF category EFFICACY_SUBGROUP).,xref
+11.1,RESULTS,Supplementary table 5,Supplementary table 5: Sessile serrated lesion detection rates by endoscopist,table_rebuild
+11.1,RESULTS,Supplementary table 5,table 41 rows,table_rebuild
+11.1,RESULTS,Supplementary table 5,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,footnote
+11.1,RESULTS,Supplementary table 5,Source: Supplementary table 5 (TLF category EFFICACY_SUBGROUP).,xref
+11.1,RESULTS,Supplementary table 7,Supplementary table 7: Adenoma detection rates for Lynch syndrome patients with different ,table_rebuild
+11.1,RESULTS,Supplementary table 7,table 15 rows,table_rebuild
+11.1,RESULTS,Supplementary table 7,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,footnote
+11.1,RESULTS,Supplementary table 7,Source: Supplementary table 7 (TLF category EFFICACY_SUBGROUP).,xref
+11.1,RESULTS,Supplementary table 8,Supplementary table 8: Sessile serrated lesions detection rates for Lynch syndrome patient,table_rebuild
+11.1,RESULTS,Supplementary table 8,table 17 rows,table_rebuild
+11.1,RESULTS,Supplementary table 8,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,footnote
+11.1,RESULTS,Supplementary table 8,Source: Supplementary table 8 (TLF category EFFICACY_SUBGROUP).,xref
+11.1,RESULTS,Supplementary table 11,Supplementary table 11: Adenoma and sessile serrated lesion detection rates according to p,table_rebuild
+11.1,RESULTS,Supplementary table 11,table 16 rows,table_rebuild
+11.1,RESULTS,Supplementary table 11,Four patients in the full analysis set had missing or non-evaluable data on colonoscopy se,footnote
+11.1,RESULTS,Supplementary table 11,Source: Supplementary table 11 (TLF category EFFICACY_SUBGROUP).,xref
+11.2,RESULTS,,[AUTO-EXTRACT — LLM rewrite pending (prompt RESULTS_NARRATIVE)],gap
+11.2,RESULTS,Supplementary table 1,Supplementary table 1: Characteristics of trial endoscopists (n=37),table_rebuild
+11.2,RESULTS,Supplementary table 1,table 10 rows,table_rebuild
+11.2,RESULTS,Supplementary table 1,*ADR available for a subset of endoscopists. CADe=computer-aided detection.,footnote
+11.2,RESULTS,Supplementary table 1,Source: Supplementary table 1 (TLF category SITE_INVESTIGATOR_CHARACTERISTICS).,xref
+11.2,RESULTS,Supplementary table 9,Supplementary table 9: Characteristics of patients with colorectal cancer,table_rebuild
+11.2,RESULTS,Supplementary table 9,table 13 rows,table_rebuild
+11.2,RESULTS,Supplementary table 9,"Tumour stage, n (%) Tumour stage categories are based on pathological T stage (Tis–T4), wi",footnote
+11.2,RESULTS,Supplementary table 9,Source: Supplementary table 9 (TLF category DEMOGRAPHICS_BASELINE).,xref
+11.3,RESULTS,PROTOCOL §8.3 'Subject Compliance' (p.25),As the Investigational device were used during the endoscopic procedure by the investigato,one_line_pointer
+11.3,RESULTS,Supplementary table 10,Supplementary table 10: Procedure characteristics by study arm,table_rebuild
+11.3,RESULTS,Supplementary table 10,table 20 rows,table_rebuild
+11.3,RESULTS,Supplementary table 10,"Withdrawal time excludes time spent on cleaning, lesion assessment, biopsy, polypectomy, o",footnote
+11.3,RESULTS,Supplementary table 10,Source: Supplementary table 10 (TLF category EXPOSURE_COMPLIANCE).,xref
+11.4,RESULTS,Supplementary table 10,Supplementary table 10: Procedure characteristics by study arm,table_rebuild
+11.4,RESULTS,Supplementary table 10,table 20 rows,table_rebuild
+11.4,RESULTS,Supplementary table 10,"Withdrawal time excludes time spent on cleaning, lesion assessment, biopsy, polypectomy, o",footnote
+11.4,RESULTS,Supplementary table 10,Source: Supplementary table 10 (TLF category EXPOSURE_COMPLIANCE).,xref
+11.5.1,RESULTS,,[AUTO-EXTRACT — LLM rewrite pending (prompt RESULTS_NARRATIVE)],gap
+11.5.1,RESULTS,Supplementary table 2,Supplementary table 2: Adenoma detection rate by study centre,table_rebuild
+11.5.1,RESULTS,Supplementary table 2,table 11 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 2,HD-WL=high-definition white light; CADe=computer-aided detection.,footnote
+11.5.1,RESULTS,Supplementary table 2,Source: Supplementary table 2 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.1,RESULTS,Supplementary table 3,Supplementary table 3: Sessile serrated lesion detection rate by study centre,table_rebuild
+11.5.1,RESULTS,Supplementary table 3,table 11 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 3,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,footnote
+11.5.1,RESULTS,Supplementary table 3,Source: Supplementary table 3 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.1,RESULTS,Supplementary table 4,Supplementary table 4: Adenoma detection rates by endoscopist,table_rebuild
+11.5.1,RESULTS,Supplementary table 4,table 40 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 4,HD-WL=high-definition white light; CADe=computer-aided detection.,footnote
+11.5.1,RESULTS,Supplementary table 4,Source: Supplementary table 4 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.1,RESULTS,Supplementary table 5,Supplementary table 5: Sessile serrated lesion detection rates by endoscopist,table_rebuild
+11.5.1,RESULTS,Supplementary table 5,table 41 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 5,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,footnote
+11.5.1,RESULTS,Supplementary table 5,Source: Supplementary table 5 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.1,RESULTS,Supplementary table 7,Supplementary table 7: Adenoma detection rates for Lynch syndrome patients with different ,table_rebuild
+11.5.1,RESULTS,Supplementary table 7,table 15 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 7,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,footnote
+11.5.1,RESULTS,Supplementary table 7,Source: Supplementary table 7 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.1,RESULTS,Supplementary table 8,Supplementary table 8: Sessile serrated lesions detection rates for Lynch syndrome patient,table_rebuild
+11.5.1,RESULTS,Supplementary table 8,table 17 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 8,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,footnote
+11.5.1,RESULTS,Supplementary table 8,Source: Supplementary table 8 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.1,RESULTS,Supplementary table 11,Supplementary table 11: Adenoma and sessile serrated lesion detection rates according to p,table_rebuild
+11.5.1,RESULTS,Supplementary table 11,table 16 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 11,Four patients in the full analysis set had missing or non-evaluable data on colonoscopy se,footnote
+11.5.1,RESULTS,Supplementary table 11,Source: Supplementary table 11 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.1,RESULTS,Supplementary table 12,Supplementary table 12: Histological classification of evaluable detected lesions included,table_rebuild
+11.5.1,RESULTS,Supplementary table 12,table 12 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 12,Data are n/N (%). This table includes detected lesions with an evaluable reference-standar,footnote
+11.5.1,RESULTS,Supplementary table 12,Source: Supplementary table 12 (TLF category EFFICACY_SECONDARY).,xref
+11.5.2,RESULTS,SAP §1 'Introduction and General Considerations' (p.55),The purpose of this document is to provide a detailed elaboration of the statistical analy,one_line_pointer
+11.5.2,RESULTS,Supplementary table 2,Supplementary table 2: Adenoma detection rate by study centre,table_rebuild
+11.5.2,RESULTS,Supplementary table 2,table 11 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 2,HD-WL=high-definition white light; CADe=computer-aided detection.,footnote
+11.5.2,RESULTS,Supplementary table 2,Source: Supplementary table 2 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.2,RESULTS,Supplementary table 3,Supplementary table 3: Sessile serrated lesion detection rate by study centre,table_rebuild
+11.5.2,RESULTS,Supplementary table 3,table 11 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 3,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,footnote
+11.5.2,RESULTS,Supplementary table 3,Source: Supplementary table 3 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.2,RESULTS,Supplementary table 4,Supplementary table 4: Adenoma detection rates by endoscopist,table_rebuild
+11.5.2,RESULTS,Supplementary table 4,table 40 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 4,HD-WL=high-definition white light; CADe=computer-aided detection.,footnote
+11.5.2,RESULTS,Supplementary table 4,Source: Supplementary table 4 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.2,RESULTS,Supplementary table 5,Supplementary table 5: Sessile serrated lesion detection rates by endoscopist,table_rebuild
+11.5.2,RESULTS,Supplementary table 5,table 41 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 5,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,footnote
+11.5.2,RESULTS,Supplementary table 5,Source: Supplementary table 5 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.2,RESULTS,Supplementary table 6a,Supplementary table 6a: Exploratory sensitivity analysis restricted to the two largest rec,table_rebuild
+11.5.2,RESULTS,Supplementary table 6a,table 7 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 6a,ADR=adenoma detection rate. CADe=computer-aided detection. HD-WL=high-definition white-lig,footnote
+11.5.2,RESULTS,Supplementary table 6a,Source: Supplementary table 6a (TLF category EFFICACY_SENSITIVITY).,xref
+11.5.2,RESULTS,Supplementary table 6b,Supplementary table 6b: Exploratory sensitivity analysis restricted to the seven smaller r,table_rebuild
+11.5.2,RESULTS,Supplementary table 6b,table 5 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 6b,ADR=adenoma detection rate. CADe=computer-aided detection. HD-WL=high-definition white-lig,footnote
+11.5.2,RESULTS,Supplementary table 6b,Source: Supplementary table 6b (TLF category EFFICACY_SENSITIVITY).,xref
+11.5.2,RESULTS,Supplementary table 7,Supplementary table 7: Adenoma detection rates for Lynch syndrome patients with different ,table_rebuild
+11.5.2,RESULTS,Supplementary table 7,table 15 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 7,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,footnote
+11.5.2,RESULTS,Supplementary table 7,Source: Supplementary table 7 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.2,RESULTS,Supplementary table 8,Supplementary table 8: Sessile serrated lesions detection rates for Lynch syndrome patient,table_rebuild
+11.5.2,RESULTS,Supplementary table 8,table 17 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 8,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,footnote
+11.5.2,RESULTS,Supplementary table 8,Source: Supplementary table 8 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.2,RESULTS,Supplementary table 11,Supplementary table 11: Adenoma and sessile serrated lesion detection rates according to p,table_rebuild
+11.5.2,RESULTS,Supplementary table 11,table 16 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 11,Four patients in the full analysis set had missing or non-evaluable data on colonoscopy se,footnote
+11.5.2,RESULTS,Supplementary table 11,Source: Supplementary table 11 (TLF category EFFICACY_SUBGROUP).,xref
+11.5.2.1,RESULTS,SAP §1 'Introduction and General Considerations' (p.55),The purpose of this document is to provide a detailed elaboration of the statistical analy,one_line_pointer
+11.5.2.1,RESULTS,"PROTOCOL §11.2.8 'Handling of Drop-outs, Withdrawal, and Missing Data' (p.38)",Patients dropping out of the trial prior to randomization were listed including the reason,one_line_pointer
+11.5.2.1,RESULTS,"PROTOCOL §11.2.8 'Handling of Drop-outs, Withdrawal, and Missing Data' (p.38)",Patients dropping out of the trial due to insufficient bowel preparation or incomplete col,one_line_pointer
+11.5.2.1,RESULTS,"PROTOCOL §11.2.8 'Handling of Drop-outs, Withdrawal, and Missing Data' (p.38)","Taking a drop-out rate of approximately of 5% into account, a total of 724 patients were r",one_line_pointer
+11.5.2.1,RESULTS,Supplementary table 6a,Supplementary table 6a: Exploratory sensitivity analysis restricted to the two largest rec,table_rebuild
+11.5.2.1,RESULTS,Supplementary table 6a,table 7 rows,table_rebuild
+11.5.2.1,RESULTS,Supplementary table 6a,ADR=adenoma detection rate. CADe=computer-aided detection. HD-WL=high-definition white-lig,footnote
+11.5.2.1,RESULTS,Supplementary table 6a,Source: Supplementary table 6a (TLF category EFFICACY_SENSITIVITY).,xref
+11.5.2.1,RESULTS,Supplementary table 6b,Supplementary table 6b: Exploratory sensitivity analysis restricted to the seven smaller r,table_rebuild
+11.5.2.1,RESULTS,Supplementary table 6b,table 5 rows,table_rebuild
+11.5.2.1,RESULTS,Supplementary table 6b,ADR=adenoma detection rate. CADe=computer-aided detection. HD-WL=high-definition white-lig,footnote
+11.5.2.1,RESULTS,Supplementary table 6b,Source: Supplementary table 6b (TLF category EFFICACY_SENSITIVITY).,xref
+11.5.4,RESULTS,,'Not applicable — the study did not include different doses/levels of exposure.' (only whe,fallback
+11.5.6,SYNTHESIS,,Generate only when 11.5.1 primary result is present; else '[PENDING — depends on primary e,fallback
+12.1,RESULTS,Supplementary table 10,Supplementary table 10: Procedure characteristics by study arm,table_rebuild
+12.1,RESULTS,Supplementary table 10,table 20 rows,table_rebuild
+12.1,RESULTS,Supplementary table 10,"Withdrawal time excludes time spent on cleaning, lesion assessment, biopsy, polypectomy, o",footnote
+12.1,RESULTS,Supplementary table 10,Source: Supplementary table 10 (TLF category EXPOSURE_COMPLIANCE).,xref
+12.2.1,RESULTS,,"[DATA REQUIRED — AE overview table by arm (patients with ≥1 AE/SAE/ADE/SADE, deaths)]",fallback
+12.2.2,RESULTS,,[DATA REQUIRED — AE incidence by type/SOC/PT and severity (AGREE grade for endoscopy) by a,fallback
+12.2.3,RESULTS,,[DATA REQUIRED — related AEs/ADEs by arm],fallback
+12.3,RESULTS,,[DATA REQUIRED — SAE/SADE table and narratives],fallback
+12.4,RESULTS,,[DATA REQUIRED — deaths listing],fallback
+12.5,RESULTS,,If protocol SoA has no laboratory assessments: 'No clinical laboratory evaluations were pl,fallback
+12.5.1,RESULTS,,Not applicable when 12.5 not applicable.,fallback
+12.7,SYNTHESIS,,'[PENDING — depends on AE results]',fallback

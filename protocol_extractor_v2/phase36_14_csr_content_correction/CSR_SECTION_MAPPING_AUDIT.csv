@@ -1,0 +1,6 @@
+source_section,source_heading,source_page,destination_section,destination_heading,destination_page,content_type,extraction_status,mapping_status,paragraph_count_source,paragraph_count_csr,table_count_source,table_count_csr,figure_count_source,figure_count_csr,missing_content,duplicate_content,validation_status
+4 Introduction,(hierarchy),,7,nested CSR headings,,heading+paragraph,EXTRACTED,OK,29,30,0,0,,,,,PASS_WITH_WARNINGS
+5 Table 3,Objectives and Endpoints,,8,8.1.1 / 8.1.2 / 8.2.x,,table,EXTRACTED,OK,,,1,0,0,0,,,PENDING
+7.1/7.2 eligibility,Inclusion/Exclusion,,9.3.1/9.3.2,criteria lists,,list,EXTRACTED,PARTIAL,,,,,,,inclusion numbered items=4,,PASS_WITH_WARNINGS
+synopsis,Statistical methods,,9.7.1,Statistical and Analytical Plans,,paragraph,EXTRACTED,OK,,,,,,,,,PASS
+site roster appendix,PI / site table,,9.1.2,Study Location table,,table,EXTRACTED,OK,,,,,,,,,PASS_WITH_WARNINGS

@@ -1,0 +1,8 @@
+{
+  "synthetic_tlf_sentence": "Arm A 1/10 (10.0%) on Study SYN-P369-8801",
+  "inserted_into_rendered_pdf": false,
+  "foreign_tlf_inserted": false,
+  "duplicate_insertion_checked": false,
+  "reason": "fill_template rendered the template for a VALID synthetic package. The synthetic table sentence is not in the PDF text.",
+  "fabricated_tables": false
+}

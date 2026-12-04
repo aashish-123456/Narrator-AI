@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "model": "injected-shadow-client",
+  "configured_local_model": "NOT_RUN",
+  "resume_calls": 1,
+  "timeout_status": "MODEL_TIMEOUT",
+  "invalid_status": "MODEL_INVALID",
+  "unknown_evidence_findings": [
+    "UNKNOWN_EVIDENCE_ID",
+    "NUMBER_NOT_IN_SELECTED_EVIDENCE"
+  ],
+  "production_csr_updated": false,
+  "scope": "injected deterministic client; Gemma and hosted models were not called"
+}

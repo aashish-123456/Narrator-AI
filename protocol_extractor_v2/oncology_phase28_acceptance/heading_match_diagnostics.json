@@ -1,0 +1,44 @@
+{
+  "unit": {
+    "fused": {
+      "matching_key": "Efficacy Results and Tabulations of Patient Data",
+      "confidence": "NUMBER_AND_COMPACT",
+      "rationale": "The Word number and compact heading text identify one template heading.",
+      "ambiguous": false,
+      "candidates": []
+    },
+    "punctuation": {
+      "matching_key": "Adverse Events",
+      "confidence": "NUMBER_AND_COMPACT",
+      "rationale": "The Word number and compact heading text identify one template heading.",
+      "ambiguous": false,
+      "candidates": []
+    },
+    "numbered": {
+      "matching_key": "Efficacy Results and Tabulations of Patient Data",
+      "confidence": "NUMBER_AND_COMPACT",
+      "rationale": "The Word number and compact heading text identify one template heading.",
+      "ambiguous": false,
+      "candidates": []
+    },
+    "ambiguous": {
+      "matching_key": "ALPHABETA",
+      "confidence": "AMBIGUOUS",
+      "rationale": "More than one template heading has this compact text. The original heading was kept.",
+      "ambiguous": true,
+      "candidates": [
+        "Alpha Beta",
+        "Alpha Beta"
+      ]
+    },
+    "missing": {
+      "matching_key": "Zebra Habitat",
+      "confidence": "UNMATCHED",
+      "rationale": "No template heading has the same number and compact text.",
+      "ambiguous": false,
+      "candidates": []
+    },
+    "fused_section": "REVIEW_REQUIRED"
+  },
+  "sections": []
+}

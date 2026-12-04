@@ -1,0 +1,110 @@
+Before: CORRECTED_CSR_baseline_before_rebuild.docx (108162 bytes)
+After:  CORRECTED_CSR.docx (109165 bytes)
+Whole-doc block sha before/after: 87a4e190d65ce6d6 / 424f8a39bf3c3964
+
+=== Section 2 ===
+  blocks before/after: 3 / 3
+  chars before/after: 5152 / 4096
+  body: CHANGED (A sha 92af7d0cc130b400 vs B sha 01173465f982f346)
+    --- 
+    +++ 
+    @@ -3,18 +3,18 @@
+     Name of Sponsor | Pharvaris Netherlands B.V. (Leiden, The Netherlands)
+     Name of Finished Product | [to be entered]
+    -Name of Active Ingredient(s) | [to be entered]
+    +Name of Active Ingredient(s) | deucrictibant
+     Title of Study | A Phase 3, Randomized, Double-blind, Placebo-controlled, Cross-over Study of Oral Deucrictibant Soft Capsule for On-Demand Treatment of Attacks in Adolescents and Adults with Hereditary Angioedema EU Trial Number: 2023-507268-37
+     Investigator(s) | Dr. Zwiener Argentina
+    -Study centre(s) | • RAPIDe-3 ethics committee/institutional review board approval numbers by country •
+    +Study centre(s) | Multicentre study; sites in Canada, Hong Kong (China), Italy, Bulgaria, Poland, Brazil, United States, Sweden, Argentina, Czech Republic, South Korea, Turkey, Austria, South Africa, Germany, Netherlands, Hungary, Puerto Rico, Saudi Arabia, United Kingdom, Japan, France, Australia, Spain, Romania, Ireland, Republic of North Macedonia, and Singapore; individual site list provided as a separate document.
+     Publication (reference) | [to be entered]
+     Study period | From: [to be entered]To: [to be entered]
+     Phase of development | Phase 3
+     Objectives | Primary: • To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on the onset of symptom relief during hereditary angioedema (HAE) attacksSecondary: • To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on symptom relief and resolution of HAE attacks • To evaluate the safety and tolerability of deucrictibant compared with placebo for on-demand treatment of HAE attacks • To assess the pharmacokinetics (PK) of deucrictibant in adolescent participants (≥12 to <18 years) in a non-attack state Exploratory: • To evaluate participants’ quality of life (QoL)
+    -Methodology | This is a Phase 3, multicenter, randomized, double-blind, placebo-controlled, 2-period, 2-treatment cross-over study to evaluate the efficacy and safety of orally administered deucrictibant for the on-Protocol, Version 1.0, 03 November 2023
+    +Methodology | A phase 3, multicentre, randomised, double-blind, placebo-controlled crossover trial for the on-demand treatment of hereditary angioedema attacks. Participants experiencing qualified non-laryngeal or non-severe laryngeal attacks self-administered the study drug (deucrictibant or placebo). For qualified non-laryngeal attacks, a second capsule was permitted ≥4 hours post first dose if symptoms persisted. Conventional on-demand therapy was used as rescue medication. Assessments included the Angioedema SyMptom Rating scAle (AMRA), Patient Global Impression of Severity (PGI-S), and Patient Global Impression of Change (PGI-C).
+     Number of patients | Planned: 120 plannedAnalysed: [to be entered]
+    -Diagnosis and main criteria for inclusion | Participants must meet all of the following criteria to be enrolled in the study:Provision of written informed consent. If the participant is a minor (i.e., <18 years of age or as determined by local law), consent will be obtained from the participant’s parent/legal guardian and written assent will be obtained from the participant, per country regulations.Male or female, aged ≥12 to ≤75 years at the time of providing written informed consent/assent.Diagnosis of HAE-1/2 based upon all of the following: a. Documented clinical history consistent with HAE (subcutaneous or mucosal, nonpruritic swelling without accompanying urticaria) b. At least one of the following: − Age ≤40 years at reported onset of first angioedema symptoms − Family history consistent with HAE-1/2 − C1q performed by the central laboratory is above the lower limit of the normal range c. Diagnostic testing results to confirm HAE-1/2: − Participants on long-term prophylactic HAE therapies with C1-INH or danazol at the time of study entry must provide documentation of a historical laboratory test showing C1-INH functional level <50%. − For all other participants, C1-INH functional level of <50% must be shown by chromogenic assay performed by the central laboratory as part of the screening procedures.History of at least 2 HAE attacks in the last 3 months before screening.Experience with using standard-of-care …
+    -Test product, dose and mode of administration | achieving PGI-C rating of at least “a little better” at 4 hours post-treatment
+    +Diagnosis and main criteria for inclusion | Participants with hereditary angioedema experiencing qualified non-laryngeal or non-severe laryngeal attacks.
+    +Test product, dose and mode of administration | Oral deucrictibant (capsule)
+     Duration of treatment | [to be entered]
+     Criteria for evaluation | Primary / Efficacy: Primary Efficacy Endpoint • Time to onset of symptom relief, defined as Patient Global Impression of Change (PGI-C) rating of at least “a little better” for 2 consecutive timepoints within 12 hours post-treatment Secondary Efficacy EndpointsProportion of study drug-treated attacks achieving PGI-C rating of at least “a little better” at 4 hours post-treatment Protocol, Version 1.0, 03 November 2023Secondary / Safety: • Incidence of treatment-emergent adverse events (TEAEs) and serious AEs (SAEs) • Change from baseline in clinical laboratory, vital sign, and electrocardiogram (ECG) parameters Pharmacokinetic Endpoints (adolescents only) • Deucrictibant plasma concentration-time profiles • PK parameters Exploratory Endpoint • Changes in health-related quality of life (QoL)
+    -Statistical methods | • Figure S1: RAPIDe-3 trial design • Figure S2: Proportion of deucrictibant-treated attacks achieving efficacy endpoints within the pre-defined timeframe • Figure S3: AMRA-based secondary endpoints • Figure S4: Subgroup analyses for primary endpoint • Table S1: Primary and secondary efficacy endpoints and definitions • Table S2: Participant location by country (all randomised participants) • Table S3: Demographic and characteristics of participants at baseline (primary efficacy analysis set) • Table S4: Important protocol deviations (all randomised participants) • Table S5: Characteristics of attacks treated with study drug (primary efficacy analysis set and all participants with at least one treated attack) • Table S6: Attacks treated with one or two capsules of study drug and with and without conventional on-demand treatment as rescue medication (primary efficacy analysis set) • Table …
+    +Statistical methods | The primary efficacy analysis utilized Gehan’s generalised Wilcoxon test to compare time-to-event endpoints between deucrictibant and placebo. Sensitivity analyses included a linear mixed effects model based on Gehan score transformation and a marginal Cox proportional hazards model, both accounting for treatment, attack period, and sequence with a random intercept for participants. Binary endpoints were analyzed using a generalised estimating equation with a logit link.
+     Fields marked “[to be entered]” are not available from the protocol (study results / conduct data) — complete them from the trial records.
+
+=== Section 4 ===
+  blocks before/after: 3 / 3
+  chars before/after: 5391 / 5566
+  body: CHANGED (A sha 8f61edfd2d17fddb vs B sha e9b59c3af7398cd6)
+    unified diff lines: 98 (showing first 40)
+    --- 
+    +++ 
+    @@ -8,7 +8,9 @@
+     AEs | adverse events
+     ALT | alanine aminotransferase †
+    -AMRA | Angioedema Modified Rating Scale †
+    +AMRA | Angioedema Symptom Rating Scale †
+    +AMRA-3 | Angioedema Symptom Rating Scale 3 †
+    +AMRA-5 | Angioedema Symptom Rating Scale 5 †
+     ANGPT1 | Angiopoietin-1 Gene
+    -AP-HP | Assistance Publique - Hôpitaux de Paris †
+    +AP-HP | Assistance Publique-Hôpitaux de Paris †
+     AST | aspartate aminotransferase †
+     ATC | anatomical therapeutic chemical
+    @@ -19,5 +21,4 @@
+     CDER | Center for Drug Evaluation and Research †
+     CFR | Code of Federal Regulations
+    -CHU | Centre Hospitalier Universitaire †
+     CI | confidence interval
+     CPHM | Cox proportional hazards model
+    @@ -36,5 +37,5 @@
+     EMA | European Medicines Agency
+     EoP | end of progression
+    -EPRO | electronic Patient Reported Outcome †
+    +EPRO | electronic patient reported outcome †
+     EQ-5D | EuroQol 5 Dimension †
+     EQ-5D-5L | EuroQol 5 Dimension 5 Level
+    @@ -42,5 +43,4 @@
+     EU | European Union †
+     FDA | Food and Drug Administration
+    -FDI | FMABC †
+     FMABC | FMABC †
+     FMUSP | Faculdade de Medicina da Universidade de São Paulo †
+    @@ -51,25 +51,29 @@
+     GEE | generalized estimating equation
+     HAE | hereditary angioedema
+    +HAE-1 | hereditary angioedema type 1 †
+    +HAE-1/2 | hereditary angioedema type 1/2 †
+     HAE-ANGPT1 | hereditary angioedema with angiopoietin-1 deficiency †
+     HAE-C1INH | hereditary angioedema with C1-inhibitor deficiency †
+    ...
+
+=== Section 5 ===
+  blocks before/after: 10 / 10
+  chars before/after: 4238 / 4254
+  body: CHANGED (A sha 1beb340a333aa278 vs B sha d9547b87ed8b754f)
+    --- 
+    +++ 
+    @@ -8,3 +8,3 @@
+     At the screening visit, a signed ICF/assent must be obtained from each participant and/or parent/legal guardian before performing any study-related procedures. Each participant will be given both verbal and written information describing the nature and duration of the clinical study. The ICF must describe in detail the study drug, study procedures, and risks/potential burden of study participation. The ICF and any other written study material provided to the participant has to be approved by an IEC/IRB before participant enrollment. The Investigator or designee is responsible for explaining the nature and purpose of the study as well as other study-related matters to participants, using the written information, and for obtaining their full understanding and written consent to participate in the study at their own free will. No participant may be subjected to undue influence, such as compulsory enrollment into a study. The Investigator or designee who provided explanations to the participant should sign and date the ICF as well as the participant. The participant should receive a copy of the signed ICF (or a duplicate original if required by local regulations) and an original must be filed by the Investigator. The process and communication of the consent should be documented on medical records of the participant. The signed ICFs will be retained by the investigator and made available upon request (for review only) to the study monitor and auditor. The language and expressions used in the written information should be as plain and understandable as possible. Participants should be given the opportunity to ask questions and receive satisfactory answers to the inquiry and should have adequate time to decide whether or not to participate in the study. Written information should not contain any language or contents that causes the participant to waive or appears to waive any legal rights, or that releases/mitigates or appears to release/mitigate the study site, the investigator, other study personnel, collaborators, or the Sponsor from liability for negligence. Protocol, Version 1.0, 03 November 2023 75 For adolescent participants (≥12 to <18 years of age) the language and expressions used in the written assent and other information should be age appropriate and a separate written consent should be provided to the participant’s legal guardian, in accordance with local regulations. If an adolescent participant reaches the age of 18 years during study participation, the participant will be required to provide written Informed Consent in order to continue study participation, in accordance with local regulations. If an ICF is updated as a result of a substantial protocol amendment, the new IEC/IRB approved version will be used to re-consent currently enrolled participants and must be provided to newly enrolled participants before their entry into the study.
+     5.4 Regulatory Approval
+    -Not available
+    +Protocol: PHA022121-C306 v4.1
+
+=== Section 6 ===
+  blocks before/after: 4 / 4
+  chars before/after: 615 / 607
+  body: CHANGED (A sha 34ef0032da644859 vs B sha 1c545eb4c4fe0332)
+    --- 
+    +++ 
+    @@ -6,6 +6,6 @@
+     Principal Investigator | Multicentre study — principal investigators are listed by site in Section 9.1.2 (Study Location).
+     Principal investigator | Not available
+    -Sponsor | Not available
+    -Sponsor | Not available
+    +Sponsor | Pharvaris
+    +Sponsor | Pharvaris
+     Project Managers | Not available
+     Project Leaders | Not available

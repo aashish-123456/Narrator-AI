@@ -1,0 +1,21 @@
+{
+  "status": "PASSED",
+  "support": "supported_for_two_synthetic_areas",
+  "fixtures": [
+    "synthetic atopic dermatitis SYN-DERM-2204",
+    "synthetic asthma SYN-RESP-3308"
+  ],
+  "derm_study_id": "SYN-DERM-2204",
+  "resp_study_id": "SYN-RESP-3308",
+  "derm_status": "VALID",
+  "resp_status": "VALID",
+  "mixed_status": "INVALID",
+  "mixed_quarantine": [
+    "resp-sap.pdf"
+  ],
+  "safety_status": "BLOCKED_MISSING_EVIDENCE",
+  "safety_production_eligible": false,
+  "zero_event_language": false,
+  "oncology_terms_in_safety_draft": false,
+  "passed": true
+}

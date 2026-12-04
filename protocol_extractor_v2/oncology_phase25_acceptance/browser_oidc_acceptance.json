@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED_NOT_CONFIGURED",
+  "browser_tested": false,
+  "oidc_operational": false,
+  "unit_tests_are_not_authentication": true,
+  "needed": "A browser automation tool and a .streamlit/secrets.toml OIDC registration whose roles include evidence_identity_reviewer."
+}

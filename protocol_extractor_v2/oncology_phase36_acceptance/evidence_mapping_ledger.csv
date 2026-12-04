@@ -1,0 +1,15 @@
+evidence_id,study_id,source_document,source_version,page,heading_numbers,mapping_outcome,rationale,eligible,package_study_id
+EV-SYN-P36-CARD-1001-OBJ,SYN-P36-CARD-1001,protocol,,1,"[""8""]",SUPPORTED_MAPPING,The source record names the destination heading.,True,SYN-P36-CARD-1001
+EV-SYN-P36-CARD-1001-ABBR,SYN-P36-CARD-1001,protocol,,1,"[""4""]",SUPPORTED_MAPPING,The source record names the destination heading.,True,SYN-P36-CARD-1001
+EV-P34-BASE,SYN-P36-CARD-1001,baseline.pdf,,4,"[""9.1.1"", ""11.2"", ""11.4""]",SUPPORTED_MAPPING,"The source names more than one heading. The same conflict statement is retained in each named heading, and neither value is selected.",True,SYN-P36-CARD-1001
+EV-P34-BASE2,SYN-P36-CARD-1001,baseline-v2.pdf,,4,"[""9.1.1"", ""11.2"", ""11.4""]",SUPPORTED_MAPPING,"The source names more than one heading. The same conflict statement is retained in each named heading, and neither value is selected.",True,SYN-P36-CARD-1001
+EV-P34-AE,SYN-P36-CARD-1001,ae.pdf,,,"[""12.2.2""]",SUPPORTED_MAPPING,The source record names the destination heading.,True,SYN-P36-CARD-1001
+EV-P34-SAE,SYN-P36-CARD-1001,sae.pdf,,,"[""12.3""]",SUPPORTED_MAPPING,The source record names the destination heading.,True,SYN-P36-CARD-1001
+EV-P35-DEVIATION,SYN-P36-CARD-1001,deviations.pdf,,,"[""10.2""]",SUPPORTED_MAPPING,The source record names the destination heading.,True,SYN-P36-CARD-1001
+EV-P35-DQ,SYN-P36-CARD-1001,empty.pdf,,,"[""9.6""]",EXTRACTION_INCOMPLETE,"The source was supplied, and extraction did not recover a usable statement.",True,SYN-P36-CARD-1001
+EV-P35-NA,SYN-P36-CARD-1001,sap.pdf,,,"[""11.5.4""]",SUPPORTED_MAPPING,The source record names the destination heading.,True,SYN-P36-CARD-1001
+EV-P35-FOREIGN,SYN-OTHER-9999,foreign.pdf,,,"[""11.5""]",SOURCE_NOT_PROVIDED,The row belongs to another study and is not eligible.,False,SYN-P36-CARD-1001
+EV-SYN-P36-NEURO-2001-OBJ,SYN-P36-NEURO-2001,protocol,,1,"[""8""]",SUPPORTED_MAPPING,The source record names the destination heading.,True,SYN-P36-NEURO-2001
+EV-SYN-P36-NEURO-2001-ABBR,SYN-P36-NEURO-2001,protocol,,1,"[""4""]",SUPPORTED_MAPPING,The source record names the destination heading.,True,SYN-P36-NEURO-2001
+EV-SYN-P36-ONC-3001-OBJ,SYN-P36-ONC-3001,protocol,,1,"[""8""]",SUPPORTED_MAPPING,The source record names the destination heading.,True,SYN-P36-ONC-3001
+EV-SYN-P36-ONC-3001-ABBR,SYN-P36-ONC-3001,protocol,,1,"[""4""]",SUPPORTED_MAPPING,The source record names the destination heading.,True,SYN-P36-ONC-3001

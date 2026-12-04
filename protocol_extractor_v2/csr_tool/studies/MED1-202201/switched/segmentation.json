@@ -1,0 +1,849 @@
+{
+  "PROTOCOL": [
+    {
+      "num": "0",
+      "title": "front matter",
+      "page": 1,
+      "words": 146
+    },
+    {
+      "num": "SYN",
+      "title": "Synopsis",
+      "page": 7,
+      "words": 1343
+    },
+    {
+      "num": "1",
+      "title": "Schedule of Activities",
+      "page": 12,
+      "words": 66
+    },
+    {
+      "num": "2",
+      "title": "Study Flow Chart",
+      "page": 12,
+      "words": 9
+    },
+    {
+      "num": "3",
+      "title": "Abbreviations",
+      "page": 13,
+      "words": 175
+    },
+    {
+      "num": "4",
+      "title": "Trial Administration structure",
+      "page": 15,
+      "words": 439
+    },
+    {
+      "num": "5",
+      "title": "Introduction",
+      "page": 18,
+      "words": 163
+    },
+    {
+      "num": "5.1",
+      "title": "Background and trial rationale",
+      "page": 18,
+      "words": 933
+    },
+    {
+      "num": "5.2",
+      "title": "Risk Benefit Assessment of the Investigational device and the Clinical Study",
+      "page": 19,
+      "words": 261
+    },
+    {
+      "num": "5.3",
+      "title": "Primary Objective",
+      "page": 20,
+      "words": 31
+    },
+    {
+      "num": "5.4",
+      "title": "Primary Endpoint",
+      "page": 20,
+      "words": 41
+    },
+    {
+      "num": "5.5",
+      "title": "Secondary Objectives",
+      "page": 20,
+      "words": 274
+    },
+    {
+      "num": "5.6",
+      "title": "Secondary Endpoints",
+      "page": 20,
+      "words": 180
+    },
+    {
+      "num": "6",
+      "title": "Trial Design",
+      "page": 22,
+      "words": 0
+    },
+    {
+      "num": "6.1",
+      "title": "Trial Design",
+      "page": 22,
+      "words": 54
+    },
+    {
+      "num": "6.2",
+      "title": "Treatment Groups",
+      "page": 22,
+      "words": 95
+    },
+    {
+      "num": "6.3",
+      "title": "Number of centers / endoscopists",
+      "page": 22,
+      "words": 139
+    },
+    {
+      "num": "6.4",
+      "title": "Number of subjects",
+      "page": 22,
+      "words": 15
+    },
+    {
+      "num": "6.5",
+      "title": "Time Schedule",
+      "page": 22,
+      "words": 49
+    },
+    {
+      "num": "7",
+      "title": "Trial Population and Selection Criteria",
+      "page": 23,
+      "words": 0
+    },
+    {
+      "num": "7.1",
+      "title": "Gender Distribution",
+      "page": 23,
+      "words": 18
+    },
+    {
+      "num": "7.2",
+      "title": "Inclusion Criteria",
+      "page": 23,
+      "words": 86
+    },
+    {
+      "num": "7.3",
+      "title": "Exclusion Criteria",
+      "page": 23,
+      "words": 155
+    },
+    {
+      "num": "7.4",
+      "title": "Subject Information and Recruitment",
+      "page": 24,
+      "words": 73
+    },
+    {
+      "num": "7.5",
+      "title": "Randomization",
+      "page": 24,
+      "words": 302
+    },
+    {
+      "num": "8",
+      "title": "Investigational device and Reference Product",
+      "page": 25,
+      "words": 0
+    },
+    {
+      "num": "8.1",
+      "title": "Specification of Investigational device",
+      "page": 25,
+      "words": 61
+    },
+    {
+      "num": "8.2",
+      "title": "Description of Investigational device under investigation",
+      "page": 25,
+      "words": 312
+    },
+    {
+      "num": "8.3",
+      "title": "Subject Compliance",
+      "page": 25,
+      "words": 31
+    },
+    {
+      "num": "8.4",
+      "title": "Prior and Concomitant Therapy/Medication",
+      "page": 26,
+      "words": 0
+    },
+    {
+      "num": "8.4.1",
+      "title": "Previous therapy of study specific illness",
+      "page": 26,
+      "words": 36
+    },
+    {
+      "num": "8.4.2",
+      "title": "Concomitant therapy / medication for trial specific illness",
+      "page": 26,
+      "words": 2
+    },
+    {
+      "num": "8.4.3",
+      "title": "Prohibited concomitant medication",
+      "page": 26,
+      "words": 1
+    },
+    {
+      "num": "9",
+      "title": "Trial Procedures",
+      "page": 27,
+      "words": 194
+    },
+    {
+      "num": "9.1",
+      "title": "Methods of Assessment",
+      "page": 27,
+      "words": 340
+    },
+    {
+      "num": "9.1.1",
+      "title": "Medical history and demographic data",
+      "page": 28,
+      "words": 30
+    },
+    {
+      "num": "9.1.2",
+      "title": "Endoscopic examination",
+      "page": 28,
+      "words": 858
+    },
+    {
+      "num": "9.1.3",
+      "title": "AEs",
+      "page": 30,
+      "words": 63
+    },
+    {
+      "num": "9.1.4",
+      "title": "Post-study treatment",
+      "page": 30,
+      "words": 46
+    },
+    {
+      "num": "9.2",
+      "title": "Time schedule of Measurements",
+      "page": 30,
+      "words": 39
+    },
+    {
+      "num": "9.2.1",
+      "title": "Screening period",
+      "page": 30,
+      "words": 90
+    },
+    {
+      "num": "9.2.2",
+      "title": "Treatment period",
+      "page": 30,
+      "words": 58
+    },
+    {
+      "num": "9.2.3",
+      "title": "Follow-up period",
+      "page": 31,
+      "words": 39
+    },
+    {
+      "num": "9.2.4",
+      "title": "End of Study Visit",
+      "page": 31,
+      "words": 2
+    },
+    {
+      "num": "9.2.5",
+      "title": "Unscheduled Visits",
+      "page": 31,
+      "words": 35
+    },
+    {
+      "num": "10",
+      "title": "Safety Data Collection, Recording and Reporting",
+      "page": 32,
+      "words": 27
+    },
+    {
+      "num": "10.1",
+      "title": "Definitions",
+      "page": 32,
+      "words": 33
+    },
+    {
+      "num": "10.1.1",
+      "title": "Adverse Events Definitions (ISO 14155)",
+      "page": 32,
+      "words": 650
+    },
+    {
+      "num": "10.2",
+      "title": "Criteria to be evaluated by the investigator",
+      "page": 33,
+      "words": 34
+    },
+    {
+      "num": "10.2.1",
+      "title": "Assessment of Intensity",
+      "page": 34,
+      "words": 46
+    },
+    {
+      "num": "10.2.2",
+      "title": "Assessment of Seriousness",
+      "page": 34,
+      "words": 22
+    },
+    {
+      "num": "10.2.3",
+      "title": "Assessment of Causality",
+      "page": 34,
+      "words": 278
+    },
+    {
+      "num": "10.3",
+      "title": "Documentation and Reporting of AEs and SAEs",
+      "page": 34,
+      "words": 178
+    },
+    {
+      "num": "10.4",
+      "title": "Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent",
+      "page": 35,
+      "words": 430
+    },
+    {
+      "num": "11",
+      "title": "Statistical Considerations",
+      "page": 37,
+      "words": 0
+    },
+    {
+      "num": "11.1",
+      "title": "Trial Design",
+      "page": 37,
+      "words": 13
+    },
+    {
+      "num": "11.2",
+      "title": "Target Variable/Endpoints",
+      "page": 37,
+      "words": 0
+    },
+    {
+      "num": "11.2.1",
+      "title": "Primary Target Variable",
+      "page": 37,
+      "words": 11
+    },
+    {
+      "num": "11.2.2",
+      "title": "Secondary Target Variables",
+      "page": 37,
+      "words": 177
+    },
+    {
+      "num": "11.2.3",
+      "title": "Sample Size Calculation",
+      "page": 37,
+      "words": 116
+    },
+    {
+      "num": "11.2.4",
+      "title": "Definition of Populations Included in the Analysis",
+      "page": 37,
+      "words": 108
+    },
+    {
+      "num": "11.2.5",
+      "title": "Methods of Analysis",
+      "page": 38,
+      "words": 48
+    },
+    {
+      "num": "11.2.6",
+      "title": "Interim Analysis",
+      "page": 38,
+      "words": 5
+    },
+    {
+      "num": "11.2.7",
+      "title": "Protocol Violations",
+      "page": 38,
+      "words": 129
+    },
+    {
+      "num": "11.2.8",
+      "title": "Handling of Drop-outs, Withdrawal, and Missing Data",
+      "page": 38,
+      "words": 101
+    },
+    {
+      "num": "12",
+      "title": "Data Collection, Handling and Record Keeping",
+      "page": 39,
+      "words": 0
+    },
+    {
+      "num": "12.1",
+      "title": "Data Management",
+      "page": 39,
+      "words": 182
+    },
+    {
+      "num": "12.2",
+      "title": "Documentation of Trial Data",
+      "page": 39,
+      "words": 0
+    },
+    {
+      "num": "12.2.1",
+      "title": "Documentation of Trial Data in the Medical Record",
+      "page": 39,
+      "words": 78
+    },
+    {
+      "num": "12.2.2",
+      "title": "Electronic Case Report Form (eCRF)",
+      "page": 39,
+      "words": 143
+    },
+    {
+      "num": "12.3",
+      "title": "Trial site File",
+      "page": 39,
+      "words": 262
+    },
+    {
+      "num": "12.4",
+      "title": "Archiving",
+      "page": 40,
+      "words": 29
+    },
+    {
+      "num": "12.4.1",
+      "title": "Investigator",
+      "page": 40,
+      "words": 113
+    },
+    {
+      "num": "13",
+      "title": "Reporting",
+      "page": 41,
+      "words": 0
+    },
+    {
+      "num": "13.1",
+      "title": "Statistical Report",
+      "page": 41,
+      "words": 28
+    },
+    {
+      "num": "14",
+      "title": "Definition of End of Trial",
+      "page": 41,
+      "words": 0
+    },
+    {
+      "num": "14.1",
+      "title": "Regular End of the Trial",
+      "page": 41,
+      "words": 100
+    },
+    {
+      "num": "14.2",
+      "title": "Termination of the Trial for Individual Subjects",
+      "page": 41,
+      "words": 38
+    },
+    {
+      "num": "14.2.1",
+      "title": "Termination by the Subject",
+      "page": 41,
+      "words": 69
+    },
+    {
+      "num": "14.2.2",
+      "title": "Termination by the Investigator",
+      "page": 41,
+      "words": 162
+    },
+    {
+      "num": "14.3",
+      "title": "Termination of the Entire Study",
+      "page": 42,
+      "words": 255
+    },
+    {
+      "num": "15",
+      "title": "Monitoring",
+      "page": 43,
+      "words": 13
+    },
+    {
+      "num": "15.1",
+      "title": "Monitoring",
+      "page": 43,
+      "words": 179
+    },
+    {
+      "num": "15.2",
+      "title": "Source Data Verification",
+      "page": 43,
+      "words": 188
+    },
+    {
+      "num": "16",
+      "title": "Ethics and Good Clinical Practice",
+      "page": 44,
+      "words": 24
+    },
+    {
+      "num": "16.1",
+      "title": "Responsibilities of the Investigator",
+      "page": 44,
+      "words": 128
+    },
+    {
+      "num": "16.2",
+      "title": "Ethics Committee",
+      "page": 44,
+      "words": 121
+    },
+    {
+      "num": "16.3",
+      "title": "Compliance with the Protocol",
+      "page": 44,
+      "words": 69
+    },
+    {
+      "num": "16.4",
+      "title": "Notification of General Amendments to the Protocol",
+      "page": 44,
+      "words": 116
+    },
+    {
+      "num": "16.5",
+      "title": "Notification of temporary halt and (prematurely) end of study report",
+      "page": 45,
+      "words": 183
+    },
+    {
+      "num": "16.6",
+      "title": "Trial report",
+      "page": 45,
+      "words": 95
+    },
+    {
+      "num": "16.7",
+      "title": "Subject Information and Informed Consent",
+      "page": 45,
+      "words": 408
+    },
+    {
+      "num": "16.8",
+      "title": "Subject Insurance",
+      "page": 46,
+      "words": 145
+    },
+    {
+      "num": "16.9",
+      "title": "Data Protection and Subject Confidentiality",
+      "page": 46,
+      "words": 248
+    },
+    {
+      "num": "16.10",
+      "title": "Financing of the Trial",
+      "page": 47,
+      "words": 21
+    },
+    {
+      "num": "16.11",
+      "title": "Investigator Compensation",
+      "page": 47,
+      "words": 10
+    },
+    {
+      "num": "16.12",
+      "title": "Reimbursement of Subject Subjects",
+      "page": 47,
+      "words": 9
+    },
+    {
+      "num": "16.13",
+      "title": "Patient involvement",
+      "page": 47,
+      "words": 22
+    },
+    {
+      "num": "17",
+      "title": "Trial Reports",
+      "page": 47,
+      "words": 58
+    },
+    {
+      "num": "18",
+      "title": "Publication",
+      "page": 47,
+      "words": 0
+    },
+    {
+      "num": "18.1",
+      "title": "Publication Policy",
+      "page": 47,
+      "words": 53
+    },
+    {
+      "num": "19",
+      "title": "References",
+      "page": 48,
+      "words": 1043
+    },
+    {
+      "num": "20",
+      "title": "Appendix",
+      "page": 51,
+      "words": 302
+    }
+  ],
+  "SAP": [
+    {
+      "num": "STA",
+      "title": "Statistical Analysis Plan",
+      "page": 52,
+      "words": 151
+    },
+    {
+      "num": "1",
+      "title": "Introduction and General Considerations",
+      "page": 55,
+      "words": 289
+    },
+    {
+      "num": "2",
+      "title": "Changes in the planned analysis",
+      "page": 55,
+      "words": 215
+    },
+    {
+      "num": "3",
+      "title": "Analysis populations",
+      "page": 56,
+      "words": 0
+    },
+    {
+      "num": "3.1",
+      "title": "Full Analysis Set (FAS)",
+      "page": 56,
+      "words": 55
+    },
+    {
+      "num": "3.2",
+      "title": "Per Protocol Set (PPS)",
+      "page": 56,
+      "words": 218
+    },
+    {
+      "num": "3.3",
+      "title": "Safety Analysis Set",
+      "page": 56,
+      "words": 31
+    },
+    {
+      "num": "4",
+      "title": "Baseline patients characteristics",
+      "page": 56,
+      "words": 321
+    },
+    {
+      "num": "5",
+      "title": "Endpoints",
+      "page": 57,
+      "words": 0
+    },
+    {
+      "num": "5.1",
+      "title": "Primary Endpoint",
+      "page": 57,
+      "words": 196
+    },
+    {
+      "num": "5.2",
+      "title": "Secondary Endpoints",
+      "page": 58,
+      "words": 0
+    },
+    {
+      "num": "5.2.1",
+      "title": "Lesions",
+      "page": 58,
+      "words": 254
+    },
+    {
+      "num": "5.2.2",
+      "title": "Procedure Times & Characteristics",
+      "page": 59,
+      "words": 323
+    },
+    {
+      "num": "5.2.3",
+      "title": "CAD EYE differention",
+      "page": 60,
+      "words": 1053
+    },
+    {
+      "num": "5.2.4",
+      "title": "Statistical Methods",
+      "page": 62,
+      "words": 71
+    },
+    {
+      "num": "6",
+      "title": "Planned subgroup analyses",
+      "page": 62,
+      "words": 321
+    },
+    {
+      "num": "7",
+      "title": "Adverse and serious adverse events",
+      "page": 63,
+      "words": 185
+    },
+    {
+      "num": "8",
+      "title": "References",
+      "page": 64,
+      "words": 195
+    },
+    {
+      "num": "9",
+      "title": "Appendix",
+      "page": 64,
+      "words": 0
+    },
+    {
+      "num": "9.1",
+      "title": "Abbreviations",
+      "page": 64,
+      "words": 125
+    }
+  ],
+  "TLF": [
+    {
+      "id": "Supplementary table 1",
+      "title": "Characteristics of trial endoscopists (n=37)",
+      "page": 2,
+      "category": "SITE_INVESTIGATOR_CHARACTERISTICS"
+    },
+    {
+      "id": "Supplementary table 2",
+      "title": "Adenoma detection rate by study centre",
+      "page": 3,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Supplementary table 3",
+      "title": "Sessile serrated lesion detection rate by study centre",
+      "page": 4,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Supplementary table 4",
+      "title": "Adenoma detection rates by endoscopist",
+      "page": 5,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Supplementary table 5",
+      "title": "Sessile serrated lesion detection rates by endoscopist",
+      "page": 7,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Supplementary table 6a",
+      "title": "Exploratory sensitivity analysis restricted to the two largest recruiting centres",
+      "page": 9,
+      "category": "EFFICACY_SENSITIVITY"
+    },
+    {
+      "id": "Supplementary table 6b",
+      "title": "Exploratory sensitivity analysis restricted to the seven smaller recruiting centres",
+      "page": 9,
+      "category": "EFFICACY_SENSITIVITY"
+    },
+    {
+      "id": "Supplementary table 7",
+      "title": "Adenoma detection rates for Lynch syndrome patients with different genotypes",
+      "page": 10,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Supplementary table 8",
+      "title": "Sessile serrated lesions detection rates for Lynch syndrome patients with different",
+      "page": 11,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Supplementary table 9",
+      "title": "Characteristics of patients with colorectal cancer",
+      "page": 12,
+      "category": "DEMOGRAPHICS_BASELINE"
+    },
+    {
+      "id": "Supplementary table 10",
+      "title": "Procedure characteristics by study arm",
+      "page": 13,
+      "category": "EXPOSURE_COMPLIANCE"
+    },
+    {
+      "id": "Supplementary table 11",
+      "title": "Adenoma and sessile serrated lesion detection rates according to propofol use",
+      "page": 14,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Supplementary table 12",
+      "title": "Histological classification of evaluable detected lesions included in diagnostic",
+      "page": 15,
+      "category": "EFFICACY_SECONDARY"
+    },
+    {
+      "id": "Investigator list",
+      "title": "CADLY2 investigators",
+      "page": 16,
+      "category": "INVESTIGATOR_LIST"
+    }
+  ],
+  "protocol_synopsis_fields": {
+    "Study title": "Real time use of artificial intelligence (CAD EYE) in the colorectal cancer surveillance of Lynch syndrome patients – an international multicenter trial",
+    "Trial short title": "CADLYII",
+    "Trial Code": "MED1-202201",
+    "DRKS ID": "DRKS00030695",
+    "Investigational Device": "Trade Name: CAD EYE Manufacturer: FUJIFILM Mode of Application: Endoscopic video image interpretive software Intended Purpose: The medical device will be used within its intended purpose in this study. The purpose covers endoscopic support.",
+    "Trial Population": "Male and female patients with diagnosis of Lynch syndrome ((likely-) pathogenic",
+    "(or indication)": "germline variant in MLH1, MSH2, MSH6, PMS2, 3` region of the EpCAM gene).",
+    "Trial Design": "International multicenter, randomized, controlled, open-label, two-arm",
+    "Trial Objectives": "Primary Objective:\n• To compare adenoma detection rate (ADR) with versus without real-time automated detection (CAD EYE Fujifilm)\nSecondary Objectives:\n• To compare the size, morphology and histology of adenomas detected and resected in both arms of the study in terms of mean/absolute number and anatomical localisation (proximal/distal)\n• To compare the size, morphology and histology of advanced adenomas detected and resected in both arms of the study in terms of mean/absolute number, detection rate and anatomical localisation (proximal/distal)\n• To compare the size, morphology and histology of serrated polyps (sessile serrated lesions, hyperplastic polyps, traditional serrated adenomas) detected and resected in both arms of the study in terms of mean/absolute number, detection rate and anatomical localisation (proximal/distal)\n• To compare the size, morphology and histology of polyps detected and resected in both arms of the study in terms of mean/absolute number, detection rate and anatomical localisation (proximal/distal)\n• To compare detection rate and mean/absolute number of adenomas and serrated polyps (sessile serrated lesions, hyperplastic polyps, traditional serrated adenomas) with and without CAD EYE depending on center/previous experience using artificial intelligence systems\n• To compare detection of colorectal cancer with and without CAD EYE\n• To compare examination/procedure times with and without CAD EYE\n• To assess risks of formation of sessile serrated lesions/adenoma/carcinoma formation depending on the interval to the last colonoscopy as well as on the findings of the previous examination and underlying pathogenic variant\n• To assess specificity/sensitivity of the polyp differentiation mode of the CAD EYE system\n• To explore false positives lesions by the CAD EYE system",
+    "Trial Endpoints": "Primary Endpoint:\n• Adenoma detection rate (ADR)\nSecondary Endpoints:\n• Total/mean number and size of detected adenomas\n• Detection rate, mean and total number of polyps\n• Detection rate, mean and total number of advanced adenomas\n• Detection rate, number of adenomas in relation to morphology (according to Paris classification)\n• Detection rate and number of colorectal carcinomas\n• Detection rate, mean and total number of sessile serrated lesions\n• Detection rate, total and mean number of proximal serrated polyps\n• Detection rate, total and mean number of proximal adenomas\n• Detection rate, total and mean number of sessile serrated lesions, adenomas and carcinomas in dependence to the previous colonoscopy result and interval and underlying pathogenic variant\n• Detection rate, total and mean number of sessile serrated lesions, adenomas and carcinomas in dependence to previous CAD EYE experience and/or center\n• Mean examination/procedure time with and without CAD EYE system (examination time and time of endoscopic therapy)\n• Specificity and sensitivity of the polyp differentiation mode of the CAD EYE system\n• Occurrence of (serious) adverse events\n• Rate of false positives of the CADEYE system",
+    "Subject Number": "Taking a drop-out rate of approximately of 5% into account, 764 subjects need to be enrolled to obtain 724 evaluable subjects for analysis.",
+    "Inclusion Criteria": "Subjects will only be included in the study if they meet all of the following criteria:\nGeneral inclusion criteria:\n• Age ≥18 years\n• Written informed consent of the subject for voluntary participation in the study\n• Subjects with the ability to follow study instructions and likely to attend and complete all required visits\nIndication-specific inclusion criteria:\n• Diagnosis of Lynch-syndrome (presence of a (likely-) pathogenic germline variant in MLH1, MSH2, MSH6, PMS2; deletion in the 3` region of the EPCAM gene)\n• Surveillance colonoscopy",
+    "Exclusion Criteria": "Subjects will not be included in the study if any of the following criteria applies:\nGeneral exclusion criteria:\n• Subject without legal capacity who is unable to understand the nature, scope, significance and consequences of this study\n• Patients with a physical or psychiatric condition / a systemic disease which at the investigator’s discretion may compromise safety of the subject, may confound the trial results, may interfere with the subject’s participation in this clinical study or may prevent sufficient compliance\n• Simultaneously participation in any clinical trial involving administration of an investigational medicinal product within 30 days prior to clinical trial beginning\nExclusion criteria regarding special restrictions for females:\n• Current pregnancy\nIndication specific exclusion criteria:\n• Previous extensive colorectal surgery (proctocolectomy or colectomy with ileorectal anastomosis)\n• Recent surveillance colonoscopy within 12 months from current examination\n• Symptoms such as rectal bleeding, change in bowel habits, unexplained weight loss, anemia\n• Concomitant inflammatory bowel disease",
+    "Trial Procedures": "List of visits that should be performed, e. g.:\nScreening Phase (day -90 – day 0)\n• Subject information and written informed consent\n• Collection of medical history (incl. previous Lynch-syndrome associated cancer) and demographic data\n• Study inclusion if all inclusion criteria met and no exclusion criterion applies\n• Randomization Intervention Phase – Baseline (day 0)\n• Randomization (if not already occurred in Screening Phase)\n• Endoscopic examination (Arm 1 HD-WLE; Arm 2 HD-WLE + CAD EYE)\n• Assessment of (serious) adverse events Follow-up via telephone call (day 1 - 30)\n• To report histopathology outcomes to the patient\n• Assessment of (serious) adverse events",
+    "Trial Specific": "Adenoma detection rate defined as proportion of patients with at least one colo-",
+    "Measurements Investigational trial sites Statistical Rationale": "rectal adenoma detected among all patients examined European multicenter trial\nGermany:\nProf. Dr. med. Jacob Nattermann / Dr. med. Robert Hüneburg Medizinische Klinik und Poliklinik I Universitätsklinikum Bonn Venusberg-Campus 1, 53127 Bonn Prof. Dr. med. Jochen Weigt / Prof. Dr. med. Alexander Link Universitätsklinik für Gastroenterologie, Hepatologie und Infektiologie Medizinische Fakultät der Otto-von-Guericke-Universität Leipziger Str. 44, 39120 Magdeburg Dr. med. Deepak Vangala / Dr. med. Michael Steckstor Interdisziplinäres Zentrum für familiäre Tumorerkrankungen Medizinische Universitätsklinik Ruhr-Universität Bochum Knappschaftskrankenhaus In der Schornau 23 – 25, 44892 Bochum Prof. Dr. med. Albrecht Hoffmeister / PD Dr. med. Marcus Hollenbach Klinik und Poliklinik für Onkologie, Gastroenterologie, Hepatologie, Pneumologie und Infektiologie Universitätsklinikum Leipzig Liebigstr. 20, 04103 Leipzig Prof. Dr. med. Thomas Rösch Klinik und Poliklinik für Interdisziplinäre Endoskopie Universitätsklinikum Hamburg-Eppendorf Martinistraße 52,20246 Hamburg PD Dr. med. Arne Kandulski Klinik und Poliklinik für Innere Medizin I Universitätsklinikum Regensburg Franz-Josef-Strauß-Allee 11, 93053 Regensburg The Netherlands Prof. Dr. Evelien Dekker MD PhD Department of Gastroenterology & Hepatology (MDL) Amsterdam University Medical Centers Meibergdreef 9, 1105 AZ Amsterdam Spain Dr. Maria Pellisé Urquiza MD, PHD / Dr. Francesc Balaguer Prunes Gastroenterology Department and Endoscopy Unit Hospital Clinic de Barcelona Institut d'Investigacions Biomediques August Pi i Sunyer (IDIBAPS) Centro de Investigación Biomédica en Red de Enfermedades Hepáticas y Digestivas (CIBERehd) Universitat de Barcelona Casanova 143, 08036 Barcelona Italy Prof. Dr Cesare Hassan MD, PhD / Prof. Dr Alessandro Repici MD Gastroenterology Department and Endoscopy Unit IRCCS Istituto Clinico Humanitas Via Alessandro Manzoni, 20089 Rozzano (MI) Belgium Prof. Dr. Raf Bisschops MD, PhD Gastroenterology and hepathology UZ Leuven Herestrat 49, 3000 Leuven To detect an increase in ADR from 26.1% in the group without CAD EYE to 36.0% in the group with CAD EYE (as observed in the pilot study) with 80% power at a two-sided alpha significance level of 0.05 and 1:1 allocation ratio, 362 evaluable patients will be needed per group (Fisher's exact test). Accounting for 5% drop-out rate, 764 patients need to be randomized in total (382 per group). Sample size was calculated using PASS 11.",
+    "Time Schedule": "Per Subject:\n• Screening: 90 - 0 days\n• Treatment: 1 day\n• Follow-up: 1 - 30 days\n• Duration of Study: 2 - 120 days\nTrial duration:\n• Recruiting Period: 32 months\n• Start Date (FPFV): May 2023\n• Planned End Date (LPLV): December 2025"
+  }
+}

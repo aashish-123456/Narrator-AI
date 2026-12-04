@@ -1,0 +1,65 @@
+[
+  {
+    "unit_id": "U-91119889a4fac850",
+    "heading_id": "12",
+    "status": "BLOCKED",
+    "model_proposal": null,
+    "required_action": "RERUN_ONLY_AFTER_A_MODEL_THAT_COMPLETES_THE_SMOKE_TEST"
+  },
+  {
+    "unit_id": "U-b8faa3f5e314a2b6",
+    "heading_id": "12",
+    "status": "BLOCKED",
+    "model_proposal": null,
+    "required_action": "RERUN_ONLY_AFTER_A_MODEL_THAT_COMPLETES_THE_SMOKE_TEST"
+  },
+  {
+    "unit_id": "U-d6e35f5aae414ea4",
+    "heading_id": "title",
+    "status": "BLOCKED",
+    "model_proposal": null,
+    "required_action": "RERUN_ONLY_AFTER_A_MODEL_THAT_COMPLETES_THE_SMOKE_TEST"
+  },
+  {
+    "unit_id": "U-91c0610f32ace844",
+    "heading_id": "12",
+    "status": "BLOCKED",
+    "model_proposal": null,
+    "required_action": "RERUN_ONLY_AFTER_A_MODEL_THAT_COMPLETES_THE_SMOKE_TEST"
+  },
+  {
+    "unit_id": "U-3994fb0dc92a2930",
+    "heading_id": "14",
+    "status": "BLOCKED",
+    "model_proposal": null,
+    "required_action": "RERUN_ONLY_AFTER_A_MODEL_THAT_COMPLETES_THE_SMOKE_TEST"
+  },
+  {
+    "unit_id": "U-3cfd51586af2c7d7",
+    "heading_id": "12",
+    "status": "BLOCKED",
+    "model_proposal": null,
+    "required_action": "RERUN_ONLY_AFTER_A_MODEL_THAT_COMPLETES_THE_SMOKE_TEST"
+  },
+  {
+    "unit_id": "U-d37a1741d131f18b",
+    "heading_id": "12",
+    "status": "BLOCKED",
+    "model_proposal": null,
+    "required_action": "RERUN_ONLY_AFTER_A_MODEL_THAT_COMPLETES_THE_SMOKE_TEST"
+  },
+  {
+    "unit_id": "U-471d185ac90c8a7d",
+    "heading_id": "12",
+    "status": "BLOCKED",
+    "model_proposal": null,
+    "required_action": "RERUN_ONLY_AFTER_A_MODEL_THAT_COMPLETES_THE_SMOKE_TEST"
+  },
+  {
+    "unit_id": "U-79f9b93b5453bc3e",
+    "heading_id": "all",
+    "status": "BLOCKED",
+    "model_proposal": null,
+    "required_action": "RERUN_ONLY_AFTER_A_MODEL_THAT_COMPLETES_THE_SMOKE_TEST"
+  }
+]

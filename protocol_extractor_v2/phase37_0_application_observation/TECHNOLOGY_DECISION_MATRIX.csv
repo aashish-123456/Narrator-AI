@@ -1,0 +1,7 @@
+technology,problem,perf,correctness,complexity,recommendation
+Content-addressed cache,repeated LLM,high,neutral,medium,now (P1)
+Central inference gateway,split providers,medium,high,high,later (P2)
+LangGraph checkpoints,resume Word fail,medium,neutral,high,later (P3)
+Redis,distributed queue,high,neutral,medium,not now
+Neo4j graph,provenance,low,high,high,not now
+OpenTelemetry,trace E2E,medium,medium,medium,P1 instrumentation

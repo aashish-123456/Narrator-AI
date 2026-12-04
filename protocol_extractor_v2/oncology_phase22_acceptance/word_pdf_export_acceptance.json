@@ -1,0 +1,58 @@
+{
+  "status": "BLOCKED",
+  "fill_template_called": true,
+  "template_unchanged": true,
+  "probe_status": "BLOCKED",
+  "error": "TIMEOUT",
+  "docx": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase22_acceptance\\regression_outputs\\word_export\\phase22_synthetic.docx",
+  "pdf": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase22_acceptance\\regression_outputs\\word_export\\phase22_synthetic.pdf",
+  "inspection": {
+    "docx_reopened": true,
+    "pdf_reopened": true,
+    "pdf_pages": 28,
+    "heading_count": 75,
+    "heading_samples": [
+      {
+        "style": "Heading 1",
+        "text": "TITLE PAGE"
+      },
+      {
+        "style": "Heading 1",
+        "text": "SYNOPSIS"
+      },
+      {
+        "style": "Heading 1",
+        "text": "TABLE OF CONTENTS"
+      },
+      {
+        "style": "Heading 1",
+        "text": "LIST OF ABBREVIATIONS & DEFINITION OF TERMS"
+      },
+      {
+        "style": "Heading 1",
+        "text": "ETHICS AND REGULATORY APPROVAL"
+      },
+      {
+        "style": "Heading 2",
+        "text": "INDEPENDENT ETHICS COMMITTEE APPROVAL"
+      },
+      {
+        "style": "Heading 2",
+        "text": "ETHICAL CONDUCT OF THE STUDY"
+      },
+      {
+        "style": "Heading 2",
+        "text": "PATIENT INFORMATION AND CONSENT"
+      }
+    ],
+    "table_count": 8,
+    "fonts_seen": [
+      "Arial",
+      "Times New Roman"
+    ],
+    "contains_synthetic_study_id": false,
+    "zero_event_language": false
+  },
+  "production_csr_written": false,
+  "scope": "csr_export.fill_template on a copy of the template with a synthetic package. page was None, so cover fields were not filled from the synthetic study."
+}

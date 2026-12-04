@@ -1,0 +1,6 @@
+section,mapping_source,quality,measured
+9.1-9.3,csr_builder+export,PARTIAL,phase_csr completeness
+10.x,tlf routing,NOT_EMBEDDED tables,registry csv
+11.5,bundle+deterministic,NOT_EMBEDDED,registry csv
+12.x,ae_tlf_routing,NOT_EMBEDDED,registry csv
+14,csr_figures,PARTIAL,registry csv

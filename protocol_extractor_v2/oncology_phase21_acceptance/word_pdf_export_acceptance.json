@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "reason": "Word exporter prerequisites are missing.",
+  "template_present": true,
+  "win32com_importable": false,
+  "error_type": "ModuleNotFoundError",
+  "production_csr_written": false,
+  "scope": "fill_template was not called"
+}

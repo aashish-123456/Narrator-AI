@@ -1,0 +1,16 @@
+{
+  "phase_status": "FAIL",
+  "oncology_csr": "REVIEW_REQUIRED",
+  "retrieval_correct": false,
+  "text_extraction": true,
+  "vision_status": "WRONG_MODEL",
+  "population_gate_passed": false,
+  "reviewer_approval": false,
+  "clinical_approval": false,
+  "populated": 0,
+  "historical_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "current_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "historical_sqlite_matches_phase17": true,
+  "byte_level_backup": "UNAVAILABLE",
+  "template_unchanged": true
+}

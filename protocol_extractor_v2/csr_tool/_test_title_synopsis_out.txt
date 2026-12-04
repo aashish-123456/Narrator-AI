@@ -1,0 +1,9 @@
+TITLE + SYNOPSIS LLM TEST
+route=None model=gemma4:latest text=gemma3:12b
+CSR_SYNOPSIS_VERBATIM=0
+population_llm_status: ok=True detail=ollama · gemma4:latest
+
+--- extract (cache) ---
+pages=267 doc=87d4b674-6664-4f51-a3fb-b45b12dec9f5
+
+--- §1 build_csr_title_page (use_llm=True) ---

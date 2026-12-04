@@ -1,0 +1,71 @@
+{
+  "models": [
+    {
+      "identifier": "gemma3:27b",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "parameter_size": "27.0B",
+      "completion": true,
+      "vision": true,
+      "embedding": false
+    },
+    {
+      "identifier": "gemma3:12b",
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "parameter_size": "11.8B",
+      "completion": true,
+      "vision": true,
+      "embedding": false
+    },
+    {
+      "identifier": "gemma4:e4b",
+      "capabilities": [
+        "completion",
+        "vision",
+        "audio",
+        "tools",
+        "thinking"
+      ],
+      "parameter_size": "7.5B",
+      "completion": true,
+      "vision": true,
+      "embedding": false
+    },
+    {
+      "identifier": "gemma4:31b",
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "parameter_size": "30.7B",
+      "completion": true,
+      "vision": true,
+      "embedding": false
+    },
+    {
+      "identifier": "nomic-embed-text:latest",
+      "capabilities": [
+        "embedding"
+      ],
+      "parameter_size": "137M",
+      "completion": false,
+      "vision": false,
+      "embedding": true
+    }
+  ],
+  "configured_vision_identifier": "gemma4:31b",
+  "configured_vision_installed": true,
+  "settings_default_identifier": "llama3.2-vision:11b",
+  "settings_default_installed": false,
+  "embedding_identifier": "nomic-embed-text:latest",
+  "embedding_required_by_csr_retrieval": false,
+  "selected_text_model": "gemma3:12b",
+  "selection_reason": "Exact installed identifier whose /api/show capabilities include completion. llama3.2-vision:11b advertises completion, but a local OllamaProvider.complete call returned InternalServerError, so it is excluded. gpt-oss:20b stays out of CSR assembly. granite3.2-vision:latest returned evidence identifiers that failed validation. gemma4:31b is not installed and was not substituted. gemma4:latest is a different identifier."
+}

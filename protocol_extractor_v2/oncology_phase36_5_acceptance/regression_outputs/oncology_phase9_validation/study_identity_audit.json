@@ -1,0 +1,10 @@
+{
+  "gate_version": "CSR_PHASE9_GATE_V1",
+  "counts": {
+    "CONFIRMED_MATCH": 0,
+    "UNASSESSED": 0,
+    "CONFIRMED_MISMATCH": 0,
+    "ABSTAIN": 0
+  },
+  "tables": []
+}

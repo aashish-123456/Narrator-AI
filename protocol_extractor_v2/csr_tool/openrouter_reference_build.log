@@ -1,0 +1,9 @@
+Provider: {'provider': 'ollama', 'model': 'google/gemma-4-31b-it', 'vision_available': True, 'population_ready': True}
+Protocol: c:\Users\aashish\Downloads\Narrator AI Finetuning step by step\Deucrictibant_protocol_CSR Run2- 03.11.2026.pdf
+Reference CSR: c:\Users\aashish\Downloads\A_Phase_3_Randomized_Double-blind_Placebo-controlled_Cross-o_CSR_20261113_133744.pdf (exists=True)
+  extract 100%: complete
+Recovering 11 table(s) via vision: ['S4', 'S3', 'S1', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S2', 'S11']
+TLF tables: 11 (dropped 0)
+  summaries 10/11
+  summaries 11/11
+Figures: 5

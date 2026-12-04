@@ -1,0 +1,28 @@
+{
+  "job_id": "c96f7dcd45184372af5129f5efceccb4",
+  "source_sha256": "d97b0196333503eace24e69c4bd62e91fb460e8dd16e72c83dc6b16fb1431198",
+  "source_name": "synthetic_native.pdf",
+  "source_path": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_9_acceptance\\native_extract\\synthetic_native.pdf",
+  "state": "COMPLETED",
+  "pid": 35040,
+  "parent_pid": 17892,
+  "created_at": "2026-10-20T18:12:39Z",
+  "started_at": "2026-10-20T18:12:39Z",
+  "started_epoch": 1792519959.983332,
+  "finished_at": "2026-10-20T18:12:57Z",
+  "deadline_seconds": 60,
+  "request_timeout_seconds": 600,
+  "failure_class": null,
+  "exit_code": 0,
+  "stdout_path": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_9_acceptance\\native_extract\\jobs\\logs\\c96f7dcd45184372af5129f5efceccb4.stdout",
+  "stderr_path": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_9_acceptance\\native_extract\\jobs\\logs\\c96f7dcd45184372af5129f5efceccb4.stderr",
+  "coverage_pct": 100.0,
+  "intermediate_text_regions": 0,
+  "coverage_validator_ran": true,
+  "library_visible_as_complete": true,
+  "detail": "",
+  "command": [
+    "C:\\Users\\aashish\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+    "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_extraction_job_runner.py"
+  ]
+}

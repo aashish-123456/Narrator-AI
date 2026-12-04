@@ -1,0 +1,17 @@
+{
+  "SYN-P36-CARD-1001": {
+    "findings": [],
+    "critical_open": 0,
+    "status": "PASS"
+  },
+  "SYN-P36-NEURO-2001": {
+    "findings": [],
+    "critical_open": 0,
+    "status": "PASS"
+  },
+  "SYN-P36-ONC-3001": {
+    "findings": [],
+    "critical_open": 0,
+    "status": "PASS"
+  }
+}

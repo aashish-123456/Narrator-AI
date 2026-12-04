@@ -1,0 +1,31 @@
+{
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "tests": [
+    {
+      "name": "test_unauthenticated_and_typed_names_are_refused",
+      "result": "PASS"
+    },
+    {
+      "name": "test_role_expiry_and_mapping_do_not_promote_identity",
+      "result": "PASS"
+    },
+    {
+      "name": "test_ambiguous_candidates_and_invalid_input_stay_unresolved",
+      "result": "PASS"
+    },
+    {
+      "name": "test_isolated_review_renders_the_queue_without_extraction_or_registry_writes",
+      "result": "PASS"
+    }
+  ],
+  "command": "python tests_phase15_reviewer_authorization.py",
+  "interpreter": "C:\\Users\\aashish\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "llm_invoked": false,
+  "network_calls": 0,
+  "browser_tested": false,
+  "oidc_operational": false,
+  "identity_promotions": 0,
+  "csr_status": "REVIEW_REQUIRED"
+}

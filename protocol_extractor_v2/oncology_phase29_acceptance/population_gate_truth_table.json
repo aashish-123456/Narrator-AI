@@ -1,0 +1,48 @@
+{
+  "rule": "draft_section forces accepted_for_population false. Validation keeps human_review_required and does not approve the CSR.",
+  "cases": [
+    {
+      "case": "Complete matching validated synthetic evidence",
+      "accepted_for_population": false,
+      "status": "REVIEW_REQUIRED",
+      "result": "A validated candidate remains unapproved."
+    },
+    {
+      "case": "Missing required evidence",
+      "accepted_for_population": false,
+      "status": "BLOCKED_MISSING_EVIDENCE",
+      "result": "Deaths without a death record stay blocked."
+    },
+    {
+      "case": "Conflicting source values",
+      "accepted_for_population": false,
+      "status": "REVIEW_REQUIRED",
+      "result": "Baseline ages 64 and 70 stay unresolved and are not sent to the model."
+    },
+    {
+      "case": "Foreign-study evidence",
+      "accepted_for_population": false,
+      "status": "REJECTED",
+      "result": "SYN-OTHER-9999 is rejected before selection."
+    },
+    {
+      "case": "Validated candidate without reviewer approval",
+      "accepted_for_population": false,
+      "status": "REVIEW_REQUIRED",
+      "result": "draft_section forces accepted_for_population false. Validation keeps human_review_required and does not approve the CSR."
+    },
+    {
+      "case": "Duplicate evidence retrieved multiple times",
+      "accepted_for_population": false,
+      "status": "ONE_ROW",
+      "result": "The repeated adverse-event id is kept once."
+    },
+    {
+      "case": "Explicit evidence of non-applicability",
+      "accepted_for_population": false,
+      "status": "NOT_APPLICABLE",
+      "result": "The source statement is recorded and is not approval."
+    }
+  ],
+  "reviewer_approval_required_before_population": true
+}

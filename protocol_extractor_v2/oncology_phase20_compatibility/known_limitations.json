@@ -1,0 +1,20 @@
+{
+  "phase_status": "FAIL",
+  "full_pass": false,
+  "oncology_csr": "REVIEW_REQUIRED",
+  "ocr": {
+    "available": false,
+    "binary": null,
+    "engine": null
+  },
+  "production_word_pdf_export": "NOT_TESTED",
+  "browser_and_oidc": "BLOCKED",
+  "gemma_extract_pdf": "NOT_CALLED",
+  "historical_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "current_sqlite_hash": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "historical_sqlite_matches_phase17": true,
+  "isolated_db_used": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase20_compatibility\\regression_outputs\\phase20_evidence_copy.sqlite",
+  "isolated_db_differs_from_production_copy_start": true,
+  "footnotes": "Absent footnote keys still become an empty list during normalization.",
+  "password_logging": "The password is not included in the ingestion result."
+}

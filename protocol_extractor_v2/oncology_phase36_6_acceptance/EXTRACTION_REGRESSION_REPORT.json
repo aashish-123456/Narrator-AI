@@ -1,0 +1,11 @@
+{
+  "status": "NOT_COMPLETED",
+  "model": "gemma4:31b",
+  "base_url": "http://127.0.0.1:11434",
+  "model_call": "TIMED_OUT",
+  "document_id": "fccb3d2f525c4a2caf46279f12045359",
+  "filename": "coronary artery disease.pdf",
+  "page_count": 60,
+  "llm_calls_verified": false,
+  "detail": "Fresh extract_pdf of coronary artery disease.pdf reached native text extraction (1196 regions) then timed out on local gemma4:31b for the remaining scanned/vision work. TLF and SAP were not extracted. The Phase 36.5 seven-page synthetic extract was not rerun. pip_bridge.py hash remained 249979d2d585537ee4837b5cf46062a79b83b7000e9c388df91f3a3bcf560cec."
+}

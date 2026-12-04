@@ -1,0 +1,13 @@
+{
+  "state": "PARTIALLY_EXTRACTED",
+  "failure_class": "request_timeout",
+  "exit_code": 0,
+  "coverage_pct": 0.0,
+  "intermediate_text_regions": 0,
+  "coverage_validator_ran": false,
+  "validation_passed": false,
+  "detail": "Pipeline status failed is not a completed document.",
+  "llm_calls": 0,
+  "pipeline_status": "failed",
+  "page_count": 0
+}

@@ -1,0 +1,5 @@
+mechanism,module,trigger,cached,notes
+Tesseract,OCRConsensus,scanned pages,no,optional binary
+VLM page OCR,textable + pip_bridge gate,scanned/hybrid,json_cache,v2 suppresses native-page junk calls
+Table vision,TableIntelligence,low confidence tables,json_cache,multi DPI retry
+TLF crop vision,tlf_builder,CSR assembly,json_cache,not intake

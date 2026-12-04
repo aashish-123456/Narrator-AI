@@ -1,0 +1,40 @@
+{
+  "passed": 5,
+  "failed": 1,
+  "total": 6,
+  "tests": [
+    {
+      "name": "test_authorization_is_absent_and_blocks_identity_changes",
+      "result": "PASS"
+    },
+    {
+      "name": "test_accepting_a_mapping_does_not_confirm_identity",
+      "result": "PASS"
+    },
+    {
+      "name": "test_unresolved_and_deferred_preserve_unassessed",
+      "result": "PASS"
+    },
+    {
+      "name": "test_ambiguous_candidates_cannot_be_accepted_by_row_order",
+      "result": "PASS"
+    },
+    {
+      "name": "test_duplicates_invalid_payloads_and_table_content_are_safe",
+      "result": "PASS"
+    },
+    {
+      "name": "test_nineteen_candidates_stay_pending_and_prior_artifacts_remain",
+      "result": "FAIL",
+      "error": "'EV-000789'"
+    }
+  ],
+  "command": "python tests_phase14_reviewer_adjudication.py",
+  "interpreter": "C:\\Users\\aashish\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "llm_invoked": false,
+  "network_calls": 0,
+  "csr_generated": false,
+  "csr_status": "REVIEW_REQUIRED",
+  "identity_changes": 0,
+  "authorized_reviewer_available": false
+}

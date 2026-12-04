@@ -1,0 +1,24 @@
+{
+  "default_enforcement": "ADVISORY",
+  "default_changed": false,
+  "elca_package": {
+    "protocol": "MATCH ELCA-1016, extraction processing, not eligible",
+    "tlf": "FOREIGN",
+    "sap": "FOREIGN A-101-WART-303",
+    "can_generate": false,
+    "verified_protocol_flag": true,
+    "matched_sap": false,
+    "matched_tlf": false
+  },
+  "synthetic_package": {
+    "study_id": "SYN-P369-8801",
+    "label": "SYNTHETIC FIXTURE — not a clinical study",
+    "package_status": "VALID",
+    "verified_protocol": true,
+    "matched_sap": true,
+    "matched_tlf": true,
+    "can_generate": true,
+    "enforcement_used_for_render": "HARD_BLOCK",
+    "accepted_for_population": false
+  }
+}

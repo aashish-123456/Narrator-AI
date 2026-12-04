@@ -1,0 +1,47 @@
+{
+  "narrative": {
+    "deviations": {
+      "extraction_method": "text_layer_fallback",
+      "extraction_status": "PASS",
+      "failure_stage": "",
+      "failure_detail": "",
+      "pages_processed": 1,
+      "narrative_characters": 63,
+      "tables_found": 0,
+      "figures_found": 0,
+      "text": "The Week 24 visit window was exceeded for 1 of 20 participants."
+    },
+    "blank_data_quality": {
+      "extraction_method": "text_layer_fallback",
+      "extraction_status": "FAILED",
+      "failure_stage": "text_extraction",
+      "failure_detail": "The text layer is empty. This is not evidence of zero events.",
+      "pages_processed": 1,
+      "narrative_characters": 0,
+      "tables_found": 0,
+      "figures_found": 0
+    },
+    "protocol_extract_pdf": {
+      "status": "PASS",
+      "llm_calls": 4,
+      "base_url": "http://127.0.0.1:11434",
+      "model": "gemma4:31b",
+      "study_present": true,
+      "objective": true,
+      "model_call": "EXECUTED"
+    }
+  },
+  "tables": {
+    "discovered": 10,
+    "source_derived": 9,
+    "generated": 1,
+    "limitation": "Structured result records were supplied as tables. A PARSED status does not mean a PDF table parser recovered every grid."
+  },
+  "figures": {
+    "discovered": 2,
+    "source_extraction": "PASS",
+    "source_images_found": 1,
+    "generated": 1
+  },
+  "embeddings": "NOT_RUN"
+}

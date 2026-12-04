@@ -1,0 +1,8 @@
+{
+  "version": "CSR_PHASE14_REVIEWER_ADJUDICATION_V1",
+  "authorization_available": false,
+  "approvals": 0,
+  "identity_changes": 0,
+  "submissions": [],
+  "note": "No decision was submitted. An authenticated reviewer mechanism is not available, so no reviewer identity or decision timestamp was created."
+}

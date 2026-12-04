@@ -1,0 +1,27 @@
+{
+  "command": "C:\\Users\\aashish\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\tests_phase7a_harness.py",
+  "interpreter": "C:\\Users\\aashish\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+  "exit_code": 0,
+  "passed": 15,
+  "failed": 0,
+  "llm_invoked": false,
+  "inference_attempts_during_adjudication": [],
+  "production_writer_invoked": false,
+  "safeguards": {
+    "unknown_evidence_rejected": true,
+    "malformed_output_not_repaired": true,
+    "missing_safety_guard": true,
+    "sponsor_guard": true,
+    "abbreviation_guard": true,
+    "quarantine_guard": true,
+    "partial_numerical_guard": true,
+    "pending_excluded": true,
+    "abstention_separate": true,
+    "registry_write_blocked": true,
+    "document_writer_blocked": true,
+    "baseline_unchanged": true,
+    "repeatable_metrics": true,
+    "hash_mismatch_detected": true,
+    "no_inference_request": true
+  }
+}

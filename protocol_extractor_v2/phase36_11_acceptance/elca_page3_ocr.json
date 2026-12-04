@@ -1,0 +1,55 @@
+{
+  "record": {
+    "source_document_id": "fccb3d2f525c4a2caf46279f12045359",
+    "source_sha256": "b0f35fe25a1b70d477d4e9c6c79eb99adc3f76d7976d2c5eccbfb3dd590a959e",
+    "page_number": 3,
+    "ocr_engine": "tesseract",
+    "ocr_version": "tesseract v5.4.0.20240606",
+    "ocr_method": "image_to_string",
+    "recorded_at": "2026-10-20T18:52:00Z",
+    "transcript": "Spectranetics Corporation\n\nStudy Protocol Number: ELCA-1016 Version 1.0 Dated: 12 Oct 2016\n\n3. SPONSOR\u2019S DECLARATION\n\nProtocol Title: A Prospective, Open label, Non-randomized, Single-Arm, Multicenter Study to\nEvaluate the Procedural Safety and Efficacy of ELCA\u00ae in Treatment of Patients with Single or\nMultivessel Coronary Artery Disease (CAD)\n\nProtocol Number: ELCA-1016\nVersion and Date: Version 1.0 dated 12 October 2016\n\nI, on behalf of Spectranetics Corporation have read and understood this protocol and hereby\napprove the same. I agree to comply with all requirements regarding the obligations of sponsor and\nall other pertinent requirements of the Declaration of Helsinki (Ethical principles for medical\nresearch involving human subjects, revised by the 64\" WMA General Assembly, Brazil, October\n2013), which are consistent with the ISO14155 (current version), ICH-GCP (E6-R1, Step 5)\nguidelines along with the local regulatory requirements of GCP for Clinical Research in India\n(2001), Schedule Y (all applicable amendments of Drug and Cosmetics Rules, 1945) and ICMR\nguidelines for Biomedical Research on Human Subjects (2006).\n\nlalso agree to comply with cGMP practices for providing the study device for human use.\n\nPa? cia Zofl? OLE\nSignature Date\nChristopher DeMorett,\n\nSr. Clinical Manager\n\nSpectranetics Corporation\n9965, Federal Drive,\nColorado Springs,\n\nCO 80921\n\nPhone: 719.447.2211\nFax: 719.447.2070\nE-mail: Christopher.DeMorett@spne.com\n\nConfidential Page 3 of 60\n",
+    "transcript_sha256": "15167f5707993248cf392f1bda966bd130003b5c61b2cdb895de9139984d3d92",
+    "text_length": 1486,
+    "native_chars": 0,
+    "native_text_replaced": false,
+    "warnings": [
+      "lalso agree to comply with cGMP practices for providing the study device for human use.",
+      "Pa? cia Zofl? OLE",
+      "Partly illegible text remains unverified. No characters were guessed or replaced."
+    ],
+    "status": "OCR_REQUIRES_MANUAL_VERIFICATION",
+    "error": "",
+    "accepted_for_population": false
+  },
+  "document_state": "PARTIALLY_EXTRACTED",
+  "library_status": "processing",
+  "pipeline_coverage_pct": 0.0,
+  "coverage": {
+    "definition": "validated text-page outcomes divided by page count. OCR requiring manual verification is recorded and is not counted as validated. The library CoverageValidator value is reported separately and is not overwritten.",
+    "page_count": 60,
+    "validated_pages": 59,
+    "recorded_pages": 60,
+    "coverage_pct": 98.33,
+    "recorded_transcript_pct": 100.0
+  },
+  "pending_regions": 54,
+  "page3": {
+    "page_number": 3,
+    "kind": "scanned",
+    "library_coverage_pct": 0.0,
+    "library_status": "processing",
+    "text_regions": 0,
+    "pending_regions": 0,
+    "outcome": "OCR_REQUIRES_MANUAL_VERIFICATION"
+  },
+  "page_outcomes": {
+    "NATIVE_EXTRACTION_COMPLETE": 59,
+    "OCR_REQUIRES_MANUAL_VERIFICATION": 1
+  },
+  "oidc": {
+    "production_ready": false,
+    "reason": "BLOCKED_NOT_CONFIGURED"
+  },
+  "library_row_changed": false,
+  "populated": false
+}

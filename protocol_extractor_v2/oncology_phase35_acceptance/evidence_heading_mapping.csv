@@ -1,0 +1,32 @@
+evidence_id,study_id,source_document,source_version,page,heading_numbers,mapping_outcome,rationale,eligible
+EV-P35-5-3,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""5.3""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-7-2,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""7.2""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-8,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""8""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-9-1,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""9.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-9-1-2,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""9.1.2""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-9-3-1,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""9.3.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-9-3-2,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""9.3.2""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-9-4-1,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""9.4.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-9-4-6,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""9.4.6""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-9-5-1,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""9.5.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-9-5-3,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""9.5.3""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-9-7-2,SYN-P35-8801,protocol.pdf,synthetic-1,2,"[""9.7.2""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-9-7-1,SYN-P35-8801,sap.pdf,synthetic-1,2,"[""9.7.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-11-1,SYN-P35-8801,sap.pdf,synthetic-1,2,"[""11.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-11-5-2-1,SYN-P35-8801,sap.pdf,synthetic-1,2,"[""11.5.2.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-END,SYN-P35-8801,results.pdf,synthetic-1,4,"[""11.5.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-EFF,SYN-P35-8801,results.pdf,synthetic-1,4,"[""11.5""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-BASE,SYN-P35-8801,results.pdf,synthetic-1,4,"[""9.1.1"", ""11.2"", ""11.4""]",SUPPORTED_MAPPING,"The source names more than one heading. The same conflict statement is retained in each named heading, and neither value is selected.",True
+EV-P35-BASE2,SYN-P35-8801,results.pdf,synthetic-1,4,"[""9.1.1"", ""11.2"", ""11.4""]",SUPPORTED_MAPPING,"The source names more than one heading. The same conflict statement is retained in each named heading, and neither value is selected.",True
+EV-P35-EXP,SYN-P35-8801,results.pdf,synthetic-1,4,"[""12.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-AE,SYN-P35-8801,results.pdf,synthetic-1,4,"[""12.2.2""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-SAE,SYN-P35-8801,results.pdf,synthetic-1,4,"[""12.3""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-DEATH,SYN-P35-8801,results.pdf,synthetic-1,4,"[""12.4""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-LAB,SYN-P35-8801,results.pdf,synthetic-1,4,"[""12.5""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-VITAL,SYN-P35-8801,results.pdf,synthetic-1,4,"[""12.6""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-FOREIGN,SYN-OTHER-9999,foreign.pdf,,9,"[""11.5""]",SOURCE_NOT_PROVIDED,The row belongs to another study and is not eligible.,False
+EV-P35-NA,SYN-P35-8801,sap.pdf,,6,"[""11.5.4""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-AMBIG,SYN-P35-8801,protocol.pdf,,3,[],MAPPING_REQUIRES_REVIEW,The text was not assigned to a heading by its source.,True
+EV-P35-DEVIATION,SYN-P35-8801,deviations.pdf,,1,"[""10.2""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-DISP-1,SYN-P35-8801,disposition.csv,synthetic-1,,"[""10.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True
+EV-P35-DISP-2,SYN-P35-8801,disposition.csv,synthetic-1,,"[""10.1""]",SUPPORTED_MAPPING,The source record names the destination heading.,True

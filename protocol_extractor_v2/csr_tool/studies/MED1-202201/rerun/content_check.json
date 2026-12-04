@@ -1,0 +1,21 @@
+{
+  "paragraphs": 586,
+  "tables": 30,
+  "med1_mentions": 8,
+  "data_required": 63,
+  "no_source_phrase": 0,
+  "draft_label": false,
+  "qc": {
+    "QC6": 66
+  },
+  "gap_kinds": {
+    "DATA REQUIRED": 53,
+    "CONFIRM LEGAL SPONSOR": 2,
+    "CONFIRM ACTUAL FPFV/LPLV": 1,
+    "CONFIRM": 3,
+    "CONFIRM ENROLLING SITES": 1,
+    "CONFIRM ACTUAL DATES": 1,
+    "PENDING": 4,
+    "REVIEW": 1
+  }
+}

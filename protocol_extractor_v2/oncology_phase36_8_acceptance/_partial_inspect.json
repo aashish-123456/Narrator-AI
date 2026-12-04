@@ -1,0 +1,117 @@
+{
+  "document": {
+    "id": "fccb3d2f525c4a2caf46279f12045359",
+    "filename": "coronary artery disease.pdf",
+    "status": "processing",
+    "page_count": 60,
+    "coverage_pct": 0.0,
+    "confidence": 0.0,
+    "error": null,
+    "file_hash": "b0f35fe25a1b70d477d4e9c6c79eb99adc3f76d7976d2c5eccbfb3dd590a959e",
+    "completed_at": null,
+    "doc_metadata": "{\"classification\": {\"confidence\": 62.5, \"text_page_ratio\": 0.983, \"ocr_required\": false, \"encrypted\": false, \"has_outline\": false}}"
+  },
+  "page_kind_counts": {
+    "native": 54,
+    "scanned": 1,
+    "hybrid": 5
+  },
+  "page_status_counts": {
+    "processing": 60
+  },
+  "page3_row": {
+    "page_number": 3,
+    "kind": "scanned",
+    "status": "processing",
+    "coverage_pct": 0.0,
+    "coverage_detail": "{\"image_area_ratio\": 0.773, \"chars\": 0, \"vector_drawings\": 0}"
+  },
+  "region_agent_status": {
+    "CaptionLinker|pending": 3,
+    "DiagramInterpreter|pending": 5,
+    "IndexExtractor|pending": 27,
+    "OCRConsensus|failed": 1,
+    "TableIntelligence|pending": 12,
+    "TextExtractor|extracted": 1196,
+    "VisualExtractor|pending": 7
+  },
+  "text_extractor_pages": 59,
+  "text_extractor_page_min": 1,
+  "text_extractor_page_max": 60,
+  "text_extractor_chars": 83099,
+  "duplicate_text_groups_over_40_chars": 1,
+  "agent_runs": [
+    {
+      "agent": "DocumentClassifier",
+      "status": "ok",
+      "duration_ms": 196,
+      "error": null,
+      "llm_provider": "ollama",
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "agent": "PageProfiler",
+      "status": "ok",
+      "duration_ms": 585,
+      "error": null,
+      "llm_provider": "ollama",
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "agent": "LayoutDetector",
+      "status": "ok",
+      "duration_ms": 6731,
+      "error": null,
+      "llm_provider": "ollama",
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "agent": "TextExtractor",
+      "status": "ok",
+      "duration_ms": 25959,
+      "error": null,
+      "llm_provider": "ollama",
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "agent": "OCRConsensus:llm",
+      "status": "failed",
+      "duration_ms": 0,
+      "error": "unparseable or empty response",
+      "llm_provider": "ollama",
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "agent": "OCRConsensus",
+      "status": "ok",
+      "duration_ms": 19095678,
+      "error": null,
+      "llm_provider": "ollama",
+      "input_tokens": 0,
+      "output_tokens": 0
+    }
+  ],
+  "stored_files": [
+    {
+      "path": "objects\\6dc14949-9633-4ebe-98bc-df26dcb69eda\\fccb3d2f-525c-4a2c-af46-279f12045359\\source\\original.pdf",
+      "bytes": 1095430
+    }
+  ],
+  "page3_source_raster": {
+    "source_page": 3,
+    "chars": 0,
+    "image_xrefs": 1,
+    "raster_dpi": 150,
+    "raster_width": 1275,
+    "raster_height": 1650,
+    "raster_png_bytes": 411378,
+    "drawings": 0
+  },
+  "document_coverage_pct": 0.0,
+  "coverage_validator_ran": false
+}

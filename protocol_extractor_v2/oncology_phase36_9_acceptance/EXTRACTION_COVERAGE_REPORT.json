@@ -1,0 +1,30 @@
+{
+  "elca_1016": {
+    "filename": "coronary artery disease.pdf",
+    "sha256": "b0f35fe25a1b70d477d4e9c6c79eb99adc3f76d7976d2c5eccbfb3dd590a959e",
+    "pipeline_status": "processing",
+    "coverage_pct": 0,
+    "intermediate_text_regions": 1196,
+    "coverage_validator_ran": false,
+    "supervisor_state": "PARTIALLY_EXTRACTED",
+    "shown_as_complete": false,
+    "reason": "CoverageValidator has not run. The stored text regions are an intermediate stage and are not page coverage.",
+    "rerun": false
+  },
+  "synthetic_native_page": {
+    "filename": "synthetic_native.pdf",
+    "sha256": "d97b0196333503eace24e69c4bd62e91fb460e8dd16e72c83dc6b16fb1431198",
+    "job_id": "c96f7dcd45184372af5129f5efceccb4",
+    "pipeline_status": "complete",
+    "coverage_pct": 100,
+    "page_count": 1,
+    "llm_calls": 0,
+    "text_comparison": {
+      "method": "stored region text compared with the source sentence",
+      "source_tail_present": false,
+      "source_tail": "worker-path check.",
+      "stored_text_ends": "text layer a",
+      "complete_transcript": false
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "document": {
+    "id": "3f7888f5-cb51-44a1-af9b-8ce853cefbe5",
+    "filename": "phase29-vision.pdf",
+    "type": "other",
+    "source_quality": "scanned_raster",
+    "page_count": 1,
+    "coverage_pct": 100.0,
+    "confidence": 100.0,
+    "metadata": {
+      "classification": {
+        "confidence": 0.0,
+        "text_page_ratio": 0.0,
+        "ocr_required": true,
+        "encrypted": false,
+        "has_outline": false
+      },
+      "index": {
+        "source": "inferred",
+        "entries": 0
+      },
+      "fields": {
+        "protocol_number": null,
+        "study_id": null,
+        "nct_number": null,
+        "eudract_number": null,
+        "version": null,
+        "phase": null,
+        "sponsor": null,
+        "title": null,
+        "author": null
+      },
+      "field_coverage_pct": 0.0,
+      "qa": {
+        "issues": [],
+        "issue_count": 0,
+        "review_queue_size": 0,
+        "llm_calls": 1,
+        "llm_cost_usd": 0.0
+      }
+    }
+  },
+  "index": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "kind": "scanned",
+      "size": {
+        "width": 1200.0,
+        "height": 300.0
+      },
+      "coverage_pct": 100.0,
+      "coverage_detail": {
+        "image_area_ratio": 1.0,
+        "chars": 0,
+        "vector_drawings": 0,
+        "text": 100.0,
+        "tables": 100.0,
+        "images": 100.0,
+        "diagrams": 100.0,
+        "captions": 100.0,
+        "orphans_recovered": 0,
+        "failed_regions": 0,
+        "basis": "ocr_regions"
+      },
+      "confidence": 100.0,
+      "regions": [
+        {
+          "id": "1422b646-5a69-4032-8906-7fab989a8d2a",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "reading_order": 0,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "agent": "OCRConsensus",
+            "confidence": 100.0,
+            "escalated_to_vlm": true
+          },
+          "notes": "full-page OCR: no word geometry available from this engine",
+          "text": "SYN-P29-VISION-4419",
+          "markdown": "SYN-P29-VISION-4419",
+          "ocr_engines": {
+            "vlm": {
+              "confidence": 100.0,
+              "chars": 19
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

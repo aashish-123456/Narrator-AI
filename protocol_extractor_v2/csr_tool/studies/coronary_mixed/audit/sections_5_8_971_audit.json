@@ -1,0 +1,478 @@
+{
+  "study_id": "",
+  "used_worked_example": false,
+  "protocol_blocks": 49,
+  "sap_blocks": 30,
+  "tlf_blocks": 59,
+  "qc_status": "QC_FAILED",
+  "package_note": "CAD protocol + Common Warts SAP is cross-study unless gate enforced.",
+  "sections": [
+    {
+      "id": "5",
+      "hits": [],
+      "trace_lines": 0,
+      "protocol_blocks": [
+        {
+          "num": "10.5",
+          "title": "DEVICE SUPPLY & DEVICE LABELING",
+          "page": 21,
+          "words": 78
+        },
+        {
+          "num": "15",
+          "title": "STATISTICAL ANALYSIS",
+          "page": 44,
+          "words": 79
+        },
+        {
+          "num": "16.5",
+          "title": "DATA MANAGEMENT",
+          "page": 47,
+          "words": 137
+        },
+        {
+          "num": "17.5",
+          "title": "RECORDS",
+          "page": 53,
+          "words": 145
+        }
+      ]
+    },
+    {
+      "id": "5.1",
+      "hits": [
+        {
+          "pull": 0,
+          "doc": "CONDUCT",
+          "available": false,
+          "extract": "table_fill",
+          "note": "ethics_approvals[]: site, investigator, committee, chair, approval dates per protocol version"
+        },
+        {
+          "pull": 1,
+          "doc": "PROTOCOL",
+          "ref": "PROTOCOL §17.2 'ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD' (p.51)",
+          "num": "17.2",
+          "title": "ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD",
+          "score": 100,
+          "extract": "tense_shift",
+          "max_words": 80
+        }
+      ],
+      "trace_lines": 2,
+      "protocol_blocks": []
+    },
+    {
+      "id": "5.2",
+      "hits": [
+        {
+          "pull": 1,
+          "doc": "PROTOCOL",
+          "ref": "PROTOCOL §17.1 'COMPLIANCE STATEMENT' (p.51)",
+          "num": "17.1",
+          "title": "COMPLIANCE STATEMENT",
+          "score": 70,
+          "extract": "tense_shift",
+          "max_words": 60
+        }
+      ],
+      "trace_lines": 2,
+      "protocol_blocks": []
+    },
+    {
+      "id": "5.3",
+      "hits": [
+        {
+          "pull": 1,
+          "doc": "PROTOCOL",
+          "ref": "PROTOCOL §16.1 'INFORMED CONSENT PROCESS' (p.45)",
+          "num": "16.1",
+          "title": "INFORMED CONSENT PROCESS",
+          "score": 102,
+          "extract": "tense_shift",
+          "max_words": 120
+        }
+      ],
+      "trace_lines": 3,
+      "protocol_blocks": []
+    },
+    {
+      "id": "5.4",
+      "hits": [
+        {
+          "pull": 0,
+          "doc": "CONDUCT",
+          "available": false,
+          "extract": "exact_value",
+          "note": "regulatory_approvals[]: authority, date, reference; registry IDs"
+        }
+      ],
+      "trace_lines": 1,
+      "protocol_blocks": []
+    },
+    {
+      "id": "6",
+      "hits": [
+        {
+          "pull": 0,
+          "doc": "PROTOCOL",
+          "ref": "PROTOCOL §17.10 'RESPONSIBILITIES OF SPONSOR AND STUDY MANAGEMENT' (p.56)",
+          "num": "17.10",
+          "title": "RESPONSIBILITIES OF SPONSOR AND STUDY MANAGEMENT",
+          "score": 68,
+          "extract": "entity_list",
+          "max_words": null
+        },
+        {
+          "pull": 2,
+          "doc": "CONDUCT",
+          "available": false,
+          "extract": "entity_list",
+          "note": null
+        }
+      ],
+      "trace_lines": 0,
+      "protocol_blocks": [
+        {
+          "num": "6",
+          "title": "STUDY SYNOPSIS",
+          "page": 7,
+          "words": 1383
+        },
+        {
+          "num": "10.6",
+          "title": "DEVICE STORAGE",
+          "page": 22,
+          "words": 26
+        },
+        {
+          "num": "16",
+          "title": "QUALITY CONTROL AND QUALITY ASSURANCE",
+          "page": 45,
+          "words": 49
+        },
+        {
+          "num": "16.1",
+          "title": "INFORMED CONSENT PROCESS",
+          "page": 45,
+          "words": 152
+        },
+        {
+          "num": "16.2",
+          "title": "MONITORING",
+          "page": 45,
+          "words": 244
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "hits": [],
+      "trace_lines": 0,
+      "protocol_blocks": [
+        {
+          "num": "10.7",
+          "title": "DEVICE ACCOUNTABILITY",
+          "page": 22,
+          "words": 144
+        },
+        {
+          "num": "16.7",
+          "title": "PROTOCOL VIOLATIONS",
+          "page": 48,
+          "words": 178
+        },
+        {
+          "num": "17",
+          "title": "REGULATORY REQUIREMENTS",
+          "page": 51,
+          "words": 0
+        },
+        {
+          "num": "17.1",
+          "title": "COMPLIANCE STATEMENT",
+          "page": 51,
+          "words": 77
+        },
+        {
+          "num": "17.2",
+          "title": "ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD",
+          "page": 51,
+          "words": 275
+        }
+      ]
+    },
+    {
+      "id": "7.1",
+      "hits": [
+        {
+          "pull": 0,
+          "doc": "PROTOCOL",
+          "ref": "PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15)",
+          "num": "9",
+          "title": "BACKGROUND AND INTRODUCTION",
+          "score": 87,
+          "extract": "intro_full",
+          "max_words": null
+        }
+      ],
+      "trace_lines": 1,
+      "protocol_blocks": [
+        {
+          "num": "17.1",
+          "title": "COMPLIANCE STATEMENT",
+          "page": 51,
+          "words": 77
+        },
+        {
+          "num": "17.10",
+          "title": "RESPONSIBILITIES OF SPONSOR AND STUDY MANAGEMENT",
+          "page": 56,
+          "words": 109
+        },
+        {
+          "num": "17.11",
+          "title": "CLINICAL STUDY REPORT",
+          "page": 56,
+          "words": 44
+        }
+      ]
+    },
+    {
+      "id": "7.2",
+      "hits": [
+        {
+          "pull": 0,
+          "doc": "PROTOCOL",
+          "ref": "PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15)",
+          "num": "9",
+          "title": "BACKGROUND AND INTRODUCTION",
+          "score": 87,
+          "extract": "intro_full",
+          "max_words": null
+        }
+      ],
+      "trace_lines": 12,
+      "protocol_blocks": [
+        {
+          "num": "17.2",
+          "title": "ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD",
+          "page": 51,
+          "words": 275
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "hits": [
+        {
+          "pull": 0,
+          "doc": "PROTOCOL",
+          "ref": "PROTOCOL §12.4 'STUDY OBJECTIVES' (p.26)",
+          "num": "12.4",
+          "title": "STUDY OBJECTIVES",
+          "score": 96,
+          "extract": "list",
+          "max_words": null
+        },
+        {
+          "pull": 2,
+          "doc": "SAP",
+          "ref": "SAP §3.10 'Efficacy Endpoints' (p.11)",
+          "num": "3.10",
+          "title": "Efficacy Endpoints",
+          "score": 94,
+          "extract": "list",
+          "max_words": null
+        }
+      ],
+      "trace_lines": 0,
+      "protocol_blocks": [
+        {
+          "num": "16.8",
+          "title": "PROTOCOL DEVIATIONS",
+          "page": 49,
+          "words": 96
+        },
+        {
+          "num": "17.8",
+          "title": "INVESTIGATOR REIMBURSEMENT AND CONTRACTING",
+          "page": 55,
+          "words": 93
+        },
+        {
+          "num": "18",
+          "title": "PUBLICATION POLICY",
+          "page": 57,
+          "words": 253
+        }
+      ]
+    },
+    {
+      "id": "9.7.1",
+      "hits": [
+        {
+          "pull": 1,
+          "doc": "SAP",
+          "ref": "SAP §3.1 'Analysis Populations' (p.9)",
+          "num": "3.1",
+          "title": "Analysis Populations",
+          "score": 94,
+          "extract": "summarize",
+          "max_words": null
+        },
+        {
+          "pull": 2,
+          "doc": "SAP",
+          "ref": "SAP §3.4 'Baseline and Analysis Visit' (p.10)",
+          "num": "3.4",
+          "title": "Baseline and Analysis Visit",
+          "score": 94,
+          "extract": "summarize",
+          "max_words": 80
+        },
+        {
+          "pull": 2,
+          "doc": "SAP",
+          "ref": "SAP §3.6 'Demographics and Other Baseline Characteristics' (p.10)",
+          "num": "3.6",
+          "title": "Demographics and Other Baseline Characteristics",
+          "score": 94,
+          "extract": "summarize",
+          "max_words": 80
+        },
+        {
+          "pull": 2,
+          "doc": "SAP",
+          "ref": "SAP §3.10.2.3 'Complete Clearance in Subjects With a Single Wart at Baseline' (p.13)",
+          "num": "3.10.2.3",
+          "title": "Complete Clearance in Subjects With a Single Wart at Baseline",
+          "score": 88,
+          "extract": "summarize",
+          "max_words": 80
+        },
+        {
+          "pull": 4,
+          "doc": "SAP",
+          "ref": "SAP §3 'STATISTICAL METHODS' (p.9)",
+          "num": "3",
+          "title": "STATISTICAL METHODS",
+          "score": 77,
+          "extract": "summarize",
+          "max_words": null
+        },
+        {
+          "pull": 4,
+          "doc": "SAP",
+          "ref": "SAP §3.10.2 'Secondary Efficacy Analyses' (p.12)",
+          "num": "3.10.2",
+          "title": "Secondary Efficacy Analyses",
+          "score": 61,
+          "extract": "summarize",
+          "max_words": null
+        },
+        {
+          "pull": 6,
+          "doc": "SAP",
+          "ref": "SAP §3.11.2 'Adverse Events' (p.14)",
+          "num": "3.11.2",
+          "title": "Adverse Events",
+          "score": 91,
+          "extract": "summarize",
+          "max_words": null
+        },
+        {
+          "pull": 6,
+          "doc": "SAP",
+          "ref": "SAP §3.11 'Safety Analyses' (p.13)",
+          "num": "3.11",
+          "title": "Safety Analyses",
+          "score": 84,
+          "extract": "summarize",
+          "max_words": null
+        }
+      ],
+      "trace_lines": 25,
+      "protocol_blocks": []
+    }
+  ],
+  "headings": [
+    {
+      "id": "5",
+      "expected": "ETHICS AND REGULATORY APPROVAL",
+      "actual": "5 ETHICS AND REGULATORY APPROVAL",
+      "number_shown": true,
+      "style": "Heading 1"
+    },
+    {
+      "id": "5.1",
+      "expected": "INDEPENDENT ETHICS COMMITTEE APPROVAL",
+      "actual": "5.1\tINDEPENDENT ETHICS COMMITTEE APPROVAL\t9",
+      "number_shown": true,
+      "style": "toc 2"
+    },
+    {
+      "id": "5.2",
+      "expected": "ETHICAL CONDUCT OF THE STUDY",
+      "actual": "5.2\tETHICAL CONDUCT OF THE STUDY\t9",
+      "number_shown": true,
+      "style": "toc 2"
+    },
+    {
+      "id": "5.3",
+      "expected": "PATIENT INFORMATION AND CONSENT",
+      "actual": "5.3\tPATIENT INFORMATION AND CONSENT\t9",
+      "number_shown": true,
+      "style": "toc 2"
+    },
+    {
+      "id": "5.4",
+      "expected": "REGULATORY APPROVAL",
+      "actual": "5.4\tREGULATORY APPROVAL\t10",
+      "number_shown": true,
+      "style": "toc 2"
+    },
+    {
+      "id": "6",
+      "expected": "INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE",
+      "actual": "6 INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE",
+      "number_shown": true,
+      "style": "Heading 1"
+    },
+    {
+      "id": "7",
+      "expected": "INTRODUCTION",
+      "actual": "7 INTRODUCTION",
+      "number_shown": true,
+      "style": "Heading 1"
+    },
+    {
+      "id": "7.1",
+      "expected": "[THERAPEUTIC AREA]",
+      "actual": "7.1\t[THERAPEUTIC AREA]\t11",
+      "number_shown": true,
+      "style": "toc 2"
+    },
+    {
+      "id": "7.2",
+      "expected": "RATIONALE FOR THE STUDY",
+      "actual": "7.2\tRATIONALE FOR THE STUDY\t11",
+      "number_shown": true,
+      "style": "toc 2"
+    },
+    {
+      "id": "8",
+      "expected": "STUDY OBJECTIVES",
+      "actual": "8 STUDY OBJECTIVES",
+      "number_shown": true,
+      "style": "Heading 1"
+    },
+    {
+      "id": "9.7.1",
+      "expected": "STATISTICAL AND ANALYTICAL PLANS",
+      "actual": "9.7.1\tSTATISTICAL AND ANALYTICAL PLANS\t16",
+      "number_shown": true,
+      "style": "toc 3"
+    }
+  ]
+}

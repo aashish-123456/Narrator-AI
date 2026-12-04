@@ -1,0 +1,22 @@
+{
+  "source_document_id": "5e4265d5-201b-4e84-bf64-6faf277d26c1",
+  "extracted_marker": true,
+  "llm_calls_during_extract_pdf": 1,
+  "evidence_ids": [
+    "EV-P26-PRO",
+    "EV-P26-SAP",
+    "EV-P26-TLF",
+    "EV-P26-FOREIGN"
+  ],
+  "selected_ids": [
+    "EV-P26-PRO",
+    "EV-P26-SAP",
+    "EV-P26-TLF"
+  ],
+  "foreign_in_packet": false,
+  "model_identifier": "gemma3:12b",
+  "draft_status": "CANDIDATE",
+  "validation_findings": [],
+  "export_draft_found": false,
+  "table_status": "PASS"
+}

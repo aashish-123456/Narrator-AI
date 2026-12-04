@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "routing function; no model prompt was sent",
+  "local_daemon_reachable": true,
+  "refused_hosted_url": {
+    "status": "BLOCKED",
+    "endpoint_type": "refused",
+    "url": null,
+    "fallback": null,
+    "reason": "CSR_LLM_ROUTING=local refused a non-local URL."
+  },
+  "unreachable_local": {
+    "status": "BLOCKED",
+    "endpoint_type": "local",
+    "url": "http://127.0.0.1:9",
+    "fallback": null,
+    "reason": "The local endpoint is unavailable. Hosted fallback is disabled."
+  },
+  "configured_local": {
+    "status": "LOCAL",
+    "endpoint_type": "local",
+    "url": "http://127.0.0.1:11434",
+    "fallback": null,
+    "reason": ""
+  },
+  "assembly_executed": false,
+  "hosted_call_made": false
+}

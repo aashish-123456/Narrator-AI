@@ -1,0 +1,24 @@
+{
+  "method": "csr_content_intelligence.map_evidence",
+  "study_id": "SYN-P369-8801",
+  "rows": [
+    {
+      "evidence_id": "E1",
+      "study_id": "SYN-P369-8801",
+      "source_document": "synthetic_tlf.pdf",
+      "page": 1,
+      "mapping_outcome": "SUPPORTED_MAPPING",
+      "eligible": true
+    },
+    {
+      "evidence_id": "E2",
+      "study_id": "A-101-WART-303",
+      "source_document": "SAP_002(Common Warts).pdf",
+      "page": 2,
+      "mapping_outcome": "SOURCE_NOT_PROVIDED",
+      "eligible": false
+    }
+  ],
+  "rendered_csr_contains_these_rows": false,
+  "accepted_for_population": false
+}

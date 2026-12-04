@@ -1,0 +1,15 @@
+source_row,source_component,csr_912_text_match,validation_status
+| Principal investigator name | Sub-investigator or site staff names | Study Site | Site location | Number of enrolled participants |,investigator_site_roster,CHECK,PENDING_VISUAL
+| Adil Adatia | Bruce Ritchie | University of Alberta | Canada | 8 |,investigator_site_roster,CHECK,PENDING_VISUAL
+| Philip H Li | Gordon Kwok Ho Chu James Kwong Yew Hooi Jane Chi Yan Wong Valerie Chiang | Queen Mary Hospital | Hong Kong (China) | 8 |,investigator_site_roster,CHECK,PENDING_VISUAL
+"| Mauro Cancian | Riccardo Senter | Azienda Ospedale, Università Padova | Italy | 5 |",investigator_site_roster,CHECK,PENDING_VISUAL
+| Anna Valerieva Dimitrova | Alex Fam Elena Petkova | DCC Convex | Bulgaria | 5 |,investigator_site_roster,CHECK,PENDING_VISUAL
+| Marcin Stobiecki | Anna Dzieza-Grudnik Malgorzata Bulanda | SP ZOZ Szpital Uniwersytecki w Krakowie | Poland | 5 |,investigator_site_roster,CHECK,PENDING_VISUAL
+| Anete S Grumach | Maine Luellah Demaret Bardou | Centro Universitario Faculdade de Medicina do ABC (FMABC) | Brazil | 4 |,investigator_site_roster,CHECK,PENDING_VISUAL
+| William R Lumry | Joseph West Kimberly Poarch | University of Texas Southwestern Medical Center | United States | 4 |,investigator_site_roster,CHECK,PENDING_VISUAL
+| Daniel F Soteres | Amy Vos Deborah Sweet James Fulton Luke Webb Tianna Voros Wendy Bulow | Asthma & Allergy Associates P.C | United States | 4 |,investigator_site_roster,CHECK,PENDING_VISUAL
+| Nicholas Brodszki | Cornelis Pronk | Skane University Hospital Lund | Sweden | 3 |,investigator_site_roster,CHECK,PENDING_VISUAL
+| Natalia L Fili | Paula Robredo | Hospital Publico Materno Infantil | Argentina | 3 |,investigator_site_roster,CHECK,PENDING_VISUAL
+| Roman Hakl | Jan Baros | Fakultni nemocnice u sv. Anny v Brne | Czech Republic | 3 |,investigator_site_roster,CHECK,PENDING_VISUAL
+| Hye-Ryun Kang | Heung-Woo Park Jeong–Min Park Ji-Hyang Lee Sang-Heon Cho Sun Young Park Young-Chan Kim | Seoul National University Hospital | South Korea | 3 |,investigator_site_roster,CHECK,PENDING_VISUAL
+| Gul Karakaya | Cise Tuccar Hazal Kayikci Ozge Uysal Soyer | Hacettepe University Medical Faculty - Hacettepe University Hospitals | Turkey | 3 |,investigator_site_roster,CHECK,PENDING_VISUAL

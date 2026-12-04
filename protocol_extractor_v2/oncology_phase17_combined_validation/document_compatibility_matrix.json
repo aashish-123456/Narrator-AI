@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "category": "text_pdf_protocol_and_sap",
+      "support": "supported",
+      "fixture": "synthetic ELCA-1016",
+      "result": "VALID",
+      "tests": [
+        "test_phase17_combined_validation"
+      ]
+    },
+    {
+      "category": "mixed_study_package",
+      "support": "supported",
+      "fixture": "synthetic foreign SAP and TLF",
+      "result": "INVALID",
+      "tests": [
+        "test_phase17_combined_validation"
+      ]
+    },
+    {
+      "category": "missing_protocol",
+      "support": "supported",
+      "fixture": "synthetic SAP only",
+      "result": "INCOMPLETE",
+      "tests": [
+        "test_phase17_combined_validation"
+      ]
+    },
+    {
+      "category": "missing_sap",
+      "support": "supported",
+      "fixture": "synthetic protocol only",
+      "result": "INCOMPLETE",
+      "tests": [
+        "test_phase17_combined_validation"
+      ]
+    },
+    {
+      "category": "duplicate_document_text",
+      "support": "partially_supported",
+      "fixture": "two identical synthetic SAPs",
+      "result": "classified, not rejected as duplicates",
+      "tests": [
+        "test_phase17_combined_validation"
+      ]
+    },
+    {
+      "category": "malformed_pdf",
+      "support": "supported",
+      "fixture": "non-PDF bytes",
+      "result": "INCOMPLETE",
+      "tests": [
+        "test_phase17_combined_validation"
+      ]
+    },
+    {
+      "category": "oncology_package_regression",
+      "support": "supported_as_existing_fixture",
+      "fixture": "stored MED1-202201 evidence and Phase 6 outputs",
+      "result": "not re-extracted; protected hashes compared",
+      "tests": [
+        "prior phase suites"
+      ]
+    },
+    {
+      "category": "supplementary_tables",
+      "support": "partially_supported",
+      "fixture": "19 stored oncology candidate tables",
+      "result": "identity UNASSESSED; five page mappings ambiguous",
+      "tests": [
+        "review queue"
+      ]
+    },
+    {
+      "category": "scanned_or_image_only_pdf",
+      "support": "untested",
+      "fixture": null,
+      "result": "no image-only fixture was executed",
+      "tests": []
+    },
+    {
+      "category": "mixed_text_and_scanned_pdf",
+      "support": "untested",
+      "fixture": null,
+      "result": "no mixed-scan fixture was executed",
+      "tests": []
+    },
+    {
+      "category": "docx_ingestion",
+      "support": "untested",
+      "fixture": null,
+      "result": "no DOCX study-package ingestion test was executed",
+      "tests": []
+    },
+    {
+      "category": "xlsx_ingestion",
+      "support": "untested",
+      "fixture": null,
+      "result": "no XLSX study-package ingestion test was executed",
+      "tests": []
+    },
+    {
+      "category": "encrypted_pdf",
+      "support": "untested",
+      "fixture": null,
+      "result": "no encrypted fixture was executed",
+      "tests": []
+    },
+    {
+      "category": "patient_listings",
+      "support": "untested",
+      "fixture": null,
+      "result": "no listing fixture was executed",
+      "tests": []
+    },
+    {
+      "category": "figures_and_charts",
+      "support": "untested",
+      "fixture": null,
+      "result": "no figure fixture was executed",
+      "tests": []
+    },
+    {
+      "category": "protocol_amendments",
+      "support": "untested",
+      "fixture": null,
+      "result": "no amendment fixture was executed",
+      "tests": []
+    },
+    {
+      "category": "therapeutic_areas_beyond_synthetic_examples",
+      "support": "untested",
+      "fixture": "ELCA and two foreign synthetic studies only",
+      "result": "not a general therapeutic-area claim",
+      "tests": []
+    },
+    {
+      "category": "live_oidc_reviewer",
+      "support": "blocked",
+      "fixture": null,
+      "result": "BLOCKED_EXTERNAL_CONFIGURATION",
+      "tests": [
+        "tests_phase16_oidc_validation.py"
+      ]
+    }
+  ]
+}

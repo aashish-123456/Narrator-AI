@@ -1,0 +1,793 @@
+{
+  "pip_bridge_sha256": "249979d2d585537ee4837b5cf46062a79b83b7000e9c388df91f3a3bcf560cec",
+  "documents_in_partial_db": [
+    {
+      "id": "fccb3d2f525c4a2caf46279f12045359",
+      "filename": "coronary artery disease.pdf",
+      "status": "processing",
+      "pages": 60,
+      "coverage": 0.0,
+      "dtype": "protocol"
+    }
+  ],
+  "stored_page_kinds": [
+    {
+      "page": 1,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.041, \"chars\": 1320, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 2,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1036, \"vector_drawings\": 73}"
+    },
+    {
+      "page": 3,
+      "kind": "scanned",
+      "detail": "{\"image_area_ratio\": 0.773, \"chars\": 0, \"vector_drawings\": 0}"
+    },
+    {
+      "page": 4,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2139, \"vector_drawings\": 13}"
+    },
+    {
+      "page": 5,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 5303, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 6,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 5133, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 7,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1441, \"vector_drawings\": 193}"
+    },
+    {
+      "page": 8,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1540, \"vector_drawings\": 156}"
+    },
+    {
+      "page": 9,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1901, \"vector_drawings\": 60}"
+    },
+    {
+      "page": 10,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1490, \"vector_drawings\": 78}"
+    },
+    {
+      "page": 11,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1161, \"vector_drawings\": 65}"
+    },
+    {
+      "page": 12,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1691, \"vector_drawings\": 474}"
+    },
+    {
+      "page": 13,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 901, \"vector_drawings\": 166}"
+    },
+    {
+      "page": 14,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1860, \"vector_drawings\": 807}"
+    },
+    {
+      "page": 15,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2610, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 16,
+      "kind": "hybrid",
+      "detail": "{\"image_area_ratio\": 0.303, \"chars\": 888, \"vector_drawings\": 16}"
+    },
+    {
+      "page": 17,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2195, \"vector_drawings\": 26}"
+    },
+    {
+      "page": 18,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1908, \"vector_drawings\": 12}"
+    },
+    {
+      "page": 19,
+      "kind": "hybrid",
+      "detail": "{\"image_area_ratio\": 0.166, \"chars\": 1385, \"vector_drawings\": 13}"
+    },
+    {
+      "page": 20,
+      "kind": "hybrid",
+      "detail": "{\"image_area_ratio\": 0.251, \"chars\": 852, \"vector_drawings\": 12}"
+    },
+    {
+      "page": 21,
+      "kind": "hybrid",
+      "detail": "{\"image_area_ratio\": 0.229, \"chars\": 1243, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 22,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1482, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 23,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2078, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 24,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1671, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 25,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 884, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 26,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1623, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 27,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1205, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 28,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2423, \"vector_drawings\": 12}"
+    },
+    {
+      "page": 29,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2078, \"vector_drawings\": 12}"
+    },
+    {
+      "page": 30,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2749, \"vector_drawings\": 12}"
+    },
+    {
+      "page": 31,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2281, \"vector_drawings\": 21}"
+    },
+    {
+      "page": 32,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2283, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 33,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2337, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 34,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2077, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 35,
+      "kind": "hybrid",
+      "detail": "{\"image_area_ratio\": 0.298, \"chars\": 686, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 36,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1886, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 37,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1800, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 38,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2408, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 39,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2328, \"vector_drawings\": 82}"
+    },
+    {
+      "page": 40,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2135, \"vector_drawings\": 14}"
+    },
+    {
+      "page": 41,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1773, \"vector_drawings\": 79}"
+    },
+    {
+      "page": 42,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2546, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 43,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 380, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 44,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 679, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 45,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2714, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 46,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2198, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 47,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2052, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 48,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2284, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 49,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2292, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 50,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1163, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 51,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2594, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 52,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2626, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 53,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1775, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 54,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2351, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 55,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2706, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 56,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1538, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 57,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 1820, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 58,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 2582, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 59,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 667, \"vector_drawings\": 11}"
+    },
+    {
+      "page": 60,
+      "kind": "native",
+      "detail": "{\"image_area_ratio\": 0.0, \"chars\": 231, \"vector_drawings\": 11}"
+    }
+  ],
+  "stored_agents": [
+    [
+      "CaptionLinker",
+      "pending",
+      3
+    ],
+    [
+      "DiagramInterpreter",
+      "pending",
+      5
+    ],
+    [
+      "IndexExtractor",
+      "pending",
+      27
+    ],
+    [
+      "OCRConsensus",
+      "failed",
+      1
+    ],
+    [
+      "TableIntelligence",
+      "pending",
+      12
+    ],
+    [
+      "TextExtractor",
+      "extracted",
+      1196
+    ],
+    [
+      "VisualExtractor",
+      "pending",
+      7
+    ]
+  ],
+  "ocr_regions": [
+    {
+      "page": 3,
+      "status": "failed",
+      "notes": "scanned page and no OCR engine or LLM key available"
+    }
+  ],
+  "source_profile": [
+    {
+      "role": "protocol",
+      "filename": "coronary artery disease.pdf",
+      "sha256": "b0f35fe25a1b70d477d4e9c6c79eb99adc3f76d7976d2c5eccbfb3dd590a959e",
+      "bytes": 1095430,
+      "pages": 60,
+      "text_layer_kinds": {
+        "native": 54,
+        "scanned": 1,
+        "hybrid": 5
+      },
+      "non_native_pages": [
+        {
+          "page": 3,
+          "chars": 0,
+          "image_area": 1.0,
+          "drawings": 0,
+          "kind": "scanned"
+        },
+        {
+          "page": 16,
+          "chars": 888,
+          "image_area": 0.303,
+          "drawings": 16,
+          "kind": "hybrid"
+        },
+        {
+          "page": 19,
+          "chars": 1385,
+          "image_area": 0.166,
+          "drawings": 13,
+          "kind": "hybrid"
+        },
+        {
+          "page": 20,
+          "chars": 852,
+          "image_area": 0.251,
+          "drawings": 12,
+          "kind": "hybrid"
+        },
+        {
+          "page": 21,
+          "chars": 1243,
+          "image_area": 0.229,
+          "drawings": 11,
+          "kind": "hybrid"
+        },
+        {
+          "page": 35,
+          "chars": 686,
+          "image_area": 0.298,
+          "drawings": 11,
+          "kind": "hybrid"
+        }
+      ]
+    },
+    {
+      "role": "tlf",
+      "filename": "Tables and figures.pdf",
+      "sha256": "5708d3f56a2f2008b7d87f7d29fbcb188720ccbe93442e75db0c8390b32d8bf6",
+      "bytes": 1106370,
+      "pages": 28,
+      "text_layer_kinds": {
+        "native": 26,
+        "hybrid": 2
+      },
+      "non_native_pages": [
+        {
+          "page": 7,
+          "chars": 742,
+          "image_area": 0.215,
+          "drawings": 1,
+          "kind": "hybrid"
+        },
+        {
+          "page": 8,
+          "chars": 501,
+          "image_area": 0.541,
+          "drawings": 2,
+          "kind": "hybrid"
+        }
+      ]
+    },
+    {
+      "role": "sap",
+      "filename": "SAP_002(Common Warts).pdf",
+      "sha256": "a4f2199e061ac283edadac0c523dc155b3889f31c10ffe93689990b70b3f601f",
+      "bytes": 810758,
+      "pages": 16,
+      "text_layer_kinds": {
+        "scanned": 1,
+        "native": 14,
+        "hybrid": 1
+      },
+      "non_native_pages": [
+        {
+          "page": 1,
+          "chars": 0,
+          "image_area": 1.0,
+          "drawings": 0,
+          "kind": "scanned"
+        },
+        {
+          "page": 5,
+          "chars": 568,
+          "image_area": 0.341,
+          "drawings": 4,
+          "kind": "hybrid"
+        }
+      ]
+    }
+  ],
+  "canonical_study_id": "ELCA-1016",
+  "canonical_sponsor_field": "CONTRACT RESEARCH ORGANIZATION",
+  "package_status": "INVALID",
+  "can_generate": [
+    false,
+    "Foreign-study document(s) detected: Tables and figures.pdf"
+  ],
+  "quarantine": [
+    {
+      "document_id": "tlf_1",
+      "filename": "Tables and figures.pdf",
+      "source_type": "TLF",
+      "status": "FOREIGN",
+      "reason": "STUDY_ID_MISMATCH,FOREIGN_STUDY_CONTEXT,STUDY_ID_MISMATCH",
+      "detected": [],
+      "review_status": "PENDING"
+    },
+    {
+      "document_id": "sap_2",
+      "filename": "SAP_002(Common Warts).pdf",
+      "source_type": "SAP",
+      "status": "UNKNOWN",
+      "reason": "NO_IDENTITY_SIGNAL",
+      "detected": [],
+      "review_status": "PENDING"
+    }
+  ],
+  "classified": [
+    {
+      "document_id": "tlf_1",
+      "filename": "Tables and figures.pdf",
+      "source_type": "TLF",
+      "identity_status": "FOREIGN",
+      "confidence": 0.9,
+      "matched_fields": [],
+      "mismatched_fields": [
+        "study_id"
+      ],
+      "reasons": [
+        "STUDY_ID_MISMATCH",
+        "FOREIGN_STUDY_CONTEXT",
+        "STUDY_ID_MISMATCH"
+      ]
+    },
+    {
+      "document_id": "sap_2",
+      "filename": "SAP_002(Common Warts).pdf",
+      "source_type": "SAP",
+      "identity_status": "UNKNOWN",
+      "confidence": 0.4,
+      "matched_fields": [],
+      "mismatched_fields": [],
+      "reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ]
+    }
+  ],
+  "identity_hits": {
+    "protocol_elca": [
+      {
+        "page": 1,
+        "matched": [
+          "ELCA-1016",
+          "ELCA - 1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 2,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 4,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 5,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 6,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 7,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 8,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 9,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 10,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 11,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 12,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      },
+      {
+        "page": 13,
+        "matched": [
+          "ELCA-1016",
+          "Spectranetics",
+          "Study Protocol Number"
+        ],
+        "line": "Spectranetics Corporation"
+      }
+    ],
+    "tlf_identity": [
+      {
+        "page": 1,
+        "matched": [
+          "Moraleda",
+          "supplement",
+          "doi"
+        ],
+        "line": "Supplementary appendix"
+      },
+      {
+        "page": 2,
+        "matched": [
+          "supplement"
+        ],
+        "line": "Supplementary appendix"
+      },
+      {
+        "page": 3,
+        "matched": [
+          "supplement"
+        ],
+        "line": "SUPPLEMENTARY METHODS"
+      },
+      {
+        "page": 5,
+        "matched": [
+          "Moraleda",
+          "supplement",
+          "doi"
+        ],
+        "line": "Supplementary Methods"
+      },
+      {
+        "page": 20,
+        "matched": [
+          "supplement"
+        ],
+        "line": "Table S17. Incidence rate ratio of days on supplemental oxygen during the first admission"
+      },
+      {
+        "page": 26,
+        "matched": [
+          "doi"
+        ],
+        "line": "One 2019; 14. DOI:10.1371/JOURNAL.PONE.0223301."
+      }
+    ],
+    "sap_identity": [
+      {
+        "page": 2,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 3,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 4,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 5,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 6,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 7,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 8,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 9,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 10,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 11,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 12,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      },
+      {
+        "page": 13,
+        "matched": [
+          "A-101",
+          "wart"
+        ],
+        "line": "Protocol: A-101-WART-303"
+      }
+    ]
+  },
+  "identity_hit_counts": {
+    "protocol_elca": 59,
+    "tlf_identity": 6,
+    "sap_identity": 15
+  }
+}

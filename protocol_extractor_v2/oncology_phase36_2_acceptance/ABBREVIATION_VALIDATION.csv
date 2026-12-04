@@ -1,0 +1,4 @@
+abbreviation,expansion,used_in_csr,first_use_expanded,validation_status,required_action,study_id
+AE,adverse event,True,True,SUPPORTED,,SYN-P36-CARD-1001
+MMD,monthly migraine days,True,False,SUPPORTED,Confirm first-use expansion in generated prose.,SYN-P36-NEURO-2001
+DLT,dose-limiting toxicity,True,False,SUPPORTED,Confirm first-use expansion in generated prose.,SYN-P36-ONC-3001

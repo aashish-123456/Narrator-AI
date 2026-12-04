@@ -1,0 +1,86 @@
+{
+  "SYN-P36-CARD-1001": {
+    "study_id": "SYN-P36-CARD-1001",
+    "docx_reopened": true,
+    "pdf_reopened": true,
+    "pdf_pages": 29,
+    "nonempty_template_headings": 75,
+    "blank_pages": [],
+    "overflow_text_blocks": [],
+    "embedded_images": 1,
+    "study_id_present": true,
+    "title_present": true,
+    "objective_present": true,
+    "table_present": true,
+    "table_expected": true,
+    "foreign_absent": true,
+    "preview_files": [
+      "synthetic_runs\\SYN-P36-CARD-1001\\previews\\page_1.png",
+      "synthetic_runs\\SYN-P36-CARD-1001\\previews\\page_2.png",
+      "synthetic_runs\\SYN-P36-CARD-1001\\previews\\page_3.png"
+    ],
+    "status": "PASS",
+    "idempotency": {
+      "contract": "semantic_no_duplicate_content",
+      "byte_hash_identical": false,
+      "byte_hash_required": false,
+      "text_identical": true
+    }
+  },
+  "SYN-P36-NEURO-2001": {
+    "study_id": "SYN-P36-NEURO-2001",
+    "docx_reopened": true,
+    "pdf_reopened": true,
+    "pdf_pages": 28,
+    "nonempty_template_headings": 75,
+    "blank_pages": [],
+    "overflow_text_blocks": [],
+    "embedded_images": 0,
+    "study_id_present": true,
+    "title_present": true,
+    "objective_present": true,
+    "table_present": false,
+    "table_expected": false,
+    "foreign_absent": true,
+    "preview_files": [
+      "synthetic_runs\\SYN-P36-NEURO-2001\\previews\\page_1.png",
+      "synthetic_runs\\SYN-P36-NEURO-2001\\previews\\page_2.png",
+      "synthetic_runs\\SYN-P36-NEURO-2001\\previews\\page_3.png"
+    ],
+    "status": "PASS",
+    "idempotency": {
+      "contract": "semantic_no_duplicate_content",
+      "byte_hash_identical": false,
+      "byte_hash_required": false,
+      "text_identical": true
+    }
+  },
+  "SYN-P36-ONC-3001": {
+    "study_id": "SYN-P36-ONC-3001",
+    "docx_reopened": true,
+    "pdf_reopened": true,
+    "pdf_pages": 29,
+    "nonempty_template_headings": 75,
+    "blank_pages": [],
+    "overflow_text_blocks": [],
+    "embedded_images": 1,
+    "study_id_present": true,
+    "title_present": true,
+    "objective_present": true,
+    "table_present": true,
+    "table_expected": true,
+    "foreign_absent": true,
+    "preview_files": [
+      "synthetic_runs\\SYN-P36-ONC-3001\\previews\\page_1.png",
+      "synthetic_runs\\SYN-P36-ONC-3001\\previews\\page_2.png",
+      "synthetic_runs\\SYN-P36-ONC-3001\\previews\\page_3.png"
+    ],
+    "status": "PASS",
+    "idempotency": {
+      "contract": "semantic_no_duplicate_content",
+      "byte_hash_identical": false,
+      "byte_hash_required": false,
+      "text_identical": true
+    }
+  }
+}
