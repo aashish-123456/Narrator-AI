@@ -3726,6 +3726,47 @@ def _csr_export(page, tlf_items, sap_951=None, sap_doc=None, sap_url="", abbr_ro
                 except Exception as e:
                     st.error(f"CSR build failed — {type(e).__name__}: {e}")
 
+    # ---- Hybrid cloud→local export: package everything the Word build needs into one .zip so
+    #      the .docx can be produced on a Windows machine with Word. Streamlit Cloud / Linux
+    #      cannot run Word COM, so there the heavy build runs in the cloud and Word runs locally
+    #      via narrator_local_export.py. Harmless on Windows (an alternative to in-app export). ----
+    with st.expander("⬇ Export bundle — build the .docx locally (for cloud / no-Word hosts)",
+                     expanded=False):
+        st.caption(
+            "Packages this CSR's inputs (extraction result, TLF, figures, sections, template) "
+            "into one .zip. Download it, then on a Windows machine with Microsoft Word run "
+            "`narrator_local_export.py <bundle.zip>` to produce the .docx. Lets the slow build "
+            "run in the cloud while Word runs on your machine.")
+        if st.button("Prepare export bundle", key="prepare_export_bundle_btn",
+                     disabled=not _can_build):
+            try:
+                import csr_export_bundle as _ceb
+                _pr = st.session_state.get("pip_result")
+                _bslug = _protocol_slug(_pr) if _pr is not None else "CSR"
+                _bundle_bytes = _ceb.make_bundle(
+                    st.session_state,
+                    slug=_bslug, page=page, pkg_docs=_pkg_docs, tlf_items=tlf_items,
+                    figures=figures, synopsis=synopsis, objectives=objectives, soa=soa,
+                    sap_doc=sap_doc, sap_951=sap_951, sap_url=sap_url, sec5=sec5, sec6=sec6,
+                    sec912=sec912, sec981=sec981, centres=centres, sec945=sec945,
+                    sec5_subs=sec5_subs, sec6_subs=sec6_subs, personnel=personnel,
+                    signatures=signatures, composition=composition, comp_version=comp_version,
+                    section95_model=section95_model, abbr_rows=abbr_rows, manual_fill=_manual_fill,
+                    package_confirmations=_confs,
+                    use_composition=bool(st.session_state.get("csr_use_composition", False)),
+                )
+                st.session_state["csr_export_bundle"] = _bundle_bytes
+                st.session_state["csr_export_bundle_name"] = f"{_bslug}_export_bundle.zip"
+                st.success(f"Bundle ready — {len(_bundle_bytes) / 1_048_576:.1f} MB", icon="✅")
+            except Exception as e:
+                st.error(f"Could not prepare bundle — {type(e).__name__}: {e}")
+        _bb = st.session_state.get("csr_export_bundle")
+        if _bb:
+            st.download_button(
+                "Download export bundle (.zip)", _bb,
+                file_name=st.session_state.get("csr_export_bundle_name", "CSR_export_bundle.zip"),
+                mime="application/zip", key="download_export_bundle_btn")
+
     # ---- Experimental: the Zuality rulebook engine (requires OIDC + a production LLM; without
     #      them it emits only its template fallbacks, so it is NOT the default build path). ----
     with st.expander("Rulebook engine (experimental — needs OIDC + production LLM)", expanded=False):
