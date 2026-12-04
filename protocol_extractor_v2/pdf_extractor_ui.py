@@ -3602,6 +3602,10 @@ def _csr_export(page, tlf_items, sap_951=None, sap_doc=None, sap_url="", abbr_ro
     )
     _confs = st.session_state.get("pkg_confirmations", [])
     _can_build = can_export and _content_ready and _step1_done and _n_tlf_ready > 0
+    # Cloud/Linux hosts have no Microsoft Word → the in-app Word build (win32com) can't run there.
+    # Auto-detect (non-Windows ⇒ cloud) or force via CSR_CLOUD_MODE; route users to the export bundle.
+    _cloud_flag = _os.environ.get("CSR_CLOUD_MODE", "").strip().lower()
+    _cloud_mode = (_cloud_flag in ("1", "true", "yes", "on")) if _cloud_flag else (_os.name != "nt")
 
     import csr_composer_export as _cref
     import csr_ui_jobs as _cjobs_export
@@ -3700,11 +3704,15 @@ def _csr_export(page, tlf_items, sap_951=None, sap_doc=None, sap_url="", abbr_ro
     _export_running = bool(_ejid and _ejob and _ejob.status == "running")
     _have_export = bool((st.session_state.get("csr_export") or {}).get("docx"))
     _build_csr_label = "Rebuild CSR" if _have_export and not _export_running else "Build CSR"
+    if _cloud_mode:
+        st.info("☁️ Cloud mode — Microsoft Word isn't available on this host, so the in-app Word "
+                "build is disabled. Use **⬇ Export bundle** below, then run "
+                "`narrator_local_export.py <bundle.zip>` on a Windows machine with Word.")
     if _have_export and not _export_running:
         st.caption("A CSR export is already in this session — downloads are in **§4** below. "
                    "Use **Rebuild CSR** only when Step 1 content or TLF routing changed.")
     if st.button(_build_csr_label, type="primary",
-                 disabled=not _can_build or _export_running,
+                 disabled=not _can_build or _export_running or _cloud_mode,
                  help=(None if _can_build and not _export_running else (
                      "A CSR export is already running in the background."
                      if _export_running else (
@@ -3731,7 +3739,7 @@ def _csr_export(page, tlf_items, sap_951=None, sap_doc=None, sap_url="", abbr_ro
     #      cannot run Word COM, so there the heavy build runs in the cloud and Word runs locally
     #      via narrator_local_export.py. Harmless on Windows (an alternative to in-app export). ----
     with st.expander("⬇ Export bundle — build the .docx locally (for cloud / no-Word hosts)",
-                     expanded=False):
+                     expanded=_cloud_mode):
         st.caption(
             "Packages this CSR's inputs (extraction result, TLF, figures, sections, template) "
             "into one .zip. Download it, then on a Windows machine with Microsoft Word run "
