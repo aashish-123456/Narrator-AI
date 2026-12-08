@@ -1,0 +1,34 @@
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+venv/
+__pycache__/
+*.pyc
+pip-platform/.venv/
+pip-platform/var/
+pip-platform/var-v2/
+*.db
+
+# --- additional virtualenvs (never commit an environment) ---
+.venv/
+.venv-1/
+.venv-312/
+
+# --- sibling project, not Narrator AI source ---
+ai_software_company/
+
+# --- generated build outputs / audits / benchmarks / previews (not source) ---
+phase38_1/
+CSR_PERFORMANCE_AUDIT/
+csr_benchmark*/
+csr_comparison/
+csr_combined_model_test/
+temp/
+/var/
+*.docx
+*.pdf
+synopsis_*preview*.png
+synopsis_*preview*.jpg
+synopsis_preview_part*.jpg
+.vscode/
