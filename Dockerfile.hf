@@ -1,0 +1,62 @@
+# Dockerfile for Hugging Face Spaces
+# Runs both FastAPI backend (port 7860) and Streamlit frontend (port 7861)
+# HF Spaces exposes port 7860 by default
+
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libgomp1 \
+    supervisor \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements
+COPY pip-platform/apps/api/requirements.txt ./requirements-api.txt
+COPY protocol_extractor_v2/requirements.txt ./requirements-frontend.txt
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements-api.txt && \
+    pip install --no-cache-dir -r requirements-frontend.txt
+
+# Copy application code
+COPY . .
+
+# Create directories for data
+RUN mkdir -p /app/pip-platform/var-v2 /app/protocol_extractor_v2/storage /app/protocol_extractor_v2/cache
+
+# Create supervisor config to run both services
+RUN echo "[supervisord]\n\
+nodaemon=true\n\
+logfile=/dev/stdout\n\
+loglevel=info\n\
+\n\
+[program:backend]\n\
+command=python -m uvicorn pip_api.main:app --host 0.0.0.0 --port 7860\n\
+directory=/app/pip-platform/apps/api\n\
+autostart=true\n\
+autorestart=true\n\
+stdout_logfile=/dev/stdout\n\
+stderr_logfile=/dev/stderr\n\
+environment=CSR_DB_PATH=/app/pip-platform/var-v2/pip.db,CSR_STORAGE_ROOT=/app/protocol_extractor_v2/storage,CSR_JSON_CACHE=1,CSR_LLM_PROVIDER=nvidia,CSR_LLM_ROUTING=hosted,NVIDIA_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,OLLAMA_EMBED_MODEL=nomic-embed-text\n\
+\n\
+[program:frontend]\n\
+command=streamlit run protocol_extractor.py --server.port=7861 --server.address=0.0.0.0 --server.headless=true --server.fileWatcherType=none --server.maxUploadSize=2048\n\
+directory=/app/protocol_extractor_v2\n\
+autostart=true\n\
+autorestart=true\n\
+stdout_logfile=/dev/stdout\n\
+stderr_logfile=/dev/stderr\n\
+environment=PIP_API_URL=http://localhost:7860,CSR_DB_PATH=/app/pip-platform/var-v2/pip.db,CSR_STORAGE_ROOT=/app/protocol_extractor_v2/storage,CSR_JSON_CACHE=1,CSR_LLM_PROVIDER=nvidia,CSR_LLM_ROUTING=hosted,NVIDIA_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,OLLAMA_EMBED_MODEL=nomic-embed-text\n" > /etc/supervisor/conf.d/supervisord.conf
+
+# Expose port 7860 (HF Spaces default)
+EXPOSE 7860
+
+# Run supervisor
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
