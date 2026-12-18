@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "support": "supported",
+  "fixture": "synthetic SYN-DERM-2204 amendment",
+  "expected": "a changed primary endpoint stays visible and blocks generation",
+  "conflict_status": "REVIEW_REQUIRED",
+  "protocol_endpoint": "IGA success at Week 16",
+  "amendment_endpoint": "IGA success at Week 24",
+  "amendment_role_retained": true,
+  "matching_amendment_status": "VALID",
+  "passed": true
+}

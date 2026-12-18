@@ -1,0 +1,20 @@
+{
+  "real_elca_1016_csr": "BLOCKED",
+  "reason": "Protocol extraction is PARTIALLY_EXTRACTED. The TLF is foreign. The SAP is A-101-WART-303. No complete clinical CSR was generated.",
+  "synthetic_track": {
+    "study_id": "SYN-P369-8801",
+    "label": "SYNTHETIC FIXTURE — not a clinical study",
+    "package_status": "VALID",
+    "enforcement": "CSR_ENFORCE_STUDY_PACKAGE=1",
+    "docx": "synthetic_csr/SYN-P369-8801_synthetic_csr.docx",
+    "pdf": "synthetic_csr/SYN-P369-8801_synthetic_csr.pdf",
+    "pdf_pages": 28,
+    "pdf_characters": 24214,
+    "study_id_found_in_pdf": false,
+    "foreign_ids_found_in_pdf": false,
+    "template_unchanged": true,
+    "study_specific_narrative_inserted": false,
+    "accepted_for_population": false,
+    "second_run": "NOT_RUN"
+  }
+}

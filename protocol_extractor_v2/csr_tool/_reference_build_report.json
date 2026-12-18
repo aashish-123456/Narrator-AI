@@ -1,0 +1,19 @@
+{
+  "seconds": 2776.5,
+  "placed_count": 81,
+  "placed_key": [
+    "9.3.1 Inclusion Criteria",
+    "11.5.1 Analysis of Efficacy (early, +6 table(s))",
+    "14 Tables, Figures and Graphs (early, 18 tables, v4.1)",
+    "14 Figures (early, 5 figure(s))"
+  ],
+  "missing": [],
+  "metrics": {
+    "bytes": 1663077,
+    "chars": 379098,
+    "w_tbl": 48,
+    "table_s": 12,
+    "has_pha": true,
+    "inc_nums": 9
+  }
+}

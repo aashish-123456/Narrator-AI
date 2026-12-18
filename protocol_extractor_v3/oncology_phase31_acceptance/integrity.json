@@ -1,0 +1,12 @@
+{
+  "differences": [],
+  "measured_production_sqlite": "e3c7fdf610eed8a97bacc4927952b5ce2074e59f623facc2bc3ef953c6ff68b1",
+  "phase30_recorded_sqlite": "e3c7fdf610eed8a97bacc4927952b5ce2074e59f623facc2bc3ef953c6ff68b1",
+  "phase31_request_sqlite": "e3c7fdf610eed8a97bacc4927952bce2074e59f623facc2bc3ef953c6ff68b1",
+  "request_string_matches_measured": false,
+  "phase30_string_matches_measured": true,
+  "historical_phase17_sqlite": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "historical_hash_replaced": false,
+  "byte_level_backup": "UNAVAILABLE",
+  "template_unchanged": true
+}

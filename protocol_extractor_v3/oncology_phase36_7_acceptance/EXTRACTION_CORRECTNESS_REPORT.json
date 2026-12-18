@@ -1,0 +1,31 @@
+{
+  "status": "NOT_COMPLETED",
+  "claimed_complete": false,
+  "method": "Read-only comparison of the partial SQLite page rows with the source PDF. No accuracy percentage is assigned.",
+  "source_pages": 60,
+  "stored_pages": 60,
+  "missing_page_rows": 0,
+  "page_3": {
+    "source_text_chars": 0,
+    "source_kind": "scanned image page",
+    "ocr_status": "failed",
+    "ocr_text_recovered": false
+  },
+  "native_and_hybrid_text": {
+    "text_regions_present": 1196,
+    "page_by_page_completeness": "NOT_VERIFIED",
+    "reason": "The document status is processing and coverage is 0. Later table, figure, caption, and index agents did not finish."
+  },
+  "reading_order": "NOT_VERIFIED",
+  "tables": "NOT_VERIFIED",
+  "duplicate_pages": "NOT_VERIFIED",
+  "header_footer": "NOT_VERIFIED",
+  "identity_in_source_text": {
+    "protocol_number": "ELCA-1016",
+    "location": "page 1 text layer"
+  },
+  "exclusions": [
+    "Partial regions are not treated as a complete protocol.",
+    "Tables and figures.pdf and SAP_002(Common Warts).pdf were not extracted."
+  ]
+}

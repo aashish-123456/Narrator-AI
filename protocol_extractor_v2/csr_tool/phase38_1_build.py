@@ -24,8 +24,8 @@ _INPUTS = {
         r"C:\Users\aashish\Downloads\A Phase 3, Randomized, Double-blind, Placebo-controlled, "
         r"Cross-over Study of Oral Deucrictibant.pdf"
     ),
-    "template_doc": Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc"),
-    "template_docx": Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.docx"),
+    "template_doc": Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc"),
+    "template_docx": Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc"),
     "changes_md": _ROOT / "CSR_CHANGES_BY_SECTION.md",
     "corrections": _ROOT / "CORRECTIONS_AND_PATTERNS.txt",
 }

@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "browser_tested": false,
+  "browser_automation_available": false,
+  "streamlit_apptest_available": true,
+  "apptest_executed": false,
+  "oidc_operational": false,
+  "auth_secrets_configured": false,
+  "oidc_settings": {
+    "redirect_uri": "absent",
+    "cookie_secret": "absent",
+    "client_id": "absent",
+    "client_secret": "absent",
+    "server_metadata_url": "absent"
+  },
+  "blocker": "No browser automation tool is available, and no .streamlit/secrets.toml OIDC registration is present. AppTest was not run because document classification calls use_llm=True and the configured provider is external."
+}

@@ -174,8 +174,8 @@ def _artifact_type(obj) -> str:
         import csr_assembly
         if csr_assembly.is_patient_level_listing(obj):
             return "LISTING"
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "evidence_router")
     name = getattr(obj, "name", "") or getattr(obj, "title", "") or ""
     if re.search(r"\blisting\b|line\s+listing|by\s+(patient|subject)", name, re.I):
         return "LISTING"
@@ -564,6 +564,7 @@ def _sec_key(s: str):
 # It SELECTS which complete TLF table/figure artifacts populate §11.5 — it never rewrites a table,
 # never touches numbers, never writes Word (the renderer does that). §14 is unaffected.
 from dataclasses import dataclass as _dc
+from csr_exc import swallow
 
 
 @_dc
@@ -637,8 +638,8 @@ def deterministic_select(tlf_items, contract: dict, study_ctx=None) -> list:
                 txt = "\n".join(str(getattr(it, a, "") or "") for a in ("name", "markdown", "footnote"))
                 if getattr(sc.validate_source_identity(txt, study_ctx), "study_match", None) is False:
                     continue
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "evidence_router")
         doms = classify_domains(it)
         if (doms & allowed) and not (doms & set(contract.get("forbidden_domains") or [])):
             out.append(it)
@@ -772,8 +773,8 @@ def section12_deterministic(tlf_items, section: str, study_ctx=None) -> list:
             r = A.vitals_tlf_routing(tlf_items)
             return list((r.get("tables") or []) + (r.get("listing") or []))
         return []
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "evidence_router")
     # --- Pure-Python regex fallback (no csr_assembly dependency) --- #
     # Applies when csr_assembly cannot be imported (e.g. fitz/PyMuPDF absent in test envs).
     # Uses the same ICH-E3 semantic signals as the full assembly routers. Study-agnostic.

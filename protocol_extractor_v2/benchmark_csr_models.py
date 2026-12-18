@@ -15,6 +15,7 @@ import sys
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from csr_exc import swallow
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -61,8 +62,8 @@ def _set_model(name: str) -> None:
         from pip_api.config import get_settings
 
         get_settings.cache_clear()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "benchmark_csr_models")
 
 
 def _identity_ok(title: str, drug: str, proto_num: str) -> bool:

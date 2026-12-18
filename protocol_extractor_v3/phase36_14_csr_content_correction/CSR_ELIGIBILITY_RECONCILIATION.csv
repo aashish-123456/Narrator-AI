@@ -1,0 +1,9 @@
+source_criterion,csr_destination,extraction_status,validation
+inclusion #5,9.3.1,EXTRACTED,PENDING
+inclusion #6,9.3.1,EXTRACTED,PENDING
+inclusion #7,9.3.1,EXTRACTED,PENDING
+inclusion #1,9.3.1,EXTRACTED,PENDING
+exclusion #5,9.3.2,EXTRACTED,PENDING
+exclusion #6,9.3.2,EXTRACTED,PENDING
+exclusion #7,9.3.2,EXTRACTED,PENDING
+exclusion #1,9.3.2,EXTRACTED,PENDING

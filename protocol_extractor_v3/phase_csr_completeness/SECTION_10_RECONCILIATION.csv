@@ -1,0 +1,3 @@
+section_id,section_title,csr_status,csr_chars,source_requirement,validation_status,notes
+10.1,Disposition,THIN,2,Verified TLF disposition/deviation tables,GAP,Protocol-only narrative insufficient for results CSR
+10.2,Protocol Deviations,THIN,22,Verified TLF disposition/deviation tables,GAP,Protocol-only narrative insufficient for results CSR

@@ -1,0 +1,837 @@
+{
+  "PROTOCOL": [
+    {
+      "num": "0",
+      "title": "front matter",
+      "page": 1,
+      "words": 114
+    },
+    {
+      "num": "1",
+      "title": "STUDY CONTACT INFORMATION DETAILS",
+      "page": 2,
+      "words": 93
+    },
+    {
+      "num": "2",
+      "title": "LIST OF PARTICIPATING INVESTIGATORS",
+      "page": 2,
+      "words": 9
+    },
+    {
+      "num": "4",
+      "title": "PROTOCOL SIGNATURE PAGE",
+      "page": 4,
+      "words": 276
+    },
+    {
+      "num": "6",
+      "title": "STUDY SYNOPSIS",
+      "page": 7,
+      "words": 1383
+    },
+    {
+      "num": "9",
+      "title": "BACKGROUND AND INTRODUCTION",
+      "page": 15,
+      "words": 684
+    },
+    {
+      "num": "10",
+      "title": "INVESTIGATIONAL DEVICE",
+      "page": 18,
+      "words": 0
+    },
+    {
+      "num": "10.1",
+      "title": "DEVICE NAME",
+      "page": 18,
+      "words": 44
+    },
+    {
+      "num": "10.2",
+      "title": "MODELS:",
+      "page": 18,
+      "words": 203
+    },
+    {
+      "num": "10.3",
+      "title": "INDICATIONS FOR USE",
+      "page": 19,
+      "words": 208
+    },
+    {
+      "num": "10.4",
+      "title": "DEVICE FAILURE/ MALFUNCTIONS",
+      "page": 21,
+      "words": 80
+    },
+    {
+      "num": "10.5",
+      "title": "DEVICE SUPPLY & DEVICE LABELING",
+      "page": 21,
+      "words": 78
+    },
+    {
+      "num": "10.6",
+      "title": "DEVICE STORAGE",
+      "page": 22,
+      "words": 26
+    },
+    {
+      "num": "10.7",
+      "title": "DEVICE ACCOUNTABILITY",
+      "page": 22,
+      "words": 144
+    },
+    {
+      "num": "11",
+      "title": "RISK BENEFITS EVALUATIONS",
+      "page": 23,
+      "words": 544
+    },
+    {
+      "num": "12",
+      "title": "CLINICAL INVESTIGATION",
+      "page": 26,
+      "words": 0
+    },
+    {
+      "num": "12.1",
+      "title": "STUDY DESIGN",
+      "page": 26,
+      "words": 31
+    },
+    {
+      "num": "12.2",
+      "title": "STUDY POPULATION",
+      "page": 26,
+      "words": 71
+    },
+    {
+      "num": "12.3",
+      "title": "STUDY DURATION",
+      "page": 26,
+      "words": 74
+    },
+    {
+      "num": "12.4",
+      "title": "STUDY OBJECTIVES",
+      "page": 26,
+      "words": 173
+    },
+    {
+      "num": "13",
+      "title": "CLINICAL INVESTIGATION PROCEDURES",
+      "page": 28,
+      "words": 2110
+    },
+    {
+      "num": "14",
+      "title": "ADVERSE EVENT & DEVICE DEFICIENCIES",
+      "page": 35,
+      "words": 2069
+    },
+    {
+      "num": "15",
+      "title": "STATISTICAL ANALYSIS",
+      "page": 44,
+      "words": 79
+    },
+    {
+      "num": "16",
+      "title": "QUALITY CONTROL AND QUALITY ASSURANCE",
+      "page": 45,
+      "words": 49
+    },
+    {
+      "num": "16.1",
+      "title": "INFORMED CONSENT PROCESS",
+      "page": 45,
+      "words": 152
+    },
+    {
+      "num": "16.2",
+      "title": "MONITORING",
+      "page": 45,
+      "words": 244
+    },
+    {
+      "num": "16.3",
+      "title": "SOURCE DATA",
+      "page": 46,
+      "words": 131
+    },
+    {
+      "num": "16.4",
+      "title": "DATA COLLECTION",
+      "page": 47,
+      "words": 180
+    },
+    {
+      "num": "16.5",
+      "title": "DATA MANAGEMENT",
+      "page": 47,
+      "words": 137
+    },
+    {
+      "num": "16.6",
+      "title": "PROTOCOL COMPLIANCE",
+      "page": 48,
+      "words": 113
+    },
+    {
+      "num": "16.7",
+      "title": "PROTOCOL VIOLATIONS",
+      "page": 48,
+      "words": 178
+    },
+    {
+      "num": "16.8",
+      "title": "PROTOCOL DEVIATIONS",
+      "page": 49,
+      "words": 96
+    },
+    {
+      "num": "16.9",
+      "title": "PROTOCOL AMENDMENTS",
+      "page": 49,
+      "words": 132
+    },
+    {
+      "num": "16.10",
+      "title": "AUDITS / INSPECTIONS",
+      "page": 50,
+      "words": 71
+    },
+    {
+      "num": "17",
+      "title": "REGULATORY REQUIREMENTS",
+      "page": 51,
+      "words": 0
+    },
+    {
+      "num": "17.1",
+      "title": "COMPLIANCE STATEMENT",
+      "page": 51,
+      "words": 77
+    },
+    {
+      "num": "17.2",
+      "title": "ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD",
+      "page": 51,
+      "words": 275
+    },
+    {
+      "num": "17.3",
+      "title": "INSURANCE",
+      "page": 52,
+      "words": 74
+    },
+    {
+      "num": "17.4",
+      "title": "PATIENT AND DATA CONFIDENTIALITY",
+      "page": 52,
+      "words": 192
+    },
+    {
+      "num": "17.5",
+      "title": "RECORDS",
+      "page": 53,
+      "words": 145
+    },
+    {
+      "num": "17.6",
+      "title": "RECORD RETENTION",
+      "page": 54,
+      "words": 99
+    },
+    {
+      "num": "17.7",
+      "title": "STUDY TERMINATION",
+      "page": 54,
+      "words": 244
+    },
+    {
+      "num": "17.8",
+      "title": "INVESTIGATOR REIMBURSEMENT AND CONTRACTING",
+      "page": 55,
+      "words": 93
+    },
+    {
+      "num": "17.9",
+      "title": "RESPONSIBILITIES OF INVESTIGATORS",
+      "page": 55,
+      "words": 101
+    },
+    {
+      "num": "17.10",
+      "title": "RESPONSIBILITIES OF SPONSOR AND STUDY MANAGEMENT",
+      "page": 56,
+      "words": 109
+    },
+    {
+      "num": "17.11",
+      "title": "CLINICAL STUDY REPORT",
+      "page": 56,
+      "words": 44
+    },
+    {
+      "num": "18",
+      "title": "PUBLICATION POLICY",
+      "page": 57,
+      "words": 253
+    },
+    {
+      "num": "19",
+      "title": "REFERENCES",
+      "page": 58,
+      "words": 351
+    },
+    {
+      "num": "20",
+      "title": "APPENDICES",
+      "page": 60,
+      "words": 11
+    }
+  ],
+  "SAP": [
+    {
+      "num": "0",
+      "title": "front matter",
+      "page": 1,
+      "words": 83
+    },
+    {
+      "num": "1",
+      "title": "STUDY OBJECTIVES",
+      "page": 4,
+      "words": 65
+    },
+    {
+      "num": "2",
+      "title": "STUDY DESIGN",
+      "page": 4,
+      "words": 1022
+    },
+    {
+      "num": "3",
+      "title": "STATISTICAL METHODS",
+      "page": 9,
+      "words": 0
+    },
+    {
+      "num": "3.1",
+      "title": "Analysis Populations",
+      "page": 9,
+      "words": 78
+    },
+    {
+      "num": "3.2",
+      "title": "Treatment Groups and Data Presentation",
+      "page": 9,
+      "words": 263
+    },
+    {
+      "num": "3.3",
+      "title": "Study Day and Period Study Day",
+      "page": 10,
+      "words": 154
+    },
+    {
+      "num": "3.4",
+      "title": "Baseline and Analysis Visit",
+      "page": 10,
+      "words": 83
+    },
+    {
+      "num": "3.5",
+      "title": "Subject Enrollment and Disposition",
+      "page": 10,
+      "words": 104
+    },
+    {
+      "num": "3.6",
+      "title": "Demographics and Other Baseline Characteristics",
+      "page": 10,
+      "words": 46
+    },
+    {
+      "num": "3.7",
+      "title": "Wart Characteristics at Study Entry and During the Study",
+      "page": 11,
+      "words": 44
+    },
+    {
+      "num": "3.8",
+      "title": "Prior and Concomitant Medications, Therapies and Procedures",
+      "page": 11,
+      "words": 45
+    },
+    {
+      "num": "3.9",
+      "title": "Protocol Violations",
+      "page": 11,
+      "words": 62
+    },
+    {
+      "num": "3.10",
+      "title": "Efficacy Endpoints",
+      "page": 11,
+      "words": 144
+    },
+    {
+      "num": "3.10.1",
+      "title": "Primary Efficacy Analysis - Complete Clearance of All Warts",
+      "page": 11,
+      "words": 133
+    },
+    {
+      "num": "3.10.2",
+      "title": "Secondary Efficacy Analyses",
+      "page": 12,
+      "words": 0
+    },
+    {
+      "num": "3.10.2.1",
+      "title": "Durability of Response",
+      "page": 12,
+      "words": 156
+    },
+    {
+      "num": "3.10.2.2",
+      "title": "Mean Per-Subject Percent Wart Cleared",
+      "page": 12,
+      "words": 76
+    },
+    {
+      "num": "3.10.2.3",
+      "title": "Complete Clearance in Subjects With a Single Wart at Baseline",
+      "page": 13,
+      "words": 59
+    },
+    {
+      "num": "3.10.2.4",
+      "title": "Time to Clearance of All Warts",
+      "page": 13,
+      "words": 96
+    },
+    {
+      "num": "3.11",
+      "title": "Safety Analyses",
+      "page": 13,
+      "words": 94
+    },
+    {
+      "num": "3.11.1",
+      "title": "Extent of Exposure",
+      "page": 13,
+      "words": 189
+    },
+    {
+      "num": "3.11.2",
+      "title": "Adverse Events",
+      "page": 14,
+      "words": 224
+    },
+    {
+      "num": "3.11.3",
+      "title": "Local Skin Reactions",
+      "page": 14,
+      "words": 90
+    },
+    {
+      "num": "3.11.4",
+      "title": "Laboratory Evaluations",
+      "page": 14,
+      "words": 98
+    },
+    {
+      "num": "3.12",
+      "title": "Interim Analyses",
+      "page": 15,
+      "words": 8
+    },
+    {
+      "num": "3.13",
+      "title": "Sample Size",
+      "page": 15,
+      "words": 139
+    },
+    {
+      "num": "3.14",
+      "title": "Changes in/ Clarifications to the Conduct of the Study or Planned Analysis",
+      "page": 15,
+      "words": 95
+    },
+    {
+      "num": "4",
+      "title": "STATISTICAL SOFTWARE",
+      "page": 15,
+      "words": 18
+    },
+    {
+      "num": "5",
+      "title": "REFERENCES",
+      "page": 15,
+      "words": 259
+    }
+  ],
+  "TLF": [
+    {
+      "id": "Figure s1",
+      "title": "Stopping Boundaries                                                                                    6",
+      "page": 3,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Figure s3",
+      "title": "Subgroup analysis                                                                                      7",
+      "page": 3,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Table s1.",
+      "title": "Enrolling centres                                                                                      8",
+      "page": 3,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s2.",
+      "title": "Eligibility criteria                                                                                   9",
+      "page": 3,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s3",
+      "title": "Demographic and Clinical Characteristics at Baseline (factorial-group analyses)                        10",
+      "page": 3,
+      "category": "DEMOGRAPHICS_BASELINE"
+    },
+    {
+      "id": "Table s4",
+      "title": "Laboratory characteristics at baseline                                                                 12",
+      "page": 3,
+      "category": "LABORATORY"
+    },
+    {
+      "id": "Table s5",
+      "title": "Characteristics of patients who died                                                                   12",
+      "page": 3,
+      "category": "DEMOGRAPHICS_BASELINE"
+    },
+    {
+      "id": "Table s6",
+      "title": "Coefficients for Cox proportional model                                                                13",
+      "page": 3,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s7",
+      "title": "Primary endpoint: coefficients of the time to event (mortality) analysis                               13",
+      "page": 3,
+      "category": "EFFICACY_PRIMARY"
+    },
+    {
+      "id": "Table s8",
+      "title": "Primary endpoint: coefficients of the short-term (15-days mortality) analysis. Logistic regression",
+      "page": 3,
+      "category": "EFFICACY_PRIMARY"
+    },
+    {
+      "id": "Table s9",
+      "title": "Primary endpoint: coefficients of the time to event (mortality) analysis excluding deaths occurred",
+      "page": 3,
+      "category": "DEATHS"
+    },
+    {
+      "id": "Table s10",
+      "title": "Primary endpoint: coefficients of the short-term (15-days mortality) analysis excluding deaths",
+      "page": 3,
+      "category": "DEATHS"
+    },
+    {
+      "id": "Table s11",
+      "title": "Primary endpoint: coefficients of the time to event (mortality) analysis in the per-protocol analysis 15",
+      "page": 3,
+      "category": "EFFICACY_SENSITIVITY"
+    },
+    {
+      "id": "Table s12",
+      "title": "Coefficients of the time to event (mortality) analysis in the factorial-group analysis                16",
+      "page": 3,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s13",
+      "title": "Overview of missing values                                                                            16",
+      "page": 3,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s14",
+      "title": "Variables included in the imputation models                                                           16",
+      "page": 3,
+      "category": "EFFICACY_SENSITIVITY"
+    },
+    {
+      "id": "Table s15",
+      "title": "Primary endpoint: coefficients of the time to event (mortality) analysis in the complete-case analysis",
+      "page": 3,
+      "category": "EFFICACY_PRIMARY"
+    },
+    {
+      "id": "Table s16.",
+      "title": "Incidence rate ratio of cumulative days of hospitalization during 1-year follow-up                   19",
+      "page": 3,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s17.",
+      "title": "Incidence rate ratio of days on supplemental oxygen during the first admission                       19",
+      "page": 3,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s18.",
+      "title": "Participants with one or more Adverse Events during the 1-year follow-up                             19",
+      "page": 3,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s19.",
+      "title": "Restricted mean survival time to Horizon T (RMST).                                                     20",
+      "page": 4,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s20.",
+      "title": "Risk ratios for mortality at predefined time intervals post-treatment with valganciclovir and Number",
+      "page": 4,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s21.",
+      "title": "Sensitivity analysis for landmark time-specific analysis with all the loss to follow-up participants",
+      "page": 4,
+      "category": "EFFICACY_SENSITIVITY"
+    },
+    {
+      "id": "Table s22",
+      "title": "Primary endpoint: coefficients of the time to event (mortality) analysis in the as-treated analysis",
+      "page": 4,
+      "category": "EFFICACY_PRIMARY"
+    },
+    {
+      "id": "Table s23.",
+      "title": "Participants with one or more Adverse Events during the first 15 days of follow-up                     21",
+      "page": 4,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s24.",
+      "title": "Adverse events during the first 15 days of follow-up                                                   22",
+      "page": 4,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s25.",
+      "title": "Neutropenia events occurred during the first 15 days of follow-up                                      22",
+      "page": 4,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s26.",
+      "title": "Anaemia events occurred during the first 15 days of follow-up                                          23",
+      "page": 4,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s27.",
+      "title": "Breakdown of infectious adverse events requiring antimicrobial treatment and other adverse event",
+      "page": 4,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Figure s1",
+      "title": "Stopping Boundaries",
+      "page": 7,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Figure s2",
+      "title": "Kaplan–Meier Event Curves for Death excluding participants who died before 48h of enrolment",
+      "page": 8,
+      "category": "DEATHS"
+    },
+    {
+      "id": "Figure s3",
+      "title": "Subgroup analysis",
+      "page": 8,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Table s1.",
+      "title": "Enrolling centres",
+      "page": 9,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s2.",
+      "title": "Eligibility criteria",
+      "page": 10,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s3",
+      "title": "Demographic and Clinical Characteristics at Baseline (factorial-group analyses)",
+      "page": 11,
+      "category": "DEMOGRAPHICS_BASELINE"
+    },
+    {
+      "id": "Table s4",
+      "title": "Laboratory characteristics at baseline",
+      "page": 13,
+      "category": "LABORATORY"
+    },
+    {
+      "id": "Table s5",
+      "title": "Characteristics of patients who died",
+      "page": 13,
+      "category": "DEMOGRAPHICS_BASELINE"
+    },
+    {
+      "id": "Table s6",
+      "title": "Coefficients for Cox proportional model",
+      "page": 14,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s7",
+      "title": "Primary endpoint: coefficients of the time to event (mortality) analysis",
+      "page": 14,
+      "category": "EFFICACY_PRIMARY"
+    },
+    {
+      "id": "Table s8",
+      "title": "Primary endpoint: coefficients of the short-term (15-days mortality) analysis. Logistic regression",
+      "page": 15,
+      "category": "EFFICACY_PRIMARY"
+    },
+    {
+      "id": "Table s9",
+      "title": "Primary endpoint: coefficients of the time to event (mortality) analysis excluding deaths occurred",
+      "page": 15,
+      "category": "DEATHS"
+    },
+    {
+      "id": "Table s10",
+      "title": "Primary endpoint: coefficients of the short-term (15-days mortality) analysis excluding deaths",
+      "page": 16,
+      "category": "DEATHS"
+    },
+    {
+      "id": "Table s11",
+      "title": "Primary endpoint: coefficients of the time to event (mortality) analysis in the per-protocol analysis",
+      "page": 16,
+      "category": "EFFICACY_SENSITIVITY"
+    },
+    {
+      "id": "Table s12",
+      "title": "Coefficients of the time to event (mortality) analysis in the factorial-group analysis",
+      "page": 17,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s13",
+      "title": "Overview of missing values",
+      "page": 17,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s14",
+      "title": "Variables included in the imputation models",
+      "page": 17,
+      "category": "EFFICACY_SENSITIVITY"
+    },
+    {
+      "id": "Table s15",
+      "title": "Primary endpoint: coefficients of the time to event (mortality) analysis in the complete-case analysis",
+      "page": 19,
+      "category": "EFFICACY_PRIMARY"
+    },
+    {
+      "id": "Table s16.",
+      "title": "Incidence rate ratio of cumulative days of hospitalization during 1-year follow-up",
+      "page": 20,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s17.",
+      "title": "Incidence rate ratio of days on supplemental oxygen during the first admission",
+      "page": 20,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s18.",
+      "title": "Participants with one or more Adverse Events during the 1-year follow-up",
+      "page": 20,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s19.",
+      "title": "Restricted mean survival time to Horizon T (RMST).",
+      "page": 21,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s20.",
+      "title": "Risk ratios for mortality at predefined time intervals post-treatment with valganciclovir and Number",
+      "page": 21,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s21.",
+      "title": "Sensitivity analysis for landmark time-specific analysis with all the loss to follow-up participants",
+      "page": 21,
+      "category": "EFFICACY_SENSITIVITY"
+    },
+    {
+      "id": "Table s22",
+      "title": "Primary endpoint: coefficients of the time to event (mortality) analysis in the as-treated analysis",
+      "page": 22,
+      "category": "EFFICACY_PRIMARY"
+    },
+    {
+      "id": "Table s23.",
+      "title": "Participants with one or more Adverse Events during the first 15 days of follow-up",
+      "page": 22,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s24.",
+      "title": "Adverse events during the first 15 days of follow-up",
+      "page": 23,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s25.",
+      "title": "Neutropenia events occurred during the first 15 days of follow-up",
+      "page": 23,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s26.",
+      "title": "Anaemia events occurred during the first 15 days of follow-up",
+      "page": 24,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s27.",
+      "title": "Breakdown of infectious adverse events requiring antimicrobial treatment and other adverse event",
+      "page": 25,
+      "category": "UNCLASSIFIED"
+    }
+  ],
+  "protocol_synopsis_fields": {}
+}

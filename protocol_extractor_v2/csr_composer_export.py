@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import re
 from typing import Any, Callable
+from csr_exc import swallow
 
 
 def refresh_eligibility_on_page(page, proto_result) -> None:
@@ -29,8 +30,8 @@ def refresh_eligibility_on_page(page, proto_result) -> None:
                 page.inclusion = n_inc
             if need_exc and n_exc is not None:
                 page.exclusion = n_exc
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_composer_export")
 
 
 def ensure_sap_session(session, sap_doc) -> list:
@@ -43,8 +44,8 @@ def ensure_sap_session(session, sap_doc) -> list:
 
             session["csr_sap_951"] = ca.sap_analysis_items(sap_doc)
             session["csr_sap_built"] = True
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_composer_export")
     return session.get("csr_sap_951") or []
 
 
@@ -110,8 +111,8 @@ def section_bundles_for_export(page, tlf_items, figures, session, rag_bundles=No
             ("12", _sec12),
             ("11.5", _sec115),
         ])
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_composer_export")
     for k, v in (session.get("section_bundles") or {}).items():
         if v:
             bundles[k] = v
@@ -152,8 +153,8 @@ def refresh_sec5_sec6(
                 session, proto_result, page,
                 doc_id=getattr(proto_result, "document_id", "") or "")
             sec6_subs = session.get("csr_sec6_subs") or sec6_subs
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_composer_export")
     return sec5_subs, sec6_subs, personnel
 
 
@@ -166,8 +167,8 @@ def refresh_sec981(session, proto_result, page, sec981: str) -> str:
         sec981 = cb.extract_sec981_protocol_text(proto_result, title_page=page) or ""
         if sec981.strip():
             session["csr_sec981"] = sec981
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_composer_export")
     return sec981
 
 
@@ -366,22 +367,91 @@ def run_csr_word_export(
         _pdf_on = os.environ.get("CSR_EXPORT_PDF", "0").strip().lower() in (
             "1", "true", "yes", "on",
         )
-    res = ce.fill_template(
-        ce.DEFAULT_TEMPLATE, page, tlf_items, f"{slug}_CSR", outdir,
-        sap_951=sap_951, sap_doc=sap_doc, sap_url=sap_url, abbr_rows=abbr_rows,
-        synopsis=synopsis, sec5=sec5, sec6=sec6, objectives=objectives, soa=soa,
-        sec912=sec912, sec981=sec981, centres=centres, sec945=sec945,
-        sec5_subs=sec5_subs, sec6_subs=sec6_subs, personnel=personnel,
-        signatures=signatures, composition=_comp_out, figures=figures,
-        section95_model=section95_model,
-        section_bundles=_export_bundles, rag_narratives=_rag_nar,
-        package_docs=pkg_docs, package_confirmations=package_confirmations or [],
-        manual_fill=manual_fill,
-        export_pdf=bool(_pdf_on),
-        on_build_phase=_word_phase,
-        export_timer=timer,
-    )
-    if not res.get("docx"):
+
+    # Detect multi-protocol plans BEFORE running fill_template so a composite PDF containing
+    # >=2 protocol versions does not waste an entire redundant Word export pass before building
+    # each version-aligned CSR below.
+    _plans: list[dict] = []
+    try:
+        import study_package_gate as spg
+
+        _proto_doc = next((d for d in pkg_docs if d.get("kind") == "protocol"), None)
+        _raw_pb = session.get("csr_raw_protocol_bytes")
+        if not _raw_pb and _proto_doc:
+            _raw_pb = getattr(_proto_doc.get("result"), "pdf_bytes", None)
+        if _raw_pb:
+            _plans = spg.plan_csr_builds_from_docs(pkg_docs, combined_protocol_bytes=_raw_pb)
+            if len(_plans) < 2:
+                _plans = spg.plan_csr_builds(_raw_pb)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_composer_export")
+        _plans = []
+
+    _multi_out: dict[str, Any] = {}
+    if len(_plans) >= 2:
+        import csr_multi_build as mb
+
+        _labels = [p["label"] for p in _plans]
+        _export_kw = {
+            "sap_url": sap_url,
+            "abbr_rows": abbr_rows,
+            "sec912": sec912,
+            "sec981": sec981,
+            "centres": centres,
+            "sec945": sec945,
+            "signatures": signatures,
+            "composition": _comp_out,
+            "figures": figures,
+            "section95_model": section95_model,
+            "section_bundles": _export_bundles,
+            "rag_narratives": _rag_nar,
+            "package_confirmations": package_confirmations or [],
+            "manual_fill": manual_fill,
+            "_latest_label": _labels[-1] if _labels else "",
+        }
+        res = None
+        for _pi, _plan in enumerate(_plans):
+            _prog(0.15 + 0.70 * (_pi / max(1, len(_plans))), f"Building CSR ({_plan['label']})…")
+            _plan_kw = dict(_export_kw)
+            _plan_kw["_other_labels"] = [x for x in _labels if x != _plan["label"]]
+            _built = mb.build_one_csr_from_plan(
+                _plan,
+                slug=slug,
+                outdir=outdir,
+                template=ce.DEFAULT_TEMPLATE,
+                export_kwargs=_plan_kw,
+            )
+            _vres = _built["export"]
+            _vlab = _built["label"]
+            _multi_out[_vlab] = {
+                "docx": open(_vres["docx"], "rb").read() if _vres.get("docx") else None,
+                "pdf": open(_vres["pdf"], "rb").read() if _vres.get("pdf") else None,
+                "slug": _built["slug"],
+                "label": _vlab.title(),
+                "placed": _vres.get("placed", []),
+                "missing": _vres.get("missing", []),
+                "pairing_notes": _built.get("pairing_notes", ""),
+                "tlf_count": _built.get("tlf_count", 0),
+                "validation": None,
+            }
+            res = _vres  # latest protocol plan drives primary download/summary
+    else:
+        res = ce.fill_template(
+            ce.DEFAULT_TEMPLATE, page, tlf_items, f"{slug}_CSR", outdir,
+            sap_951=sap_951, sap_doc=sap_doc, sap_url=sap_url, abbr_rows=abbr_rows,
+            synopsis=synopsis, sec5=sec5, sec6=sec6, objectives=objectives, soa=soa,
+            sec912=sec912, sec981=sec981, centres=centres, sec945=sec945,
+            sec5_subs=sec5_subs, sec6_subs=sec6_subs, personnel=personnel,
+            signatures=signatures, composition=_comp_out, figures=figures,
+            section95_model=section95_model,
+            section_bundles=_export_bundles, rag_narratives=_rag_nar,
+            package_docs=pkg_docs, package_confirmations=package_confirmations or [],
+            manual_fill=manual_fill,
+            export_pdf=bool(_pdf_on),
+            on_build_phase=_word_phase,
+            export_timer=timer,
+        )
+    if not res or not res.get("docx"):
         raise RuntimeError("Export finished but no .docx path was returned — Word save may have failed.")
     _tlf_report = _tlf_aud.audit_export_placement(tlf_items, res, study_label=slug)
     for _issue in _tlf_report.get("issues") or []:
@@ -433,8 +503,8 @@ def run_csr_word_export(
         )
         validation = _vr.to_dict()
         validation_md = vld.format_report_md(_vr)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_composer_export")
     timer.mark("validation")
     p37.sync_mark(p37_rec, timer, role="export")
 
@@ -458,70 +528,12 @@ def run_csr_word_export(
         "tlf_placement_audit_md": _tlf_aud.format_report_md(_tlf_report),
     }
 
-    _prog(0.96, "Multi-protocol plans (if any)…")
-    try:
-        import study_package_gate as spg
-
-        _proto_doc = next((d for d in pkg_docs if d.get("kind") == "protocol"), None)
-        _raw_pb = session.get("csr_raw_protocol_bytes")
-        if not _raw_pb and _proto_doc:
-            _raw_pb = getattr(_proto_doc.get("result"), "pdf_bytes", None)
-        if _raw_pb:
-            _plans = spg.plan_csr_builds_from_docs(pkg_docs, combined_protocol_bytes=_raw_pb)
-            if len(_plans) < 2:
-                _plans = spg.plan_csr_builds(_raw_pb)
-            if len(_plans) >= 2:
-                import csr_multi_build as mb
-
-                _labels = [p["label"] for p in _plans]
-                _export_kw = {
-                    "sap_url": sap_url,
-                    "abbr_rows": abbr_rows,
-                    "sec912": sec912,
-                    "sec981": sec981,
-                    "centres": centres,
-                    "sec945": sec945,
-                    "signatures": signatures,
-                    "composition": composition,
-                    "figures": figures,
-                    "section95_model": section95_model,
-                    "section_bundles": _export_bundles,
-                    "rag_narratives": _rag_nar,
-                    "package_confirmations": package_confirmations or [],
-                    "manual_fill": manual_fill,
-                    "_latest_label": _labels[-1] if _labels else "",
-                }
-                _multi_out = {}
-                for _plan in _plans:
-                    _plan_kw = dict(_export_kw)
-                    _plan_kw["_other_labels"] = [x for x in _labels if x != _plan["label"]]
-                    _built = mb.build_one_csr_from_plan(
-                        _plan,
-                        slug=slug,
-                        outdir=outdir,
-                        template=ce.DEFAULT_TEMPLATE,
-                        export_kwargs=_plan_kw,
-                    )
-                    _vres = _built["export"]
-                    _vlab = _built["label"]
-                    _multi_out[_vlab] = {
-                        "docx": open(_vres["docx"], "rb").read() if _vres.get("docx") else None,
-                        "pdf": open(_vres["pdf"], "rb").read() if _vres.get("pdf") else None,
-                        "slug": _built["slug"],
-                        "label": _vlab.title(),
-                        "placed": _vres.get("placed", []),
-                        "missing": _vres.get("missing", []),
-                        "pairing_notes": _built.get("pairing_notes", ""),
-                        "tlf_count": _built.get("tlf_count", 0),
-                        "validation": None,
-                    }
-                payload["csr_multi_exports"] = _multi_out
-                payload["csr_build_plans"] = [
-                    {k: v for k, v in p.items() if k not in ("protocol_bytes", "sap_bytes", "tlf_bytes")}
-                    for p in _plans
-                ]
-    except Exception:
-        pass
+    if _multi_out and len(_plans) >= 2:
+        payload["csr_multi_exports"] = _multi_out
+        payload["csr_build_plans"] = [
+            {k: v for k, v in p.items() if k not in ("protocol_bytes", "sap_bytes", "tlf_bytes")}
+            for p in _plans
+        ]
     timer.mark("multi_protocol_optional")
     p37.sync_mark(p37_rec, timer, role="export")
     _prog(1.0, "CSR Word export finished.")
@@ -531,8 +543,8 @@ def run_csr_word_export(
     session["csr_export_timing"] = timing
     try:
         cbt.write_report(timer)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_composer_export")
     p37_dir = p37.finish_session_recorder(p37_rec, timer, session, role="export")
     if p37_dir is not None:
         _log(f"Phase 37 telemetry: {p37_dir}")

@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from typing import Any, Literal
+from csr_exc import swallow
 
 TlfStatus = Literal["placed", "pending", "not_applicable", "optional_absent"]
 
@@ -107,8 +108,8 @@ def build_subsection_tlf_coverage(
         table_type = ""
         try:
             table_type = contract.to_dict().get("expected_table_type") or ""
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_subsection_tlf_coverage")
         expects = _expects_observed_tlf(contract)
         row = SubsectionTlfCoverage(
             section_id=sec,

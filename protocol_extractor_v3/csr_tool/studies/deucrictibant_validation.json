@@ -1,0 +1,469 @@
+{
+  "study_label": "A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant",
+  "summary": {
+    "rows": 50,
+    "status_counts": {
+      "POPULATED": 15,
+      "EMPTY": 25,
+      "MANUAL_REQUIRED": 4,
+      "REVIEW_REQUIRED": 1,
+      "BLOCKED": 2,
+      "FAILED_VALIDATION": 3
+    },
+    "export_placed": 0,
+    "export_missing": 0
+  },
+  "rows": [
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Study title",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "A Phase 3, Randomized, Double-blind, Placebo-controlled, Cross-over Study of Oral Deucric\u2026"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Name of Test Drug",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Indication studied",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Study description",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Sponsors",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Protocol Number",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Clinical Phase",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "3"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Study dates",
+      "status": "MANUAL_REQUIRED",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Investigators",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Medical Officer",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Sponsor signatory",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "GCP Statement",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "This study was performed in compliance with ICH Good Clinical Practice (GCP) including th\u2026"
+    },
+    {
+      "section": "1",
+      "subsection": "Title Page",
+      "title": "Date of report",
+      "status": "MANUAL_REQUIRED",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "3",
+      "subsection": "\u2014",
+      "title": "Table of contents",
+      "status": "MANUAL_REQUIRED",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "5",
+      "subsection": "5.1",
+      "title": "Independent Ethics Committee Approval",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "Ethics committee/institutional review board approval numbers Argentina Comit\u00e9 de \u00c9tica en\u2026"
+    },
+    {
+      "section": "5",
+      "subsection": "5.2",
+      "title": "Ethical Conduct of the Study",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "Not available"
+    },
+    {
+      "section": "5",
+      "subsection": "5.3",
+      "title": "Patient Information and Consent",
+      "status": "REVIEW_REQUIRED",
+      "source": "build",
+      "detail": "Planned/protocol-labelled content \u2014 confirm vs actual conduct",
+      "preview": "[PLANNED \u2014 protocol requirement; ethics approval dates and signed consent forms must be c\u2026"
+    },
+    {
+      "section": "5",
+      "subsection": "5.4",
+      "title": "Regulatory Approval",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "Not available"
+    },
+    {
+      "section": "6",
+      "subsection": "Table II",
+      "title": "Principal Investigator",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "6",
+      "subsection": "Table II",
+      "title": "Principal Investigator",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "6",
+      "subsection": "Table II",
+      "title": "Sponsor",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "6",
+      "subsection": "Table II",
+      "title": "Sponsor",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "6",
+      "subsection": "Table II",
+      "title": "Project Managers",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "6",
+      "subsection": "Table II",
+      "title": "Medical Adviser",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "7",
+      "subsection": "7",
+      "title": "Introduction",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "7",
+      "subsection": "7.1",
+      "title": "Therapeutic area",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "7",
+      "subsection": "7.2",
+      "title": "Rationale",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "8",
+      "subsection": "\u2014",
+      "title": "Study objectives",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "Objectives and Endpoints ### 8.1 Primary Objective \u2022 To evaluate the efficacy of compared\u2026"
+    },
+    {
+      "section": "9",
+      "subsection": "9.1",
+      "title": "Overall study design",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "9",
+      "subsection": "9.1.1",
+      "title": "Study timing",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "9",
+      "subsection": "9.1.2",
+      "title": "Study location",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "9",
+      "subsection": "9.3",
+      "title": "Inclusion criteria",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "9",
+      "subsection": "9.3",
+      "title": "Exclusion criteria",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "9",
+      "subsection": "9.5.1",
+      "title": "\u00a79.5.1 narrative",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "The ePRO assessments include the PGI-C, PGI-S, and AMRA and are to be completed at the ti\u2026"
+    },
+    {
+      "section": "9",
+      "subsection": "9.5.2",
+      "title": "\u00a79.5.2 narrative",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "All efficacy, safety, and PK measurements in the study are widely used and generally reco\u2026"
+    },
+    {
+      "section": "9",
+      "subsection": "9.5.3",
+      "title": "\u00a79.5.3 narrative",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "### 9.5.3.1 Primary Efficacy Analysis The primary endpoint is time to onset of symptom re\u2026"
+    },
+    {
+      "section": "10",
+      "subsection": "disposition",
+      "title": "Study population \u2014 disposition",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "10",
+      "subsection": "protocol_deviations",
+      "title": "Study population \u2014 protocol_deviations",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "10",
+      "subsection": "10.1",
+      "title": "Disposition TLF",
+      "status": "BLOCKED",
+      "source": "tlf",
+      "detail": "No disposition table identified in TLF set",
+      "preview": "\u2014"
+    },
+    {
+      "section": "11",
+      "subsection": "11.1",
+      "title": "Efficacy \u2014 11.1",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "The Primary Efficacy Analysis Set (PEAS) consists of all randomized participants who had \u2026"
+    },
+    {
+      "section": "11",
+      "subsection": "11.4",
+      "title": "Efficacy \u2014 11.4",
+      "status": "FAILED_VALIDATION",
+      "source": "build",
+      "detail": "Planned language in results section",
+      "preview": "As planned in the protocol, the study duration was as follows. The actual study duration \u2026"
+    },
+    {
+      "section": "11",
+      "subsection": "11.5.6",
+      "title": "Efficacy \u2014 11.5.6",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "The efficacy conclusions are a results-driven synthesis and are derived from the actual e\u2026"
+    },
+    {
+      "section": "11",
+      "subsection": "11.5.1",
+      "title": "Primary efficacy TLF",
+      "status": "BLOCKED",
+      "source": "tlf",
+      "detail": "No primary efficacy table routed to \u00a711.5",
+      "preview": "\u2014"
+    },
+    {
+      "section": "11",
+      "subsection": "11.4",
+      "title": "Study duration",
+      "status": "FAILED_VALIDATION",
+      "source": "protocol",
+      "detail": "Planned protocol duration without study-duration TLF",
+      "preview": "As planned in the protocol, the study duration was as follows. The actual study duration \u2026"
+    },
+    {
+      "section": "12",
+      "subsection": "exposure",
+      "title": "Safety evidence \u2014 exposure",
+      "status": "FAILED_VALIDATION",
+      "source": "build",
+      "detail": "Planned language in results section",
+      "preview": "On-study period duration will be calculated as date of early discontinuation/end of study\u2026"
+    },
+    {
+      "section": "12",
+      "subsection": "ae",
+      "title": "Safety evidence \u2014 ae",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "An adverse event (AE) is defined as any untoward medical occurrence in a patient or clini\u2026"
+    },
+    {
+      "section": "12",
+      "subsection": "sae",
+      "title": "Safety evidence \u2014 sae",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "An SAE or reaction is any untoward medical occurrence that at any dose: - Results in deat\u2026"
+    },
+    {
+      "section": "12",
+      "subsection": "deaths",
+      "title": "Safety evidence \u2014 deaths",
+      "status": "POPULATED",
+      "source": "build",
+      "detail": "Content present from sources",
+      "preview": "The protocol addresses deaths within its safety framework: any adverse event that results\u2026"
+    },
+    {
+      "section": "13",
+      "subsection": "\u2014",
+      "title": "Discussion & conclusions",
+      "status": "MANUAL_REQUIRED",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    },
+    {
+      "section": "14",
+      "subsection": "TLF",
+      "title": "Tables/listings (0 items)",
+      "status": "EMPTY",
+      "source": "build",
+      "detail": "No content from build path",
+      "preview": "\u2014"
+    }
+  ],
+  "export_gaps": []
+}

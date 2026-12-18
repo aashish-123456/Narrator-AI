@@ -1,0 +1,153 @@
+{
+  "study_id": "SYN-P32-8801",
+  "synthetic": true,
+  "note": "Test inputs. Not observed clinical findings.",
+  "records": [
+    {
+      "evidence_id": "EV-P32-END",
+      "source_type": "PROTOCOL",
+      "study_id": "SYN-P32-8801",
+      "page_number": 1,
+      "content_type": "PARAGRAPH",
+      "title": "Primary endpoint",
+      "full_text": "Primary endpoint: response rate at Week 24. This endpoint is planned.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "PLANNED",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-EFF",
+      "source_type": "TLF",
+      "study_id": "SYN-P32-8801",
+      "page_number": 1,
+      "content_type": "TABLE",
+      "title": "Table P32 Efficacy",
+      "full_text": "Table P32 Efficacy. Arm SYN. Response 6/20 (30.0%). Footnote: p32 efficacy footnote.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "ACTUAL",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-BASE",
+      "source_type": "TLF",
+      "study_id": "SYN-P32-8801",
+      "page_number": 1,
+      "content_type": "TABLE",
+      "title": "Table P32 Baseline age",
+      "full_text": "Table P32 Baseline age. Arm ALPHA. Mean age 64 years. Footnote: p32 baseline footnote.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "ACTUAL",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-BASE2",
+      "source_type": "TLF",
+      "study_id": "SYN-P32-8801",
+      "page_number": 1,
+      "content_type": "TABLE",
+      "title": "Table P32 Baseline age alternate",
+      "full_text": "Table P32 Baseline age alternate. Arm ALPHA. Mean age 70 years. Footnote: p32 conflict footnote.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "ACTUAL",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-EXP",
+      "source_type": "TLF",
+      "study_id": "SYN-P32-8801",
+      "page_number": 1,
+      "content_type": "TABLE",
+      "title": "Table P32 Extent of exposure",
+      "full_text": "Table P32 Extent of exposure. Arm SYN. Number exposed 20. Footnote: p32 exposure footnote.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "ACTUAL",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-AE",
+      "source_type": "TLF",
+      "study_id": "SYN-P32-8801",
+      "page_number": 1,
+      "content_type": "TABLE",
+      "title": "Table P32 Adverse events",
+      "full_text": "Table P32 Adverse events. Arm SYN. Adverse event 8/20 (40.0%). Footnote: p32 ae footnote.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "ACTUAL",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-SAE",
+      "source_type": "TLF",
+      "study_id": "SYN-P32-8801",
+      "page_number": 1,
+      "content_type": "TABLE",
+      "title": "Table P32 Serious adverse events",
+      "full_text": "Table P32 Serious adverse events. Arm SYN. SAE 2/20 (10.0%). Footnote: p32 sae footnote.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "ACTUAL",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-DEATH",
+      "source_type": "TLF",
+      "study_id": "SYN-P32-8801",
+      "page_number": 1,
+      "content_type": "TABLE",
+      "title": "Table P32 Deaths",
+      "full_text": "Table P32 Deaths. Arm SYN. Deaths 1/20 (5.0%). Cause of death: synthetic cardiac event. Footnote: p32 death footnote.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "ACTUAL",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-LAB",
+      "source_type": "TLF",
+      "study_id": "SYN-P32-8801",
+      "page_number": 1,
+      "content_type": "TABLE",
+      "title": "Table P32 Laboratory",
+      "full_text": "Table P32 Laboratory. Arm SYN. Hemoglobin 13.4 g/dL. n=20. Footnote: p32 lab footnote.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "ACTUAL",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-VITAL",
+      "source_type": "TLF",
+      "study_id": "SYN-P32-8801",
+      "page_number": 1,
+      "content_type": "TABLE",
+      "title": "Table P32 Vital signs",
+      "full_text": "Table P32 Vital signs. Arm SYN. Systolic blood pressure 128 mmHg. n=20. Footnote: p32 vital footnote.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "ACTUAL",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-FOREIGN",
+      "source_type": "TLF",
+      "study_id": "SYN-OTHER-9999",
+      "page_number": 4,
+      "content_type": "TABLE",
+      "title": "Foreign efficacy",
+      "full_text": "Foreign efficacy rate 99.0%.",
+      "identity_status": "FOREIGN",
+      "fact_status": "ACTUAL",
+      "synthetic": true
+    },
+    {
+      "evidence_id": "EV-P32-NA",
+      "source_type": "SAP",
+      "study_id": "SYN-P32-8801",
+      "page_number": 2,
+      "content_type": "PARAGRAPH",
+      "title": "Applicability statement",
+      "full_text": "This heading has an explicit non-applicability statement. No analysis of this type was planned.",
+      "identity_status": "ACCEPTED_FOR_PACKAGE",
+      "fact_status": "PLANNED",
+      "synthetic": true,
+      "applicability": "NOT_APPLICABLE",
+      "heading_number": "11.5.4"
+    }
+  ]
+}

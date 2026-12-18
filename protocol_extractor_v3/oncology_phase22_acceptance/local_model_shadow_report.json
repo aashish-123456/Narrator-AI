@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "assembly_model_configured": true,
+  "assembly_flag": "0",
+  "extraction_model_role": "Image-only page OCR in extract_pdf. CSR assembly stays deterministic unless CSR_POST_EXTRACTION_USE_LLM is enabled.",
+  "hosted_endpoint_configured": false,
+  "local_ollama_models": [
+    "gemma3:27b",
+    "gemma3:12b",
+    "gemma4:e4b",
+    "gemma4:31b",
+    "nomic-embed-text:latest"
+  ],
+  "executed": false,
+  "injected_client_used": false,
+  "reason": "CSR assembly does not call a model unless CSR_POST_EXTRACTION_USE_LLM is enabled. The extraction vision path is assigned to Ollama Cloud when an API key is present. Neither path was executed."
+}

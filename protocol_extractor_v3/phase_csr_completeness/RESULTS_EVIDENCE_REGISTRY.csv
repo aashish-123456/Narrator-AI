@@ -1,0 +1,54 @@
+evidence_id,study_id,source_document,tlf_name,target_csr_section,domain,markdown_chars,has_numeric_grid,in_csr_docx,validation_status,reviewer_status
+EV-0001,PHA022121-C306,Tables_and_figures.pdf,Table S1: Primary and secondary efficacy endpoints and definitions,11.5.1,efficacy,2266,yes,no,NOT_EMBEDDED,PENDING
+EV-0002,PHA022121-C306,Tables_and_figures.pdf,Table 1 Objectives and Endpoints,11.5.1,efficacy,1620,yes,no,NOT_EMBEDDED,PENDING
+EV-0003,PHA022121-C306,Tables_and_figures.pdf,Table S2: Participant location by country (all randomised participants),10.1,disposition,610,yes,no,NOT_EMBEDDED,PENDING
+EV-0004,PHA022121-C306,Tables_and_figures.pdf,Table 2:,12.2,adverse_events,1001,yes,no,NOT_EMBEDDED,PENDING
+EV-0005,PHA022121-C306,Tables_and_figures.pdf,Table S3: Demographics and characteristics of participants at baseline (primary efficacy analysis set),11.2,demographics,1301,yes,no,NOT_EMBEDDED,PENDING
+EV-0006,PHA022121-C306,Tables_and_figures.pdf,Table 3:,11.5.1,efficacy,443,yes,no,NOT_EMBEDDED,PENDING
+EV-0007,PHA022121-C306,Tables_and_figures.pdf,Table 3Table 3 below summaries the ICEs and corresponding strategies for the primary and,11.5.1,efficacy,1123,yes,no,NOT_EMBEDDED,PENDING
+EV-0008,PHA022121-C306,Tables_and_figures.pdf,Table S4: Important protocol deviations (all randomised participants),10.1,disposition,637,yes,no,NOT_EMBEDDED,PENDING
+EV-0009,PHA022121-C306,Tables_and_figures.pdf,Table 4:,14,other,515,yes,no,NOT_EMBEDDED,PENDING
+EV-0010,PHA022121-C306,Tables_and_figures.pdf,Table S5: Characteristics of attacks treated with study drug (primary efficacy analysis set and all participants with at least one treated attack),11.5.1,efficacy,1227,yes,no,NOT_EMBEDDED,PENDING
+EV-0011,PHA022121-C306,Tables_and_figures.pdf,Table 5:,14,other,268,yes,yes,VALIDATED,PENDING
+EV-0012,PHA022121-C306,Tables_and_figures.pdf,Table S6: Attacks treated with one or two capsules of study drug and with or without conventional on-demand treatment as rescue medication (primary efficacy analysis set)*,11.5.1,efficacy,1769,yes,no,NOT_EMBEDDED,PENDING
+EV-0013,PHA022121-C306,Tables_and_figures.pdf,Table S7: Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis set)*,11.5.1,efficacy,801,yes,no,NOT_EMBEDDED,PENDING
+EV-0014,PHA022121-C306,Tables_and_figures.pdf,Table 7:,12.2,adverse_events,333,yes,no,NOT_EMBEDDED,PENDING
+EV-0015,PHA022121-C306,Tables_and_figures.pdf,Table S8. Sensitivity analyses for the primary and secondary endpoints in the set of all participants with at least one treated attack,11.5.1,efficacy,4388,yes,no,NOT_EMBEDDED,PENDING
+EV-0016,PHA022121-C306,Tables_and_figures.pdf,Table S9: Supplemental analyses for the primary endpoint*,11.5.1,efficacy,1039,yes,no,NOT_EMBEDDED,PENDING
+EV-0017,PHA022121-C306,Tables_and_figures.pdf,Table S10. Efficacy outcomes for participants with hereditary angioedema with normal C1 inhibitor who treated one attack with deucrictibant*,11.5.1,efficacy,773,yes,no,NOT_EMBEDDED,PENDING
+EV-0018,PHA022121-C306,Tables_and_figures.pdf,Table S11: Adverse events within 3 days of study drug administration (safety analysis set)*,12.2,adverse_events,1533,yes,no,NOT_EMBEDDED,PENDING
+EV-0019,PHA022121-C306,Tables_and_figures.pdf,Table 6:,12.5,laboratory,133,no,yes,VALIDATED,PENDING
+EV-0020,PHA022121-C306,Tables_and_figures.pdf,Table S1. Enrolling centres,11.5.1,supplementary_table,2364,yes,no,NOT_EMBEDDED,PENDING
+EV-0021,PHA022121-C306,Tables_and_figures.pdf,Table S3 Demographic and Clinical Characteristics at Baseline (factorial-group analyses),11.2,demographics,3270,yes,no,NOT_EMBEDDED,PENDING
+EV-0022,PHA022121-C306,Tables_and_figures.pdf,Table S4 Laboratory characteristics at baseline,11.2,demographics,645,yes,no,NOT_EMBEDDED,PENDING
+EV-0023,PHA022121-C306,Tables_and_figures.pdf,Table S5 Characteristics of patients who died,11.5.1,supplementary_table,1195,yes,no,NOT_EMBEDDED,PENDING
+EV-0024,PHA022121-C306,Tables_and_figures.pdf,Table S6 Coefficients for Cox proportional model,10.1,disposition,1032,yes,no,NOT_EMBEDDED,PENDING
+EV-0025,PHA022121-C306,Tables_and_figures.pdf,Table S7 Primary endpoint: coefficients of the time to event (mortality) analysis,10.1,disposition,1032,yes,no,NOT_EMBEDDED,PENDING
+EV-0026,PHA022121-C306,Tables_and_figures.pdf,Table S8 Primary endpoint: coefficients of the short-term (15-days mortality) analysis. Logistic regression,11.2,demographics,781,yes,no,NOT_EMBEDDED,PENDING
+EV-0027,PHA022121-C306,Tables_and_figures.pdf,Table S9 Primary endpoint: coefficients of the time to event (mortality) analysis excluding deaths occurred,10.1,disposition,1032,yes,no,NOT_EMBEDDED,PENDING
+EV-0028,PHA022121-C306,Tables_and_figures.pdf,Table S10 Primary endpoint: coefficients of the short-term (15-days mortality) analysis excluding deaths,11.2,demographics,781,yes,no,NOT_EMBEDDED,PENDING
+EV-0029,PHA022121-C306,Tables_and_figures.pdf,Table S11 Primary endpoint: coefficients of the time to event (mortality) analysis in the per-protocol analysis,10.1,disposition,932,yes,no,NOT_EMBEDDED,PENDING
+EV-0030,PHA022121-C306,Tables_and_figures.pdf,Table S12 Coefficients of the time to event (mortality) analysis in the factorial-group analysis,10.1,disposition,1273,yes,no,NOT_EMBEDDED,PENDING
+EV-0031,PHA022121-C306,Tables_and_figures.pdf,Table S13 Overview of missing values,10.1,disposition,1147,yes,no,NOT_EMBEDDED,PENDING
+EV-0032,PHA022121-C306,Tables_and_figures.pdf,Table S14 Variables included in the imputation models,10.1,disposition,1949,yes,no,NOT_EMBEDDED,PENDING
+EV-0033,PHA022121-C306,Tables_and_figures.pdf,Table S15 Primary endpoint: coefficients of the time to event (mortality) analysis in the complete-case analysis,10.1,disposition,927,yes,no,NOT_EMBEDDED,PENDING
+EV-0034,PHA022121-C306,Tables_and_figures.pdf,Table S16. Incidence rate ratio of cumulative days of hospitalization during 1-year follow-up,11.2,demographics,652,yes,no,NOT_EMBEDDED,PENDING
+EV-0035,PHA022121-C306,Tables_and_figures.pdf,Table S17. Incidence rate ratio of days on supplemental oxygen during the first admission,11.2,demographics,652,yes,no,NOT_EMBEDDED,PENDING
+EV-0036,PHA022121-C306,Tables_and_figures.pdf,Table S18. Participants with one or more Adverse Events during the 1-year follow-up,12.2,adverse_events,925,yes,no,NOT_EMBEDDED,PENDING
+EV-0037,PHA022121-C306,Tables_and_figures.pdf,Table S19. Restricted mean survival time to Horizon T (RMST).,11.5.1,supplementary_table,694,yes,no,NOT_EMBEDDED,PENDING
+EV-0038,PHA022121-C306,Tables_and_figures.pdf,Table S20. Risk ratios for mortality at predefined time intervals post-treatment with valganciclovir and Number,11.5.1,supplementary_table,990,yes,no,NOT_EMBEDDED,PENDING
+EV-0039,PHA022121-C306,Tables_and_figures.pdf,Table S21. Sensitivity analysis for landmark time-specific analysis with all the loss to follow-up participants,11.5.1,supplementary_table,933,yes,no,NOT_EMBEDDED,PENDING
+EV-0040,PHA022121-C306,Tables_and_figures.pdf,Table S22 Primary endpoint: coefficients of the time to event (mortality) analysis in the as-treated analysis,10.1,disposition,928,yes,no,NOT_EMBEDDED,PENDING
+EV-0041,PHA022121-C306,Tables_and_figures.pdf,Table S23. Participants with one or more Adverse Events during the first 15 days of follow-up,12.2,adverse_events,913,yes,no,NOT_EMBEDDED,PENDING
+EV-0042,PHA022121-C306,Tables_and_figures.pdf,Table S24. Adverse events during the first 15 days of follow-up,12.2,adverse_events,445,yes,no,NOT_EMBEDDED,PENDING
+EV-0043,PHA022121-C306,Tables_and_figures.pdf,Table S25. Neutropenia events occurred during the first 15 days of follow-up,12.2,adverse_events,1294,yes,no,NOT_EMBEDDED,PENDING
+EV-0044,PHA022121-C306,Tables_and_figures.pdf,Table S26. Anaemia events occurred during the first 15 days of follow-up,12.2,adverse_events,1273,yes,no,NOT_EMBEDDED,PENDING
+EV-0045,PHA022121-C306,Tables_and_figures.pdf,Table S27. Breakdown of infectious adverse events requiring antimicrobial treatment and other adverse event,12.2,adverse_events,3150,yes,no,NOT_EMBEDDED,PENDING
+EV-0046,PHA022121-C306,Tables_and_figures.pdf,Table,14,other,435,yes,yes,VALIDATED,PENDING
+EV-0047,PHA022121-C306,Tables_and_figures.pdf,Table,14,other,296,yes,yes,VALIDATED,PENDING
+EV-0048,PHA022121-C306,Tables_and_figures.pdf,Table,14,other,120,no,yes,VALIDATED,PENDING
+EV-0049,PHA022121-C306,Tables_and_figures.pdf,Table,10.1,disposition,4077,yes,yes,VALIDATED,PENDING
+EV-0050,PHA022121-C306,Tables_and_figures.pdf,Table,11.2,demographics,2208,yes,yes,VALIDATED,PENDING
+EV-0051,PHA022121-C306,Tables_and_figures.pdf,Table S2,11.5.1,supplementary_table,2883,yes,no,NOT_EMBEDDED,PENDING
+EV-0052,PHA022121-C306,Tables_and_figures.pdf,Table 1,11.2,demographics,1979,yes,no,NOT_EMBEDDED,PENDING
+EV-0053,PHA022121-C306,Tables_and_figures.pdf,Table 3),11.5.1,efficacy,4387,yes,no,NOT_EMBEDDED,PENDING

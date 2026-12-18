@@ -1,0 +1,18 @@
+{
+  "probe": "single_bounded_cpu_assembly",
+  "model": "mistral-small3.2",
+  "endpoint": "http://127.0.0.1:11434",
+  "placement": "cpu",
+  "size_vram_before_request": 0,
+  "competing_model_loaded_before_request": "gpt-oss:20b",
+  "num_predict": 80,
+  "num_ctx": 1024,
+  "timeout_s": 180,
+  "elapsed_s": 180.15,
+  "error": "TimeoutError",
+  "selection_returned": false,
+  "candidate_text_returned": false,
+  "eval_count": null,
+  "clinical_package_sent": false,
+  "production_outputs_changed": false
+}

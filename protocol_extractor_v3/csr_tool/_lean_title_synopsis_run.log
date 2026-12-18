@@ -1,0 +1,6 @@
+LLM ready=True ollama · gemma4:latest
+OLLAMA_BASE_URL=http://localhost:11434 ROUTE=LOCAL
+extract pages=267 in 5.2s
+§1 _ask_model 0.0s err='' front_chars=34000
+protocol=''
+study_title='A Phase 3, Randomized, Double-blind, Placebo-controlled, Cross-over Study of Oral Deucrictibant Soft Capsule for On-Dema'

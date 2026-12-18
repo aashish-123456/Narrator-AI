@@ -1,0 +1,36 @@
+{
+  "phase28": {
+    "status": "NOT_RECOVERED",
+    "reason": "The Phase 28 pipeline call ran for about 704 seconds and returned no parseable page text. The fixture used the default tiny bitmap font. A successful chat reply is not extraction.",
+    "llm_calls": 1,
+    "validated_output": false,
+    "elapsed_ms": 704258.9
+  },
+  "direct_local_call": {
+    "status": "TimeoutError",
+    "model": "gemma4:31b",
+    "endpoint": "http://127.0.0.1:11434",
+    "elapsed_seconds": 480.1,
+    "returned_text": "",
+    "marker_present": false,
+    "hosted": false,
+    "error": "timed out"
+  },
+  "extraction": {
+    "status": "WRONG_MODEL",
+    "result": {
+      "status": "RETURNED",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "base_url": "https://integrate.api.nvidia.com",
+      "llm_calls": 1,
+      "error": null
+    },
+    "marker_in_extracted_text": true
+  },
+  "models": {
+    "extraction": "gemma4:31b",
+    "drafting": "gemma4:latest",
+    "embedding": "nomic-embed-text:latest",
+    "embedding_installed": true
+  }
+}

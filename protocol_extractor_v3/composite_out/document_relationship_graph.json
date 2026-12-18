@@ -1,0 +1,62 @@
+{
+  "nodes": [
+    {
+      "id": "DOC-008",
+      "type": "REFERENCE_DOCUMENT",
+      "label": "DOC-008"
+    },
+    {
+      "id": "DOC-001",
+      "type": "CLINICAL_PROTOCOL",
+      "label": "1.0"
+    },
+    {
+      "id": "DOC-002",
+      "type": "PROTOCOL_AMENDMENT",
+      "label": "amendment 4.1"
+    },
+    {
+      "id": "DOC-003",
+      "type": "STATISTICAL_ANALYSIS_PLAN",
+      "label": "Sap Version 1.0"
+    },
+    {
+      "id": "DOC-004",
+      "type": "SUPPLEMENTARY_APPENDIX",
+      "label": "DOC-004"
+    },
+    {
+      "id": "DOC-005",
+      "type": "TLF_PACKAGE",
+      "label": "DOC-005"
+    },
+    {
+      "id": "DOC-006",
+      "type": "TLF_PACKAGE",
+      "label": "DOC-006"
+    },
+    {
+      "id": "DOC-007",
+      "type": "TLF_PACKAGE",
+      "label": "DOC-007"
+    }
+  ],
+  "edges": [
+    {
+      "from": "DOC-001",
+      "to": "DOC-002",
+      "type": "AMENDED_BY",
+      "evidence": [
+        "co-located protocol version segments"
+      ]
+    },
+    {
+      "from": "DOC-004",
+      "to": "PHA022121-C306",
+      "type": "REPORTS_RESULTS_FOR",
+      "evidence": [
+        "supplementary appendix region"
+      ]
+    }
+  ]
+}

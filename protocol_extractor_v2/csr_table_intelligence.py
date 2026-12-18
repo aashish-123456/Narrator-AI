@@ -17,6 +17,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 from enum import Enum
+from csr_exc import swallow
 
 SUMMARY_INCOMPLETE = "SUMMARY_NOT_GENERATED_EXTRACTION_INCOMPLETE"
 
@@ -32,7 +33,29 @@ class TableFamily(str, Enum):
     ETHICS_APPROVAL = "ETHICS_APPROVAL"
     INVESTIGATOR_SITE = "INVESTIGATOR_SITE"
     ADMINISTRATIVE = "ADMINISTRATIVE"
+    REFERENCES = "REFERENCES"
+    ABBREVIATIONS = "ABBREVIATIONS"
     OTHER = "OTHER"
+
+
+# Families that are NOT study-result tables: they carry governance, operational, bibliographic
+# or glossary content and must never be routed into a §11/§12 RESULTS subsection or the §14 TLF
+# dump, nor narrated with clinical result numbers. (Dec-15-2026 review: the ethics-approval id
+# `2023-507268-37` was hallucinated into "PEAS population (N=507,268) ... 2023 ... ABC arm".)
+NONDATA_FAMILIES = frozenset({
+    TableFamily.ETHICS_APPROVAL,
+    TableFamily.INVESTIGATOR_SITE,
+    TableFamily.ADMINISTRATIVE,
+    TableFamily.REFERENCES,
+    TableFamily.ABBREVIATIONS,
+})
+
+
+def is_nondata_family(family: "TableFamily") -> bool:
+    """True when a table is governance/operational/bibliographic/glossary furniture — not a
+    study result. Such a table does not belong in §11/§12 results or §14, and a summary of it
+    must not assert clinical numbers."""
+    return family in NONDATA_FAMILIES
 
 
 _DEGENERATE_GRID_SUMMARY = re.compile(
@@ -89,6 +112,25 @@ def classify_table_family(
         return TableFamily.INVESTIGATOR_SITE
     if re.search(r"administrative\s+structure|study\s+administrative", low):
         return TableFamily.ADMINISTRATIVE
+    # Synopsis / title-page fragment (ICH-E3 §1 labels) — not a result table.
+    if re.search(
+        r"name of sponsor|name of (?:the )?(?:finished|investigational|active)\s|"
+        r"title of (?:the )?study|\bprotocol number\b|name of active ingredient",
+        low,
+    ):
+        return TableFamily.ADMINISTRATIVE
+    # Abbreviation glossary: title says abbreviations, or the grid is an Abbreviation|Definition list.
+    _title = f"{name} {formal_caption}".lower()
+    if re.search(r"\babbreviations?\b|\bacronyms?\b|\bglossary\b", _title) or re.search(
+        r"(?mi)^\s*\|?\s*abbreviations?\s*\|\s*(?:definition|meaning|term|expansion|full)", table_md or ""
+    ):
+        return TableFamily.ABBREVIATIONS
+    # Reference / bibliography list (title token, or a Reference|Citation grid). Guarded to the
+    # standalone word so "reference range"/"reference treatment" never match.
+    if re.search(r"\breferences?\b|\bbibliography\b|\bcitations?\b", _title) or re.search(
+        r"(?mi)^\s*\|?\s*(?:reference|citation)s?\s*\|", table_md or ""
+    ):
+        return TableFamily.REFERENCES
     if re.search(r"demographic|baseline\s+characteristic", low):
         return TableFamily.DEMOGRAPHICS
     if re.search(r"disposition|withdrawn|completed\s+treatment", low):
@@ -149,11 +191,73 @@ def summary_is_degenerate_grid_narrative(summary: str) -> bool:
     return False
 
 
+# A summary that ASSERTS a clinical study result — a count/denominator, a percentage, an effect
+# estimate + CI/p-value, a treatment-arm comparison, or an AE/SAE/median figure. On a NON-DATA
+# family (ethics/site/admin/references/abbreviations) such an assertion can only be fabricated
+# (those tables carry no results), so it is suppressed. Deliberately excludes bare years and plain
+# site/approval identifiers so a faithful governance summary is never blanked.
+_RESULT_ASSERTION_RE = re.compile(
+    r"(?i)\bN\s*=\s*\d"
+    r"|\b\d+(?:\.\d+)?\s*%"
+    r"|\b(?:a?HR|a?OR|IRR|RR)\s*=?\s*\d"
+    r"|95\s*%\s*CI"
+    r"|\bp\s*[<=>≤≥]\s*0?\.\d"
+    r"|hazard ratio|odds ratio|incidence (?:rate )?ratio"
+    r"|\bplacebo\b|treatment arm|primary endpoint|secondary endpoint"
+    r"|\bTEAEs?\b|\bSAEs?\b"
+    r"|\bmedian\s+\d"
+    r"|\b\d+\s+(?:patients?|subjects?)\b"
+)
+
+
+def summary_asserts_results(summary: str) -> bool:
+    """True when a summary states a clinical study RESULT (count/%, effect estimate, arm
+    comparison, AE/SAE/median). Used to reject fabricated numbers on non-data tables."""
+    return bool(_RESULT_ASSERTION_RE.search(summary or ""))
+
+
 def summary_should_be_suppressed(summary: str, family: TableFamily) -> bool:
     """Unified post-check after LLM (and optional review) passes."""
     if summary_is_degenerate_grid_narrative(summary):
         return True
+    # A non-data (governance/operational/bibliographic/glossary) table has no study results to
+    # report; a summary that asserts clinical result numbers for it is a hallucination.
+    if is_nondata_family(family) and summary_asserts_results(summary):
+        return True
     return summary_contradicts_family(summary, family)
+
+
+# ---- efficacy vs safety domain (keep efficacy tables/figures out of §12 safety) -----
+_EFFICACY_DOMAIN_RE = re.compile(
+    r"(?i)\bPGI-?[CS]\b|\bAMRA\b"
+    r"|time to (?:onset|substantial|complete|resolution|reduction|end of progression)"
+    r"|symptom relief|onset of symptom"
+    r"|primary (?:efficacy )?endpoint|secondary (?:efficacy )?endpoint"
+    r"|efficacy (?:analysis set|outcomes?|endpoint|evaluation)"
+    r"|\bPEAS\b|\bSEAS\b"
+    r"|sensitivity analyses for the primary|supplemental analyses for the primary"
+    r"|kaplan[- ]meier|\bICE-?\d|intercurrent event"
+)
+_SAFETY_DOMAIN_RE = re.compile(
+    r"(?i)adverse event|\bAE[s']?\b|\bTEAEs?\b|\bSAEs?\b|serious adverse|treatment[- ]?emergent"
+    r"|\bdeaths?\b|\bfatal\b|mortalit"
+    r"|laborator|h[ae]matolog|clinical chemistr|urinalys|biochemistr"
+    r"|vital sign|blood pressure|heart rate|\bECG\b|physical exam"
+    r"|extent of exposure|exposure to|concomitant medication"
+)
+
+
+def table_is_efficacy_domain(
+    name: str, table_md: str = "", footnote: str = "", formal_caption: str = "",
+) -> bool:
+    """True when a table/figure is an EFFICACY artefact (endpoint/PGI-C/AMRA/time-to-event/
+    efficacy analysis set) and carries NO safety signal — so it must not be placed in a §12 SAFETY
+    subsection. Conservative: a table that mentions AEs/SAEs/labs/vitals/exposure is treated as
+    safety (not excluded), so a legitimate safety table is never moved out of §12."""
+    blob = _blob(name, table_md, footnote, formal_caption)
+    if _SAFETY_DOMAIN_RE.search(blob):
+        return False
+    return bool(_EFFICACY_DOMAIN_RE.search(blob))
 
 
 def summary_contradicts_family(summary: str, family: TableFamily) -> bool:
@@ -347,8 +451,8 @@ def build_contract(
                 pop = _route.population
             if _route.count_unit != CountUnit.UNKNOWN:
                 unit = _route.count_unit
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_table_intelligence")
     return TableContract(
         table_id=make_table_id(source_component_id, caption, table_md, page),
         source_component_id=str(source_component_id or ""),

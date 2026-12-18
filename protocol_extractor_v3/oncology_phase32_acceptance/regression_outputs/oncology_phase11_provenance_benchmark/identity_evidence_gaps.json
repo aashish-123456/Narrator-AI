@@ -1,0 +1,3280 @@
+{
+  "version": "CSR_PHASE11A_PROVENANCE_V1",
+  "gap_state_counts": {
+    "DROPPED_DURING_NORMALIZATION": 190,
+    "NOT_IN_EXTRACTION": 190,
+    "PRESENT_BUT_AMBIGUOUS": 43,
+    "PRESENT_IN_STORED_RECORD": 33,
+    "NOT_INSPECTABLE": 19
+  },
+  "tables": [
+    {
+      "evidence_id": "EV-000789",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "1",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-001060",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "value": null,
+          "note": "Several stored tables share this page, so one inventory number is not assigned."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-000800",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "2",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-000815",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "3",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-000830",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "4",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-000867",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "4",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-000877",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "5",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-000913",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "5",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-001147",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "value": null,
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-001150",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "value": null,
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-000924",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "6a",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-001080",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "11",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-001041",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "value": null,
+          "note": "Several stored tables share this page, so one inventory number is not assigned."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-000975",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "7",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-001023",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "8",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-001047",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "value": null,
+          "note": "Several stored tables share this page, so one inventory number is not assigned."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-001052",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "value": null,
+          "note": "Several stored tables share this page, so one inventory number is not assigned."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-001074",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "value": null,
+          "note": "Several stored tables share this page, so one inventory number is not assigned."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    },
+    {
+      "evidence_id": "EV-001135",
+      "gaps": [
+        {
+          "field": "document_hash",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "document_name",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_version",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_heading",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_subsubheading",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_heading_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "page_range",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "original_order",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "extraction_confidence",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "created_at",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "schema_version",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "source_origin",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "package_id",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false
+        },
+        {
+          "field": "structured_content.table",
+          "state": "DROPPED_DURING_NORMALIZATION",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "The normalizer reads grid, table_grid, or rows. This record stores headers and rows under table."
+        },
+        {
+          "field": "study_id",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": true,
+          "note": "The column equals the package id. It is package membership, not an identifier found inside the table."
+        },
+        {
+          "field": "identity_status",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "stored_value": "UNASSESSED",
+          "in_normalized_object": true
+        },
+        {
+          "field": "evidence_row_table_number",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "evidence_items has no table-number column."
+        },
+        {
+          "field": "inventory_table_number_by_page",
+          "state": "PRESENT_IN_STORED_RECORD",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "value": "12",
+          "note": "The inventory page list contains this page. That link is not a study identifier."
+        },
+        {
+          "field": "footnotes",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "abbreviations",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "artifact_study_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "parent_document_id",
+          "state": "NOT_IN_EXTRACTION",
+          "stored_value_present": false,
+          "in_normalized_object": false
+        },
+        {
+          "field": "pdf_file_sha256",
+          "state": "NOT_INSPECTABLE",
+          "stored_value_present": false,
+          "in_normalized_object": false,
+          "note": "The evidence row stores a content hash from evidence_store.document_hash. The PDF file was not opened in this phase."
+        },
+        {
+          "field": "document_identity_doi",
+          "state": "PRESENT_BUT_AMBIGUOUS",
+          "stored_value_present": true,
+          "in_normalized_object": false,
+          "note": "artifact_identity_register document_identity is MATCH on SHARED_SUPPLEMENT_DOI. The identity rule says this is package provenance, not a table-level id."
+        }
+      ],
+      "identity": {
+        "stored_identity_status": "UNASSESSED",
+        "assessment_state": "UNASSESSED",
+        "assessment_outcome": "NOT_DETERMINED",
+        "review_action": "SOURCE_MATERIAL_REQUIRED",
+        "explicit_abstention": false,
+        "meets_table_identity_policy": false,
+        "reason": "No artifact-level study identifier is stored. The package study id and document-level DOI match are not table identity."
+      }
+    }
+  ]
+}

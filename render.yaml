@@ -1,0 +1,100 @@
+# Render Blueprint for Protocol Intelligence Platform (Free Tier Compatible)
+# Uses ephemeral /tmp storage (data resets on deploy/restart)
+# For persistent data, upgrade to Starter plan ($7/mo) + add disk
+
+services:
+  # Backend API Service
+  - type: web
+    name: pip-backend
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: |
+      pip install -r pip-platform/apps/api/requirements.txt
+    startCommand: |
+      cd pip-platform/apps/api && python -m uvicorn pip_api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: CSR_LLM_PROVIDER
+        value: nvidia
+      - key: CSR_LLM_ROUTING
+        value: hosted
+      - key: NVIDIA_MODEL
+        value: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+      - key: OLLAMA_LOCAL_URL
+        value: ""  # Empty = use hosted embeddings fallback
+      - key: OLLAMA_EMBED_MODEL
+        value: nomic-embed-text
+      - key: PIP_VISION_CONCURRENCY
+        value: "4"
+      - key: CSR_HIGH_PARALLEL
+        value: "0"
+      - key: CSR_OPTIMIZED_BUILD
+        value: "0"
+      - key: CSR_TABLE_WORKERS
+        value: "6"
+      - key: CSR_FIGURE_WORKERS
+        value: "6"
+      - key: CSR_BUNDLE_WORKERS
+        value: "3"
+      - key: CSR_LLM_CONCURRENCY
+        value: "6"
+      - key: CSR_LLM_RETRY_BASE
+        value: "1.5"
+      - key: CSR_RENUMBER_TABLES
+        value: "0"
+      - key: CSR_RENUMBER_FIGURES
+        value: "1"
+      - key: CSR_SYNOPSIS_VERBATIM_TABLE
+        value: "1"
+      - key: CSR_EARLY_TLF_PLACEMENT
+        value: "1"
+      - key: CSR_JSON_CACHE
+        value: "1"
+      - key: CSR_DB_PATH
+        value: /tmp/pip.db
+      - key: CSR_STORAGE_ROOT
+        value: /tmp/storage
+
+  # Frontend Streamlit Service
+  - type: web
+    name: pip-frontend
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: |
+      pip install -r protocol_extractor_v2/requirements.txt
+      pip install -e pip-platform/apps/api
+    startCommand: |
+      cd protocol_extractor_v2 && streamlit run protocol_extractor.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true --server.fileWatcherType=none --server.maxUploadSize=2048
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: CSR_LLM_PROVIDER
+        value: nvidia
+      - key: CSR_LLM_ROUTING
+        value: hosted
+      - key: NVIDIA_MODEL
+        value: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+      - key: OLLAMA_LOCAL_URL
+        value: ""
+      - key: OLLAMA_EMBED_MODEL
+        value: nomic-embed-text
+      - key: PIP_API_URL
+        value: https://pip-backend.onrender.com
+      - key: CSR_JSON_CACHE
+        value: "1"
+      - key: CSR_DB_PATH
+        value: /tmp/pip.db
+      - key: CSR_STORAGE_ROOT
+        value: /tmp/storage
+
+# IMPORTANT NOTES FOR FREE TIER:
+# 1. Uses /tmp (ephemeral) - data resets on every deploy/restart
+# 2. Services spin down after 15 min inactivity (cold start ~30-60s)
+# 3. Ollama embeddings NOT available - uses hosted fallback or deterministic mode
+# 4. SET NVIDIA_API_KEY in Render Dashboard > Environment Variables (mark as Secret)
+# 5. For persistent SQLite: upgrade to Starter plan ($7/mo) + add 1GB disk
+# 6. Backend URL will be: https://pip-backend.onrender.com
+# 7. Frontend URL will be: https://pip-frontend.onrender.com

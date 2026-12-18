@@ -1,0 +1,13 @@
+{
+  "legal_sponsor_designations": [],
+  "financing_entity_evidence": [
+    {
+      "source_document": "Oncology Study protocol..pdf",
+      "source_page": 47,
+      "exact_text": "financially sponsored by the Department of Internal Medicine I"
+    }
+  ],
+  "decision": "LEGAL_SPONSOR_NOT_IDENTIFIED",
+  "field_status": "MANUAL_REQUIRED",
+  "reason": "A financing entity is not assumed to be the legal sponsor."
+}

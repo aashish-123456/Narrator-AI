@@ -1,0 +1,48 @@
+{
+  "run_id": "phase7-20261016T091256Z",
+  "baseline_hashes_before": {
+    "PHASE6_REPORT.md": "6ff51d28301270409871044d39ab88915827754da4616f68b46b4d907b8a04a9",
+    "claim_audit.json": "70a8e7049a35a6d8f80ca6e6a574d945eb30c6b5fa06474396ca2edaa96cc450",
+    "claim_resolution_ledger.json": "96360d1f1d503d505fd784b32f5a37b7a8ca50372a8ecb25b2406cdc5d4c587b",
+    "claim_provenance_audit.json": "36bd6b6e7abe088ea6199345d85161766948314e54b913d127eb492af3725616",
+    "population_map.json": "0e952845355e1daa3684302a6c4233d97ab4c3a2dba33185bff2b85d817e55df",
+    "phase3_report.json": "4ccc76e90ec19dd58f6debdbf6f2dd610dc63d374c251c29fe685113a79a7c9a",
+    "safety_evidence_gap_register.json": "bcae9c6ac3e8710d05c999b687fb1e4a1518f342c129ad8ffb5bcaff4c9b45d9",
+    "abbreviation_conflict_register.json": "ce937cd7831d8ad1ad539d47183d02e34f913099e9a46291056aa4f403d2c7e8",
+    "sponsor_identity_review.json": "e360c777d029d467208d14d65aad2ace9f39fa972da70da60853154bb0bfb8ea",
+    "artifact_identity_register.json": "de23ab95bd974d2f94d453f4983abc91751f358627ef67cdad54612d597fbd5b",
+    "ONCOLOGY_PHASE3_DETERMINISTIC.docx": "74177ec6a98b413c4384372d02bf2a5f70df8d11d4ebb9a465737946171de0e6",
+    "ONCOLOGY_PHASE3_DETERMINISTIC.pdf": "9265a141306924d3b73903fd90b995bfcc753ff22b5de2d72346a3c557acb839"
+  },
+  "baseline_hashes_after": {
+    "PHASE6_REPORT.md": "6ff51d28301270409871044d39ab88915827754da4616f68b46b4d907b8a04a9",
+    "claim_audit.json": "70a8e7049a35a6d8f80ca6e6a574d945eb30c6b5fa06474396ca2edaa96cc450",
+    "claim_resolution_ledger.json": "96360d1f1d503d505fd784b32f5a37b7a8ca50372a8ecb25b2406cdc5d4c587b",
+    "claim_provenance_audit.json": "36bd6b6e7abe088ea6199345d85161766948314e54b913d127eb492af3725616",
+    "population_map.json": "0e952845355e1daa3684302a6c4233d97ab4c3a2dba33185bff2b85d817e55df",
+    "phase3_report.json": "4ccc76e90ec19dd58f6debdbf6f2dd610dc63d374c251c29fe685113a79a7c9a",
+    "safety_evidence_gap_register.json": "bcae9c6ac3e8710d05c999b687fb1e4a1518f342c129ad8ffb5bcaff4c9b45d9",
+    "abbreviation_conflict_register.json": "ce937cd7831d8ad1ad539d47183d02e34f913099e9a46291056aa4f403d2c7e8",
+    "sponsor_identity_review.json": "e360c777d029d467208d14d65aad2ace9f39fa972da70da60853154bb0bfb8ea",
+    "artifact_identity_register.json": "de23ab95bd974d2f94d453f4983abc91751f358627ef67cdad54612d597fbd5b",
+    "ONCOLOGY_PHASE3_DETERMINISTIC.docx": "74177ec6a98b413c4384372d02bf2a5f70df8d11d4ebb9a465737946171de0e6",
+    "ONCOLOGY_PHASE3_DETERMINISTIC.pdf": "9265a141306924d3b73903fd90b995bfcc753ff22b5de2d72346a3c557acb839"
+  },
+  "baseline_unchanged": true,
+  "pass2_recorded": true,
+  "nondeterministic_case_ids": [
+    "P7-A-001",
+    "P7-C-001",
+    "P7-D-001",
+    "P7-E-002",
+    "P7-F-001",
+    "P7-H-001",
+    "P7-I-001",
+    "P7-I-002",
+    "P7-K-001",
+    "P7-L-001",
+    "P7-N-001"
+  ],
+  "model_run_status": "COMPLETED",
+  "production_writer_invoked": false
+}

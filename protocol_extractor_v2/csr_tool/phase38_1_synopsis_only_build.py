@@ -16,7 +16,7 @@ PROTO = Path(
     r"C:\Users\aashish\Downloads\A Phase 3, Randomized, Double-blind, Placebo-controlled, "
     r"Cross-over Study of Oral Deucrictibant.pdf"
 )
-TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc")
+TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
 
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT.parent / "pip-platform" / "apps" / "api"))
@@ -39,6 +39,7 @@ import csr_builder  # noqa: E402
 import csr_export as ce  # noqa: E402
 import csr_synopsis  # noqa: E402
 import pip_bridge  # noqa: E402
+from csr_exc import swallow
 
 
 def _extract_synopsis_tables(docx: Path) -> dict:
@@ -150,8 +151,8 @@ def main() -> int:
     finally:
         try:
             word.Quit()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tool/phase38_1_synopsis_only_build")
 
     elapsed = time.perf_counter() - t0
     extracted = _extract_synopsis_tables(out_docx)

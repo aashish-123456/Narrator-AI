@@ -1,0 +1,46 @@
+{
+  "status": "OK",
+  "issues": [],
+  "tables_by_subsection": {
+    "11.2": [
+      "Table S3: Demographics and characteristics of participants at baseline (primary efficacy analysis set)",
+      "Table S5: Characteristics of attacks treated with study drug (primary efficacy analysis set and all participants with at least one treated attack)"
+    ],
+    "11.3": [
+      "Table S6: Attacks treated with one or two capsules of study drug and with or without conventional on-demand treatment as rescue medication (primary efficacy analysis set)*"
+    ],
+    "11.4": [],
+    "11.5": [
+      "Table 3:",
+      "Table S7: Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis set)*",
+      "Table S8. Sensitivity analyses for the primary and secondary endpoints in the set of all participants with at least one treated attack",
+      "Table S9: Supplemental analyses for the primary endpoint*",
+      "Table S10. Efficacy outcomes for participants with hereditary angioedema with normal C1 inhibitor who treated one attack with deucrictibant*",
+      "Table"
+    ],
+    "11.5.2.1": []
+  },
+  "figures_by_subsection": {
+    "11.2": [
+      "Proportion of study drug-treated attacks achieving efficacy endpoints within the pre-defined"
+    ],
+    "11.3": [
+      "Proportion of study drug-treated attacks achieving efficacy endpoints within the pre-defined"
+    ],
+    "11.4": [],
+    "11.5.1": [
+      "Proportion of study drug-treated attacks achieving efficacy endpoints within the pre-defined",
+      "AMRA-based secondary endpoints",
+      "Subgroup analyses for primary endpoint"
+    ],
+    "11.5.2.1": []
+  },
+  "efficacy_tables_validated": 9,
+  "efficacy_figures_validated": 5,
+  "tables_found": 9,
+  "figures_routed": 5,
+  "content_checks": {
+    "11.1_protocol_blocks": 1,
+    "11.4_protocol_blocks": 1
+  }
+}

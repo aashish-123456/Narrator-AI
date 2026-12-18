@@ -1,0 +1,728 @@
+csr_section,content_class,source,content_excerpt,mode
+cover,ADMIN,[Study Title],ELCA® in Treatment of Patients with Single or Multivessel Co,exact_value
+cover,ADMIN,[Study number],ELCA-1016,exact_value
+cover,ADMIN,[Dd month yyyy],31 October 2018,exact_value
+1,ADMIN,Study title:,ELCA® in Treatment of Patients with Single or Multivessel Coronary Artery Diseas,exact_value
+1,ADMIN,Name of Test Drug:,Excimer Laser Coronary Atherectomy (ELCA®) Catheter System,exact_value
+1,ADMIN,Indication studied:,Single or Multi vessel Coronary Artery Disease (CAD),exact_value
+1,ADMIN,Study description:,ELCA® in Treatment of Patients with Single or Multivessel Coronary Artery Diseas,exact_value
+1,ADMIN,Sponsors:,Spectranetics Corporation,exact_value
+1,ADMIN,Protocol number:,ELCA-1016,exact_value
+1,ADMIN,Clinical Phase:,III,exact_value
+1,ADMIN,Study dates:,"From: 12 October 2016
+To: 31 October 2018 (24 months)",exact_value
+1,ADMIN,Investigators:,"Per protocol, site list provided separately (Appendix 16.1.4)",exact_value
+1,ADMIN,Medical Officer:,Christopher DeMorett Sr. Clinical Manager,exact_value
+1,ADMIN,Sponsor signatory:,Christopher DeMorett Sr. Clinical Manager,exact_value
+1,ADMIN,Date of report:,31 October 2018,exact_value
+2,SYNTHESIS,Title of Study,ELCA® in Treatment of Patients with Single or Multivessel Coronary Artery Diseas,condense
+2,SYNTHESIS,Investigator(s),"Per protocol, site list provided separately (Appendix 16.1.4)",condense
+2,SYNTHESIS,Study centre(s),India,condense
+2,SYNTHESIS,Objectives,Protocol §12.4 STUDY OBJECTIVES Primary Objective To evaluate the safety and eff,condense
+2,SYNTHESIS,Methodology,Protocol §STUDY_DESIGN Study design Multicenter study. Total 05 sites in India. ,condense
+2,SYNTHESIS,Number of patients,"Planned: 30 patients
+Analysed: 30 patients",condense
+2,SYNTHESIS,Diagnosis and main criteria for inclusion,Protocol §12.2 STUDY POPULATION Up to 30 patients were enrolled at up to 05 Indi,condense
+2,SYNTHESIS,"Test product, dose and mode of administration","Protocol §4 PROTOCOL SIGNATURE PAGE Protocol Title: A Prospective, Open label, N",condense
+2,SYNTHESIS,Duration of treatment,Protocol §12.3 STUDY DURATION Duration of this clinical study is up to 12 months,condense
+2,SYNTHESIS,Criteria for evaluation,"Primary: Device success and procedural success.
+Secondary: Catheter across the e",condense
+2,SYNTHESIS,Statistical methods,Protocol §15 STATISTICAL ANALYSIS As per the 25th SEC (Cardiovascular & Renal) m,condense
+5.1,CONDUCT,PROTOCOL §16.1 'INFORMED CONSENT PROCESS' (p.45),Protocol §16.1 INFORMED CONSENT PROCESS,tense_shift
+5.1,CONDUCT,PROTOCOL §16.1 'INFORMED CONSENT PROCESS' (p.45),terms they are able to understand. Consent form had to be IRB/IEC approved and the patient,tense_shift
+5.1,CONDUCT,PROTOCOL §16.1 'INFORMED CONSENT PROCESS' (p.45),"Prior to patient’s participation in this study, the written informed consent form had to b",tense_shift
+5.2,BOILERPLATE,PROTOCOL §17.1 'COMPLIANCE STATEMENT' (p.51),Protocol §17.1 COMPLIANCE STATEMENT,tense_shift
+5.2,BOILERPLATE,PROTOCOL §17.1 'COMPLIANCE STATEMENT' (p.51),The clinical trial were conducted as per the principles and requirements of Declaration of,tense_shift
+5.3,BOILERPLATE,PROTOCOL §16.1 'INFORMED CONSENT PROCESS' (p.45),Protocol §16.1 INFORMED CONSENT PROCESS,tense_shift
+5.3,BOILERPLATE,PROTOCOL §16.1 'INFORMED CONSENT PROCESS' (p.45),"Prior to patient’s participation in this study, the written informed consent form had to b",tense_shift
+5.4,CONDUCT,PROTOCOL §17.2 'ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD' (p.51),Protocol §17.2 ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD,tense_shift
+5.4,CONDUCT,PROTOCOL §17.2 'ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD' (p.51),The clinical investigation plan as well as other relevant study documents required were su,tense_shift
+5.4,CONDUCT,PROTOCOL §17.2 'ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD' (p.51),Sponsor or each participating institution/hospital had to provide this protocol (protocol ,tense_shift
+5.4,CONDUCT,PROTOCOL §17.2 'ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD' (p.51),"If requested, a progress report during the trial and a final study report at the end of th",tense_shift
+5.4,CONDUCT,PROTOCOL §17.2 'ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD' (p.51),Sponsor or Sponsor’s designee recorded changes to the clinical investigation plan in amend,tense_shift
+5.4,CONDUCT,PROTOCOL §17.2 'ETHICS COMMITTEE/INSTITUTIONAL REVIEW BOARD' (p.51),All patients had to be provided with a written informed consent which is approved by the s,tense_shift
+6,ADMIN,PROTOCOL §1 'STUDY CONTACT INFORMATION DETAILS' (p.2),"Sponsor Spectranetics Corporation, 9965, Federal Drive, Colorado Springs, CO 80921 Phone: ",entity_list
+6,ADMIN,PROTOCOL §17.10 'RESPONSIBILITIES OF SPONSOR AND STUDY MANAGEMENT' (p.56),The sponsor of this clinical trial is responsible for taking all reasonable steps to ensur,entity_list
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),Ischemic Heart Disease (IHD) has been recognized as a leading cause of death globally. Acc,intro_full
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),"Since its inception in 1977, balloon angioplasty has undergone major improvements but has ",intro_full
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),Various available techniques for atherectomy are:,intro_full
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),"1. Directional atherectomy where the direction could be adjusted, which is useful for ecce",intro_full
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),"When excimer laser irradiation is used in the setting of PTCA, the major advantage of this",intro_full
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),As opposed to the mandatory fissuring and cracking of the plaque and over distending the a,intro_full
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),LASER is an acronym for Light Amplification by Stimulated Emission of Radiation. Although ,intro_full
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),Figure 1: ELCA® Mode of Action ® Excimer Laser Coronary Atherectomy (ELCA ) uses the high ,figure_render
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),"Laser could be used in both coronary and peripheral applications. In coronaries, excimer l",intro_full
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),patients with a large thrombus burden with a relatively low rate (8.6%) of major cardiac a,intro_full
+7.1,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),The original excimer laser coronary angioplasty (ELCA) devices Model numbers PC1014 and PC,intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23),"The risk assessment, to support the safety of Excimer Laser Coronary Atherectomy (ELCA®) P",intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23),The treatment were performed according to routine hospital practice. Excimer Laser Coronar,intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23),No patient identifier information were collected during the study. Each patient was assign,intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23),The risks of using this device in coronary lesions may be similar to risks encountered wit,intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23)," Arrhythmic events: Ventricular tachycardia, ventricular fibrillation, atrial fibrillatio",intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23)," Respiratory events: Acute pulmonary edema, congestive heart failure, respiratory insuffi",intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23)," Vascular events: Access site hematoma, hypotension/hypertension, pseudoaneurysm, arterio",intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23)," Neurologic events: Permanent (stroke) or reversible (TIA) neurologic event, femoral nerv",intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23)," Bleeding events: Access site bleeding or hemorrhage, hemorrhage requiring transfusion or",intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23), Infection and sepsis.,intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23), Death.,intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23),The following complications may be associated with the use of coronary stenting devices or,intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23),"Moreover, patients were monitored closely throughout the clinical investigation duration.",intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23),Patients were evaluated clinically at pre-determined time points to assess their clinical ,intro_full
+7.2,METHODS,PROTOCOL §11 'RISK BENEFITS EVALUATIONS' (p.23),Potential Benefits Participation in this study is voluntary. Patients potentially could be,intro_full
+9.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Protocol §STUDY_DESIGN Study design,tense_shift
+9.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Multicenter study. Total 05 sites in India. The center’s compliance to the clinical invest,tense_shift
+9.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Sample Size 30,tense_shift
+9.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Screening Day -10 to 0,tense_shift
+9.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Baseline (study procedure) Day 0 Screening & Follow Up Clinic follow up visit 30 ± 7 days,tense_shift
+9.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Protocol guided follow-up of patient is vital; Investigators and Site study management tea,tense_shift
+9.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),"Upon enrollment after obtaining a written informed consent, each patient was assigned a un",tense_shift
+9.1,METHODS,PROTOCOL §19 'REFERENCES' (p.58),Protocol §19 REFERENCES,list
+9.1,METHODS,PROTOCOL §19 'REFERENCES' (p.58),"1. Lopez AD, Mathers CD, Ezzati M, Jamison DT, Murray CJ. Global and regional burden of di",list
+9.1,METHODS,PROTOCOL §19 'REFERENCES' (p.58),"15. Schedule Y (Part of Drug & Cosmetic Rule 1945, and Amended 2005) and all amendments 16",list
+9.1.1,METHODS,PROTOCOL §12.3 'STUDY DURATION' (p.26),Protocol §12.3 STUDY DURATION,tense_shift
+9.1.1,METHODS,PROTOCOL §12.3 'STUDY DURATION' (p.26),"Duration of this clinical study is up to 12 months which includes trial set-up, enrollment",tense_shift
+9.1.1,METHODS,PROTOCOL §12.3 'STUDY DURATION' (p.26),Study started upon the receipt of the central Indian regulatory authority’s approval as we,tense_shift
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Trial Location India,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Name of the Sponsor Spectranetics Corporation,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Protocol Number ELCA-1016,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Development phase III,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Excimer Laser Coronary Atherectomy (ELCA®): Coronary Laser Atherectomy Catheters (OTW and ,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Indication Single or Multi vessel Coronary Artery Disease (CAD),entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Primary Objective:,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),To evaluate the safety and efficacy of ELCA® in patients with single or multivessel CAD ei,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Secondary Objectives:,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Objective  To determine post-procedural TIMI Flow grade,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Lesion Morphology,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Device-related complications,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Procedure-related complications,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Efficacy Endpoint:,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Device Success: Successful crossing of the Laser,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Study Endpoints Catheter across the entire length of the stenotic lesion,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Procedural Success: Target lesions with less than 50% residual stenosis after laser and ,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Safety Endpoint:,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Freedom from Major Adverse Cardiac Events (MACE) through hospital discharge and at one m,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), TIMI Flow,entity_list
+9.1.2,CONDUCT,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),All failures and malfunctions of the study device had to be sent to Device Failure/ the CR,entity_list
+9.2,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),Protocol §18 PUBLICATION POLICY,summarize
+9.2,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),It is the responsibility of Sponsor or Sponsor’s designee to register this trial in an acc,summarize
+9.2,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),Sponsor or Sponsor’s designee intends to publish the results of this clinical investigatio,summarize
+9.2,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),No publication of results from single center experience were allowed until the primary end,summarize
+9.3,METHODS,PROTOCOL §12.2 'STUDY POPULATION' (p.26),Protocol §12.2 STUDY POPULATION,tense_shift
+9.3,METHODS,PROTOCOL §12.2 'STUDY POPULATION' (p.26),Up to 30 patients were enrolled at up to 05 Indian study sites. Patients were followed fro,tense_shift
+9.3,METHODS,PROTOCOL §12.2 'STUDY POPULATION' (p.26),The center’s compliance to the clinical investigation plan were assessed on an ongoing bas,tense_shift
+9.3.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.3 INCLUSION CRITERIA,verbatim_list
+9.3.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Patients were enrolled in the study if ALL of the following conditions are met:,verbatim_list
+9.3.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"1. Patient 18 years to 75 years, both inclusive 2. Have at least one severely stenotic les",verbatim_list
+9.3.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),angiography for various indications and who fulfill all the following criteria:,verbatim_list
+9.3.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28)," Have no clinically significant cardiac arrhythmias, based on ECG results  Have no evide",verbatim_list
+9.3.2,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.1 SCREEN FAILURE:,verbatim_list
+9.3.2,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),There may be a provisionally enrolled patient who withdraws consent prior to the index pro,verbatim_list
+9.3.2,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.2 ENROLLED:,verbatim_list
+9.3.2,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),The investigator had to ensure that all patients being considered for the study meet the s,verbatim_list
+9.3.2,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.3 INCLUSION CRITERIA,verbatim_list
+9.3.2,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Patients were enrolled in the study if ALL of the following conditions are met:,verbatim_list
+9.3.2,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"1. Patient 18 years to 75 years, both inclusive 2. Have at least one severely stenotic les",verbatim_list
+9.3.2,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),angiography for various indications and who fulfill all the following criteria:,verbatim_list
+9.3.2,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28)," Have no clinically significant cardiac arrhythmias, based on ECG results  Have no evide",verbatim_list
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),Protocol §4 PROTOCOL SIGNATURE PAGE,tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),"Protocol Title: A Prospective, Open label, Non-randomized, Single-Arm, Multicenter Study t",tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),Protocol Number: ELCA-1016,tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),Version and Date: Version 1.0 dated 12 October 2016,tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),"I, the undersigned, have read and understood this protocol and hereby agree to conduct the",tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),5) along with the local regulatory requirements of GCP for Clinical Research In India (200,tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),I agree to ensure that the confidential information contained in this document were not us,tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),I further agree to ensure that all associates assisting in the conduct of this study are w,tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),___________________,tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),Principal Investigator Signature Date,tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),Principal Investigator Name (Print),tense_shift
+9.4.1,METHODS,PROTOCOL §4 'PROTOCOL SIGNATURE PAGE' (p.4),Address:,tense_shift
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Protocol §13 CLINICAL INVESTIGATION PROCEDURES,summarize
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"Up to 30 patients with documented clinical symptoms, ECG changes and study lesion identifi",summarize
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),A written informed consent form were obtained for enrollment. Each patient was assigned a ,summarize
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.1 SCREEN FAILURE:,summarize
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),There may be a provisionally enrolled patient who withdraws consent prior to the index pro,summarize
+9.4.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.2 ENROLLED:,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Protocol §6 STUDY SYNOPSIS,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),"A Prospective, Open label, Non-randomized, Single-Arm, Multicenter Study to Evaluate the P",summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Trial Location India,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Name of the Sponsor Spectranetics Corporation,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Protocol Number ELCA-1016,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Development phase III,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Excimer Laser Coronary Atherectomy (ELCA®): Coronary Laser Atherectomy Catheters (OTW and ,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Indication Single or Multi vessel Coronary Artery Disease (CAD),summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Primary Objective:,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),To evaluate the safety and efficacy of ELCA® in patients with single or multivessel CAD ei,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Secondary Objectives:,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Objective  To determine post-procedural TIMI Flow grade,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Lesion Morphology,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Device-related complications,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Procedure-related complications,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Efficacy Endpoint:,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Device Success: Successful crossing of the Laser,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Study Endpoints Catheter across the entire length of the stenotic lesion,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Procedural Success: Target lesions with less than 50% residual stenosis after laser and ,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Safety Endpoint:,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Freedom from Major Adverse Cardiac Events (MACE) through hospital discharge and at one m,summarize
+9.4.1,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), TIMI Flow,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Protocol §STUDY_DESIGN Study design,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Multicenter study. Total 05 sites in India. The center’s compliance to the clinical invest,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Sample Size 30,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Screening Day -10 to 0,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Baseline (study procedure) Day 0 Screening & Follow Up Clinic follow up visit 30 ± 7 days,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Protocol guided follow-up of patient is vital; Investigators and Site study management tea,summarize
+9.4.4,METHODS,,Device/no-dose study: 'Not applicable. [Device] was used within its intended purpose as de,fallback
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Protocol §13 CLINICAL INVESTIGATION PROCEDURES,summarize
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"Up to 30 patients with documented clinical symptoms, ECG changes and study lesion identifi",summarize
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),A written informed consent form were obtained for enrollment. Each patient was assigned a ,summarize
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.1 SCREEN FAILURE:,summarize
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),There may be a provisionally enrolled patient who withdraws consent prior to the index pro,summarize
+9.4.5,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.2 ENROLLED:,summarize
+9.4.5,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Protocol §STUDY_DESIGN Study design,summarize
+9.4.5,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Multicenter study. Total 05 sites in India. The center’s compliance to the clinical invest,summarize
+9.4.5,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Sample Size 30,summarize
+9.4.5,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Screening Day -10 to 0,summarize
+9.4.5,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Baseline (study procedure) Day 0 Screening & Follow Up Clinic follow up visit 30 ± 7 days,summarize
+9.4.5,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Protocol guided follow-up of patient is vital; Investigators and Site study management tea,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Protocol §14 ADVERSE EVENT & DEVICE DEFICIENCIES,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),During the course of this clinical investigation adverse events (AE) might occur.,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Adverse event information were collected throughout the clinical investigation in the CRF ,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Any adverse event were followed until study end.,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),14.1 ADVERSE EVENT DEFINITION AND CLASSIFICATION,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Adverse Events are defined and classified in this section according to the current version,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Figure 4 – Adverse event definition and classification,figure_render
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Adapted from ISO 14155,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),AE – Adverse event:,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),"Any untoward medical occurrence, unintended disease or injury, or untoward clinical signs ",summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Note: This definition includes events related to the investigational medical device,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Note: This definition includes events related to the procedures involved,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),"Note: For users or other persons, this definition is restricted to events related to inves",summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),ADE – Adverse Device Effect:,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),An adverse event related to the use of an investigational medical device.,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Note: This definition includes adverse events resulting from insufficient or inadequate in,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Note: This definition includes any event resulting from use error or from intentional misu,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),SAE – Serious Adverse Event:,summarize
+9.4.5,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),An adverse event that,summarize
+9.4.6,METHODS,,'This was an open-label study.' + any masked assessors,fallback
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Protocol §13 CLINICAL INVESTIGATION PROCEDURES,summarize
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"Up to 30 patients with documented clinical symptoms, ECG changes and study lesion identifi",summarize
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),A written informed consent form were obtained for enrollment. Each patient was assigned a ,summarize
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.1 SCREEN FAILURE:,summarize
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),There may be a provisionally enrolled patient who withdraws consent prior to the index pro,summarize
+9.4.7,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.2 ENROLLED:,summarize
+9.4.7,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Protocol §STUDY_DESIGN Study design,summarize
+9.4.7,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Multicenter study. Total 05 sites in India. The center’s compliance to the clinical invest,summarize
+9.4.7,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Sample Size 30,summarize
+9.4.7,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Screening Day -10 to 0,summarize
+9.4.7,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Baseline (study procedure) Day 0 Screening & Follow Up Clinic follow up visit 30 ± 7 days,summarize
+9.4.7,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Protocol guided follow-up of patient is vital; Investigators and Site study management tea,summarize
+9.4.7,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),Protocol §9 BACKGROUND AND INTRODUCTION,summarize
+9.4.7,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),Ischemic Heart Disease (IHD) has been recognized as a leading cause of death globally. Acc,summarize
+9.4.7,METHODS,PROTOCOL §9 'BACKGROUND AND INTRODUCTION' (p.15),"Since its inception in 1977, balloon angioplasty has undergone major improvements but has ",summarize
+9.4.8,METHODS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),Protocol §16.6 PROTOCOL COMPLIANCE,tense_shift
+9.4.8,METHODS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),The investigator was required to conduct the study in accordance with the signed investiga,tense_shift
+9.4.8,METHODS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),The investigator notified Sponsor or Sponsor’s designee and the reviewing IRB/IEC in writi,tense_shift
+9.4.8,METHODS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),Sponsor or Sponsor’s designee categorizes instances of protocol non-compliance as either v,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Protocol §13 CLINICAL INVESTIGATION PROCEDURES,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"Up to 30 patients with documented clinical symptoms, ECG changes and study lesion identifi",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),A written informed consent form were obtained for enrollment. Each patient was assigned a ,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.1 SCREEN FAILURE:,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),There may be a provisionally enrolled patient who withdraws consent prior to the index pro,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.2 ENROLLED:,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),The investigator had to ensure that all patients being considered for the study meet the s,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.3 INCLUSION CRITERIA,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Patients were enrolled in the study if ALL of the following conditions are met:,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"1. Patient 18 years to 75 years, both inclusive 2. Have at least one severely stenotic les",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),angiography for various indications and who fulfill all the following criteria:,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28)," Have no clinically significant cardiac arrhythmias, based on ECG results  Have no evide",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.4 EXCLUSION CRITERIA,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Patients were not enrolled in the study if ANY of the following conditions are present in ,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),1. Evidence of acute coronary syndrome within 3 months prior to index procedure 2. Evidenc,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.5 SCHEDULE AND PROCEDURES,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"Prescreening Evaluation, Informed Consent & Enrollment",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),The patients being considered for percutaneous coronary interventions was to be pre-screen,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"After the patient signed the IRB/IEC approved informed consent, study specific screening a",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Each potential patient who meets the inclusion criteria and has none of the exclusion crit,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Investigator gave ample time to patient and/or patient’s representative to read and unders,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Informed consent was to be obtained in accordance with the applicable Indian regulations -,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),It has to be emphasized that a patient's participation in the trial is voluntary and that ,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.6 SCREENING/BASELINE EXAMINATIONS,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"After signature of the informed consent, the patients undergoed a baseline examination in ",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28)," Physical examination and relevant medical history, including angina status or myocardial",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.7 ANTI PLATELET MEDICATIONS,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"Before the procedure and in the follow-up period, the patients were treated with anti-plat",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.8 TREATMENT PROCEDURE,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),The entire procedure were carried out as per the site routine practice and the device were,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),All study investigators and site personnel involved in the clinical trial have to sign the,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Treating physicians/ study investigators were trained by the study Sponsor on the study pr,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Patient preparation and percutaneous access was to be performed according to the standard ,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.9 POST PROCEDURE ASSESSMENT (UNTIL DISCHARGE),tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"The index procedure were considered as complete, when the guiding catheter has been remove",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),1. Vital Signs,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Patient’s vitals were assessed immediately post PCI as per the Investigator’s discretion.,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),2. Laboratory Evaluation,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"Cardiac biomarkers (CK, CK-MB and Trop I) were performed 06-24 hours / or at discharge of ",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),3. Electrocardiogram,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),12-lead electrocardiogram were obtained 24 hours post procedure. Electrocardiograms was to,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.10 SUBJECT FOLLOW-UP,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"After study procedure, all enrolled patients were followed through hospital discharge and ",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.11 CLINIC FOLLOW UP VISIT (30 ± 7 DAYS),tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),The patient returned to the clinic at one month (30 ± 7 days) and Study patients undergoed,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),following clinical evaluation:,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28)," Assessment of the ischemic/angina status (CCS, Braunwald or silent ischemia)",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28)," Monitoring and documentation of adverse and serious adverse events,  Documentation of a",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),An electrocardiogram were repeated during the clinic visit as per the investigator’s discr,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.12 UNSCHEDULED CLINIC VISIT,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),If the patient is seen by the investigator between scheduled follow-up visits (not a study,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.13 UNSCHEDULED CORONARY INTERVENTION,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),The indication for an unscheduled coronary intervention could be an abnormal electrocardio,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),If the patient is treated by a health-care professional other than the study investigator ,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.14 SUBJECT LOST TO FOLLOW-UP,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Patients who do not complete the scheduled follow-up visits and have not officially withdr,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.15 EARLY DISCONTINUATION OF STUDY,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"The study may be discontinued/ terminated at any time at the request of the Sponsor, the E",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.16 STUDY EXIT,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Every patient was to be encouraged to remain in the study until they have completed the CI,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"discontinuation may include, but are not limited to the following:",tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28), For any reason determined by judgment of the investigator that the patient was to no lon,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.17 STUDY COMPLETION,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Patient who completes all protocol-required study procedures.,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),13.18 DATA COLLECTION AND FOLLOW-UP FOR WITHDRAWN PATIENTS,tense_shift
+9.5.1,METHODS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Investigator had to follow the patient who has been withdrawn from the study. Investigator,tense_shift
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Protocol §14 ADVERSE EVENT & DEVICE DEFICIENCIES,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),During the course of this clinical investigation adverse events (AE) might occur.,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Adverse event information were collected throughout the clinical investigation in the CRF ,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Any adverse event were followed until study end.,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),14.1 ADVERSE EVENT DEFINITION AND CLASSIFICATION,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Adverse Events are defined and classified in this section according to the current version,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Figure 4 – Adverse event definition and classification,figure_render
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Adapted from ISO 14155,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),AE – Adverse event:,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),"Any untoward medical occurrence, unintended disease or injury, or untoward clinical signs ",summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Note: This definition includes events related to the investigational medical device,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Note: This definition includes events related to the procedures involved,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),"Note: For users or other persons, this definition is restricted to events related to inves",summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),ADE – Adverse Device Effect:,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),An adverse event related to the use of an investigational medical device.,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Note: This definition includes adverse events resulting from insufficient or inadequate in,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),Note: This definition includes any event resulting from use error or from intentional misu,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),SAE – Serious Adverse Event:,summarize
+9.5.1,METHODS,PROTOCOL §14 'ADVERSE EVENT & DEVICE DEFICIENCIES' (p.35),An adverse event that,summarize
+9.5.1,METHODS,PROTOCOL §17.7 'STUDY TERMINATION' (p.54),Protocol §17.7 STUDY TERMINATION,summarize
+9.5.1,METHODS,PROTOCOL §17.7 'STUDY TERMINATION' (p.54),Sponsor or Sponsor’s designee monitored the progression of the clinical investigation. If ,summarize
+9.5.1,METHODS,PROTOCOL §17.7 'STUDY TERMINATION' (p.54),Sponsor or Sponsor’s designee may terminate investigator and site participation in the cli,summarize
+9.5.1,METHODS,PROTOCOL §17.7 'STUDY TERMINATION' (p.54),"In the event of clinical investigation termination or suspension, Sponsor or Sponsor’s des",summarize
+9.5.1,METHODS,PROTOCOL §17.7 'STUDY TERMINATION' (p.54),"Reasons for termination include, but not limited to, following:",summarize
+9.5.1,METHODS,PROTOCOL §17.7 'STUDY TERMINATION' (p.54),"a) Any clinical adverse event (AE), laboratory abnormality, situation occurs such that con",summarize
+9.5.2,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),Protocol §18 PUBLICATION POLICY,summarize
+9.5.2,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),It is the responsibility of Sponsor or Sponsor’s designee to register this trial in an acc,summarize
+9.5.2,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),Sponsor or Sponsor’s designee intends to publish the results of this clinical investigatio,summarize
+9.5.2,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),No publication of results from single center experience were allowed until the primary end,summarize
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Protocol §6 STUDY SYNOPSIS,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),"A Prospective, Open label, Non-randomized, Single-Arm, Multicenter Study to Evaluate the P",list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Trial Location India,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Name of the Sponsor Spectranetics Corporation,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Protocol Number ELCA-1016,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Development phase III,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Excimer Laser Coronary Atherectomy (ELCA®): Coronary Laser Atherectomy Catheters (OTW and ,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Indication Single or Multi vessel Coronary Artery Disease (CAD),list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Primary Objective:,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),To evaluate the safety and efficacy of ELCA® in patients with single or multivessel CAD ei,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Secondary Objectives:,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Objective  To determine post-procedural TIMI Flow grade,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Lesion Morphology,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Device-related complications,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Procedure-related complications,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Efficacy Endpoint:,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Device Success: Successful crossing of the Laser,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Study Endpoints Catheter across the entire length of the stenotic lesion,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Procedural Success: Target lesions with less than 50% residual stenosis after laser and ,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),Safety Endpoint:,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), Freedom from Major Adverse Cardiac Events (MACE) through hospital discharge and at one m,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7), TIMI Flow,list
+9.5.3,METHODS,PROTOCOL §6 'STUDY SYNOPSIS' (p.7),All failures and malfunctions of the study device had to be sent to Device Failure/ the CR,list
+9.5.3.1,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),Protocol §18 PUBLICATION POLICY,tense_shift
+9.5.3.1,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),It is the responsibility of Sponsor or Sponsor’s designee to register this trial in an acc,tense_shift
+9.5.3.1,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),Sponsor or Sponsor’s designee intends to publish the results of this clinical investigatio,tense_shift
+9.5.3.1,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),No publication of results from single center experience were allowed until the primary end,tense_shift
+9.5.3.1,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),Sponsor or Sponsor’s designee agrees that investigators were permitted to present at sympo,tense_shift
+9.5.3.1,METHODS,PROTOCOL §18 'PUBLICATION POLICY' (p.57),The investigator was to provide Sponsor or Sponsor’s designee with a copy of any publicati,tense_shift
+9.6,METHODS,PROTOCOL §16.2 'MONITORING' (p.45),Protocol §16.2 MONITORING,summarize
+9.6,METHODS,PROTOCOL §16.2 'MONITORING' (p.45),"Monitoring were performed by Sponsor or Sponsor designees, to ensure that the investigator",summarize
+9.6,METHODS,PROTOCOL §16.2 'MONITORING' (p.45),Periodic monitoring visits assured that the facilities are still acceptable; that the CIP ,summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47),Protocol §16.5 DATA MANAGEMENT,summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47),The data manager is responsible for providing a clean data set at the end of the clinical ,summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47),include:,summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47), Missing value checks  Range checks  Consistency checks  Sequence checks  Probabilist,summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47),"All data were entered into the EDC system. When the database is complete and accurate, it ",summarize
+9.6,METHODS,PROTOCOL §16.5 'DATA MANAGEMENT' (p.47),It is the responsibility of the study site and investigator to resolve all data queries th,summarize
+9.6,METHODS,PROTOCOL §17.10 'RESPONSIBILITIES OF SPONSOR AND STUDY MANAGEMENT' (p.56),Protocol §17.10 RESPONSIBILITIES OF SPONSOR AND STUDY MANAGEMENT,summarize
+9.6,METHODS,PROTOCOL §17.10 'RESPONSIBILITIES OF SPONSOR AND STUDY MANAGEMENT' (p.56),The sponsor of this clinical trial is responsible for taking all reasonable steps to ensur,summarize
+9.7.1,METHODS,PROTOCOL §15 'STATISTICAL ANALYSIS' (p.44),Protocol §15 STATISTICAL ANALYSIS,tense_shift
+9.7.1,METHODS,PROTOCOL §15 'STATISTICAL ANALYSIS' (p.44),As per the 25th SEC (Cardiovascular & Renal) meeting which deliberated the proposals on 30,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Protocol §STUDY_DESIGN Study design,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Multicenter study. Total 05 sites in India. The center’s compliance to the clinical invest,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Sample Size 30,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Screening Day -10 to 0,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Baseline (study procedure) Day 0 Screening & Follow Up Clinic follow up visit 30 ± 7 days,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Protocol guided follow-up of patient is vital; Investigators and Site study management tea,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),"Upon enrollment after obtaining a written informed consent, each patient was assigned a un",tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Clinic follow up visit (30 ± 7 days): The patient returned to the clinic at 1 month to eva,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),The patients have to meet the following inclusion criteria:,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8)," Patient 18 years to 75 years, both inclusive",tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Have at least one severe stenotic lesion (greater than or equal to 80% diameter stenosis,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Hemodynamically stable patients coming to the site Key Inclusion for cardiac catheteriza,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),fulfill all the following criteria:,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8)," Have no clinically significant cardiac arrhythmias, based on ECG results  Have no evide",tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),"(LVEF), based on echocardiogram results.",tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Angiographic evidence of calcification or a chronic total occlusion,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Vessel reference diameter greater than or equal to 2.0 mm,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Patient is willing and able to comply with study requirements,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8)," Women of child bearing potential , willing to use at least two methods of contraception",tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),The patients do not meet any of the following exclusion criteria:,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Evidence of acute coronary syndrome within 3 months prior to index procedure,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Evidence of acute ischemic events,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Cardiogenic and non-cardiogenic shock,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Active bleeding or coagulopathy,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Previous coronary angioplasty within 6 months of the index procedure,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Patients participating in trial for another investigational device/medicine within 1 mon,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8)," Known allergies to the following: Aspirin, Clopidogrel or Ticlopidine, Heparin, Sirolimu",tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Planned surgery within 6 months of enrollment in this study,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Life expectancy less than 6 months,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Patients known to be suffering from substance abuse,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),(alcohol or drug),tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Patients with any other significant co-morbid illness which in the opinion of the invest,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Known or suspected Pregnancy,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Patients not willing to provide written informed consent,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), In the investigators opinion patients were not able to comply with the follow-up require,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),All requested data were required to be reported by the centers into an Data Collection ele,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),As per the 25th SEC (Cardiovascular & Renal) meeting which deliberated the proposals on 30,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),7. LIST OF ABBREVIATIONS,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),ACC : American College Of Cardiology AE : Adverse Event AHA : American Heart Association A,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),RX : Rapid Exchange SAE : Serious Adverse Event SAT : Sub Acute Thrombosis SEC : Patient E,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),The following terms were used synonymously:,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8), Clinical Investigation Plan (CIP) = Clinical Protocol = Study Plan  Clinical Investigat,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),8. STUDY PROCEDURE OVERVIEW,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Post 30 Days Screening Coronary Unscheduled Procedure (Day -10 to 0) Atherectomy Procedure,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Informed Consent Signed X,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Assessment of Eligibility Criteria X,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Review of Medical History X,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Review of Concomitant Medications X X X X X,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Complete X X Physical,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Angina Class (CCS) X X X Exam,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Vital Signs X X X X,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Chemistry1 X2 Laboratory,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),"Cardiac Biomarkers (CK, CK- X3 X5, X6 Clinical",tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),MB and Trop I) Pregnancy Test X9,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),12 Lead Electrocardiogram (ECG) X3 X4 X7 X LVEF measured through the Echo or LV X2 Angiogr,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Device evaluation by Investigators X,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),Adverse Event Assessment X X X X,tense_shift
+9.7.2,METHODS,PROTOCOL §STUDY_DESIGN 'Study design' (p.8),"Blood chemistry includes Complete Blood Count (CBC) and platelet count, serum sodium, pota",tense_shift
+9.8.1,CONDUCT,,Protocol Version 1.0 (Dated 12 Oct 2016). The clinical trial was conducted in full complia,fallback
+10,RESULTS,TLF:narrative,A total of 30 patients were enrolled and analyzed across participating clinical sites in I,exact_value
+10.1,RESULTS,TLF:narrative,A total of 30 patients were enrolled and analyzed across participating clinical sites in I,exact_value
+10.1,RESULTS,TLF:narrative,The Full Analysis Set (FAS) and Safety Analysis Set comprised all 30 enrolled patients who,exact_value
+10.2,RESULTS,TLF:narrative,No major protocol deviations impacting the integrity of the primary safety or efficacy end,exact_value
+11.1,RESULTS,Figure s3,Figure s3: Subgroup analysis [Figure s3],figure_render
+11.1,RESULTS,Figure s3,Figure s3: Subgroup analysis presents structured figure data evaluated for the study popul,figure_render
+11.1,RESULTS,Figure s3,table 0 rows,figure_render
+11.1,RESULTS,Figure s3,Source: Figure s3 (TLF category EFFICACY_SUBGROUP).,figure_render
+11.1,RESULTS,Table s6,Table s6: Coefficients for Cox proportional model [Table s6],table_rebuild
+11.1,RESULTS,Table s6,Table s6: Coefficients for Cox proportional model presents structured in-text table data e,table_rebuild
+11.1,RESULTS,Table s6,table 19 rows,table_rebuild
+11.1,RESULTS,Table s6,Source: Table s6 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.1,RESULTS,Table s7,Table s7: Primary endpoint: coefficients of the time to event (mortality) analysis [Table ,table_rebuild
+11.1,RESULTS,Table s7,Table s7: Primary endpoint: coefficients of the time to event (mortality) analysis present,table_rebuild
+11.1,RESULTS,Table s7,table 19 rows,table_rebuild
+11.1,RESULTS,Table s7,Source: Table s7 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.1,RESULTS,Table s8,Table s8: Primary endpoint: coefficients of the short-term (15-days mortality) analysis. L,table_rebuild
+11.1,RESULTS,Table s8,Table s8: Primary endpoint: coefficients of the short-term (15-days mortality) analysis. L,table_rebuild
+11.1,RESULTS,Table s8,table 18 rows,table_rebuild
+11.1,RESULTS,Table s8,Source: Table s8 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.1,RESULTS,Table s12,Table s12: Coefficients of the time to event (mortality) analysis in the factorial-group a,table_rebuild
+11.1,RESULTS,Table s12,Table s12: Coefficients of the time to event (mortality) analysis in the factorial-group a,table_rebuild
+11.1,RESULTS,Table s12,table 24 rows,table_rebuild
+11.1,RESULTS,Table s12,Source: Table s12 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.1,RESULTS,Table s15,Table s15: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.1,RESULTS,Table s15,Table s15: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.1,RESULTS,Table s15,table 20 rows,table_rebuild
+11.1,RESULTS,Table s15,Source: Table s15 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.1,RESULTS,Table s22,Table s22: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.1,RESULTS,Table s22,Table s22: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.1,RESULTS,Table s22,table 20 rows,table_rebuild
+11.1,RESULTS,Table s22,Source: Table s22 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.1,RESULTS,TLF:narrative,The Full Analysis Set (FAS) and Safety Analysis Set comprised all 30 enrolled patients who,exact_value
+11.1,RESULTS,TLF:narrative,A total of 30 patients were enrolled and analyzed across participating clinical sites in I,exact_value
+11.2,RESULTS,Table s1,Table s1: Enrolling centres [Table s1],table_rebuild
+11.2,RESULTS,Table s1,Table s1: Enrolling centres presents structured in-text table data evaluated for the study,table_rebuild
+11.2,RESULTS,Table s1,table 31 rows,table_rebuild
+11.2,RESULTS,Table s1,Source: Table s1 (TLF category SITE_INVESTIGATOR_CHARACTERISTICS).,table_rebuild
+11.2,RESULTS,Table s2,Table s2: Eligibility criteria [Table s2],table_rebuild
+11.2,RESULTS,Table s2,Table s2: Eligibility criteria presents structured in-text table data evaluated for the st,table_rebuild
+11.2,RESULTS,Table s2,table 44 rows,table_rebuild
+11.2,RESULTS,Table s2,Source: Table s2 (TLF category SITE_INVESTIGATOR_CHARACTERISTICS).,table_rebuild
+11.2,RESULTS,Table s3,Table s3: Demographic and Clinical Characteristics at Baseline (factorial-group analyses) ,table_rebuild
+11.2,RESULTS,Table s3,Table s3: Demographic and Clinical Characteristics at Baseline (factorial-group analyses) ,table_rebuild
+11.2,RESULTS,Table s3,table 87 rows,table_rebuild
+11.2,RESULTS,Table s3,Source: Table s3 (TLF category DEMOGRAPHICS_BASELINE).,table_rebuild
+11.2,RESULTS,Table s5,Table s5: Characteristics of patients who died [Table s5],table_rebuild
+11.2,RESULTS,Table s5,Table s5: Characteristics of patients who died presents structured in-text table data eval,table_rebuild
+11.2,RESULTS,Table s5,table 31 rows,table_rebuild
+11.2,RESULTS,Table s5,Source: Table s5 (TLF category DEMOGRAPHICS_BASELINE).,table_rebuild
+11.2,RESULTS,TLF:narrative,"Prior and concomitant cardiovascular medications, including antiplatelet therapies, antico",exact_value
+11.3,RESULTS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),Protocol §16.6 PROTOCOL COMPLIANCE,one_line_pointer
+11.3,RESULTS,PROTOCOL §16.6 'PROTOCOL COMPLIANCE' (p.48),"For details of study procedures and schedules, see Protocol Section 16.6 (PROTOCOL COMPLIA",one_line_pointer
+11.3,RESULTS,TLF:narrative,Treatment compliance and device exposure were assessed during the index catheter procedure,exact_value
+11.4,RESULTS,TLF:narrative,Treatment compliance and device exposure were assessed during the index catheter procedure,exact_value
+11.4,RESULTS,TLF:narrative,A total of 30 patients were enrolled and analyzed across participating clinical sites in I,exact_value
+11.5.1,RESULTS,Figure s3,Figure s3: Subgroup analysis [Figure s3],figure_render
+11.5.1,RESULTS,Figure s3,Figure s3: Subgroup analysis presents structured figure data evaluated for the study popul,figure_render
+11.5.1,RESULTS,Figure s3,table 0 rows,figure_render
+11.5.1,RESULTS,Figure s3,Source: Figure s3 (TLF category EFFICACY_SUBGROUP).,figure_render
+11.5.1,RESULTS,Table s6,Table s6: Coefficients for Cox proportional model [Table s6],table_rebuild
+11.5.1,RESULTS,Table s6,Table s6: Coefficients for Cox proportional model presents structured in-text table data e,table_rebuild
+11.5.1,RESULTS,Table s6,table 19 rows,table_rebuild
+11.5.1,RESULTS,Table s6,Source: Table s6 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.5.1,RESULTS,Table s7,Table s7: Primary endpoint: coefficients of the time to event (mortality) analysis [Table ,table_rebuild
+11.5.1,RESULTS,Table s7,Table s7: Primary endpoint: coefficients of the time to event (mortality) analysis present,table_rebuild
+11.5.1,RESULTS,Table s7,table 19 rows,table_rebuild
+11.5.1,RESULTS,Table s7,Source: Table s7 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.5.1,RESULTS,Table s8,Table s8: Primary endpoint: coefficients of the short-term (15-days mortality) analysis. L,table_rebuild
+11.5.1,RESULTS,Table s8,Table s8: Primary endpoint: coefficients of the short-term (15-days mortality) analysis. L,table_rebuild
+11.5.1,RESULTS,Table s8,table 18 rows,table_rebuild
+11.5.1,RESULTS,Table s8,Source: Table s8 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.5.1,RESULTS,Table s12,Table s12: Coefficients of the time to event (mortality) analysis in the factorial-group a,table_rebuild
+11.5.1,RESULTS,Table s12,Table s12: Coefficients of the time to event (mortality) analysis in the factorial-group a,table_rebuild
+11.5.1,RESULTS,Table s12,table 24 rows,table_rebuild
+11.5.1,RESULTS,Table s12,Source: Table s12 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.5.1,RESULTS,Table s15,Table s15: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.1,RESULTS,Table s15,Table s15: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.1,RESULTS,Table s15,table 20 rows,table_rebuild
+11.5.1,RESULTS,Table s15,Source: Table s15 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.5.1,RESULTS,Table s16,Table s16: Incidence rate ratio of cumulative days of hospitalization during 1-year follow,table_rebuild
+11.5.1,RESULTS,Table s16,Table s16: Incidence rate ratio of cumulative days of hospitalization during 1-year follow,table_rebuild
+11.5.1,RESULTS,Table s16,table 12 rows,table_rebuild
+11.5.1,RESULTS,Table s16,Source: Table s16 (TLF category EFFICACY_SECONDARY).,table_rebuild
+11.5.1,RESULTS,Table s17,Table s17: Incidence rate ratio of days on supplemental oxygen during the first admission ,table_rebuild
+11.5.1,RESULTS,Table s17,Table s17: Incidence rate ratio of days on supplemental oxygen during the first admission ,table_rebuild
+11.5.1,RESULTS,Table s17,table 12 rows,table_rebuild
+11.5.1,RESULTS,Table s17,Source: Table s17 (TLF category EFFICACY_SECONDARY).,table_rebuild
+11.5.1,RESULTS,Table s19,Table s19: Restricted mean survival time to Horizon T (RMST). [Table s19],table_rebuild
+11.5.1,RESULTS,Table s19,Table s19: Restricted mean survival time to Horizon T (RMST). presents structured in-text ,table_rebuild
+11.5.1,RESULTS,Table s19,table 16 rows,table_rebuild
+11.5.1,RESULTS,Table s19,Source: Table s19 (TLF category EFFICACY_SECONDARY).,table_rebuild
+11.5.1,RESULTS,Table s22,Table s22: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.1,RESULTS,Table s22,Table s22: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.1,RESULTS,Table s22,table 20 rows,table_rebuild
+11.5.1,RESULTS,Table s22,Source: Table s22 (TLF category EFFICACY_PRIMARY).,table_rebuild
+11.5.2,RESULTS,Figure s3,Figure s3: Subgroup analysis [Figure s3],figure_render
+11.5.2,RESULTS,Figure s3,Figure s3: Subgroup analysis presents structured figure data evaluated for the study popul,figure_render
+11.5.2,RESULTS,Figure s3,table 0 rows,figure_render
+11.5.2,RESULTS,Figure s3,Source: Figure s3 (TLF category EFFICACY_SUBGROUP).,figure_render
+11.5.2,RESULTS,Table s11,Table s11: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.2,RESULTS,Table s11,Table s11: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.2,RESULTS,Table s11,table 19 rows,table_rebuild
+11.5.2,RESULTS,Table s11,Source: Table s11 (TLF category EFFICACY_SENSITIVITY).,table_rebuild
+11.5.2,RESULTS,Table s13,Table s13: Overview of missing values [Table s13],table_rebuild
+11.5.2,RESULTS,Table s13,Table s13: Overview of missing values presents structured in-text table data evaluated for,table_rebuild
+11.5.2,RESULTS,Table s13,table 25 rows,table_rebuild
+11.5.2,RESULTS,Table s13,Source: Table s13 (TLF category EFFICACY_SENSITIVITY).,table_rebuild
+11.5.2,RESULTS,Table s14,Table s14: Variables included in the imputation models [Table s14],table_rebuild
+11.5.2,RESULTS,Table s14,Table s14: Variables included in the imputation models presents structured in-text table d,table_rebuild
+11.5.2,RESULTS,Table s14,table 81 rows,table_rebuild
+11.5.2,RESULTS,Table s14,Source: Table s14 (TLF category EFFICACY_SENSITIVITY).,table_rebuild
+11.5.2,RESULTS,Table s21,Table s21: Sensitivity analysis for landmark time-specific analysis with all the loss to f,table_rebuild
+11.5.2,RESULTS,Table s21,Table s21: Sensitivity analysis for landmark time-specific analysis with all the loss to f,table_rebuild
+11.5.2,RESULTS,Table s21,table 16 rows,table_rebuild
+11.5.2,RESULTS,Table s21,*Poisson regression models with robust standard errors (Huber-White estimators) were used ,table_rebuild
+11.5.2.1,RESULTS,Table s11,Table s11: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.2.1,RESULTS,Table s11,Table s11: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+11.5.2.1,RESULTS,Table s11,table 19 rows,table_rebuild
+11.5.2.1,RESULTS,Table s11,Source: Table s11 (TLF category EFFICACY_SENSITIVITY).,table_rebuild
+11.5.2.1,RESULTS,Table s13,Table s13: Overview of missing values [Table s13],table_rebuild
+11.5.2.1,RESULTS,Table s13,Table s13: Overview of missing values presents structured in-text table data evaluated for,table_rebuild
+11.5.2.1,RESULTS,Table s13,table 25 rows,table_rebuild
+11.5.2.1,RESULTS,Table s13,Source: Table s13 (TLF category EFFICACY_SENSITIVITY).,table_rebuild
+11.5.2.1,RESULTS,Table s14,Table s14: Variables included in the imputation models [Table s14],table_rebuild
+11.5.2.1,RESULTS,Table s14,Table s14: Variables included in the imputation models presents structured in-text table d,table_rebuild
+11.5.2.1,RESULTS,Table s14,table 81 rows,table_rebuild
+11.5.2.1,RESULTS,Table s14,Source: Table s14 (TLF category EFFICACY_SENSITIVITY).,table_rebuild
+11.5.2.1,RESULTS,Table s21,Table s21: Sensitivity analysis for landmark time-specific analysis with all the loss to f,table_rebuild
+11.5.2.1,RESULTS,Table s21,Table s21: Sensitivity analysis for landmark time-specific analysis with all the loss to f,table_rebuild
+11.5.2.1,RESULTS,Table s21,table 16 rows,table_rebuild
+11.5.2.1,RESULTS,Table s21,*Poisson regression models with robust standard errors (Huber-White estimators) were used ,table_rebuild
+11.5.2.1,RESULTS,TLF:narrative,A total of 30 patients were enrolled and analyzed across participating clinical sites in I,exact_value
+11.5.4,RESULTS,TLF:narrative,"Dose-response, pharmacokinetic, and pharmacodynamic evaluations are not applicable to the ",exact_value
+11.5.6,SYNTHESIS,,Excimer Laser Coronary Atherectomy (ELCA®) demonstrated favorable efficacy in the treatmen,fallback
+12.1,RESULTS,TLF:narrative,Treatment compliance and device exposure were assessed during the index catheter procedure,exact_value
+12.2.1,RESULTS,TLF:narrative,"Overall, the Excimer Laser Coronary Atherectomy catheter system was well tolerated. The in",exact_value
+12.2.2,RESULTS,Table s18,Table s18: Participants with one or more Adverse Events during the 1-year follow-up [Table,table_rebuild
+12.2.2,RESULTS,Table s18,Table s18: Participants with one or more Adverse Events during the 1-year follow-up presen,table_rebuild
+12.2.2,RESULTS,Table s18,table 19 rows,table_rebuild
+12.2.2,RESULTS,Table s18,Source: Table s18 (TLF category AE_INCIDENCE).,table_rebuild
+12.2.2,RESULTS,Table s23,Table s23: Participants with one or more Adverse Events during the first 15 days of follow,table_rebuild
+12.2.2,RESULTS,Table s23,Table s23: Participants with one or more Adverse Events during the first 15 days of follow,table_rebuild
+12.2.2,RESULTS,Table s23,table 18 rows,table_rebuild
+12.2.2,RESULTS,Table s23,Source: Table s23 (TLF category AE_INCIDENCE).,table_rebuild
+12.2.2,RESULTS,Table s24,Table s24: Adverse events during the first 15 days of follow-up [Table s24],table_rebuild
+12.2.2,RESULTS,Table s24,Table s24: Adverse events during the first 15 days of follow-up presents structured in-tex,table_rebuild
+12.2.2,RESULTS,Table s24,table 10 rows,table_rebuild
+12.2.2,RESULTS,Table s24,Source: Table s24 (TLF category AE_INCIDENCE).,table_rebuild
+12.2.2,RESULTS,Table s25,Table s25: Neutropenia events occurred during the first 15 days of follow-up [Table s25],table_rebuild
+12.2.2,RESULTS,Table s25,Table s25: Neutropenia events occurred during the first 15 days of follow-up presents stru,table_rebuild
+12.2.2,RESULTS,Table s25,table 30 rows,table_rebuild
+12.2.2,RESULTS,Table s25,*Tuberculosis; ¥ Fungal infection; £ Sepsis; § Lower respiratory tract infection Source: T,table_rebuild
+12.2.2,RESULTS,Table s26,Table s26: Anaemia events occurred during the first 15 days of follow-up [Table s26],table_rebuild
+12.2.2,RESULTS,Table s26,Table s26: Anaemia events occurred during the first 15 days of follow-up presents structur,table_rebuild
+12.2.2,RESULTS,Table s26,table 27 rows,table_rebuild
+12.2.2,RESULTS,Table s26,Source: Table s26 (TLF category AE_INCIDENCE).,table_rebuild
+12.2.2,RESULTS,Table s27,Table s27: Breakdown of infectious adverse events requiring antimicrobial treatment and ot,table_rebuild
+12.2.2,RESULTS,Table s27,Table s27: Breakdown of infectious adverse events requiring antimicrobial treatment and ot,table_rebuild
+12.2.2,RESULTS,Table s27,table 154 rows,table_rebuild
+12.2.2,RESULTS,Table s27,"Data are number of adverse events (% of all adverse events, including serious adverse even",table_rebuild
+12.2.3,RESULTS,TLF:narrative,No unanticipated serious adverse device effects (USADEs) were observed. The observed adver,exact_value
+12.3,RESULTS,TLF:narrative,"No device-related deaths, cardiac tamponades, or emergent coronary artery bypass graft (CA",exact_value
+12.4,RESULTS,Figure s2,Figure s2: Kaplan–Meier Event Curves for Death excluding participants who died before 48h ,figure_render
+12.4,RESULTS,Figure s2,Figure s2: Kaplan–Meier Event Curves for Death excluding participants who died before 48h ,figure_render
+12.4,RESULTS,Figure s2,table 0 rows,figure_render
+12.4,RESULTS,Figure s2,Source: Figure s2 (TLF category DEATHS).,figure_render
+12.4,RESULTS,Table s9,Table s9: Primary endpoint: coefficients of the time to event (mortality) analysis excludi,table_rebuild
+12.4,RESULTS,Table s9,Table s9: Primary endpoint: coefficients of the time to event (mortality) analysis excludi,table_rebuild
+12.4,RESULTS,Table s9,table 20 rows,table_rebuild
+12.4,RESULTS,Table s9,Source: Table s9 (TLF category DEATHS).,table_rebuild
+12.4,RESULTS,Table s10,Table s10: Primary endpoint: coefficients of the short-term (15-days mortality) analysis e,table_rebuild
+12.4,RESULTS,Table s10,Table s10: Primary endpoint: coefficients of the short-term (15-days mortality) analysis e,table_rebuild
+12.4,RESULTS,Table s10,table 18 rows,table_rebuild
+12.4,RESULTS,Table s10,Source: Table s10 (TLF category DEATHS).,table_rebuild
+12.4,RESULTS,TLF:narrative,"Overall, the Excimer Laser Coronary Atherectomy catheter system was well tolerated. The in",exact_value
+12.5,RESULTS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),Protocol §13 CLINICAL INVESTIGATION PROCEDURES,one_line_pointer
+12.5,RESULTS,PROTOCOL §13 'CLINICAL INVESTIGATION PROCEDURES' (p.28),"For details of study procedures and schedules, see Protocol Section 13 (CLINICAL INVESTIGA",one_line_pointer
+12.5,RESULTS,Table s4,Table s4: Laboratory characteristics at baseline [Table s4],table_rebuild
+12.5,RESULTS,Table s4,Table s4: Laboratory characteristics at baseline presents structured in-text table data ev,table_rebuild
+12.5,RESULTS,Table s4,table 12 rows,table_rebuild
+12.5,RESULTS,Table s4,Source: Table s4 (TLF category LABORATORY).,table_rebuild
+12.5.1,RESULTS,Table s4,Table s4: Laboratory characteristics at baseline [Table s4],table_rebuild
+12.5.1,RESULTS,Table s4,Table s4: Laboratory characteristics at baseline presents structured in-text table data ev,table_rebuild
+12.5.1,RESULTS,Table s4,table 12 rows,table_rebuild
+12.5.1,RESULTS,Table s4,Source: Table s4 (TLF category LABORATORY).,table_rebuild
+12.6,RESULTS,TLF:narrative,"Vital signs, physical examinations, and 12-lead electrocardiograms (ECGs) remained stable ",exact_value
+12.7,SYNTHESIS,,The safety profile of Excimer Laser Coronary Atherectomy was favorable throughout the inde,fallback
+14,INDEX,Figure s1,Figure s1: Stopping Boundaries [Figure s1],figure_render
+14,INDEX,Figure s1,Figure s1: Stopping Boundaries presents structured figure data evaluated for the study pop,figure_render
+14,INDEX,Figure s1,table 0 rows,figure_render
+14,INDEX,Figure s1,Source: Figure s1 (TLF category UNCLASSIFIED).,figure_render
+14,INDEX,Figure s2,Figure s2: Kaplan–Meier Event Curves for Death excluding participants who died before 48h ,figure_render
+14,INDEX,Figure s2,Figure s2: Kaplan–Meier Event Curves for Death excluding participants who died before 48h ,figure_render
+14,INDEX,Figure s2,table 0 rows,figure_render
+14,INDEX,Figure s2,Source: Figure s2 (TLF category DEATHS).,figure_render
+14,INDEX,Figure s3,Figure s3: Subgroup analysis [Figure s3],figure_render
+14,INDEX,Figure s3,Figure s3: Subgroup analysis presents structured figure data evaluated for the study popul,figure_render
+14,INDEX,Figure s3,table 0 rows,figure_render
+14,INDEX,Figure s3,Source: Figure s3 (TLF category EFFICACY_SUBGROUP).,figure_render
+14,INDEX,Table s1,Table s1: Enrolling centres [Table s1],table_rebuild
+14,INDEX,Table s1,Table s1: Enrolling centres presents structured in-text table data evaluated for the study,table_rebuild
+14,INDEX,Table s1,table 31 rows,table_rebuild
+14,INDEX,Table s1,Source: Table s1 (TLF category SITE_INVESTIGATOR_CHARACTERISTICS).,table_rebuild
+14,INDEX,Table s2,Table s2: Eligibility criteria [Table s2],table_rebuild
+14,INDEX,Table s2,Table s2: Eligibility criteria presents structured in-text table data evaluated for the st,table_rebuild
+14,INDEX,Table s2,table 44 rows,table_rebuild
+14,INDEX,Table s2,Source: Table s2 (TLF category SITE_INVESTIGATOR_CHARACTERISTICS).,table_rebuild
+14,INDEX,Table s3,Table s3: Demographic and Clinical Characteristics at Baseline (factorial-group analyses) ,table_rebuild
+14,INDEX,Table s3,Table s3: Demographic and Clinical Characteristics at Baseline (factorial-group analyses) ,table_rebuild
+14,INDEX,Table s3,table 87 rows,table_rebuild
+14,INDEX,Table s3,Source: Table s3 (TLF category DEMOGRAPHICS_BASELINE).,table_rebuild
+14,INDEX,Table s4,Table s4: Laboratory characteristics at baseline [Table s4],table_rebuild
+14,INDEX,Table s4,Table s4: Laboratory characteristics at baseline presents structured in-text table data ev,table_rebuild
+14,INDEX,Table s4,table 12 rows,table_rebuild
+14,INDEX,Table s4,Source: Table s4 (TLF category LABORATORY).,table_rebuild
+14,INDEX,Table s5,Table s5: Characteristics of patients who died [Table s5],table_rebuild
+14,INDEX,Table s5,Table s5: Characteristics of patients who died presents structured in-text table data eval,table_rebuild
+14,INDEX,Table s5,table 31 rows,table_rebuild
+14,INDEX,Table s5,Source: Table s5 (TLF category DEMOGRAPHICS_BASELINE).,table_rebuild
+14,INDEX,Table s6,Table s6: Coefficients for Cox proportional model [Table s6],table_rebuild
+14,INDEX,Table s6,Table s6: Coefficients for Cox proportional model presents structured in-text table data e,table_rebuild
+14,INDEX,Table s6,table 19 rows,table_rebuild
+14,INDEX,Table s6,Source: Table s6 (TLF category EFFICACY_PRIMARY).,table_rebuild
+14,INDEX,Table s7,Table s7: Primary endpoint: coefficients of the time to event (mortality) analysis [Table ,table_rebuild
+14,INDEX,Table s7,Table s7: Primary endpoint: coefficients of the time to event (mortality) analysis present,table_rebuild
+14,INDEX,Table s7,table 19 rows,table_rebuild
+14,INDEX,Table s7,Source: Table s7 (TLF category EFFICACY_PRIMARY).,table_rebuild
+14,INDEX,Table s8,Table s8: Primary endpoint: coefficients of the short-term (15-days mortality) analysis. L,table_rebuild
+14,INDEX,Table s8,Table s8: Primary endpoint: coefficients of the short-term (15-days mortality) analysis. L,table_rebuild
+14,INDEX,Table s8,table 18 rows,table_rebuild
+14,INDEX,Table s8,Source: Table s8 (TLF category EFFICACY_PRIMARY).,table_rebuild
+14,INDEX,Table s9,Table s9: Primary endpoint: coefficients of the time to event (mortality) analysis excludi,table_rebuild
+14,INDEX,Table s9,Table s9: Primary endpoint: coefficients of the time to event (mortality) analysis excludi,table_rebuild
+14,INDEX,Table s9,table 20 rows,table_rebuild
+14,INDEX,Table s9,Source: Table s9 (TLF category DEATHS).,table_rebuild
+14,INDEX,Table s10,Table s10: Primary endpoint: coefficients of the short-term (15-days mortality) analysis e,table_rebuild
+14,INDEX,Table s10,Table s10: Primary endpoint: coefficients of the short-term (15-days mortality) analysis e,table_rebuild
+14,INDEX,Table s10,table 18 rows,table_rebuild
+14,INDEX,Table s10,Source: Table s10 (TLF category DEATHS).,table_rebuild
+14,INDEX,Table s11,Table s11: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+14,INDEX,Table s11,Table s11: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+14,INDEX,Table s11,table 19 rows,table_rebuild
+14,INDEX,Table s11,Source: Table s11 (TLF category EFFICACY_SENSITIVITY).,table_rebuild
+14,INDEX,Table s12,Table s12: Coefficients of the time to event (mortality) analysis in the factorial-group a,table_rebuild
+14,INDEX,Table s12,Table s12: Coefficients of the time to event (mortality) analysis in the factorial-group a,table_rebuild
+14,INDEX,Table s12,table 24 rows,table_rebuild
+14,INDEX,Table s12,Source: Table s12 (TLF category EFFICACY_PRIMARY).,table_rebuild
+14,INDEX,Table s13,Table s13: Overview of missing values [Table s13],table_rebuild
+14,INDEX,Table s13,Table s13: Overview of missing values presents structured in-text table data evaluated for,table_rebuild
+14,INDEX,Table s13,table 25 rows,table_rebuild
+14,INDEX,Table s13,Source: Table s13 (TLF category EFFICACY_SENSITIVITY).,table_rebuild
+14,INDEX,Table s14,Table s14: Variables included in the imputation models [Table s14],table_rebuild
+14,INDEX,Table s14,Table s14: Variables included in the imputation models presents structured in-text table d,table_rebuild
+14,INDEX,Table s14,table 81 rows,table_rebuild
+14,INDEX,Table s14,Source: Table s14 (TLF category EFFICACY_SENSITIVITY).,table_rebuild
+14,INDEX,Table s15,Table s15: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+14,INDEX,Table s15,Table s15: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+14,INDEX,Table s15,table 20 rows,table_rebuild
+14,INDEX,Table s15,Source: Table s15 (TLF category EFFICACY_PRIMARY).,table_rebuild
+14,INDEX,Table s16,Table s16: Incidence rate ratio of cumulative days of hospitalization during 1-year follow,table_rebuild
+14,INDEX,Table s16,Table s16: Incidence rate ratio of cumulative days of hospitalization during 1-year follow,table_rebuild
+14,INDEX,Table s16,table 12 rows,table_rebuild
+14,INDEX,Table s16,Source: Table s16 (TLF category EFFICACY_SECONDARY).,table_rebuild
+14,INDEX,Table s17,Table s17: Incidence rate ratio of days on supplemental oxygen during the first admission ,table_rebuild
+14,INDEX,Table s17,Table s17: Incidence rate ratio of days on supplemental oxygen during the first admission ,table_rebuild
+14,INDEX,Table s17,table 12 rows,table_rebuild
+14,INDEX,Table s17,Source: Table s17 (TLF category EFFICACY_SECONDARY).,table_rebuild
+14,INDEX,Table s18,Table s18: Participants with one or more Adverse Events during the 1-year follow-up [Table,table_rebuild
+14,INDEX,Table s18,Table s18: Participants with one or more Adverse Events during the 1-year follow-up presen,table_rebuild
+14,INDEX,Table s18,table 19 rows,table_rebuild
+14,INDEX,Table s18,Source: Table s18 (TLF category AE_INCIDENCE).,table_rebuild
+14,INDEX,Table s19,Table s19: Restricted mean survival time to Horizon T (RMST). [Table s19],table_rebuild
+14,INDEX,Table s19,Table s19: Restricted mean survival time to Horizon T (RMST). presents structured in-text ,table_rebuild
+14,INDEX,Table s19,table 16 rows,table_rebuild
+14,INDEX,Table s19,Source: Table s19 (TLF category EFFICACY_SECONDARY).,table_rebuild
+14,INDEX,Table s20,Table s20: Risk ratios for mortality at predefined time intervals post-treatment with valg,table_rebuild
+14,INDEX,Table s20,Table s20: Risk ratios for mortality at predefined time intervals post-treatment with valg,table_rebuild
+14,INDEX,Table s20,table 17 rows,table_rebuild
+14,INDEX,Table s20,*Poisson regression models with robust standard errors (Huber-White estimators) were used ,table_rebuild
+14,INDEX,Table s21,Table s21: Sensitivity analysis for landmark time-specific analysis with all the loss to f,table_rebuild
+14,INDEX,Table s21,Table s21: Sensitivity analysis for landmark time-specific analysis with all the loss to f,table_rebuild
+14,INDEX,Table s21,table 16 rows,table_rebuild
+14,INDEX,Table s21,*Poisson regression models with robust standard errors (Huber-White estimators) were used ,table_rebuild
+14,INDEX,Table s22,Table s22: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+14,INDEX,Table s22,Table s22: Primary endpoint: coefficients of the time to event (mortality) analysis in the,table_rebuild
+14,INDEX,Table s22,table 20 rows,table_rebuild
+14,INDEX,Table s22,Source: Table s22 (TLF category EFFICACY_PRIMARY).,table_rebuild
+14,INDEX,Table s23,Table s23: Participants with one or more Adverse Events during the first 15 days of follow,table_rebuild
+14,INDEX,Table s23,Table s23: Participants with one or more Adverse Events during the first 15 days of follow,table_rebuild
+14,INDEX,Table s23,table 18 rows,table_rebuild
+14,INDEX,Table s23,Source: Table s23 (TLF category AE_INCIDENCE).,table_rebuild
+14,INDEX,Table s24,Table s24: Adverse events during the first 15 days of follow-up [Table s24],table_rebuild
+14,INDEX,Table s24,Table s24: Adverse events during the first 15 days of follow-up presents structured in-tex,table_rebuild
+14,INDEX,Table s24,table 10 rows,table_rebuild
+14,INDEX,Table s24,Source: Table s24 (TLF category AE_INCIDENCE).,table_rebuild
+14,INDEX,Table s25,Table s25: Neutropenia events occurred during the first 15 days of follow-up [Table s25],table_rebuild
+14,INDEX,Table s25,Table s25: Neutropenia events occurred during the first 15 days of follow-up presents stru,table_rebuild
+14,INDEX,Table s25,table 30 rows,table_rebuild
+14,INDEX,Table s25,*Tuberculosis; ¥ Fungal infection; £ Sepsis; § Lower respiratory tract infection Source: T,table_rebuild
+14,INDEX,Table s26,Table s26: Anaemia events occurred during the first 15 days of follow-up [Table s26],table_rebuild
+14,INDEX,Table s26,Table s26: Anaemia events occurred during the first 15 days of follow-up presents structur,table_rebuild
+14,INDEX,Table s26,table 27 rows,table_rebuild
+14,INDEX,Table s26,Source: Table s26 (TLF category AE_INCIDENCE).,table_rebuild
+14,INDEX,Table s27,Table s27: Breakdown of infectious adverse events requiring antimicrobial treatment and ot,table_rebuild
+14,INDEX,Table s27,Table s27: Breakdown of infectious adverse events requiring antimicrobial treatment and ot,table_rebuild
+14,INDEX,Table s27,table 154 rows,table_rebuild
+14,INDEX,Table s27,"Data are number of adverse events (% of all adverse events, including serious adverse even",table_rebuild

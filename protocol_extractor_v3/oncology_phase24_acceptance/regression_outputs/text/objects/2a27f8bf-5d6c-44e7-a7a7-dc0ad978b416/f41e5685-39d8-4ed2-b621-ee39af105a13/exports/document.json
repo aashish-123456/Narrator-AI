@@ -1,0 +1,104 @@
+{
+  "document": {
+    "id": "f41e5685-39d8-4ed2-b621-ee39af105a13",
+    "filename": "text.pdf",
+    "type": "protocol",
+    "source_quality": "native_digital",
+    "page_count": 1,
+    "coverage_pct": 100.0,
+    "confidence": 99.5,
+    "metadata": {
+      "classification": {
+        "confidence": 12.5,
+        "text_page_ratio": 1.0,
+        "ocr_required": false,
+        "encrypted": false,
+        "has_outline": false
+      },
+      "index": {
+        "source": "inferred",
+        "entries": 0
+      },
+      "fields": {
+        "protocol_number": "SYN-P24-8801",
+        "study_id": null,
+        "nct_number": null,
+        "eudract_number": null,
+        "version": null,
+        "phase": null,
+        "sponsor": null,
+        "title": null,
+        "author": null
+      },
+      "field_coverage_pct": 11.1,
+      "qa": {
+        "issues": [],
+        "issue_count": 0,
+        "review_queue_size": 0,
+        "llm_calls": 0,
+        "llm_cost_usd": 0.0
+      }
+    }
+  },
+  "index": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "kind": "native",
+      "size": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "coverage_pct": 100.0,
+      "coverage_detail": {
+        "image_area_ratio": 0.0,
+        "chars": 125,
+        "vector_drawings": 0,
+        "text": 100.0,
+        "tables": 100.0,
+        "images": 100.0,
+        "diagrams": 100.0,
+        "captions": 100.0,
+        "orphans_recovered": 0,
+        "failed_regions": 0
+      },
+      "confidence": 99.5,
+      "regions": [
+        {
+          "id": "df5bd4b1-ffd6-41c1-94b7-31b183f4e4b4",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.07146674493712654,
+            0.3943074971687894,
+            0.184428742832356
+          ],
+          "reading_order": 0,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.07146674493712654,
+              0.3943074971687894,
+              0.184428742832356
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Protocol Number: SYN-P24-8801\nSYN-P24-8801 efficacy marker\nTable P24 Efficacy\nArm SYN\nRate 12.0%\nFootnote: p24 exact footnote",
+          "markdown": "Protocol Number: SYN-P24-8801 SYN-P24-8801 efficacy marker Table P24 Efficacy Arm SYN Rate 12.0% Footnote: p24 exact footnote",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

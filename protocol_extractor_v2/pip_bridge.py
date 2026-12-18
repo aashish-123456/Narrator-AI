@@ -60,8 +60,8 @@ load_dotenv(_ROOT / ".env")
 try:
     from pathlib import Path as _P
     load_dotenv(_P(__file__).resolve().parent / ".env")
-except Exception:
-    pass
+except Exception as _csr_exc:
+    swallow(_csr_exc, "pip_bridge")
 # Accept the Anthropic key under ANY letter case (users often write `anthropic_api_key`).
 if not os.environ.get("ANTHROPIC_API_KEY"):
     _ak = next((v for k, v in list(os.environ.items())
@@ -87,6 +87,33 @@ if not os.environ.get("NVIDIA_API_KEY"):
 # tool are not visible here, and vice versa. For a working copy that is the point.
 _VAR = _ROOT / "pip-platform" / "var-v2"
 _VAR.mkdir(parents=True, exist_ok=True)
+
+
+def _record_llm_telemetry(*, model: str, cached: bool, has_images: bool) -> None:
+    """Append one line per LLM JSON call for cost/latency audits (unified visibility)."""
+    try:
+        import json as _json
+        import time as _time
+
+        path = _VAR / "llm_call_audit.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as _f:
+            _f.write(
+                _json.dumps(
+                    {
+                        "ts": _time.time(),
+                        "model": model,
+                        "cached": cached,
+                        "has_images": has_images,
+                        "source": "pip_bridge._cached_json",
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pip_bridge")
+
 
 os.environ.setdefault("DATABASE_URL", f"sqlite:///{(_VAR / 'pip.db').as_posix()}")
 os.environ.setdefault("STORAGE_BACKEND", "local")
@@ -275,8 +302,8 @@ try:
 
     _patch_json_object(getattr(_llm_adapters, "AnthropicProvider", None))
     _patch_json_object(getattr(_llm_adapters, "OpenAIProvider", None))
-except Exception:
-    pass
+except Exception as _csr_exc:
+    swallow(_csr_exc, "pip_bridge")
 
 from pip_api.db.models import (  # noqa: E402
     Document,
@@ -462,8 +489,8 @@ def _json_disk_put(key: str, resp) -> None:
         tmp = p.with_name(p.name + ".tmp." + uuid.uuid4().hex[:8])
         tmp.write_text(_json.dumps(payload, default=str, ensure_ascii=False), encoding="utf-8")
         os.replace(tmp, p)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pip_bridge")
 
 
 def _json_cache_key(model: str, system: str, prompt: str, images, max_tokens: int) -> str:
@@ -672,8 +699,8 @@ def _salvage_json(text):
     t = t[s0:]
     try:
         return _j.loads(t)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pip_bridge")
     out, stack, in_str, esc = [], [], False, False
     for ch in t:
         o = ord(ch)
@@ -727,8 +754,8 @@ def _apply_json_salvage(resp):
                 salvaged = _salvage_json(txt)
                 if salvaged is not None:
                     resp.data = salvaged
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pip_bridge")
     return resp
 
 
@@ -824,12 +851,15 @@ async def _cached_json(self, *, system, prompt, images=None, max_tokens=4096):
     with _JSON_CACHE_LOCK:
         hit = _JSON_CACHE.get(key)
     if hit is not None:
+        _record_llm_telemetry(model=model, cached=True, has_images=bool(images))
         return hit
     disk = _json_disk_get(key)                     # survives app restarts (cold-build rescue)
     if disk is not None:
         with _JSON_CACHE_LOCK:
             _JSON_CACHE[key] = disk
+        _record_llm_telemetry(model=model, cached=True, has_images=bool(images))
         return disk
+    _record_llm_telemetry(model=model, cached=False, has_images=bool(images))
     if _HYBRID:
         resp = await _hybrid_resp(target, system, prompt, images, max_tokens)
     else:
@@ -1297,8 +1327,8 @@ async def _structural_table_pass(self, ctx, extracted) -> None:
                 try:
                     for bbox, _nc in _detect_table_bands(plumber.pages[page.page_number - 1]):
                         candidates.append((bbox, False))
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "pip_bridge")
 
             # (1b) "Table N" caption cues, with the band ending at the next cue so
             # stacked tables (S10 then S11) do not merge.
@@ -1462,6 +1492,7 @@ async def _structural_table_pass(self, ctx, extracted) -> None:
 
 
 from pip_api.config import get_settings as _get_settings  # noqa: E402
+from csr_exc import swallow
 settings = _get_settings()
 _textable.TableIntelligence._recover_borderless = _structural_table_pass
 
@@ -2005,8 +2036,8 @@ def _refresh_llm_settings() -> None:
         from pip_api.config import get_settings
 
         get_settings.cache_clear()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pip_bridge")
 
 
 def population_llm_status() -> tuple[bool, str]:
@@ -2121,8 +2152,8 @@ def _lib_cache_save() -> None:
     try:
         import json
         _LIB_TYPE_CACHE_PATH.write_text(json.dumps(_lib_cache()), encoding="utf-8")
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pip_bridge")
 
 
 def _effective_doc_type(stored: str | None, file_hash: str, storage_key: str, filename: str) -> str:

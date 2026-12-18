@@ -1,0 +1,1791 @@
+{
+  "template_nodes": 75,
+  "contracts": 75,
+  "contract_review": [
+    {
+      "heading_number": "1",
+      "heading_title": "Title Page",
+      "heading_id": "title-page",
+      "parent_heading_id": "",
+      "purpose": "Identify the study, protocol, sponsor, report and required signatories.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "METADATA",
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "FIELD_LEVEL_NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "2",
+      "heading_title": "Synopsis",
+      "heading_id": "synopsis",
+      "parent_heading_id": "",
+      "purpose": "Summarize planned design, methods and supported actual results using source ownership.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "FIELD_LEVEL_NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "3",
+      "heading_title": "Table of Contents",
+      "heading_id": "table-of-contents",
+      "parent_heading_id": "",
+      "purpose": "Deterministic navigation generated from the preserved template hierarchy.",
+      "expected_sources": [],
+      "expected_content_types": [
+        "METADATA"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "GENERATE_FROM_TEMPLATE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "4",
+      "heading_title": "List of Abbreviations and Definition of Terms",
+      "heading_id": "list-of-abbreviations-and-definition-of-terms",
+      "parent_heading_id": "",
+      "purpose": "Define abbreviations and terms used in the rendered CSR and required artifacts.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "EMPTY_VALIDATED_LIST",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "5",
+      "heading_title": "Ethics and Regulatory Approval",
+      "heading_id": "ethics-and-regulatory-approval",
+      "parent_heading_id": "",
+      "purpose": "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "5.1",
+      "heading_title": "Independent Ethics Committee Approval",
+      "heading_id": "ethics-and-regulatory-approval/independent-ethics-committee-approval",
+      "parent_heading_id": "ethics-and-regulatory-approval",
+      "purpose": "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "5.2",
+      "heading_title": "Ethical Conduct of the Study",
+      "heading_id": "ethics-and-regulatory-approval/ethical-conduct-of-the-study",
+      "parent_heading_id": "ethics-and-regulatory-approval",
+      "purpose": "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "5.3",
+      "heading_title": "Patient Information and Consent",
+      "heading_id": "ethics-and-regulatory-approval/patient-information-and-consent",
+      "parent_heading_id": "ethics-and-regulatory-approval",
+      "purpose": "Describe patient information and informed-consent requirements and documented conduct.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "5.4",
+      "heading_title": "Regulatory Approval",
+      "heading_id": "ethics-and-regulatory-approval/regulatory-approval",
+      "parent_heading_id": "ethics-and-regulatory-approval",
+      "purpose": "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "6",
+      "heading_title": "Investigators and Study Administrative Structure",
+      "heading_id": "investigators-and-study-administrative-structure",
+      "parent_heading_id": "",
+      "purpose": "Who conducted/administered the study; preserve a real investigator/centre table if present.",
+      "expected_sources": [
+        "PROTOCOL",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "7",
+      "heading_title": "Introduction",
+      "heading_id": "introduction",
+      "parent_heading_id": "",
+      "purpose": "Disease/clinical background and study rationale from the Protocol.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "7.1",
+      "heading_title": "Therapeutic Area",
+      "heading_id": "introduction/therapeutic-area",
+      "parent_heading_id": "introduction",
+      "purpose": "Summarize the disease or clinical setting relevant to the study.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "7.2",
+      "heading_title": "Rationale for the Study",
+      "heading_id": "introduction/rationale-for-the-study",
+      "parent_heading_id": "introduction",
+      "purpose": "Explain the scientific and clinical reason for conducting the study.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "8",
+      "heading_title": "Study Objectives",
+      "heading_id": "study-objectives",
+      "parent_heading_id": "",
+      "purpose": "Planned study objectives (Protocol statements are authoritative; not inferred from endpoints).",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9",
+      "heading_title": "Investigational Plan",
+      "heading_id": "investigational-plan",
+      "parent_heading_id": "",
+      "purpose": "Planned study design; use a real design schema figure if present.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.1",
+      "heading_title": "Overall Study Design and Plan",
+      "heading_id": "investigational-plan/overall-study-design-and-plan",
+      "parent_heading_id": "investigational-plan",
+      "purpose": "Planned study design; use a real design schema figure if present.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.1.1",
+      "heading_title": "Study Timing",
+      "heading_id": "investigational-plan/overall-study-design-and-plan/study-timing",
+      "parent_heading_id": "investigational-plan/overall-study-design-and-plan",
+      "purpose": "Study timing / schedule of assessments.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.1.2",
+      "heading_title": "Study Location",
+      "heading_id": "investigational-plan/overall-study-design-and-plan/study-location",
+      "parent_heading_id": "investigational-plan/overall-study-design-and-plan",
+      "purpose": "Study countries/centres/sites.",
+      "expected_sources": [
+        "PROTOCOL",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.2",
+      "heading_title": "Discussion of Study Design",
+      "heading_id": "investigational-plan/discussion-of-study-design",
+      "parent_heading_id": "investigational-plan",
+      "purpose": "Distinct design rationale; Not available if no separate rationale exists.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.3",
+      "heading_title": "Selection of Study Population",
+      "heading_id": "investigational-plan/selection-of-study-population",
+      "parent_heading_id": "investigational-plan",
+      "purpose": "Describe the planned population and protocol-defined eligibility and withdrawal framework.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "CHILD_SECTION_STATUS",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.3.1",
+      "heading_title": "Inclusion Criteria",
+      "heading_id": "investigational-plan/selection-of-study-population/inclusion-criteria",
+      "parent_heading_id": "investigational-plan/selection-of-study-population",
+      "purpose": "Eligibility criteria; preserve detailed criteria, do not over-summarize.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.3.2",
+      "heading_title": "Exclusion Criteria",
+      "heading_id": "investigational-plan/selection-of-study-population/exclusion-criteria",
+      "parent_heading_id": "investigational-plan/selection-of-study-population",
+      "purpose": "Eligibility criteria; preserve detailed criteria, do not over-summarize.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.3.3",
+      "heading_title": "Withdrawal of Patients from Therapy or Assessment",
+      "heading_id": "investigational-plan/selection-of-study-population/withdrawal-of-patients-from-therapy-or-assessment",
+      "parent_heading_id": "investigational-plan/selection-of-study-population",
+      "purpose": "Report protocol-defined withdrawal criteria and procedures, not actual discontinuation counts.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.4",
+      "heading_title": "Treatments",
+      "heading_id": "investigational-plan/treatments",
+      "parent_heading_id": "investigational-plan",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.4.1",
+      "heading_title": "Treatments Administered",
+      "heading_id": "investigational-plan/treatments/treatments-administered",
+      "parent_heading_id": "investigational-plan/treatments",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.4.2",
+      "heading_title": "Description of Investigational Products",
+      "heading_id": "investigational-plan/treatments/description-of-investigational-products",
+      "parent_heading_id": "investigational-plan/treatments",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.4.3",
+      "heading_title": "Method of Assigning Patients to Treatment Groups",
+      "heading_id": "investigational-plan/treatments/method-of-assigning-patients-to-treatment-groups",
+      "parent_heading_id": "investigational-plan/treatments",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.4.4",
+      "heading_title": "Selection of Doses in the Study",
+      "heading_id": "investigational-plan/treatments/selection-of-doses-in-the-study",
+      "parent_heading_id": "investigational-plan/treatments",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.4.5",
+      "heading_title": "Selection and Timing of Dose for Individual Patients",
+      "heading_id": "investigational-plan/treatments/selection-and-timing-of-dose-for-individual-patients",
+      "parent_heading_id": "investigational-plan/treatments",
+      "purpose": "Study timing / schedule of assessments.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.4.6",
+      "heading_title": "Blinding",
+      "heading_id": "investigational-plan/treatments/blinding",
+      "parent_heading_id": "investigational-plan/treatments",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.4.7",
+      "heading_title": "Prior and Concomitant Therapy",
+      "heading_id": "investigational-plan/treatments/prior-and-concomitant-therapy",
+      "parent_heading_id": "investigational-plan/treatments",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.4.8",
+      "heading_title": "Treatment Compliance",
+      "heading_id": "investigational-plan/treatments/treatment-compliance",
+      "parent_heading_id": "investigational-plan/treatments",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.5",
+      "heading_title": "Efficacy and Safety Variables",
+      "heading_id": "investigational-plan/efficacy-and-safety-variables",
+      "parent_heading_id": "investigational-plan",
+      "purpose": "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF).",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.5.1",
+      "heading_title": "Efficacy and Safety Measurements Assessed",
+      "heading_id": "investigational-plan/efficacy-and-safety-variables/efficacy-and-safety-measurements-assessed",
+      "parent_heading_id": "investigational-plan/efficacy-and-safety-variables",
+      "purpose": "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF).",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.5.2",
+      "heading_title": "Appropriateness of Measurements",
+      "heading_id": "investigational-plan/efficacy-and-safety-variables/appropriateness-of-measurements",
+      "parent_heading_id": "investigational-plan/efficacy-and-safety-variables",
+      "purpose": "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF).",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.5.3",
+      "heading_title": "Efficacy Variables",
+      "heading_id": "investigational-plan/efficacy-and-safety-variables/efficacy-variables",
+      "parent_heading_id": "investigational-plan/efficacy-and-safety-variables",
+      "purpose": "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF).",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.6",
+      "heading_title": "Data Quality Assurance",
+      "heading_id": "investigational-plan/data-quality-assurance",
+      "parent_heading_id": "investigational-plan",
+      "purpose": "Data-quality procedures actually described; do not fabricate.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.7",
+      "heading_title": "Statistical Methods Planned in the Protocol and Determination of Sample Size",
+      "heading_id": "investigational-plan/statistical-methods-planned-in-the-protocol-and-determination-of-sample-size",
+      "parent_heading_id": "investigational-plan",
+      "purpose": "Planned sample-size methodology; never replaced by actual enrolment.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.7.1",
+      "heading_title": "Statistical and Analytical Plans",
+      "heading_id": "investigational-plan/statistical-methods-planned-in-the-protocol-and-determination-of-sample-size/statistical-and-analytical-plans",
+      "parent_heading_id": "investigational-plan/statistical-methods-planned-in-the-protocol-and-determination-of-sample-size",
+      "purpose": "SAP statistical methodology ONLY; SAP sub-labels stay bold labels (not CSR headings); no results.",
+      "expected_sources": [
+        "SAP"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.7.2",
+      "heading_title": "Determination of Sample Size",
+      "heading_id": "investigational-plan/statistical-methods-planned-in-the-protocol-and-determination-of-sample-size/determination-of-sample-size",
+      "parent_heading_id": "investigational-plan/statistical-methods-planned-in-the-protocol-and-determination-of-sample-size",
+      "purpose": "Describe the planned sample-size assumptions, method and resulting target.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.8",
+      "heading_title": "Changes in the Conduct of the Study or Planned Analyses",
+      "heading_id": "investigational-plan/changes-in-the-conduct-of-the-study-or-planned-analyses",
+      "parent_heading_id": "investigational-plan",
+      "purpose": "Describe documented departures from planned conduct or analyses and their rationale.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "9.8.1",
+      "heading_title": "Protocol Amendments",
+      "heading_id": "investigational-plan/changes-in-the-conduct-of-the-study-or-planned-analyses/protocol-amendments",
+      "parent_heading_id": "investigational-plan/changes-in-the-conduct-of-the-study-or-planned-analyses",
+      "purpose": "Protocol amendments actually documented.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "10",
+      "heading_title": "Study Population",
+      "heading_id": "study-population",
+      "parent_heading_id": "",
+      "purpose": "Report actual participant disposition, analysed populations and protocol deviations.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "CHILD_SECTION_STATUS",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "10.1",
+      "heading_title": "Disposition of Patients",
+      "heading_id": "study-population/disposition-of-patients",
+      "parent_heading_id": "study-population",
+      "purpose": "Actual disposition/population/deviations from the TLF (planned context from Protocol).",
+      "expected_sources": [
+        "TLF",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "10.2",
+      "heading_title": "Protocol Deviations",
+      "heading_id": "study-population/protocol-deviations",
+      "parent_heading_id": "study-population",
+      "purpose": "Actual disposition/population/deviations from the TLF (planned context from Protocol).",
+      "expected_sources": [
+        "TLF",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11",
+      "heading_title": "Efficacy Evaluations",
+      "heading_id": "efficacy-evaluations",
+      "parent_heading_id": "",
+      "purpose": "Actual efficacy results (endpoint definition + method + observed result + artifact).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.1",
+      "heading_title": "Data Sets Analysed",
+      "heading_id": "efficacy-evaluations/data-sets-analysed",
+      "parent_heading_id": "efficacy-evaluations",
+      "purpose": "Identify actual analysis populations and the participants included in each.",
+      "expected_sources": [
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.2",
+      "heading_title": "Demographic and Other Baseline Characteristics",
+      "heading_id": "efficacy-evaluations/demographic-and-other-baseline-characteristics",
+      "parent_heading_id": "efficacy-evaluations",
+      "purpose": "Actual demographic/baseline results.",
+      "expected_sources": [
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.3",
+      "heading_title": "Measurements of Treatment Compliance",
+      "heading_id": "efficacy-evaluations/measurements-of-treatment-compliance",
+      "parent_heading_id": "efficacy-evaluations",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.4",
+      "heading_title": "Study Duration",
+      "heading_id": "efficacy-evaluations/study-duration",
+      "parent_heading_id": "efficacy-evaluations",
+      "purpose": "Study timing / schedule of assessments.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.5",
+      "heading_title": "Efficacy Results and Tabulations of Patient Data",
+      "heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data",
+      "parent_heading_id": "efficacy-evaluations",
+      "purpose": "Actual efficacy results (endpoint definition + method + observed result + artifact).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.5.1",
+      "heading_title": "Analysis of Efficacy",
+      "heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/analysis-of-efficacy",
+      "parent_heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data",
+      "purpose": "Actual efficacy results (endpoint definition + method + observed result + artifact).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.5.2",
+      "heading_title": "Statistical and Analytical Issues",
+      "heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/statistical-and-analytical-issues",
+      "parent_heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data",
+      "purpose": "SAP statistical methodology ONLY; SAP sub-labels stay bold labels (not CSR headings); no results.",
+      "expected_sources": [
+        "SAP"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.5.2.1",
+      "heading_title": "Handling of Dropouts or Missing Data",
+      "heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/statistical-and-analytical-issues/handling-of-dropouts-or-missing-data",
+      "parent_heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/statistical-and-analytical-issues",
+      "purpose": "Describe missing-data methodology and report relevant dropout or missingness results.",
+      "expected_sources": [
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.5.3",
+      "heading_title": "Tabulation of Individual Response Data",
+      "heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/tabulation-of-individual-response-data",
+      "parent_heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data",
+      "purpose": "Reference or present validated patient-level efficacy response listings.",
+      "expected_sources": [
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.5.4",
+      "heading_title": "Drug Dose and Relationship to Response",
+      "heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/drug-dose-and-relationship-to-response",
+      "parent_heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.5.5",
+      "heading_title": "By-Patient Displays",
+      "heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/by-patient-displays",
+      "parent_heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data",
+      "purpose": "Reference validated individual-patient efficacy displays or trajectories.",
+      "expected_sources": [
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "11.5.6",
+      "heading_title": "Efficacy Conclusions",
+      "heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/efficacy-conclusions",
+      "parent_heading_id": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data",
+      "purpose": "Actual efficacy results (endpoint definition + method + observed result + artifact).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12",
+      "heading_title": "Safety Evaluation",
+      "heading_id": "safety-evaluation",
+      "parent_heading_id": "",
+      "purpose": "Organize actual safety results by the template's independent safety subdomains.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "CHILD_SECTION_STATUS",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.1",
+      "heading_title": "Extent of Exposure",
+      "heading_id": "safety-evaluation/extent-of-exposure",
+      "parent_heading_id": "safety-evaluation",
+      "purpose": "Actual treatment exposure/compliance.",
+      "expected_sources": [
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.2",
+      "heading_title": "Adverse Events",
+      "heading_id": "safety-evaluation/adverse-events",
+      "parent_heading_id": "safety-evaluation",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.2.1",
+      "heading_title": "Brief Summary of Adverse Events",
+      "heading_id": "safety-evaluation/adverse-events/brief-summary-of-adverse-events",
+      "parent_heading_id": "safety-evaluation/adverse-events",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.2.2",
+      "heading_title": "Incidence of Adverse Events",
+      "heading_id": "safety-evaluation/adverse-events/incidence-of-adverse-events",
+      "parent_heading_id": "safety-evaluation/adverse-events",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.2.3",
+      "heading_title": "Treatment Related Adverse Events",
+      "heading_id": "safety-evaluation/adverse-events/treatment-related-adverse-events",
+      "parent_heading_id": "safety-evaluation/adverse-events",
+      "purpose": "Planned treatments/dosing/assignment/blinding.",
+      "expected_sources": [
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.2.4",
+      "heading_title": "Listing of Adverse Events by Patients",
+      "heading_id": "safety-evaluation/adverse-events/listing-of-adverse-events-by-patients",
+      "parent_heading_id": "safety-evaluation/adverse-events",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.3",
+      "heading_title": "Serious Adverse Events and Other Significant Adverse Events",
+      "heading_id": "safety-evaluation/serious-adverse-events-and-other-significant-adverse-events",
+      "parent_heading_id": "safety-evaluation",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.4",
+      "heading_title": "Deaths",
+      "heading_id": "safety-evaluation/deaths",
+      "parent_heading_id": "safety-evaluation",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.5",
+      "heading_title": "Clinical Laboratory Evaluation",
+      "heading_id": "safety-evaluation/clinical-laboratory-evaluation",
+      "parent_heading_id": "safety-evaluation",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.5.1",
+      "heading_title": "Evaluation of Each Laboratory Parameter",
+      "heading_id": "safety-evaluation/clinical-laboratory-evaluation/evaluation-of-each-laboratory-parameter",
+      "parent_heading_id": "safety-evaluation/clinical-laboratory-evaluation",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.6",
+      "heading_title": "Vital Signs, Physical Findings and Other Observations Related to Safety",
+      "heading_id": "safety-evaluation/vital-signs-physical-findings-and-other-observations-related-to-safety",
+      "parent_heading_id": "safety-evaluation",
+      "purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.85,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "12.7",
+      "heading_title": "Safety Conclusions",
+      "heading_id": "safety-evaluation/safety-conclusions",
+      "parent_heading_id": "safety-evaluation",
+      "purpose": "Synthesize only validated safety findings already presented in Section 12.",
+      "expected_sources": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "NOT_AVAILABLE",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "13",
+      "heading_title": "Discussion and Overall Conclusions",
+      "heading_id": "discussion-and-overall-conclusions",
+      "parent_heading_id": "",
+      "purpose": "Interpret validated efficacy and safety findings against objectives, with limitations.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TEXT"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "REVIEW_REQUIRED",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "14",
+      "heading_title": "Tables, Figures and Graphs",
+      "heading_id": "tables-figures-and-graphs",
+      "parent_heading_id": "",
+      "purpose": "Provide the complete validated study-specific artifact registry required by the template.",
+      "expected_sources": [
+        "TLF"
+      ],
+      "expected_content_types": [
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "EMPTY_VALIDATED_REGISTRY",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "15",
+      "heading_title": "References",
+      "heading_id": "references",
+      "parent_heading_id": "",
+      "purpose": "List references actually cited by the generated CSR or required by the template.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "expected_content_types": [
+        "REFERENCE"
+      ],
+      "artifact_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "missing_evidence_behavior": "EMPTY_VALIDATED_LIST",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    },
+    {
+      "heading_number": "16",
+      "heading_title": "Appendices",
+      "heading_id": "appendices",
+      "parent_heading_id": "",
+      "purpose": "Preserve required supporting documents, listings and template-mandated appendices.",
+      "expected_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "expected_content_types": [
+        "REFERENCE",
+        "LISTING",
+        "TABLE",
+        "FIGURE"
+      ],
+      "artifact_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "missing_evidence_behavior": "REVIEW_REQUIRED",
+      "confidence": 0.95,
+      "unresolved_issues": []
+    }
+  ],
+  "missing_contracts": [],
+  "duplicate_or_ambiguous": [],
+  "low_confidence": [],
+  "unresolved_interpretation": [],
+  "incomplete_contracts": [],
+  "incorrect_content_types": [],
+  "unsupported_template_nodes": [],
+  "normalization_decisions": [
+    {
+      "status": "NORMALIZED_WHITESPACE",
+      "matched_title": "Efficacy Results and Tabulations of Patient Data",
+      "original": "EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA",
+      "observed_normalized": "efficacyresults and tabulations of patient data",
+      "contract_normalized": "efficacy results and tabulations of patient data"
+    },
+    {
+      "status": "NORMALIZED_WHITESPACE",
+      "matched_title": "Drug Dose and Relationship to Response",
+      "original": "DRUGDOSE AND RELATIONSHIP TO RESPONSE",
+      "observed_normalized": "drugdose and relationship to response",
+      "contract_normalized": "drug dose and relationship to response"
+    },
+    {
+      "status": "NORMALIZED_WHITESPACE",
+      "matched_title": "Incidence of Adverse Events",
+      "original": "INCIDENCE OFADVERSE EVENTS",
+      "observed_normalized": "incidence ofadverse events",
+      "contract_normalized": "incidence of adverse events"
+    }
+  ],
+  "ambiguous_heading_matches": [],
+  "contract_ids": {
+    "1": "title-page",
+    "2": "synopsis",
+    "3": "table-of-contents",
+    "4": "list-of-abbreviations-and-definition-of-terms",
+    "5": "ethics-and-regulatory-approval",
+    "5.1": "ethics-and-regulatory-approval/independent-ethics-committee-approval",
+    "5.2": "ethics-and-regulatory-approval/ethical-conduct-of-the-study",
+    "5.3": "ethics-and-regulatory-approval/patient-information-and-consent",
+    "5.4": "ethics-and-regulatory-approval/regulatory-approval",
+    "6": "investigators-and-study-administrative-structure",
+    "7": "introduction",
+    "7.1": "introduction/therapeutic-area",
+    "7.2": "introduction/rationale-for-the-study",
+    "8": "study-objectives",
+    "9": "investigational-plan",
+    "9.1": "investigational-plan/overall-study-design-and-plan",
+    "9.1.1": "investigational-plan/overall-study-design-and-plan/study-timing",
+    "9.1.2": "investigational-plan/overall-study-design-and-plan/study-location",
+    "9.2": "investigational-plan/discussion-of-study-design",
+    "9.3": "investigational-plan/selection-of-study-population",
+    "9.3.1": "investigational-plan/selection-of-study-population/inclusion-criteria",
+    "9.3.2": "investigational-plan/selection-of-study-population/exclusion-criteria",
+    "9.3.3": "investigational-plan/selection-of-study-population/withdrawal-of-patients-from-therapy-or-assessment",
+    "9.4": "investigational-plan/treatments",
+    "9.4.1": "investigational-plan/treatments/treatments-administered",
+    "9.4.2": "investigational-plan/treatments/description-of-investigational-products",
+    "9.4.3": "investigational-plan/treatments/method-of-assigning-patients-to-treatment-groups",
+    "9.4.4": "investigational-plan/treatments/selection-of-doses-in-the-study",
+    "9.4.5": "investigational-plan/treatments/selection-and-timing-of-dose-for-individual-patients",
+    "9.4.6": "investigational-plan/treatments/blinding",
+    "9.4.7": "investigational-plan/treatments/prior-and-concomitant-therapy",
+    "9.4.8": "investigational-plan/treatments/treatment-compliance",
+    "9.5": "investigational-plan/efficacy-and-safety-variables",
+    "9.5.1": "investigational-plan/efficacy-and-safety-variables/efficacy-and-safety-measurements-assessed",
+    "9.5.2": "investigational-plan/efficacy-and-safety-variables/appropriateness-of-measurements",
+    "9.5.3": "investigational-plan/efficacy-and-safety-variables/efficacy-variables",
+    "9.6": "investigational-plan/data-quality-assurance",
+    "9.7": "investigational-plan/statistical-methods-planned-in-the-protocol-and-determination-of-sample-size",
+    "9.7.1": "investigational-plan/statistical-methods-planned-in-the-protocol-and-determination-of-sample-size/statistical-and-analytical-plans",
+    "9.7.2": "investigational-plan/statistical-methods-planned-in-the-protocol-and-determination-of-sample-size/determination-of-sample-size",
+    "9.8": "investigational-plan/changes-in-the-conduct-of-the-study-or-planned-analyses",
+    "9.8.1": "investigational-plan/changes-in-the-conduct-of-the-study-or-planned-analyses/protocol-amendments",
+    "10": "study-population",
+    "10.1": "study-population/disposition-of-patients",
+    "10.2": "study-population/protocol-deviations",
+    "11": "efficacy-evaluations",
+    "11.1": "efficacy-evaluations/data-sets-analysed",
+    "11.2": "efficacy-evaluations/demographic-and-other-baseline-characteristics",
+    "11.3": "efficacy-evaluations/measurements-of-treatment-compliance",
+    "11.4": "efficacy-evaluations/study-duration",
+    "11.5": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data",
+    "11.5.1": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/analysis-of-efficacy",
+    "11.5.2": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/statistical-and-analytical-issues",
+    "11.5.2.1": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/statistical-and-analytical-issues/handling-of-dropouts-or-missing-data",
+    "11.5.3": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/tabulation-of-individual-response-data",
+    "11.5.4": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/drug-dose-and-relationship-to-response",
+    "11.5.5": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/by-patient-displays",
+    "11.5.6": "efficacy-evaluations/efficacy-results-and-tabulations-of-patient-data/efficacy-conclusions",
+    "12": "safety-evaluation",
+    "12.1": "safety-evaluation/extent-of-exposure",
+    "12.2": "safety-evaluation/adverse-events",
+    "12.2.1": "safety-evaluation/adverse-events/brief-summary-of-adverse-events",
+    "12.2.2": "safety-evaluation/adverse-events/incidence-of-adverse-events",
+    "12.2.3": "safety-evaluation/adverse-events/treatment-related-adverse-events",
+    "12.2.4": "safety-evaluation/adverse-events/listing-of-adverse-events-by-patients",
+    "12.3": "safety-evaluation/serious-adverse-events-and-other-significant-adverse-events",
+    "12.4": "safety-evaluation/deaths",
+    "12.5": "safety-evaluation/clinical-laboratory-evaluation",
+    "12.5.1": "safety-evaluation/clinical-laboratory-evaluation/evaluation-of-each-laboratory-parameter",
+    "12.6": "safety-evaluation/vital-signs-physical-findings-and-other-observations-related-to-safety",
+    "12.7": "safety-evaluation/safety-conclusions",
+    "13": "discussion-and-overall-conclusions",
+    "14": "tables-figures-and-graphs",
+    "15": "references",
+    "16": "appendices"
+  }
+}

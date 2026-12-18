@@ -1,0 +1,26 @@
+{
+  "status": "BLOCKED",
+  "structural_status": "PASS",
+  "content_status": "PASS",
+  "draft_in_document": false,
+  "table_status": "PASS",
+  "template_unchanged": true,
+  "inspection": {
+    "docx_reopened": true,
+    "pdf_reopened": true,
+    "pdf_pages": 28,
+    "cover_study_id": true,
+    "pdf_has_study_id": true,
+    "footnote_found": true,
+    "rate_found": true,
+    "draft_found": false,
+    "zero_event_language": false,
+    "efficacy_home": 1,
+    "efficacy_display": 1,
+    "baseline_home": 1,
+    "baseline_display": 1,
+    "compliance_home": 1,
+    "compliance_display": 1,
+    "same_location_duplicates": []
+  }
+}

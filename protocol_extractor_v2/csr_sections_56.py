@@ -13,6 +13,7 @@ from typing import Any
 
 import csr_builder
 import csr_export
+from csr_exc import swallow
 
 # Must match pdf_extractor_ui._SEC5_SEED order and titles.
 SEC5_SEED_TITLES = (
@@ -238,8 +239,8 @@ def ethics_committee_table_english(result, *, use_llm: bool = True) -> str:
                         txt = re.sub(r"\s*;\s*", "\n", txt)
                     if txt.count("\n") >= 1:
                         return txt
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_sections_56")
     lines: list[str] = []
     for country, name, apnum in rows:
         name_en = _ensure_english_ethics(name, use_llm=use_llm)
@@ -404,8 +405,8 @@ def _ensure_english_ethics(text: str, *, use_llm: bool = True) -> str:
             out = (data.get("english") or data.get("text") or "").strip()
             if out:
                 return out
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_sections_56")
     return t
 
 
@@ -882,8 +883,8 @@ def populate_sec56_session(
     try:
         import csr_section_integrity as _si
         merged = _si.repair_sec5_subs(merged)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_sections_56")
     session_state["csr_sec5_subs"] = merged
     for bkey in list(session_state.keys()):
         if not bkey.startswith("csr_sec5_subs_") or not bkey.endswith("_b"):

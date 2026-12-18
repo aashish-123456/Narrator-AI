@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "protocol",
+    "name": "coronary artery disease.pdf",
+    "path": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_6_acceptance\\sources\\coronary artery disease.pdf",
+    "pages": 60,
+    "bytes": 1095430,
+    "sha256": "b0f35fe25a1b70d477d4e9c6c79eb99adc3f76d7976d2c5eccbfb3dd590a959e",
+    "chars": 111382,
+    "native_estimate": 59,
+    "scanned_estimate": 1,
+    "hybrid_estimate": 0,
+    "blank_estimate": 0,
+    "first_page": "Spectranetics Corporation \n \n \n \nStudy Protocol Number: ELCA-1016 \nVersion 1.0   \n   Dated: 12 Oct 2016 \n \nConfidential  \n \nPage 1 of 60 \n \n \n \n \n \nCLINICAL  INVESTIGATIONAL PLAN \n \nA Prospective, Open label, Non-randomized, Single-Arm, \nMu"
+  },
+  {
+    "kind": "tlf",
+    "name": "Tables and figures.pdf",
+    "path": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_6_acceptance\\sources\\Tables and figures.pdf",
+    "pages": 28,
+    "bytes": 1106370,
+    "sha256": "5708d3f56a2f2008b7d87f7d29fbcb188720ccbe93442e75db0c8390b32d8bf6",
+    "chars": 68883,
+    "native_estimate": 28,
+    "scanned_estimate": 0,
+    "hybrid_estimate": 0,
+    "blank_estimate": 0,
+    "first_page": "Supplementary appendix\nThis appendix formed part of the original submission and has been peer reviewed. \nWe post it as supplied by the authors. \nSupplement to: Moraleda C, Tagarro A, Dom\u00ednguez-Rodr\u00edguez S, et al. Empirical \ntreatment with v"
+  },
+  {
+    "kind": "sap",
+    "name": "SAP_002(Common Warts).pdf",
+    "path": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_6_acceptance\\sources\\SAP_002(Common Warts).pdf",
+    "pages": 16,
+    "bytes": 810758,
+    "sha256": "a4f2199e061ac283edadac0c523dc155b3889f31c10ffe93689990b70b3f601f",
+    "chars": 31792,
+    "native_estimate": 15,
+    "scanned_estimate": 1,
+    "hybrid_estimate": 0,
+    "blank_estimate": 0,
+    "first_page": ""
+  }
+]

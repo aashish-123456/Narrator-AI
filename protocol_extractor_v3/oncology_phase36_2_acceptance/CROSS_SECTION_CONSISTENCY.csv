@@ -1,0 +1,2 @@
+study_id,rule,severity,values
+SYN-P36-ONC-3001,PLANNED_N_CONFLICT,CRITICAL,"[""30"", ""36""]"

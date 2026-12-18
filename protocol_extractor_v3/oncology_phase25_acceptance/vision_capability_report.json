@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "configured_model": "gemma4:31b",
+  "configured_model_installed": true,
+  "model_invocation_attempted": false,
+  "validated_output": false,
+  "reason": "The configured vision identifier gemma4:31b is not installed. Installed vision-capable models were not substituted. Text-layer recovery was not labeled as vision."
+}

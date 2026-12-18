@@ -1,0 +1,164 @@
+{
+  "suites": [
+    {
+      "command": "python tests_phase9_gate.py",
+      "exit_code": 1,
+      "passed": 15,
+      "failed": 1,
+      "status": "FAIL",
+      "duration_seconds": 0.34,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_phase10_table_integrity.py",
+      "exit_code": 0,
+      "passed": 12,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 0.25,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_phase11_provenance.py",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 0.36,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_phase12_provenance.py",
+      "exit_code": 0,
+      "passed": 11,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 1.07,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_phase13_identity_review.py",
+      "exit_code": 0,
+      "passed": 5,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 0.72,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_phase14_reviewer_adjudication.py",
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 0.26,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_phase15_reviewer_authorization.py",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 0.31,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_phase16_oidc_validation.py",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 0.69,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_regression.py",
+      "exit_code": 0,
+      "passed": 146,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 18.87,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_export_bridge.py",
+      "exit_code": 1,
+      "passed": 22,
+      "failed": 1,
+      "status": "FAIL",
+      "duration_seconds": 2.35,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_csr_intelligence.py",
+      "exit_code": 0,
+      "passed": 18,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 2.97,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_master_prompt.py",
+      "exit_code": 0,
+      "passed": 48,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 2.04,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_csr_section_integrity.py",
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "status": "PASS",
+      "duration_seconds": 0.25,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_phase17_combined.py",
+      "status": "NOT_RUN",
+      "reason": "Rewrites the Phase 17 report directory.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase18_compatibility.py",
+      "status": "NOT_RUN",
+      "reason": "Rewrites the Phase 18 report directory and still expects the old footnote coercion.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase19_compatibility.py",
+      "status": "NOT_RUN",
+      "reason": "Rewrites the Phase 19 report directory and exits on the historical sqlite mismatch.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase20_compatibility.py",
+      "status": "NOT_RUN",
+      "reason": "Rewrites the Phase 20 baseline reports.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_frontmatter.py",
+      "status": "NOT_RUN",
+      "reason": "pytest is not installed.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_post_extraction.py",
+      "status": "NOT_RUN",
+      "reason": "Writes the oncology post-extraction pilot directory.",
+      "passed": 0,
+      "failed": 0
+    }
+  ],
+  "stopped": false
+}

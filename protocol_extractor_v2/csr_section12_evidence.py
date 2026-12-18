@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 
 _RENUM_HEAD = re.compile(r"^(\d+(?:\.\d+)*)\.?\s+(\S.*)$")
@@ -626,8 +627,8 @@ def build_all(result) -> dict:
         else:
             fb, _dmap = csr_deaths.death_framework_block(result, tlf_items=None)
             out["deaths"] = [fb] if fb is not None else []
-    except Exception:
-        pass                                        # keep build_evidence's result on any failure
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section12_evidence")                                        # keep build_evidence's result on any failure
     return {k: out[k] for k in _CSR_ORDER}
 
 
@@ -818,6 +819,23 @@ _SAE_SPEC = SubsectionSpec(
         r"serious\s+adverse\s+event|\bsaes?\b|life[- ]threatening|medically\s+important\s+event|"
         r"(other\s+)?significant\s+adverse\s+event|congenital\s+anomal|seriousness\s+criteria|"
         r"persistent\s+.{0,24}(disab|incapac)|adverse\s+events?\s+of\s+special\s+interest",
+        re.I),
+    # Lines that trip the SAE concept word (e.g. "life-threatening", "SAE") but are NOT SAE-framework
+    # content must not be scattered into §12.3 (mirrors the AE/Deaths scatter_exclude). Drops:
+    #  - blinding / emergency-unblinding text ("...in an emergency, potentially life-threatening...");
+    #  - efficacy instruments / endpoints (PGI-C/PGI-S, AMRA, "time to ... symptom relief",
+    #    hazard ratios, p-values, 95% CI) that belong in §11, not §12.3;
+    #  - run-on ABBREVIATION-glossary rows ("...SAE serious adverse event SAP statistical analysis
+    #    plan...", "PK pharmacokinetics", "SOC system organ class", "QoL quality of life").
+    # The direct SAE-heading block is NOT filtered by this, so the real SAE definition / seriousness
+    # criteria (including the legitimate "is life-threatening" criterion) are always kept.
+    scatter_exclude=re.compile(
+        r"unblind|break\s+the\s+(study\s+)?blind|medical\s+monitor|"
+        r"\bPGI-?[CS]\b|\bAMRA\b|hazard\s+ratio|\b95%\s*ci\b|\bp[\s-]*(?:value)?\s*[<=]\s*0|"
+        r"time\s+to\s+(?:onset|substantial|reduction|complete|end\b)|symptom\s+relief|"
+        r"\b(?:primary|secondary)\s+(?:efficacy\s+)?endpoint\b|"
+        r"SAP\s+statistical\s+analysis\s+plan|PK\s+pharmacokinetics|"
+        r"SOC\s+system\s+organ\s+class|QoL\s+quality\s+of\s+life",
         re.I),
 )
 
@@ -1117,8 +1135,8 @@ def lift_section_blocks(result, pats, domain: str = "GENERIC", *,
                 tmd = A._stream_to_md([("table", t) for t in tbls])
                 if tmd.strip():
                     prose_md = (prose_md + "\n\n" + tmd) if prose_md.strip() else tmd
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section12_evidence")
     prose_md = prose_md.strip()
     if not prose_md or not _body_is_substantive(prose_md):
         return []
@@ -1215,8 +1233,8 @@ def build_labs(result) -> dict:
                 if tmd.strip():
                     body_md = (body_md + "\n\n" + tmd) if body_md.strip() else tmd
             parts = [body_md] if body_md.strip() else parts
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section12_evidence")
     subs_md = "\n\n".join(p for p in parts if p.strip())
     if subs_md.strip() and _body_is_substantive(subs_md):
         out["12.5.1"].append(EvidenceBlock("DIRECT_HEADING_MATCH", "Protocol", root,
@@ -1243,7 +1261,13 @@ _VITALS_SCATTER = re.compile(
     r"electrocardiog|\becg\b|\bqtc?\b|body\s+weight|\bbmi\b|\bfalls?\b|dizziness", re.I)
 _VITALS_SCATTER_EXCLUDE = re.compile(
     r"adverse\s+event|\bsae\b|\bdeaths?\b|\bfatal|efficacy\s+endpoint|primary\s+endpoint|"
-    r"hazard\s+ratio|time[- ]to[- ]event", re.I)
+    r"hazard\s+ratio|time[- ]to[- ]event|"
+    # Inclusion/exclusion CRITERIA and consent language mention vitals (age/weight eligibility,
+    # pregnancy testing) but are eligibility RULES, not safety FINDINGS -- they must not leak into
+    # §12.6. e.g. "For adolescent participants aged ≥12 to <18 years: body weight ≥40 kg. — 9. Female
+    # participants of childbearing potential … pregnancy testing" was being pulled in as a vital sign.
+    r"childbearing|pregnancy\s+test|contracept|informed\s+consent|written\s+consent|"
+    r"must\s+agree|participants?\s+aged|body\s+weight\s*(?:≥|>)", re.I)
 
 
 def build_vitals(result) -> list:

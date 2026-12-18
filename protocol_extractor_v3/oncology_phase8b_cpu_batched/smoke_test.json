@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "schema_valid": true,
+  "elapsed_s": 241.61,
+  "eval_count": 6,
+  "prompt_eval_count": 21,
+  "content": "{\"status\":\"ok\"}",
+  "error": null,
+  "timeout_s": 600,
+  "time_to_first_token_s": null,
+  "new_inference_request": true
+}

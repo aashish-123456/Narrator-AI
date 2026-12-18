@@ -2,7 +2,7 @@
   "rulebook": "Zuality CSR Population Rulebook",
   "version": "1.0",
   "date": "2026-10-21",
-  "template": "Clinical Study Report template Version 2.0 (ICH E3-aligned)",
+  "template": "Clinical Study Report template 03.12.2026 (ICH E3-aligned)",
   "standards": [
     "ICH E3",
     "ICH E9/E9(R1)",
@@ -139,8 +139,8 @@
     {
       "category": "ANALYSIS_SETS",
       "title_patterns": [
-        "analysis (set|population)",
-        "populations? analy[sz]ed",
+        "(?<!safety )analysis (set|population)",
+        "(?<!safety )populations? analy[sz]ed",
         "full analysis set",
         "per[- ]protocol"
       ],
@@ -158,7 +158,8 @@
         "characteristics of (patients|subjects|participants)",
         "medical history",
         "genotype",
-        "pathogenic variant"
+        "pathogenic variant",
+        "demographics and characteristics of participants at baseline"
       ],
       "csr_targets": [
         "11.2"
@@ -199,7 +200,12 @@
         "compliance",
         "dos(e|ing) (intensity|administered)",
         "duration of (treatment|device use)",
-        "procedure (characteristic|time)"
+        "procedure (characteristic|time)",
+        "treatment compliance",
+        "study drug accountability",
+        "extent of exposure",
+        "attacks treated with one or two capsules",
+        "one or two capsules of study drug"
       ],
       "csr_targets": [
         "12.1",
@@ -213,7 +219,8 @@
       "title_patterns": [
         "primary (end ?point|efficacy|analysis)",
         "adenoma detection rate(?!.*by)",
-        "\\badr\\b(?!.*by)"
+        "\\badr\\b(?!.*by)",
+        "efficacy outcomes for participants"
       ],
       "csr_targets": [
         "11.5.1",
@@ -289,7 +296,8 @@
       "title_patterns": [
         "overview of (treatment[- ]emergent )?adverse",
         "summary of (all )?adverse events",
-        "adverse events? overview"
+        "adverse events? overview",
+        "adverse events within \\d+ days of study drug administration"
       ],
       "csr_targets": [
         "12.2.1",
@@ -316,7 +324,10 @@
         "(related|relationship|causal)",
         "adverse device effect",
         "\\bade\\b",
-        "procedure[- ]related"
+        "procedure[- ]related",
+        "treatment related adverse events",
+        "drug related adverse events",
+        "related adverse events"
       ],
       "csr_targets": [
         "12.2.3"
@@ -327,7 +338,10 @@
       "category": "AE_LISTING",
       "title_patterns": [
         "listing of (all )?adverse",
-        "adverse events? listing"
+        "adverse events? listing",
+        "adverse events by patient",
+        "individual adverse events",
+        "patient.*adverse event"
       ],
       "csr_targets": [
         "12.2.4",
@@ -343,7 +357,9 @@
         "\\bsade\\b",
         "adverse events? of special interest",
         "leading to discontinuation",
-        "perforation|bleeding|post[- ]polypectomy"
+        "perforation|bleeding|post[- ]polypectomy",
+        "serious adverse events and other significant adverse events",
+        "significant adverse events"
       ],
       "csr_targets": [
         "12.3"
@@ -354,7 +370,9 @@
       "category": "DEATHS",
       "title_patterns": [
         "death",
-        "fatal"
+        "fatal",
+        "no deaths were reported",
+        "mortality"
       ],
       "csr_targets": [
         "12.4"
@@ -364,11 +382,17 @@
     {
       "category": "LABORATORY",
       "title_patterns": [
-        "laborator",
+        "laborator(?!.*list of safety)",
         "haematolog|hematolog",
         "chemistry",
         "urinalysis",
-        "shift table"
+        "shift table",
+        "safety laboratory parameters",
+        "laboratory evaluations",
+        "clinical laboratory",
+        "laboratory results",
+        "laboratory data",
+        "lab results"
       ],
       "csr_targets": [
         "12.5",
@@ -383,12 +407,27 @@
         "physical exam",
         "\\becg\\b|electrocardiogram",
         "comfort|tolerab",
-        "pain score"
+        "pain score",
+        "vital signs, physical findings",
+        "physical findings and other observations"
       ],
       "csr_targets": [
         "12.6"
       ],
       "ich_e3_14": "14.3"
+    },
+    {
+      "category": "CONCOMITANT_MEDICATION",
+      "title_patterns": [
+        "concomitant (medication|therap)",
+        "prior (and|or) concomitant",
+        "prior (medication|therap)",
+        "concomitant medication"
+      ],
+      "csr_targets": [
+        "12.7"
+      ],
+      "ich_e3_14": "14.3.1"
     },
     {
       "category": "INVESTIGATOR_LIST",
@@ -935,7 +974,7 @@
         }
       ],
       "output": {},
-      "fallback": "Not available",
+      "fallback": "Keep template sentence; Table I cells → '[DATA REQUIRED — ethics approval letters (eTMF)]'",
       "qc": [
         "amendment rows = number of protocol amendments in 9.8.1"
       ]
@@ -1096,7 +1135,7 @@
       "output": {
         "rule": "Resolve [regulatory authorities]/[date]/[EudraCT]; device or IIT without EudraCT → use registry actually used"
       },
-      "fallback": "Not available",
+      "fallback": "[DATA REQUIRED — regulatory approval/notification dates per country (eTMF)]",
       "qc": []
     },
     {
@@ -2501,9 +2540,7 @@
           "headings": [
             "interim analys",
             "methods of analysis",
-            "statistical considerations",
-            "statistical analysis",
-            "statistical"
+            "statistical considerations"
           ],
           "m11_hint": "10"
         }
@@ -2655,7 +2692,7 @@
       "output": {
         "form": "table: Version | Date | Summary of changes"
       },
-      "fallback": "Protocol Version 1.0 (Dated 12 Oct 2016). The clinical trial was conducted in full compliance with original Protocol Version 1.0 without subsequent formal protocol amendments.",
+      "fallback": "State final protocol version/date from title page + '[DATA REQUIRED — amendment history (versions 1.0–n)]'",
       "qc": []
     },
     {
@@ -3142,7 +3179,7 @@
         "prompt_id": "CONCLUSIONS",
         "max_words": 200
       },
-      "fallback": "Excimer Laser Coronary Atherectomy (ELCA®) demonstrated favorable efficacy in the treatment of patients with single or multivessel coronary artery disease. High procedural success rates and significant reductions in stenosis were achieved across treated lesions, supporting the efficacy of ELCA as an effective atherectomy modality in complex coronary lesions.",
+      "fallback": "Generate only when 11.5.1 primary result is present; else '[PENDING — depends on primary efficacy result]'",
       "qc": []
     },
     {
@@ -3349,8 +3386,7 @@
         "SAP"
       ],
       "tlf_categories": [
-        "DEATHS",
-        "AE_OVERVIEW"
+        "DEATHS"
       ],
       "template_objects": [],
       "output": {},
@@ -3369,17 +3405,12 @@
           "doc": "TLF",
           "extract": "table_rebuild",
           "priority": 1
-        },
-        {
-          "doc": "PROTOCOL",
-          "extract": "one_line_pointer",
-          "priority": 2,
-          "headings": [
-            "laborator"
-          ]
         }
       ],
-      "prohibited_sources": [],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
       "tlf_categories": [
         "LABORATORY"
       ],
@@ -3396,7 +3427,10 @@
       "content_class": "RESULTS",
       "purpose": "Per-parameter shifts/abnormalities.",
       "sources": [],
-      "prohibited_sources": [],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
       "tlf_categories": [
         "LABORATORY"
       ],
@@ -3433,11 +3467,37 @@
     },
     {
       "id": "12.7",
+      "template_heading": "CONCOMITTANT MEDICATION",
+      "aliases": [],
+      "ich_e3": "12.7",
+      "content_class": "RESULTS",
+      "purpose": "Concomitant medications by WHO Drug Dictionary preferred term and ATC class, by arm.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "CONCOMITANT_MEDICATION"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "12.8",
       "template_heading": "SAFETY CONCLUSIONS",
       "aliases": [],
       "ich_e3": "12.6",
       "content_class": "SYNTHESIS",
-      "purpose": "Overall safety profile conclusion from 12.1–12.6.",
+      "purpose": "Overall safety profile conclusion from 12.1–12.7.",
       "sources": [
         {
           "doc": "GENERATED",
@@ -3457,7 +3517,7 @@
         "prompt_id": "CONCLUSIONS",
         "max_words": 150
       },
-      "fallback": "The safety profile of Excimer Laser Coronary Atherectomy was favorable throughout the index procedure and 30-day clinical follow-up. There were no unanticipated serious adverse device effects, and the low incidence of major adverse cardiac events confirms the procedural safety of ELCA in the evaluated CAD population.",
+      "fallback": "'[PENDING — depends on AE results]'",
       "qc": []
     },
     {
@@ -3527,6 +3587,7 @@
         "DEATHS",
         "LABORATORY",
         "VITALS_PE_ECG_OTHER",
+        "CONCOMITANT_MEDICATION",
         "INVESTIGATOR_LIST",
         "BY_PATIENT_LISTING"
       ],

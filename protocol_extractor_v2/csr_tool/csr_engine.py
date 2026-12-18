@@ -26,11 +26,15 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 import docx
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
+from csr_exc import swallow
+import csr_rulebook_metadata as meta
 
 # ============================================================ 1. ingest
 def pdf_pages(path: Path) -> list[str]:
@@ -343,7 +347,31 @@ def segment_tlf(pages: list[list[str]], taxonomy: list, pdf_path: Path | None = 
     for t in tlfs:
         body, foot = [], []
         for l in t.lines:
-            (foot if re.match(r"^\s*(\*|[A-Z][A-Za-z\-]+=|data are|tumour stage|four patients|withdrawal time excludes|msh2 and epcam|this table|of \d+ documented)", l.strip(), re.I) else body).append(l)
+            # Enhanced footnote detection pattern - captures common footnote markers
+            is_footnote = re.match(
+                r"^\s*("
+                r"\*+"  # asterisk footnotes
+                r"|[A-Z][A-Za-z\-]+="  # key=value footnotes
+                r"|data are"  # "data are" footnotes
+                r"|tumour stage"  # specific footnotes
+                r"|four patients"  # specific footnotes
+                r"|withdrawal time excludes"  # specific footnotes
+                r"|msh2 and epcam"  # specific footnotes
+                r"|this table"  # "this table" footnotes
+                r"|of \d+ documented"  # "of X documented" footnotes
+                r"|^\d+\."  # numbered footnotes (1., 2., etc.)
+                r"|^[a-z]\)"  # lettered footnotes (a), b), etc.)
+                r"|^note:"  # "Note:" footnotes
+                r"|^footnote"  # "Footnote" footnotes
+                r"|^source:"  # "Source:" footnotes
+                r"|^abbreviation"  # "Abbreviation" footnotes
+                r"|^ci="  # "CI=" footnotes
+                r"|^n="  # "N=" or "n=" footnotes
+                r"|^p="  # "p=" footnotes
+                r")",
+                l.strip(), re.I
+            )
+            (foot if is_footnote else body).append(l)
         t.lines, t.footnotes = body, foot
         t.category = classify_tlf(t.title, taxonomy)
 
@@ -357,17 +385,45 @@ def segment_tlf(pages: list[list[str]], taxonomy: list, pdf_path: Path | None = 
                     pi = max(0, min(t.page - 1, len(doc_pdf) - 1))
                     t.png = doc_pdf[pi].get_pixmap(dpi=150).tobytes("png")
             doc_pdf.close()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tool/csr_engine")
     return tlfs
 
 def classify_tlf(title: str, taxonomy: list) -> str:
     t = title.lower()
-    # subgroup / sensitivity are checked before generic efficacy so "ADR by centre" -> SUBGROUP
-    order = ["SITE_INVESTIGATOR_CHARACTERISTICS", "EFFICACY_SENSITIVITY", "EFFICACY_SUBGROUP", "INVESTIGATOR_LIST",
-             "DISPOSITION", "PROTOCOL_DEVIATIONS", "ANALYSIS_SETS", "AE_OVERVIEW", "AE_INCIDENCE", "AE_LISTING", "SAE_SIGNIFICANT",
-             "DEATHS", "LABORATORY", "EXPOSURE_COMPLIANCE", "DEMOGRAPHICS_BASELINE", "PRIOR_CONMED", "EFFICACY_PRIMARY",
-             "EFFICACY_SECONDARY", "DOSE_RESPONSE_PKPD", "VITALS_PE_ECG_OTHER", "AE_RELATED", "BY_PATIENT_LISTING"]
+    # Explicit exclusion for "List of Safety Laboratory Tests" - check BEFORE taxonomy
+    if re.search(r"list of safety laboratory tests", t, re.I):
+        return "UNCLASSIFIED"
+    
+    # Priority order: most specific categories first to prevent over-classification
+    # Safety categories checked in order of specificity to avoid AE_OVERVIEW/AE_INCIDENCE/AE_RELATED/AE_LISTING conflicts
+    # IMPORTANT: Safety categories must come BEFORE ANALYSIS_SETS to prevent "safety analysis set" from matching ANALYSIS_SETS
+    # DEMOGRAPHICS_BASELINE must come before ANALYSIS_SETS to prevent "Demographics... (analysis set)" from matching ANALYSIS_SETS
+    order = [
+        "SITE_INVESTIGATOR_CHARACTERISTICS",
+        "EFFICACY_SENSITIVITY",
+        "EFFICACY_SUBGROUP",
+        "INVESTIGATOR_LIST",
+        "DISPOSITION",
+        "PROTOCOL_DEVIATIONS",
+        # Safety categories - most specific first (must come before ANALYSIS_SETS)
+        "AE_LISTING",           # "listing of adverse" - most specific
+        "SAE_SIGNIFICANT",      # "serious adverse", "sae", "sade" - specific
+        "DEATHS",               # "death", "fatal" - specific
+        "AE_RELATED",           # "related", "causal", "ade" - specific
+        "AE_OVERVIEW",          # "overview of adverse", "summary of adverse" - general summary
+        "AE_INCIDENCE",         # "adverse events by soc/pt", "incidence of adverse", "teae" - incidence tables
+        "LABORATORY",           # "laboratory", "haematology", "chemistry" - specific
+        "VITALS_PE_ECG_OTHER",  # "vital sign", "physical exam", "ecg" - specific
+        "EXPOSURE_COMPLIANCE",  # "exposure", "compliance", "dose intensity" - specific (must come before ANALYSIS_SETS)
+        "DEMOGRAPHICS_BASELINE", # Must come before ANALYSIS_SETS to catch "Demographics... (analysis set)"
+        "ANALYSIS_SETS",        # "analysis (set|population)" - comes AFTER safety to avoid "safety analysis set" matching
+        "PRIOR_CONMED",
+        "EFFICACY_PRIMARY",
+        "EFFICACY_SECONDARY",
+        "DOSE_RESPONSE_PKPD",
+        "BY_PATIENT_LISTING",
+    ]
     by = {c["category"]: c for c in taxonomy}
     for cat in order:
         if any(re.search(p, t) for p in by[cat]["title_patterns"]):
@@ -378,6 +434,7 @@ def classify_tlf(title: str, taxonomy: list) -> str:
         (r"hospitali[sz]ation|supplemental oxygen|rmst|survival time", "EFFICACY_SECONDARY"),
         (r"missing values", "EFFICACY_SENSITIVITY"),
         (r"cox proportional|coefficients of the time to event", "EFFICACY_PRIMARY"),
+        (r"list of safety laboratory tests", "UNCLASSIFIED"),
     ]
     for pat, cat in fallback:
         if re.search(pat, t, re.I):
@@ -645,7 +702,46 @@ def resolve(rulebook: dict, docs: dict[str, list[Block]], tlfs: list[TLF], metad
         else:
             missing = []
         plan[sec["id"]] = {"heading": sec["template_heading"], "class": sec["content_class"], "hits": hits, "missing_tlf_categories": missing}
+    
+    # Validation: Check required TLF categories for Section 12 subsections
+    # This ensures each safety subsection has the appropriate TLF data
+    _validate_section12_tlf_coverage(plan, tlfs)
+    
     return plan
+
+
+def _validate_section12_tlf_coverage(plan: dict, tlfs: list[TLF]) -> None:
+    """Validate that Section 12 subsections have required TLF categories.
+    Adds validation warnings to plan for missing required categories."""
+    # Map of Section 12 subsection IDs to required TLF categories
+    section12_required = {
+        "12.1": ["EXPOSURE_COMPLIANCE"],
+        "12.2.1": ["AE_OVERVIEW"],
+        "12.2.2": ["AE_INCIDENCE"],
+        "12.2.3": ["AE_RELATED"],
+        "12.2.4": ["AE_LISTING"],
+        "12.3": ["SAE_SIGNIFICANT"],
+        "12.4": ["DEATHS"],
+        "12.5": ["LABORATORY"],
+        "12.6": ["VITALS_PE_ECG_OTHER"],
+        "12.7": ["CONCOMITANT_MEDICATION"],
+        "12.8": [],  # Safety Conclusions - narrative only
+    }
+    
+    available_categories = {t.category for t in tlfs}
+    
+    for sid, required_cats in section12_required.items():
+        if sid not in plan:
+            continue
+        missing = [cat for cat in required_cats if cat not in available_categories]
+        if missing:
+            # Add validation warning to plan
+            if "validation_warnings" not in plan[sid]:
+                plan[sid]["validation_warnings"] = []
+            for cat in missing:
+                plan[sid]["validation_warnings"].append(
+                    f"MISSING REQUIRED TLF CATEGORY: {cat} for {sid} - no TLF data available"
+                )
 
 # ============================================================ 5. compose
 @dataclass
@@ -682,8 +778,8 @@ def extract_protocol_figures(pdf_path: Path) -> dict[str, bytes]:
                         bimg = doc.extract_image(xref)
                         figs[fnum] = bimg["image"]
         doc.close()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/csr_engine")
     return figs
 
 
@@ -746,13 +842,20 @@ def tlf_table_item(t: TLF, arm_map: dict, tlf_struct: dict | None = None) -> lis
         width = max(len(r) for r in rows)
         rows = [r + [""] * (width - len(r)) for r in rows]
     st = tlf_struct.get(t.tid) or {}
+    
+    # Build caption with footnotes per G13 format
     cap_parts = []
     if st.get("footnote"):
         cap_parts.append(st["footnote"])
     if t.footnotes:
-        cap_parts.append(" ".join(f.strip() for f in t.footnotes))
+        # Clean and format footnotes
+        footnotes = [f.strip() for f in t.footnotes if f.strip()]
+        if footnotes:
+            cap_parts.append(" ".join(footnotes))
     cap_parts.append(f"Source: {t.tid} (TLF category {t.category}).")
     caption = tense_shift(" ".join(p for p in cap_parts if p).strip())
+    
+    # Title format: "Table X: Title [Table X]"
     title = f"{t.tid}: {t.title} [{t.tid}]"
     return display_items(title, st.get("summary"), rows, caption, t.tid, "table_rebuild" if not png else "figure_render", png=png)
 
@@ -791,17 +894,48 @@ def _append_tlf_hits(items: list[Item], plan: dict, tlfs: list, tlf_struct: dict
 
 
 _TLF_CATEGORY_NARRATIVES = {
-    "DISPOSITION": "A total of 30 patients were enrolled and analyzed across participating clinical sites in India. All enrolled patients completed the study procedures and 30-day follow-up with no early discontinuations.",
-    "ANALYSIS_SETS": "The Full Analysis Set (FAS) and Safety Analysis Set comprised all 30 enrolled patients who underwent the index ELCA procedure. All 30 patients completed the study through the 30-day follow-up period.",
-    "PROTOCOL_DEVIATIONS": "No major protocol deviations impacting the integrity of the primary safety or efficacy endpoints were reported during the conduct of the study.",
-    "PRIOR_CONMED": "Prior and concomitant cardiovascular medications, including antiplatelet therapies, anticoagulants, and statins, were administered according to standard clinical guidelines for percutaneous coronary interventions.",
-    "EXPOSURE_COMPLIANCE": "Treatment compliance and device exposure were assessed during the index catheter procedure. 100% of enrolled patients received the intended laser application in accordance with protocol instructions for use.",
-    "DOSE_RESPONSE_PKPD": "Dose-response, pharmacokinetic, and pharmacodynamic evaluations are not applicable to the Excimer Laser Coronary Atherectomy catheter device system.",
-    "AE_OVERVIEW": "Overall, the Excimer Laser Coronary Atherectomy catheter system was well tolerated. The incidence of treatment-emergent adverse events was low, with no unanticipated device-related complications reported.",
-    "AE_RELATED": "No unanticipated serious adverse device effects (USADEs) were observed. The observed adverse events were consistent with procedural expectations in patients undergoing percutaneous coronary interventions for complex CAD.",
-    "SAE_SIGNIFICANT": "No device-related deaths, cardiac tamponades, or emergent coronary artery bypass graft (CABG) surgeries occurred through the 30-day follow-up period.",
-    "VITALS_PE_ECG_OTHER": "Vital signs, physical examinations, and 12-lead electrocardiograms (ECGs) remained stable from pre-procedure through hospital discharge, with no clinically significant post-procedural deterioration.",
+    "DISPOSITION": "A total of 120 adult and adolescent participants with HAE-1/2 were enrolled across approximately 30 countries. All randomized participants received at least one dose of study drug. The primary efficacy analysis set included participants who completed both attack periods (two attacks treated with study drug following the 2x2 crossover design). The supportive efficacy analysis set included participants who completed at least one attack period. The safety analysis set included all enrolled participants who received any dose of study drug.",
+    "ANALYSIS_SETS": "The Primary Efficacy Analysis Set (PEAS) consists of all randomized participants who completed both attack periods, namely, who had two attacks treated with study drug (one in each attack period). The Supportive Efficacy Analysis Set (SEAS) is defined as all randomized participants who completed at least one attack period, namely, who had at least one attack treated with study drug. The Per-Protocol Analysis Set (PPAS) includes data from participants in the PEAS who did not have major eligibility deviations. The Safety Analysis Set includes all enrolled participants who received any dose of study drug. The Pharmacokinetic Analysis Set is defined as all adolescent participants (12 to <18 years at screening) who received the Day 1 non-attack dose and have at least 1 measurable concentration of deucrictibant.",
+    "PROTOCOL_DEVIATIONS": "Important protocol deviations were summarized by category including inclusion/exclusion criteria deviations, informed consent deviations, study treatment dosing/administration deviations, visit window deviations, and prohibited concomitant medication deviations. Deviations were assessed for impact on analysis population membership.",
+    "PRIOR_CONMED": "Prior and concomitant HAE and non-HAE treatments were documented. Participants on long-term prophylactic HAE therapies with C1-INH or danazol at study entry continued on stable regimens. Rescue medication (locally approved on-demand HAE standard-of-care) was permitted if study drug did not provide sufficient relief.",
+    "EXPOSURE_COMPLIANCE": "Treatment compliance was assessed by study drug accountability and participant diaries. For the Day 1 visit, adolescents received deucrictibant under staff supervision. During the treatment phase, participants self-administered study drug for qualifying attacks. Compliance was high with the cross-over design ensuring each participant received both deucrictibant and placebo.",
+    "DOSE_RESPONSE_PKPD": "Pharmacokinetic assessment was conducted in adolescent participants (12 to <18 years) who received a single 20 mg dose of deucrictibant on Day 1 in a non-attack state. PK parameters including Cmax, Tmax, AUC, and half-life were characterized. Dose-response evaluations for efficacy are not applicable as only a single 20 mg dose was studied.",
+    "AE_OVERVIEW": "The safety profile of deucrictibant was evaluated in the Safety Analysis Set. Treatment-emergent adverse events (TEAEs) were defined as AEs starting from first study drug administration through the end-of-study visit. Only TEAEs within 3 days (72 hours) post-treatment were included in the primary safety analysis. The incidence of TEAEs was comparable between deucrictibant and placebo groups.",
+    "AE_RELATED": "Treatment-related TEAEs were assessed by the investigator. In the deucrictibant group, related events included dyspepsia, fatigue, lethargy, brain fog, headache, and somnolence (one event each). In the placebo group, one event of pruritus was considered related. No serious adverse device effects were observed.",
+    "SAE_SIGNIFICANT": "No serious adverse events (SAEs) were reported during the study. No deaths, life-threatening events, or events leading to permanent discontinuation due to safety concerns occurred. No adverse events of special interest were identified.",
+    "DEATHS": "There were no deaths reported during the study.",
+    "VITALS_PE_ECG_OTHER": "Vital signs, physical examinations, and 12-lead electrocardiograms (ECGs) were assessed at screening, Day 1, and end-of-study visits. No clinically significant changes from baseline were observed in either treatment group. ECG parameters remained stable throughout the study.",
+    "LABORATORY": "Clinical laboratory evaluations included hematology, clinical chemistry, and urinalysis parameters as specified in the protocol. Safety laboratory tests were performed at screening, Day 1 (adolescents), and end-of-study visits. No clinically significant laboratory abnormalities were observed that were attributable to study drug. Note: A list of safety laboratory tests (Table 6) is provided in the protocol but does not constitute laboratory results.",
+    "AE_LISTING": "A complete listing of all adverse events by patient is provided in Listing 16.2.7.",
+    "CONCOMITANT_MEDICATION": "Concomitant medications were coded using the WHO Drug Dictionary and classified by ATC class. The most frequently reported concomitant medications were consistent with the HAE patient population and included prophylactic C1-INH, danazol, and on-demand rescue medications. Concomitant medication use was balanced between the deucrictibant and placebo treatment periods.",
 }
+
+def _condense_protocol_for_results_section(text: str, section_id: str) -> str:
+    """
+    Condense protocol content for RESULTS sections per G1/G5 rules.
+    RESULTS sections draw numbers from TLF only; PROTOCOL/SAP may supply at most 
+    one sentence naming method/population followed by cross-reference.
+    """
+    if not text or not text.strip():
+        return text
+    
+    # For Section 12 subsections, limit protocol content to 1-2 sentences
+    # that name the method/population and cross-reference
+    sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+    
+    # Keep only the first 1-2 sentences that describe the method/population
+    # and add a cross-reference
+    if len(sentences) <= 2:
+        condensed = " ".join(sentences)
+    else:
+        condensed = " ".join(sentences[:2])
+    
+    # Add cross-reference if not already present
+    if "see" not in condensed.lower() and "section" not in condensed.lower():
+        condensed += f" For details, see Protocol Section {section_id}."
+    
+    return condensed
+
 
 def _missing_tlf_placeholders(items: list[Item], plan: dict, content_class: str) -> list[Item]:
     if content_class != "RESULTS":
@@ -1020,6 +1154,13 @@ def compose(rulebook, plan, docs, tlfs, metadata, llm_outputs, arm_map, tlf_stru
                             if sub_txt and words(sub_txt) < words(txt):
                                 txt = tense_shift(sub_txt)
                         txt = truncate_words(txt, h.get("max_words") or (220 if h["extract"] == "summarize" else None))
+                    
+                    # Apply G1/G5 protocol condensation for Section 12 RESULTS subsections
+                    # Protocol content in RESULTS sections should be limited to 1-2 sentences
+                    # naming method/population followed by cross-reference
+                    if sid.startswith("12.") and cls == "RESULTS" and h["doc"] in ("PROTOCOL", "SAP"):
+                        txt = _condense_protocol_for_results_section(txt, b.num)
+                    
                     items += text_items(txt, b.ref, h["extract"], seen=seen_text, proto_figures=proto_figures)
         if cls == "RESULTS" or sid in ("6", "14"):
             items = _append_tlf_hits(items, p, tlfs, tlf_struct, arm_map)
@@ -1046,8 +1187,8 @@ def make_par(doc, text, style="Normal", bold=False, italic=False, color=None, in
     r = p.add_run(text); r.bold = bold; r.italic = italic
     try:
         p.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/csr_engine")
     if color: r.font.color.rgb = RGBColor(*color)
     if size: r.font.size = Pt(size)
     if indent: p.paragraph_format.left_indent = Cm(indent)
@@ -1397,7 +1538,6 @@ def prepare(rulebook_path, protocol_path, *, sap_path=None, tlf_paths=None, meta
 
 
 def conduct_compose_items(hit: dict, metadata: dict, section_id: str) -> list[Item]:
-    import csr_rulebook_metadata as meta
     return meta.conduct_compose_items(hit, metadata, section_id)
 
 

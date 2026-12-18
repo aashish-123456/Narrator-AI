@@ -1,0 +1,17 @@
+{
+  "status": "PASSED",
+  "support": "partially_supported",
+  "expected": "identical SAP files stay separate; same title and provenance require review",
+  "package_status": "VALID",
+  "filenames": [
+    "derm-sap-copy-a.pdf",
+    "derm-sap-copy-b.pdf"
+  ],
+  "texts_equal": true,
+  "file_hashes_equal": false,
+  "same_provenance_reason": true,
+  "different_document_collapsed": false,
+  "production_eligible": false,
+  "rule": "Same title, page, and document id require review. Matching text in another generated file is retained. File bytes are not required to match.",
+  "passed": true
+}

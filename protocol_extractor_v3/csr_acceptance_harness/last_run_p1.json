@@ -1,0 +1,95 @@
+[
+  {
+    "tid": "P1.1",
+    "verdict": "PASS",
+    "title": "CSR_USE_REGISTRY OFF \u2014 verbatim pass-through of legacy producer",
+    "validated": [
+      "adapter returns the legacy producer's exact objects, unchanged",
+      "arguments (sources, progress) forwarded verbatim",
+      "overlay reported disabled when flag OFF"
+    ],
+    "not_validated": [],
+    "detail": ""
+  },
+  {
+    "tid": "P1.2",
+    "verdict": "PASS",
+    "title": "ON \u2014 provenance overlay, planned/actual distinct, stable IDs",
+    "validated": [
+      "all three legacy items matched to registry evidence",
+      "stable evidence IDs attached in order: ['EV-000001', 'EV-000002', 'EV-000003']",
+      "PLANNED / PLANNED_METHOD / ACTUAL preserved and distinct",
+      "provenance dict available on every matched item"
+    ],
+    "not_validated": [],
+    "detail": ""
+  },
+  {
+    "tid": "P1.3",
+    "verdict": "PASS",
+    "title": "ON \u2014 missing evidence is flagged, never fabricated",
+    "validated": [
+      "unmatched item flagged registry_matched=False with empty evidence_id",
+      "unmatched item KEPT with content unchanged (no prose substitution)"
+    ],
+    "not_validated": [],
+    "detail": ""
+  },
+  {
+    "tid": "P1.4",
+    "verdict": "PASS",
+    "title": "ON \u2014 foreign blocked, duplicates removed, order preserved",
+    "validated": [
+      "admitted in original order; foreign (ELCA-1016) and duplicate key removed",
+      "foreign-study item and duplicate both routed to 'dropped'",
+      "unknown-identity item kept (conservative \u2014 only a DIFFERENT study is foreign)"
+    ],
+    "not_validated": [],
+    "detail": ""
+  },
+  {
+    "tid": "P1.5",
+    "verdict": "PASS",
+    "title": "ON \u2014 overlaid items remain compatible with the three routers",
+    "validated": [
+      "overlaid item classifies (AE_INCIDENCE_TABLE) and routes via tables_for_section unchanged; extra provenance attrs are ignored by the router"
+    ],
+    "not_validated": [
+      "full end-to-end ON path through real pip extraction + fill_template requires a ~46-min build \u2014 BLOCKED/NOT VALIDATED in P1"
+    ],
+    "detail": ""
+  },
+  {
+    "tid": "P1.6",
+    "verdict": "PASS",
+    "title": "ON \u2014 registry build failure raises (no silent legacy fallback)",
+    "validated": [
+      "registry build failure -> RegistryUnavailable raised (explicit BLOCKED)",
+      "last_overlay_report records BLOCKED outcome: RuntimeError"
+    ],
+    "not_validated": [],
+    "detail": ""
+  },
+  {
+    "tid": "P1.7",
+    "verdict": "PASS",
+    "title": "ON \u2014 explicit review_status (matched vs needs-review)",
+    "validated": [
+      "matched item -> review_status=REGISTRY_MATCHED",
+      "unmatched same-study item -> review_status=REVIEW_REQUIRED (kept, not fabricated)"
+    ],
+    "not_validated": [],
+    "detail": ""
+  },
+  {
+    "tid": "P1.8",
+    "verdict": "PASS",
+    "title": "ON \u2014 deterministic evidence IDs from real build_registry",
+    "validated": [
+      "same inputs -> identical evidence IDs across builds: ['EV-000001']",
+      "TLF item carries ACTUAL status + full provenance dict"
+    ],
+    "not_validated": [],
+    "detail": ""
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "rendered": {
+    "first": {
+      "inserted": [
+        "12.3",
+        "12.2.2",
+        "11.5.4",
+        "11.2"
+      ],
+      "skipped": [],
+      "candidate_kind": "deterministic_wording",
+      "model_invoked": false
+    },
+    "second": {
+      "inserted": [],
+      "skipped": [
+        "11.2",
+        "11.5.4",
+        "12.2.2",
+        "12.3"
+      ],
+      "candidate_kind": "deterministic_wording",
+      "model_invoked": false
+    },
+    "docx": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_5_acceptance\\rendered\\synthetic_review_csr.doc",
+    "pdf": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_5_acceptance\\rendered\\synthetic_review_csr.pdf"
+  },
+  "inspected": {
+    "pdf_pages": 23,
+    "contains_64": true,
+    "contains_70": true,
+    "contains_ae": true,
+    "contains_sae": true,
+    "foreign_absent": true,
+    "diagnostic_absent": true,
+    "draft_label_present": true,
+    "preview": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_5_acceptance\\rendered\\page_review.png",
+    "inspected": true
+  },
+  "duplicate_insert_skipped": [
+    "11.2",
+    "11.5.4",
+    "12.2.2",
+    "12.3"
+  ]
+}

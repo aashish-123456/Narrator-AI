@@ -1,0 +1,460 @@
+{
+  "gate_version": "CSR_PHASE9_GATE_V1",
+  "counts": {
+    "CONFIRMED_MATCH": 0,
+    "UNASSESSED": 19,
+    "CONFIRMED_MISMATCH": 0,
+    "ABSTAIN": 0
+  },
+  "tables": [
+    {
+      "evidence_id": "EV-000789",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 2,
+      "title": "",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [
+        "title"
+      ],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-001060",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 13,
+      "title": "Parameter | HD-WL (n = 369) | CADe (n = 364)",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-000800",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 3,
+      "title": "Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-000815",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 4,
+      "title": "Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-000830",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 5,
+      "title": "Endoscopist | Centre | HD-WL n/n [%] [95% CI] | CADe n/n [%] [95% CI] | Overall n/n [%] [95% CI]",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-000867",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 6,
+      "title": "Endoscopist | Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-000877",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 7,
+      "title": "Endoscopist | Centre | HD-WL n/n [%] [95% CI] | CADe n/n [%] [95% CI] | Overall n/n [%] [95% CI]",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-000913",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 8,
+      "title": "Endoscopist | Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-001147",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 16,
+      "title": "First names | Surnames | Affiliations",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-001150",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 17,
+      "title": "First names | Surnames | Affiliations",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-000924",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 9,
+      "title": "Outcome | HD-WL | CADe | Effect estimate (95% CI) | p value",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-001080",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 14,
+      "title": "Propofol use | ADR HD-WL n/N (%) [95% CI] | ADR CADe n/N (%) [95% CI] | Overall ADR n/N (%) [95% CI] | SSL-DR HD-WL n/N ",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-001041",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 12,
+      "title": "HD-WL (n = 7) | CADe (n = 5) | Total (n = 12)",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-000975",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 10,
+      "title": "",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [
+        "title"
+      ],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-001023",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 11,
+      "title": "",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [
+        "title"
+      ],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-001047",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 12,
+      "title": "",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [
+        "title"
+      ],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-001052",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 12,
+      "title": "",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [
+        "title"
+      ],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-001074",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 13,
+      "title": "",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [
+        "title"
+      ],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    },
+    {
+      "evidence_id": "EV-001135",
+      "result": "UNASSESSED",
+      "identity_status": "UNASSESSED",
+      "study_id": "MED1-202201",
+      "expected_study_id": "MED1-202201",
+      "document_id": "Oncology study tables..pdf",
+      "page_number": 15,
+      "title": "Histological / reference-standard classification | HD-WL n/N (%) | CADe n/N (%) | Total n/N (%)",
+      "content_type": "TABLE",
+      "source_role": "TLF",
+      "fields_used": [
+        "identity_status",
+        "study_id",
+        "document_id",
+        "page_number",
+        "title",
+        "content_type"
+      ],
+      "unresolved_fields": [],
+      "title_used_as_proof": false,
+      "explanation": "Identity is unresolved. UNASSESSED is not a match, including when the package study id is present."
+    }
+  ]
+}

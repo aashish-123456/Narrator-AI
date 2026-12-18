@@ -1,0 +1,4 @@
+test_id,result,run,failures,notes
+tests_tlf_page_discovery,PASS,2,0,per-page fallback
+tests_tlf_intelligence,PASS,3,0,classification + slice
+tests_study_package_multi,PASS,3,0,pairing

@@ -1,0 +1,8 @@
+agent_or_role,module,trigger,model,reuse,duplicates
+DocumentClassifier,pip_api/agents/classify,extract,NOT_MEASURED,db,—
+OCRConsensus,pip_api/agents/textable,scanned pages,vision model,json_cache,TableIntelligence same page
+TableIntelligence,pip_api/agents/textable,TABLE regions,vision,json_cache,lx_tables later
+TLF summarizer,csr_assembly.summarize_table,step1,OPENROUTER_MODEL,session+json,none
+Figure explainer,csr_figures.explain_figure,step1,vision,session,none
+Evidence router,evidence_router.route_section,step3,CSR_REASONING_MODEL,_CACHE,deterministic pre-filter
+Claude QC,csr_claude_review,optional export,CSR_REVIEW_MODEL,no cache if review,summarize_table QA

@@ -1,0 +1,48 @@
+{
+  "local_endpoint": "http://127.0.0.1:11434",
+  "extraction": {
+    "configured_model": "gemma4:31b",
+    "calls": 0,
+    "status": "NOT_RUN",
+    "pip_bridge_sha256": "249979d2d585537ee4837b5cf46062a79b83b7000e9c388df91f3a3bcf560cec"
+  },
+  "drafting": {
+    "configured_model": "gemma4:latest",
+    "studies": [
+      {
+        "study_id": "SYN-P36-CARD-1001",
+        "model": "gemma4:latest",
+        "endpoint": "http://127.0.0.1:11434",
+        "model_call": "EXECUTED",
+        "calls": 1,
+        "used": 6,
+        "error": ""
+      },
+      {
+        "study_id": "SYN-P36-NEURO-2001",
+        "model": "gemma4:latest",
+        "endpoint": "http://127.0.0.1:11434",
+        "model_call": "EXECUTED",
+        "calls": 1,
+        "used": 2,
+        "error": ""
+      },
+      {
+        "study_id": "SYN-P36-ONC-3001",
+        "model": "gemma4:latest",
+        "endpoint": "http://127.0.0.1:11434",
+        "model_call": "EXECUTED",
+        "calls": 1,
+        "used": 2,
+        "error": ""
+      }
+    ]
+  },
+  "embeddings": {
+    "configured_model": "nomic-embed-text:latest",
+    "status": "NOT_RUN",
+    "available": true,
+    "reason": "Embedding retrieval is not required by the labelled synthetic packages."
+  },
+  "external_inference": false
+}

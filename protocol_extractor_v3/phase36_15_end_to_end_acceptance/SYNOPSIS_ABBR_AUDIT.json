@@ -1,0 +1,423 @@
+{
+  "protocol_pdf": "c:\\Users\\aashish\\.cursor\\projects\\c-Users-aashish-Downloads-AI-Tool-Stack\\attachments\\ceaceebc-c80b-46cf-8d57-47b138c08176\\A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_1.pdf",
+  "checks": [
+    {
+      "name": "active_ingredient",
+      "ok": true,
+      "detail": "value='deucrictibant'"
+    },
+    {
+      "name": "test_product_not_endpoint_fragment",
+      "ok": true,
+      "detail": "value='deucrictibant, oral capsules'"
+    },
+    {
+      "name": "test_product_has_dose_or_form",
+      "ok": true,
+      "detail": "value='deucrictibant, oral capsules'"
+    },
+    {
+      "name": "inclusion_not_one_liner_only",
+      "ok": false,
+      "detail": "len=184 preview='Patients experiencing hereditary angioedema attacks, including non-laryngeal attacks and non-severe '..."
+    },
+    {
+      "name": "methodology_not_truncated_mid_protocol",
+      "ok": true,
+      "detail": "len=673 tail='-laryngeal, AMRA-5 for laryngeal). Conventional on-demand therapy is permitted as rescue medication.'"
+    },
+    {
+      "name": "statistical_methods_not_supplement_figure_list",
+      "ok": true,
+      "detail": "preview='Time-to-event endpoints are analysed using Gehan\u2019s generalised Wilcoxon test on the primary efficacy analysis set. Prespecified sensitivity analyses i'"
+    },
+    {
+      "name": "study_centres_not_ethics_only",
+      "ok": true,
+      "detail": "preview='Multicentre study; 56 sites across Argentina, Australia, Austria, Brazil, Bulgaria, Canada, Czech Republic, France, Germ'"
+    },
+    {
+      "name": "n_planned_has_120",
+      "ok": true,
+      "detail": "value='120 planned'"
+    },
+    {
+      "name": "abbreviations_no_abc_equals_fmabc",
+      "ok": false,
+      "detail": "[('ABC', 'FMABC'), ('FMABC', 'FMABC')]"
+    }
+  ],
+  "llm_off": {
+    "filled_count": 13,
+    "auto_fields": 15,
+    "fields": {
+      "sponsor": {
+        "ich_row": "Name of Sponsor",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "Pharvaris Netherlands B.V. (Leiden, The Netherlands)"
+      },
+      "finished_product": {
+        "ich_row": "Name of Finished Product",
+        "sub_label": "",
+        "filled": false,
+        "source": "todo",
+        "note": "Commercial/finished-product name \u2014 usually N/A at protocol stage",
+        "value": ""
+      },
+      "active_ingredient": {
+        "ich_row": "Name of Active Ingredient(s)",
+        "sub_label": "",
+        "filled": false,
+        "source": "todo",
+        "note": "Not stated in the protocol",
+        "value": ""
+      },
+      "title": {
+        "ich_row": "Title of Study",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "A Phase 3, Randomized, Double-blind, Placebo-controlled, Cross-over Study of Oral Deucrictibant Soft Capsule for On-Demand Treatment of Attacks in Adolescents and Adults with Hereditary Angioedema EU Trial Number: 2023-507268-37"
+      },
+      "investigators": {
+        "ich_row": "Investigator(s)",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "1 investigator(s) (verify)",
+        "value": "Dr. Zwiener Argentina"
+      },
+      "study_centres": {
+        "ich_row": "Study centre(s)",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "semantic protocol section (no standard label)",
+        "value": "\u2022 RAPIDe-3 ethics committee/institutional review board approval numbers by country \u2022"
+      },
+      "publication": {
+        "ich_row": "Publication (reference)",
+        "sub_label": "",
+        "filled": false,
+        "source": "todo",
+        "note": "Publication reference \u2014 after results are published (often N/A)",
+        "value": ""
+      },
+      "study_period_from": {
+        "ich_row": "Study period",
+        "sub_label": "From:",
+        "filled": false,
+        "source": "todo",
+        "note": "First patient enrolled (first-subject-in) \u2014 from CTMS / trial master file",
+        "value": ""
+      },
+      "study_period_to": {
+        "ich_row": "Study period",
+        "sub_label": "To:",
+        "filled": false,
+        "source": "todo",
+        "note": "Last patient last visit (last-subject-out) \u2014 from CTMS / trial master file",
+        "value": ""
+      },
+      "phase": {
+        "ich_row": "Phase of development",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "re-derived from protocol front text",
+        "value": "Phase 3"
+      },
+      "objective_primary": {
+        "ich_row": "Objectives",
+        "sub_label": "Primary:",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "\u2022 To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on the onset of symptom relief during hereditary angioedema (HAE) attacks"
+      },
+      "objective_secondary": {
+        "ich_row": "Objectives",
+        "sub_label": "Secondary:",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "\u2022 To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on symptom relief and resolution of HAE attacks \u2022 To evaluate the safety and tolerability of deucrictibant compared with placebo for on-demand treatment of HAE attacks \u2022 To assess the pharmacokinetics (PK) of deucrictibant in adolescent participants (\u226512 to <18 years) in a non-attack state Exploratory: \u2022 To evaluate participants\u2019 quality of life (QoL)"
+      },
+      "methodology": {
+        "ich_row": "Methodology",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "This is a Phase 3, multicenter, randomized, double-blind, placebo-controlled, 2-period, 2-treatment cross-over study to evaluate the efficacy and safety of orally administered deucrictibant for the on-Protocol, Version 1.0, 03 November 2023"
+      },
+      "n_planned": {
+        "ich_row": "Number of patients",
+        "sub_label": "Planned:",
+        "filled": true,
+        "source": "protocol",
+        "note": "planned (from sample-size rationale)",
+        "value": "120 planned"
+      },
+      "n_analysed": {
+        "ich_row": "Number of patients",
+        "sub_label": "Analysed:",
+        "filled": false,
+        "source": "todo",
+        "note": "Number of patients analysed \u2014 from the results / TLF",
+        "value": ""
+      },
+      "diagnosis_inclusion": {
+        "ich_row": "Diagnosis and main criteria for inclusion",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "Participants must meet all of the following criteria to be enrolled in the study:\nProvision of written informed consent. If the participant is a minor (i.e., <18 years of age or as determined by local law), consent will be obtained from the participant\u2019s parent/legal guardian and written assent will be obtained from the participant, per country regulations.\nMale or female, aged \u226512 to \u226475 years at the time of providing written informed consent/assent.\nDiagnosis of HAE-1/2 based upon all of the following: a. Documented clinical history consistent with HAE (subcutaneous or mucosal, nonpruritic swelling without accompanying urticaria) b. At least one of the following: \u2212 Age \u226440 years at reported onset of first angioedema symptoms \u2212 Family history consistent with HAE-1/2 \u2212 C1q performed by the central laboratory is above the lower limit of the normal range c. Diagnostic testing results to confirm HAE-1/2: \u2212 Participants on long-term prophylactic HAE therapies with C1-INH or danazol at the time of study entry must provide documentation of a historical laboratory test showing C1-INH functional level <50%. \u2212 For all other participants, C1-INH functional level of <50% must be shown by chromogenic assay performed by the central laboratory as part of the screening procedures.\nHistory of at least 2 HAE attacks in the last 3 months before screening.\nExperience with using standard-of-care \u2026"
+      },
+      "test_product": {
+        "ich_row": "Test product, dose and mode of administration",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "semantic protocol section (no standard label)",
+        "value": "achieving PGI-C rating of at least \u201ca little better\u201d at 4 hours post-treatment"
+      },
+      "duration_treatment": {
+        "ich_row": "Duration of treatment",
+        "sub_label": "",
+        "filled": false,
+        "source": "todo",
+        "note": "Not stated in the protocol",
+        "value": ""
+      },
+      "eval_primary": {
+        "ich_row": "Criteria for evaluation",
+        "sub_label": "Primary / Efficacy:",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "Primary Efficacy Endpoint \u2022 Time to onset of symptom relief, defined as Patient Global Impression of Change (PGI-C) rating of at least \u201ca little better\u201d for 2 consecutive timepoints within 12 hours post-treatment Secondary Efficacy Endpoints\nProportion of study drug-treated attacks achieving PGI-C rating of at least \u201ca little better\u201d at 4 hours post-treatment Protocol, Version 1.0, 03 November 2023"
+      },
+      "eval_secondary": {
+        "ich_row": "Criteria for evaluation",
+        "sub_label": "Secondary / Safety:",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "\u2022 Incidence of treatment-emergent adverse events (TEAEs) and serious AEs (SAEs) \u2022 Change from baseline in clinical laboratory, vital sign, and electrocardiogram (ECG) parameters Pharmacokinetic Endpoints (adolescents only) \u2022 Deucrictibant plasma concentration-time profiles \u2022 PK parameters Exploratory Endpoint \u2022 Changes in health-related quality of life (QoL)"
+      },
+      "statistical_methods": {
+        "ich_row": "Statistical methods",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "semantic protocol section (no standard label)",
+        "value": "\u2022 Figure S1: RAPIDe-3 trial design \u2022 Figure S2: Proportion of deucrictibant-treated attacks achieving efficacy endpoints within the pre-defined timeframe \u2022 Figure S3: AMRA-based secondary endpoints \u2022 Figure S4: Subgroup analyses for primary endpoint \u2022 Table S1: Primary and secondary efficacy endpoints and definitions \u2022 Table S2: Participant location by country (all randomised participants) \u2022 Table S3: Demographic and characteristics of participants at baseline (primary efficacy analysis set) \u2022 Table S4: Important protocol deviations (all randomised participants) \u2022 Table S5: Characteristics of attacks treated with study drug (primary efficacy analysis set and all participants with at least one treated attack) \u2022 Table S6: Attacks treated with one or two capsules of study drug and with and without conventional on-demand treatment as rescue medication (primary efficacy analysis set) \u2022 Table \u2026"
+      }
+    }
+  },
+  "llm_on": {
+    "filled_count": 14,
+    "auto_fields": 15,
+    "fields": {
+      "sponsor": {
+        "ich_row": "Name of Sponsor",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "Pharvaris Netherlands B.V. (Leiden, The Netherlands)"
+      },
+      "finished_product": {
+        "ich_row": "Name of Finished Product",
+        "sub_label": "",
+        "filled": false,
+        "source": "todo",
+        "note": "Commercial/finished-product name \u2014 usually N/A at protocol stage",
+        "value": ""
+      },
+      "active_ingredient": {
+        "ich_row": "Name of Active Ingredient(s)",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "from Title Page (\u00a71)",
+        "value": "deucrictibant"
+      },
+      "title": {
+        "ich_row": "Title of Study",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "A Phase 3, Randomized, Double-blind, Placebo-controlled, Cross-over Study of Oral Deucrictibant Soft Capsule for On-Demand Treatment of Attacks in Adolescents and Adults with Hereditary Angioedema EU Trial Number: 2023-507268-37"
+      },
+      "investigators": {
+        "ich_row": "Investigator(s)",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "1 investigator(s) (verify)",
+        "value": "Dr. Zwiener Argentina"
+      },
+      "study_centres": {
+        "ich_row": "Study centre(s)",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "\u2020 summarized from Protocol; study_centres \u2014 verify against final protocol amendment",
+        "value": "Multicentre study; 56 sites across Argentina, Australia, Austria, Brazil, Bulgaria, Canada, Czech Republic, France, Germany, Hong Kong (China), Hungary, Ireland, Italy, Japan, Netherlands, North Macedonia, Poland, Puerto Rico, Romania, Saudi Arabia, Singapore, Slovakia, South Africa, South Korea, Spain, Sweden, Turkey, UK, and US; individual site list provided as a separate document."
+      },
+      "publication": {
+        "ich_row": "Publication (reference)",
+        "sub_label": "",
+        "filled": false,
+        "source": "todo",
+        "note": "Publication reference \u2014 after results are published (often N/A)",
+        "value": ""
+      },
+      "study_period_from": {
+        "ich_row": "Study period",
+        "sub_label": "From:",
+        "filled": false,
+        "source": "todo",
+        "note": "First patient enrolled (first-subject-in) \u2014 from CTMS / trial master file",
+        "value": ""
+      },
+      "study_period_to": {
+        "ich_row": "Study period",
+        "sub_label": "To:",
+        "filled": false,
+        "source": "todo",
+        "note": "Last patient last visit (last-subject-out) \u2014 from CTMS / trial master file",
+        "value": ""
+      },
+      "phase": {
+        "ich_row": "Phase of development",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "re-derived from protocol front text",
+        "value": "Phase 3"
+      },
+      "objective_primary": {
+        "ich_row": "Objectives",
+        "sub_label": "Primary:",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "\u2022 To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on the onset of symptom relief during hereditary angioedema (HAE) attacks"
+      },
+      "objective_secondary": {
+        "ich_row": "Objectives",
+        "sub_label": "Secondary:",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "\u2022 To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on symptom relief and resolution of HAE attacks \u2022 To evaluate the safety and tolerability of deucrictibant compared with placebo for on-demand treatment of HAE attacks \u2022 To assess the pharmacokinetics (PK) of deucrictibant in adolescent participants (\u226512 to <18 years) in a non-attack state Exploratory: \u2022 To evaluate participants\u2019 quality of life (QoL)"
+      },
+      "methodology": {
+        "ich_row": "Methodology",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "\u2020 summarized from Protocol; methodology \u2014 verify against final protocol amendment",
+        "value": "A phase 3, multicentre, randomised, double-blind, placebo-controlled crossover trial. Participants with hereditary angioedema attacks undergo qualification for either non-laryngeal or non-severe laryngeal attacks. Qualified participants self-administer a study drug (deucrictibant or placebo). For non-laryngeal attacks, a second capsule is permitted \u22654 hours post first dose if symptoms persist. Laryngeal attacks are treated with a single dose. Assessments include pre-treatment and post-treatment scoring via electronic diary using PGI-S, PGI-C, and AMRA (AMRA-3 for non-laryngeal, AMRA-5 for laryngeal). Conventional on-demand therapy is permitted as rescue medication."
+      },
+      "n_planned": {
+        "ich_row": "Number of patients",
+        "sub_label": "Planned:",
+        "filled": true,
+        "source": "protocol",
+        "note": "planned (from sample-size rationale)",
+        "value": "120 planned"
+      },
+      "n_analysed": {
+        "ich_row": "Number of patients",
+        "sub_label": "Analysed:",
+        "filled": false,
+        "source": "todo",
+        "note": "Number of patients analysed \u2014 from the results / TLF",
+        "value": ""
+      },
+      "diagnosis_inclusion": {
+        "ich_row": "Diagnosis and main criteria for inclusion",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "\u2020 summarized from Protocol; eligibility drivers \u2014 verify against Protocol \u00a75.1 inclusion criteria",
+        "value": "Patients experiencing hereditary angioedema attacks, including non-laryngeal attacks and non-severe laryngeal attacks (defined as presenting without breathing difficulties or stridor)."
+      },
+      "test_product": {
+        "ich_row": "Test product, dose and mode of administration",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "\u2020 summarized from Protocol; dose and route \u2014 verify against Protocol \u00a76",
+        "value": "deucrictibant, oral capsules"
+      },
+      "duration_treatment": {
+        "ich_row": "Duration of treatment",
+        "sub_label": "",
+        "filled": false,
+        "source": "todo",
+        "note": "Not stated in the protocol",
+        "value": ""
+      },
+      "eval_primary": {
+        "ich_row": "Criteria for evaluation",
+        "sub_label": "Primary / Efficacy:",
+        "filled": true,
+        "source": "protocol",
+        "note": "",
+        "value": "Primary Efficacy Endpoint \u2022 Time to onset of symptom relief, defined as Patient Global Impression of Change (PGI-C) rating of at least \u201ca little better\u201d for 2 consecutive timepoints within 12 hours post-treatment Secondary Efficacy Endpoints\nProportion of study drug-treated attacks achieving PGI-C rating of at least \u201ca little better\u201d at 4 hours post-treatment Protocol, Version 1.0, 03 November 2023"
+      },
+      "eval_secondary": {
+        "ich_row": "Criteria for evaluation",
+        "sub_label": "Secondary / Safety:",
+        "filled": true,
+        "source": "protocol",
+        "note": "\u2020 summarized from Protocol; secondary/safety evaluation criteria \u2014 verify against Protocol \u00a73/\u00a78 and SAP",
+        "value": "Patient Global Impression of Change (PGI-C), Patient Global Impression of Severity (PGI-S), and Angioedema SyMptom Rating scAle (AMRA-3 for non-laryngeal attacks and AMRA-5 for non-severe laryngeal attacks)."
+      },
+      "statistical_methods": {
+        "ich_row": "Statistical methods",
+        "sub_label": "",
+        "filled": true,
+        "source": "protocol",
+        "note": "\u2020 summarized from Protocol; analysis methods \u2014 verify against SAP (SAP wins over protocol)",
+        "value": "Time-to-event endpoints are analysed using Gehan\u2019s generalised Wilcoxon test on the primary efficacy analysis set. Prespecified sensitivity analyses include a linear mixed effects model based on Gehan score transformation (including fixed effects for treatment, attack period, sequence, and pre-treatment scores for PGI) and a marginal Cox proportional hazards model. Binary endpoints are analysed via generalised estimating equations (GEE) with a logit link, incorporating treatment, attack, and sequence as independent variables."
+      }
+    }
+  },
+  "abbreviations": {
+    "count_llm_on": 137,
+    "count_llm_off": 74,
+    "doc_llm_on": 69,
+    "ai_llm_on": 63,
+    "suspicious_rows": [
+      {
+        "abbr": "ABC",
+        "def": "FMABC",
+        "source": "doc"
+      },
+      {
+        "abbr": "FMABC",
+        "def": "FMABC",
+        "source": "ai"
+      }
+    ],
+    "amra_rows": [
+      {
+        "abbr": "AMRA",
+        "def": "Angioedema Management Rating Scale",
+        "source": "ai"
+      }
+    ]
+  }
+}

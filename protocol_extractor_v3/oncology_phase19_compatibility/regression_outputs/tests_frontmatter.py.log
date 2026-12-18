@@ -1,0 +1,5 @@
+
+Traceback (most recent call last):
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_frontmatter.py", line 17, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'

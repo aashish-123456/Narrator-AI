@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 import csr_builder
 import csr_export as ce
 import pip_bridge
+from csr_exc import swallow
 
 PROTO = Path(
     os.environ.get(
@@ -69,8 +70,8 @@ def _protocol_expected(result) -> dict[str, str]:
     wdl = ce._clean_withdrawal_lift(wdl)
     try:
         wdl = csr_builder._reflow_withdrawal(wdl)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/phase38_1_sec931_933_verify")
     verb_inc = csr_builder._eligibility_verbatim(
         type("_S", (), {"pdf_bytes": result.pdf_bytes, "pages": []})(), "inclusion"
     )

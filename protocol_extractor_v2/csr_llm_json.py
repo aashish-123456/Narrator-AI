@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import re
 from typing import Any
+from csr_exc import swallow
 
 _MAX_SECTIONS_12_SYSTEM = 14_000
 
@@ -21,8 +22,8 @@ def _coerce_json_dict(text: str) -> dict | None:
         d = _coerce_json(text)
         if isinstance(d, dict):
             return d
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_llm_json")
     t = text.strip()
     t = t.replace("\u201c", '"').replace("\u201d", '"').replace("\u2019", "'")
     t = re.sub(r",\s*}", "}", t)
@@ -33,8 +34,8 @@ def _coerce_json_dict(text: str) -> dict | None:
         d = _coerce_json(t)
         if isinstance(d, dict):
             return d
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_llm_json")
     return None
 
 

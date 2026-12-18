@@ -1,0 +1,25 @@
+{
+  "structural_status": "PASS",
+  "content_status": "PASS",
+  "table_status": "PASS",
+  "inspection": {
+    "docx_reopened": true,
+    "pdf_reopened": true,
+    "pdf_pages": 28,
+    "heading_count": 76,
+    "cover_study_id": true,
+    "title_found": true,
+    "footnote_found": true,
+    "zero_event_language": false,
+    "efficacy_home": 1,
+    "efficacy_display": 1,
+    "baseline_home": 1,
+    "baseline_display": 1,
+    "compliance_home": 1,
+    "compliance_display": 1,
+    "same_location_duplicates": [],
+    "pdf_has_study_id": true,
+    "pdf_has_rate": true
+  },
+  "template_unchanged": true
+}

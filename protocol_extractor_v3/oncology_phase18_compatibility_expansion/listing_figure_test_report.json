@@ -1,0 +1,75 @@
+{
+  "listing": {
+    "status": "FAILED",
+    "support": "supported",
+    "fixture": "fixtures/listing.pdf",
+    "expected_rows": [
+      [
+        "SYN-001",
+        "Week 4",
+        "3.2",
+        "percent"
+      ],
+      [
+        "SYN-002",
+        "Week 16",
+        "1.1",
+        "percent"
+      ]
+    ],
+    "headers": [
+      "Subject",
+      "Visit",
+      "Value",
+      "Unit"
+    ],
+    "rows": [
+      [
+        "SYN-001",
+        "Week 4",
+        "3.2",
+        "percent"
+      ],
+      [
+        "SYN-002",
+        "Week 16",
+        "1.1",
+        "percent"
+      ]
+    ],
+    "footnote": [
+      "a Values are observed."
+    ],
+    "page_range": "1-2",
+    "text_contains_both_subjects": true,
+    "idempotent": true,
+    "missing_footnote_field": null,
+    "missing_footnote_limitation": "An absent footnotes key becomes an empty list on the normalized row.",
+    "passed": false
+  },
+  "figure": {
+    "status": "FAILED",
+    "support": "partially_supported",
+    "fixture": "fixtures/figure.pdf",
+    "expected_caption": "Figure 14.2.1 Kaplan-Meier of SYN-RESP FEV1",
+    "count": 1,
+    "number": "1",
+    "title": "Kaplan-Meier of SYN-RESP FEV1",
+    "figure_type": "KAPLAN_MEIER",
+    "page": 1,
+    "source_document": "figure.pdf",
+    "explanation_generated": false,
+    "vision_read": false,
+    "limitation": "The caption and figure type were read. Chart values were not inferred.",
+    "passed": false
+  },
+  "malformed": {
+    "status": "PASSED",
+    "support": "supported",
+    "fixture": "fixtures/malformed.pdf",
+    "package_status": "INCOMPLETE",
+    "actions": [
+      "DOCUMENT_OPEN_FAILED"
+    ]
+  }
+}

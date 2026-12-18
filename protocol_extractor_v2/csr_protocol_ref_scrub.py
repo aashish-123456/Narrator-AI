@@ -170,8 +170,12 @@ def scrub_protocol_section_refs(text: str) -> str:
 
     out = _TRAIL_SECTION_ONLY.sub("", out)
     out = re.sub(r"(?m)^\s*Home subsection:\s*§?[\d.]+\s+[^\n]*\n?", "", out)
-    out = re.sub(r"\s{2,}", " ", out)
-    out = re.sub(r"\s+([,.;])", r"\1", out)
+    # Collapse only HORIZONTAL whitespace runs -- never newlines. A blanket `\s{2,}` here flattened
+    # every paragraph/line break (\n\n and \n) into a single space, which merged a markdown table
+    # into the prose before it so the downstream table detector (block must start with "|") never
+    # fired and the table leaked as literal pipes (e.g. the §9.4.2 investigational-product table).
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    out = re.sub(r"[ \t]+([,.;])", r"\1", out)
     out = re.sub(r"\(\s*\)", "", out)
     # A sentence that was NOTHING but a now-dropped reference collapses to a stray period --
     # remove the orphan so it does not read as an empty bullet/sentence.
@@ -179,5 +183,5 @@ def scrub_protocol_section_refs(text: str) -> str:
     out = re.sub(r"(?m)^\s*\.\s*$", "", out)              # a line that is just "."
     out = re.sub(r"^\s*\.\s+", "", out)                   # leading orphan period
     out = re.sub(r"\n{3,}", "\n\n", out)
-    out = re.sub(r"\s{2,}", " ", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
     return out.strip()

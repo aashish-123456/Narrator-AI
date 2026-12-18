@@ -56,6 +56,7 @@ _SPECIFIC_SUBDOMAINS = {"vitals", "labs", "ae", "sae", "death", "exposure"}
 # p-value, effect estimate, descriptive stats), not a characteristics/appendix/method table. Used to
 # surface real result tables for ACTUAL-result headings regardless of title wording. Study-agnostic.
 import re as _re
+from csr_exc import swallow
 _RESULT_SIG_RE = _re.compile(
     r"\d+\s*/\s*\d+|\d+(?:[.·]\d+)?\s*%|\bp\s*[=<>]\s*0?[.·]\d|95\s*%?\s*ci|"
     r"\b(?:or|hr|rr)\b\s*[0-9(]|\bmean\b|\bmedian\b|\bsd\b|\(\d+[.·]\d+\s*[–,-]", _re.I)
@@ -129,8 +130,8 @@ def _retrieve(contract, items, study_ctx, top_k=18, min_score=0.06):
                 if getattr(_sc.validate_source_identity(prof["_text"], study_ctx),
                            "study_match", None) is False:
                     continue
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_population_map")
         toks = _er._tokens(prof["_text"])
         overlap = (len(req & toks) / max(1, len(req))) if req else 0.0
         dom_match = 0.25 if (allowed and it.domain in allowed) else 0.0
@@ -443,8 +444,8 @@ def build_population_map(docs, *, rc=None, use_llm=True, headings=None, out_path
         try:
             with open(out_path, "w", encoding="utf-8") as f:
                 json.dump(out, f, indent=1, default=str)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_population_map")
     return out
 
 

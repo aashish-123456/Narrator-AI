@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "execution_path": "csr_upload_service.process_upload, the function called by pdf_extractor_ui._extract_batch",
+  "gemma_extract_pdf": "NOT_RUN",
+  "scope": "synthetic files through the production upload service; not a browser upload and not Gemma extraction",
+  "checks": {
+    "handler_calls_service": true,
+    "service_does_not_call_gemma": true,
+    "text_pdf": true,
+    "scanned": true,
+    "mixed_pages": true,
+    "encrypted": true,
+    "password_absent": true,
+    "docx_table": true,
+    "xlsx_formula": true,
+    "corrupt": true,
+    "docx_disposition": true
+  },
+  "file_hashes": {
+    "text_pdf": "9493bbf804381258bb3abc4b7caf85edcf612adff7617059146e69fd1bc1ccd4",
+    "docx": "33a7666c35d3126d77297c9a810b8aaa28000808096327f137a46e009f3c0815",
+    "xlsx": "5bf08dfd7ca20eac1430257aa15444db7aa6b9211b14a91454a246f9556c44f5"
+  },
+  "scanned_warnings": [
+    "IMAGE_ONLY_PAGE_NOT_EMPTY_EVIDENCE",
+    "OCR_ENGINE_UNAVAILABLE"
+  ],
+  "mixed_disposition": "legacy_extract",
+  "normalized_docx_footnotes_state": "ABSENT"
+}

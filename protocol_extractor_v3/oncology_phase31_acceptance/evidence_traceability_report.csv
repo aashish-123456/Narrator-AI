@@ -1,0 +1,44 @@
+study_id,heading_id,heading,evidence_id,resolves,study_match,page,caption,footnote,support,candidate_kind
+SYN-P31-8801,3,TABLE OF CONTENTS,EV-P31-SAE,True,True,1,Table P31 Serious adverse events,present,supported,deterministic_wording
+SYN-P31-8801,3,TABLE OF CONTENTS,EV-P31-EFF,True,True,1,Table P31 Efficacy,present,supported,deterministic_wording
+SYN-P31-8801,3,TABLE OF CONTENTS,EV-P31-BASE,True,True,1,Table P31 Baseline age,present,supported,deterministic_wording
+SYN-P31-8801,9,INVESTIGATIONAL PLAN,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,9.1,OVERALL STUDY DESIGN AND PLAN,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,9.1.1,STUDY TIMING,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,9.1.1,STUDY TIMING,EV-P31-BASE,True,True,1,Table P31 Baseline age,present,supported,deterministic_wording
+SYN-P31-8801,9.1.1,STUDY TIMING,EV-P31-BASE2,True,True,1,Table P31 Baseline age alternate,present,supported,deterministic_wording
+SYN-P31-8801,9.5,EFFICACY AND SAFETY VARIABLES,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,9.5,EFFICACY AND SAFETY VARIABLES,EV-P31-EFF,True,True,1,Table P31 Efficacy,present,supported,deterministic_wording
+SYN-P31-8801,9.5.1,EFFICACY AND SAFETY MEASUREMENTS ASSESSED,EV-P31-EFF,True,True,1,Table P31 Efficacy,present,supported,deterministic_wording
+SYN-P31-8801,9.5.3,EFFICACY VARIABLES,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,9.5.3,EFFICACY VARIABLES,EV-P31-EFF,True,True,1,Table P31 Efficacy,present,supported,deterministic_wording
+SYN-P31-8801,9.7,STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,9.8,CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,11,EFFICACY EVALUATIONS,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,11,EFFICACY EVALUATIONS,EV-P31-EFF,True,True,1,Table P31 Efficacy,present,supported,deterministic_wording
+SYN-P31-8801,11.2,DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS,EV-P31-BASE,True,True,1,Table P31 Baseline age,present,supported,deterministic_wording
+SYN-P31-8801,11.2,DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS,EV-P31-BASE2,True,True,1,Table P31 Baseline age alternate,present,supported,deterministic_wording
+SYN-P31-8801,11.4,STUDY DURATION,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,11.4,STUDY DURATION,EV-P31-BASE,True,True,1,Table P31 Baseline age,present,supported,deterministic_wording
+SYN-P31-8801,11.4,STUDY DURATION,EV-P31-BASE2,True,True,1,Table P31 Baseline age alternate,present,supported,deterministic_wording
+SYN-P31-8801,11.5,EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,11.5,EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA,EV-P31-EFF,True,True,1,Table P31 Efficacy,present,supported,deterministic_wording
+SYN-P31-8801,11.5.1,ANALYSIS OF EFFICACY,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,11.5.1,ANALYSIS OF EFFICACY,EV-P31-EFF,True,True,1,Table P31 Efficacy,present,supported,deterministic_wording
+SYN-P31-8801,11.5.3,TABULATION OF INDIVIDUAL RESPONSE DATA,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,11.5.3,TABULATION OF INDIVIDUAL RESPONSE DATA,EV-P31-EFF,True,True,1,Table P31 Efficacy,present,supported,deterministic_wording
+SYN-P31-8801,11.5.4,DRUGDOSE AND RELATIONSHIP TO RESPONSE,EV-P31-NA,True,True,2,Applicability statement,absent,supported,
+SYN-P31-8801,11.5.5,BY-PATIENT DISPLAYS,EV-P31-EFF,True,True,1,Table P31 Efficacy,present,supported,deterministic_wording
+SYN-P31-8801,11.5.6,EFFICACY CONCLUSIONS,EV-P31-END,True,True,1,Primary endpoint,absent,supported,deterministic_wording
+SYN-P31-8801,11.5.6,EFFICACY CONCLUSIONS,EV-P31-EFF,True,True,1,Table P31 Efficacy,present,supported,deterministic_wording
+SYN-P31-8801,12.1,EXTENT OF EXPOSURE,EV-P31-EXP,True,True,1,Table P31 Extent of exposure,present,supported,deterministic_wording
+SYN-P31-8801,12.2,ADVERSE EVENTS (AE’s),EV-P31-AE,True,True,1,Table P31 Adverse events,present,supported,deterministic_wording
+SYN-P31-8801,12.2.1,BRIEF SUMMARY OF ADVERSE EVENTS,EV-P31-AE,True,True,1,Table P31 Adverse events,present,supported,deterministic_wording
+SYN-P31-8801,12.2.2,INCIDENCE OFADVERSE EVENTS,EV-P31-AE,True,True,1,Table P31 Adverse events,present,supported,deterministic_wording
+SYN-P31-8801,12.2.3,TREATMENT RELATED ADVERSE EVENTS,EV-P31-AE,True,True,1,Table P31 Adverse events,present,supported,deterministic_wording
+SYN-P31-8801,12.2.4,LISTING OF ADVERSE EVENTS BY PATIENTS,EV-P31-AE,True,True,1,Table P31 Adverse events,present,supported,deterministic_wording
+SYN-P31-8801,12.3,SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS,EV-P31-SAE,True,True,1,Table P31 Serious adverse events,present,supported,deterministic_wording
+SYN-P31-8801,12.4,DEATHS,EV-P31-DEATH,True,True,1,Table P31 Deaths,present,supported,deterministic_wording
+SYN-P31-8801,12.5,CLINICAL LABORATORY EVALUATION,EV-P31-LAB,True,True,1,Table P31 Laboratory,present,supported,deterministic_wording
+SYN-P31-8801,12.5.1,EVALUATION OF EACH LABORATORY PARAMETER,EV-P31-LAB,True,True,1,Table P31 Laboratory,present,supported,deterministic_wording
+SYN-P31-8801,12.6,"VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY",EV-P31-VITAL,True,True,1,Table P31 Vital signs,present,supported,deterministic_wording

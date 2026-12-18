@@ -1,0 +1,12 @@
+capability,primary_symbols,files,phase0_disposition,notes
+PDF extraction,pip_bridge.extract_pdf,pip_bridge.py,REUSE_AS_IS,Do not modify per master spec
+TLF collection,csr_assembly.collect_tlf_items,csr_assembly.py,REUSE_EXTEND,"Vision recovery, protocol Table S*"
+Title/synopsis,"csr_builder.build_csr_title_page, csr_synopsis.build_csr_synopsis","csr_builder.py, csr_synopsis.py",REUSE_EXTEND,§1–2 reconciliation
+§9 evidence,"csr_section95, csr_section12_evidence",csr_section95.py,REUSE_EXTEND,§9.5 lifts
+§10–12 routing,"csr_section11, csr_assembly.*_tlf_routing, section12_*","csr_section11.py, section12_extractor.py",REUSE_EXTEND,Results registry needed
+Package gate,study_package_gate.assess_package,study_package_gate.py,REUSE_EXTEND,Phase 1 inventory
+Identity,"study_context, study_gate",study_context.py,REUSE_EXTEND,PHA022121-C306 anchor
+Word export,csr_export.fill_template,csr_export.py,REUSE_EXTEND,TLF insert defect; early placement WIP
+UI orchestration,pdf_extractor_ui CSR Composer,pdf_extractor_ui.py,REUSE,Full path vs CLI gap
+Validation,"csr_section_validation, section12_reconcile",csr_section_validation.py,REUSE_EXTEND,Phase 6 harness
+Contracts,"csr_content_contracts, section12_contracts",csr_content_contracts.py,REUSE,Phase 3 registry alignment

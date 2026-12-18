@@ -12,8 +12,8 @@ try:
     from dotenv import load_dotenv
 
     load_dotenv(ROOT / ".env")
-except Exception:
-    pass
+except Exception as _csr_exc:
+    swallow(_csr_exc, "csr_tool/phase38_1_sec14_figure_verify")
 os.environ.setdefault("CSR_RENUMBER_FIGURES", "1")
 
 import csr_assembly as CA
@@ -21,6 +21,7 @@ import csr_figures as CF
 import csr_tlf_render_v4 as v4
 import pip_bridge
 import study_package_gate as spg
+from csr_exc import swallow
 
 PROTO = Path(
     os.environ.get(

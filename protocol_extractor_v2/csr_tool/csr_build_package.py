@@ -8,6 +8,7 @@ import csr_assembly as CA
 import csr_builder
 import csr_figures as CF
 import csr_synopsis
+from csr_exc import swallow
 
 
 def extract_package(
@@ -32,8 +33,8 @@ def extract_package(
     _timer.mark("protocol_extract")
     try:
         proto_res.pdf_bytes = cleaned
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/csr_build_package")
     pkg: list[dict] = [{
         "kind": "protocol",
         "result": proto_res,
@@ -70,8 +71,8 @@ def extract_package(
     glossary = ""
     try:
         glossary = CA.abbreviation_glossary([proto_res] + ([tlf_res] if tlf_res else []))
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/csr_build_package")
     if cs.is_fast_build():
         for it in items:
             it.summary = cs.table_summary_fallback(it)
@@ -106,7 +107,7 @@ def extract_package(
     _timer.mark("package_ready", tables=len(items), figures=len(figs))
     try:
         cbt.write_report(_timer)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/csr_build_package")
 
     return pkg, page, items, figs, synopsis, objectives, soa, dropped

@@ -19,6 +19,7 @@ evidence id, ACTUAL TLF under §9.7.1, clinical-domain contamination), can never
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 PASS, PARTIAL_PASS, FAIL, NOT_TESTABLE = "PASS", "PARTIAL_PASS", "FAIL", "NOT_TESTABLE"
 
@@ -319,8 +320,8 @@ def build_audit_report(section_contents: dict, pmap: dict, registry) -> AuditRep
             sel_items = [idx[e] for e in _selected_ids(d or {}) if e in idx]
             try:
                 contamination += _ADP.check_clinical_domain(sel_items, study_context)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_audit_report")
     # ---- precision / placement audit (Addendum §9/§20/§21) ----
     try:
         rep.placement_audit, rep.precision = _placement_audit(headings, idx, study_id)

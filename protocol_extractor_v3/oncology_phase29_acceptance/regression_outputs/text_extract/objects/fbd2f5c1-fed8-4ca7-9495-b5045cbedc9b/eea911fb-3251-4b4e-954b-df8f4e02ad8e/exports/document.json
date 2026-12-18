@@ -1,0 +1,104 @@
+{
+  "document": {
+    "id": "eea911fb-3251-4b4e-954b-df8f4e02ad8e",
+    "filename": "phase29-protocol.pdf",
+    "type": "protocol",
+    "source_quality": "native_digital",
+    "page_count": 1,
+    "coverage_pct": 100.0,
+    "confidence": 99.5,
+    "metadata": {
+      "classification": {
+        "confidence": 25.0,
+        "text_page_ratio": 1.0,
+        "ocr_required": false,
+        "encrypted": false,
+        "has_outline": false
+      },
+      "index": {
+        "source": "inferred",
+        "entries": 0
+      },
+      "fields": {
+        "protocol_number": "SYN-P29-8801",
+        "study_id": null,
+        "nct_number": null,
+        "eudract_number": null,
+        "version": null,
+        "phase": null,
+        "sponsor": null,
+        "title": null,
+        "author": null
+      },
+      "field_coverage_pct": 11.1,
+      "qa": {
+        "issues": [],
+        "issue_count": 0,
+        "review_queue_size": 0,
+        "llm_calls": 4,
+        "llm_cost_usd": 0.0
+      }
+    }
+  },
+  "index": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "kind": "native",
+      "size": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "coverage_pct": 100.0,
+      "coverage_detail": {
+        "image_area_ratio": 0.0,
+        "chars": 957,
+        "vector_drawings": 0,
+        "text": 100.0,
+        "tables": 100.0,
+        "images": 100.0,
+        "diagrams": 100.0,
+        "captions": 100.0,
+        "orphans_recovered": 0,
+        "failed_regions": 0
+      },
+      "confidence": 99.5,
+      "regions": [
+        {
+          "id": "3c34cb03-1001-4d29-a1bc-407463a76874",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.07146674493712654,
+            0.9996037330948004,
+            0.27231472858057454
+          ],
+          "reading_order": 0,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.07146674493712654,
+              0.9996037330948004,
+              0.27231472858057454
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Protocol Number: SYN-P29-8801\nSynthetic Phase 29 marker\nPrimary endpoint: response rate at Week 24. This endpoint is planned.\nTable P29 Efficacy. Arm SYN. Response 6/20 (30.0%). Footnote: p29 efficacy footnote.\nTable P29 Baseline age. Arm ALPHA. Mean age 64 years. Footnote: p29 baseline footnote.\nTable P29 Baseline age alternate. Arm ALPHA. Mean age 70 years. Footnote: p29 conflict footnote.\nTable P29 Extent of exposure. Arm SYN. Number exposed 20. Footnote: p29 exposure footnote.\nTable P29 Adverse events. Arm SYN. Adverse event 8/20 (40.0%). Footnote: p29 ae footnote.\nTable P29 Serious adverse events. Arm SYN. SAE 2/20 (10.0%). Footnote: p29 sae footnote.\nTable P29 Deaths. Arm SYN. Deaths 1/20 (5.0%). Cause of death: synthetic cardiac event. Footnote: p29 d\nTable P29 Laboratory. Arm SYN. Hemoglobin 13.4 g/dL. n=20. Footnote: p29 lab footnote.\nTable P29 Vital signs. Arm SYN. Systolic blood pressure 128 mmHg. n=20. Footnote: p29 vital footnote.",
+          "markdown": "Protocol Number: SYN-P29-8801 Synthetic Phase 29 marker Primary endpoint: response rate at Week 24. This endpoint is planned.\nTable P29 Efficacy. Arm SYN. Response 6/20 (30.0%). Footnote: p29 efficacy footnote.\nTable P29 Baseline age. Arm ALPHA. Mean age 64 years. Footnote: p29 baseline footnote.\nTable P29 Baseline age alternate. Arm ALPHA. Mean age 70 years. Footnote: p29 conflict footnote.\nTable P29 Extent of exposure. Arm SYN. Number exposed 20. Footnote: p29 exposure footnote.\nTable P29 Adverse events. Arm SYN. Adverse event 8/20 (40.0%). Footnote: p29 ae footnote.\nTable P29 Serious adverse events. Arm SYN. SAE 2/20 (10.0%). Footnote: p29 sae footnote.\nTable P29 Deaths. Arm SYN. Deaths 1/20 (5.0%). Cause of death: synthetic cardiac event. Footnote: p29 d Table P29 Laboratory. Arm SYN. Hemoglobin 13.4 g/dL. n=20. Footnote: p29 lab footnote.\nTable P29 Vital signs. Arm SYN. Systolic blood pressure 128 mmHg. n=20. Footnote: p29 vital footnote.",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

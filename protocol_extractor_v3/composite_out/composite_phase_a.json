@@ -1,0 +1,365 @@
+{
+  "source_document_id": "SRC-001",
+  "source_filename": "A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_1.pdf",
+  "source_hash": "e9dbe02ecff14e66",
+  "phase": "A",
+  "page_count": 267,
+  "boundaries": {
+    "source_document_id": "SRC-001",
+    "source_hash": "e9dbe02ecff14e66",
+    "page_count": 267,
+    "components": [
+      {
+        "component_id": "DOC-008",
+        "document_type": "REFERENCE_DOCUMENT",
+        "physical_page_start": 1,
+        "physical_page_end": 36,
+        "printed_page_start": "",
+        "printed_page_end": "",
+        "document_title": "Front matter / cover / supplement (pre-protocol)",
+        "protocol_number": "",
+        "version": "",
+        "document_date": "",
+        "document_subtype": "",
+        "classification_confidence": 0.0,
+        "regional_applicability": "",
+        "boundary_evidence": [
+          "pages:1-36",
+          "signal:before_first_protocol"
+        ],
+        "supporting_evidence": [],
+        "unresolved_questions": [],
+        "validation_status": "PENDING"
+      },
+      {
+        "component_id": "DOC-001",
+        "document_type": "CLINICAL_PROTOCOL",
+        "physical_page_start": 37,
+        "physical_page_end": 118,
+        "printed_page_start": "",
+        "printed_page_end": "",
+        "document_title": "",
+        "protocol_number": "PHA022121-C306",
+        "version": "1.0",
+        "document_date": "03 Nov 2023",
+        "document_subtype": "",
+        "classification_confidence": 0.0,
+        "regional_applicability": "EU-only (detected in text \u2014 verify)",
+        "boundary_evidence": [
+          "protocol_segment:version 1.0",
+          "pages:37-118",
+          "signal:EU_only_language"
+        ],
+        "supporting_evidence": [],
+        "unresolved_questions": [],
+        "validation_status": "PENDING"
+      },
+      {
+        "component_id": "DOC-002",
+        "document_type": "PROTOCOL_AMENDMENT",
+        "physical_page_start": 118,
+        "physical_page_end": 210,
+        "printed_page_start": "",
+        "printed_page_end": "",
+        "document_title": "",
+        "protocol_number": "PHA022121-C306",
+        "version": "amendment 4.1",
+        "document_date": "03 Nov 2023",
+        "document_subtype": "",
+        "classification_confidence": 0.0,
+        "regional_applicability": "EU-only (detected in text \u2014 verify)",
+        "boundary_evidence": [
+          "protocol_segment:amendment 4.1",
+          "pages:118-210",
+          "signal:EU_only_language"
+        ],
+        "supporting_evidence": [],
+        "unresolved_questions": [],
+        "validation_status": "PENDING"
+      },
+      {
+        "component_id": "DOC-003",
+        "document_type": "STATISTICAL_ANALYSIS_PLAN",
+        "physical_page_start": 211,
+        "physical_page_end": 262,
+        "printed_page_start": "",
+        "printed_page_end": "",
+        "document_title": "",
+        "protocol_number": "",
+        "version": "Sap Version 1.0",
+        "document_date": "",
+        "document_subtype": "",
+        "classification_confidence": 0.0,
+        "regional_applicability": "",
+        "boundary_evidence": [
+          "sap_segment:Sap Version 1.0",
+          "pages:211-262"
+        ],
+        "supporting_evidence": [],
+        "unresolved_questions": [],
+        "validation_status": "PENDING"
+      },
+      {
+        "component_id": "DOC-004",
+        "document_type": "SUPPLEMENTARY_APPENDIX",
+        "physical_page_start": 18,
+        "physical_page_end": 35,
+        "printed_page_start": "",
+        "printed_page_end": "",
+        "document_title": "TLF supplementary",
+        "protocol_number": "",
+        "version": "",
+        "document_date": "",
+        "document_subtype": "",
+        "classification_confidence": 0.0,
+        "regional_applicability": "",
+        "boundary_evidence": [
+          "signal:tlf_region",
+          "pages:18-35"
+        ],
+        "supporting_evidence": [],
+        "unresolved_questions": [],
+        "validation_status": "PENDING"
+      },
+      {
+        "component_id": "DOC-005",
+        "document_type": "TLF_PACKAGE",
+        "physical_page_start": 54,
+        "physical_page_end": 59,
+        "printed_page_start": "",
+        "printed_page_end": "",
+        "document_title": "TLF pp. 54-59",
+        "protocol_number": "",
+        "version": "",
+        "document_date": "",
+        "document_subtype": "",
+        "classification_confidence": 0.0,
+        "regional_applicability": "",
+        "boundary_evidence": [
+          "signal:tlf_region",
+          "pages:54-59"
+        ],
+        "supporting_evidence": [],
+        "unresolved_questions": [],
+        "validation_status": "PENDING"
+      },
+      {
+        "component_id": "DOC-006",
+        "document_type": "TLF_PACKAGE",
+        "physical_page_start": 137,
+        "physical_page_end": 142,
+        "printed_page_start": "",
+        "printed_page_end": "",
+        "document_title": "TLF pp. 137-142",
+        "protocol_number": "",
+        "version": "",
+        "document_date": "",
+        "document_subtype": "",
+        "classification_confidence": 0.0,
+        "regional_applicability": "",
+        "boundary_evidence": [
+          "signal:tlf_region",
+          "pages:137-142"
+        ],
+        "supporting_evidence": [],
+        "unresolved_questions": [],
+        "validation_status": "PENDING"
+      },
+      {
+        "component_id": "DOC-007",
+        "document_type": "TLF_PACKAGE",
+        "physical_page_start": 238,
+        "physical_page_end": 251,
+        "printed_page_start": "",
+        "printed_page_end": "",
+        "document_title": "TLF pp. 238-251",
+        "protocol_number": "",
+        "version": "",
+        "document_date": "",
+        "document_subtype": "",
+        "classification_confidence": 0.0,
+        "regional_applicability": "",
+        "boundary_evidence": [
+          "signal:tlf_region",
+          "pages:238-251"
+        ],
+        "supporting_evidence": [],
+        "unresolved_questions": [],
+        "validation_status": "PENDING"
+      }
+    ]
+  },
+  "classifications": [
+    {
+      "component_id": "DOC-008",
+      "document_type": "REFERENCE_DOCUMENT",
+      "document_subtype": "",
+      "classification_confidence": 0.55,
+      "supporting_evidence": [
+        "pages:1-36",
+        "signal:before_first_protocol"
+      ],
+      "unresolved_questions": [
+        "Confirm whether front matter is publication supplement vs admin pages."
+      ],
+      "validation_status": "PENDING",
+      "physical_pages": [
+        1,
+        36
+      ],
+      "protocol_number": "",
+      "version": "",
+      "document_date": "",
+      "regional_applicability": ""
+    },
+    {
+      "component_id": "DOC-001",
+      "document_type": "CLINICAL_PROTOCOL",
+      "document_subtype": "",
+      "classification_confidence": 0.75,
+      "supporting_evidence": [
+        "protocol_segment:version 1.0",
+        "pages:37-118",
+        "signal:EU_only_language"
+      ],
+      "unresolved_questions": [],
+      "validation_status": "PENDING",
+      "physical_pages": [
+        37,
+        118
+      ],
+      "protocol_number": "PHA022121-C306",
+      "version": "1.0",
+      "document_date": "03 Nov 2023",
+      "regional_applicability": "EU-only (detected in text \u2014 verify)"
+    },
+    {
+      "component_id": "DOC-002",
+      "document_type": "PROTOCOL_AMENDMENT",
+      "document_subtype": "",
+      "classification_confidence": 0.75,
+      "supporting_evidence": [
+        "protocol_segment:amendment 4.1",
+        "pages:118-210",
+        "signal:EU_only_language"
+      ],
+      "unresolved_questions": [],
+      "validation_status": "PENDING",
+      "physical_pages": [
+        118,
+        210
+      ],
+      "protocol_number": "PHA022121-C306",
+      "version": "amendment 4.1",
+      "document_date": "03 Nov 2023",
+      "regional_applicability": "EU-only (detected in text \u2014 verify)"
+    },
+    {
+      "component_id": "DOC-003",
+      "document_type": "STATISTICAL_ANALYSIS_PLAN",
+      "document_subtype": "",
+      "classification_confidence": 0.75,
+      "supporting_evidence": [
+        "sap_segment:Sap Version 1.0",
+        "pages:211-262"
+      ],
+      "unresolved_questions": [
+        "Confirm which protocol amendment the SAP is based on."
+      ],
+      "validation_status": "PENDING",
+      "physical_pages": [
+        211,
+        262
+      ],
+      "protocol_number": "",
+      "version": "Sap Version 1.0",
+      "document_date": "",
+      "regional_applicability": ""
+    },
+    {
+      "component_id": "DOC-004",
+      "document_type": "SUPPLEMENTARY_APPENDIX",
+      "document_subtype": "PUBLISHED_SUPPLEMENT",
+      "classification_confidence": 0.8,
+      "supporting_evidence": [
+        "signal:tlf_region",
+        "pages:18-35"
+      ],
+      "unresolved_questions": [],
+      "validation_status": "PENDING",
+      "physical_pages": [
+        18,
+        35
+      ],
+      "protocol_number": "",
+      "version": "",
+      "document_date": "",
+      "regional_applicability": ""
+    },
+    {
+      "component_id": "DOC-005",
+      "document_type": "TLF_PACKAGE",
+      "document_subtype": "",
+      "classification_confidence": 0.75,
+      "supporting_evidence": [
+        "signal:tlf_region",
+        "pages:54-59"
+      ],
+      "unresolved_questions": [],
+      "validation_status": "PENDING",
+      "physical_pages": [
+        54,
+        59
+      ],
+      "protocol_number": "",
+      "version": "",
+      "document_date": "",
+      "regional_applicability": ""
+    },
+    {
+      "component_id": "DOC-006",
+      "document_type": "TLF_PACKAGE",
+      "document_subtype": "",
+      "classification_confidence": 0.75,
+      "supporting_evidence": [
+        "signal:tlf_region",
+        "pages:137-142"
+      ],
+      "unresolved_questions": [],
+      "validation_status": "PENDING",
+      "physical_pages": [
+        137,
+        142
+      ],
+      "protocol_number": "",
+      "version": "",
+      "document_date": "",
+      "regional_applicability": ""
+    },
+    {
+      "component_id": "DOC-007",
+      "document_type": "TLF_PACKAGE",
+      "document_subtype": "",
+      "classification_confidence": 0.75,
+      "supporting_evidence": [
+        "signal:tlf_region",
+        "pages:238-251"
+      ],
+      "unresolved_questions": [],
+      "validation_status": "PENDING",
+      "physical_pages": [
+        238,
+        251
+      ],
+      "protocol_number": "",
+      "version": "",
+      "document_date": "",
+      "regional_applicability": ""
+    }
+  ],
+  "blockers": [],
+  "notes": [
+    "Phase A complete: inventory and boundaries only; no CSR generation.",
+    "Detected 8 component(s)."
+  ]
+}

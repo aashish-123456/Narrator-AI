@@ -1,0 +1,3635 @@
+{
+  "rulebook": "Zuality CSR Population Rulebook",
+  "version": "1.0",
+  "date": "2026-10-21",
+  "template": "Clinical Study Report template Version 2.0 (ICH E3-aligned)",
+  "standards": [
+    "ICH E3",
+    "ICH E9/E9(R1)",
+    "ICH M11 (protocol locator hints)",
+    "TransCelerate CPT/SAP/CSR",
+    "CORE Reference",
+    "ISO 14155 (device)",
+    "CONSORT"
+  ],
+  "global_rules": [
+    {
+      "id": "G1",
+      "name": "Section-class gating",
+      "rule": "METHODS sections (5–9) draw from PROTOCOL/SAP only. RESULTS sections (10–12, 14, synopsis results) draw numbers and findings from TLF only; PROTOCOL/SAP may supply at most one sentence naming the method/population, followed by a cross-reference. SYNTHESIS sections (11.5.6, 12.7, 13, synopsis conclusions) draw only from already-generated RESULTS sections. A paragraph whose source class is not allowed for the target section is rejected, even when keywords match.",
+      "fixes": "Protocol AE definitions and causality scales being pasted into 12.2.x results; SAP population definitions dumped into 11.1."
+    },
+    {
+      "id": "G2",
+      "name": "Source precedence",
+      "rule": "For analysis definitions: final SAP > latest protocol amendment > protocol synopsis. For design/conduct: latest protocol amendment > earlier versions. For numbers: TLF > everything (never re-derive a number that a TLF reports). Record the version used in the trace log. When SAP and protocol disagree, use the SAP in 9.7 and report the difference in 9.8."
+    },
+    {
+      "id": "G3",
+      "name": "Tense and voice",
+      "rule": "Convert planned language to reported language: 'will be' → 'was/were', 'will'→ past tense of verb, 'must/should/is required to' → 'was required to', 'subjects' → template term ('patients'). Remove first person ('we'). Keep definitions in present tense only inside quoted definitions."
+    },
+    {
+      "id": "G4",
+      "name": "Minimal block extraction & cleaning",
+      "rule": "Pull the smallest matching block (a sub-section or paragraph), never an entire chapter. Strip running headers/footers (e.g. 'Confidential', 'Version 6.0 / 02.04.2025', 'SAP Version 1.0 … Page x of y', 'Trial Code:'), TOC lines, signature/approval blocks, page numbers, and de-hyphenate line breaks ('num-ber' → 'number'). Never create new headings from source text — source headings become run-in bold labels inside the target section."
+    },
+    {
+      "id": "G5",
+      "name": "No duplication; cross-reference instead",
+      "rule": "Each source block is used once in the body. Long definitional material (AE/SAE definitions, scales, full criteria already in an appendix) is summarised in ≤3 sentences with 'see Protocol Section X (Appendix 16.1.1)' or 'SAP Section Y (Appendix 16.1.10)'."
+    },
+    {
+      "id": "G6",
+      "name": "Numbers carry provenance",
+      "rule": "Every number in RESULTS text cites its TLF ('[Table 14.2.1]' or the TLF's own title/number). Derived values (n/N → %, totals, differences) are allowed only when inputs come from the same TLF and are tagged 'derived' in the trace log. No number may appear in RESULTS text that is not in a TLF or derived from one."
+    },
+    {
+      "id": "G7",
+      "name": "Explicit, actionable gaps",
+      "rule": "When a required source is absent, insert a placeholder naming exactly what is needed and where it comes from, e.g. '[DATA REQUIRED — Disposition table (TLF category DISPOSITION): screened, randomised, treated, completed, discontinued by reason, by arm]'. Never write 'No directly matching source evidence was identified'. Never fill a gap with methods text."
+    },
+    {
+      "id": "G8",
+      "name": "Template shell adaptation",
+      "rule": "Template tables and sub-labels are shells. Keep the shell when the source maps to it; otherwise rebuild it from the source structure (TLF rows/columns, protocol SoA). Replace 'Group A/Group B' with the protocol's arm labels; drop shell rows the study did not collect (e.g. 'injection', 'Height/BMI', 'CT scan' in a non-oncology device study); add rows the TLF contains."
+    },
+    {
+      "id": "G9",
+      "name": "Study-type vocabulary",
+      "rule": "Detect study type from the protocol (drug / biologic / vaccine / medical device / diagnostic / procedure). Map template vocabulary accordingly: device studies → 'investigational device', 'device use' instead of 'dose', 'adverse device effect (ADE/SADE)', ISO 14155 instead of ICH E6 only; 'Clinical Phase' → 'Not applicable (device study)'; EudraCT → registry ID actually used (e.g. DRKS, NCT, CTIS)."
+    },
+    {
+      "id": "G10",
+      "name": "Canonical arm labels",
+      "rule": "Build an arm dictionary from the protocol (treatment groups/randomisation section) and map every TLF column header to it (e.g. 'HD-WL', 'HD-WLE' → Arm 1; 'CADe', 'HD-WLE + CAD EYE' → Arm 2). Use one label form throughout the CSR, first use expanded."
+    },
+    {
+      "id": "G11",
+      "name": "Synopsis consistency",
+      "rule": "Synopsis fields are generated last from the finished body sections (not from the source documents directly), condensed to the stated word limits, and checked for numeric equality with the body."
+    },
+    {
+      "id": "G13",
+      "name": "Table and figure display format",
+      "rule": "Every table or figure displayed anywhere in the CSR (in-text tables, template shell tables, figures, and all TLFs reproduced in Section 14) is rendered in this order: (1) TITLE — 'Table/Figure <number> <title> [<source TLF id>]'; (2) SUMMARY — one paragraph of 10–15 lines (≈130–200 words) that states what the display shows, the analysis set and N, which protocol objective/endpoint and which SAP-specified method it addresses, the key results with the exact values from the display, how it relates to other displays/sections, and any caveats (exploratory status, small denominators, missing data, post-hoc nature) — no new numbers and no interpretation beyond the data; (3) the TABLE/FIGURE itself, values verbatim from the TLF (decimal mid-dots normalised to points, arm labels canonicalised per G10); (4) CAPTION — footnotes, abbreviations and 'Source: <TLF id / protocol section>'. Lists of abbreviations are exempt. If no summary can be produced, insert '[TABLE SUMMARY REQUIRED]'."
+    },
+    {
+      "id": "G14",
+      "name": "Complete protocol introduction",
+      "rule": "Section 7 reproduces the protocol Introduction in full — the introduction chapter lead text and every background, rationale and benefit–risk sub-section — with no summarising or omission. Objectives/endpoints sub-sections are excluded (they populate Section 8). Paragraphs keep their order and literature citations; only G3 tense/voice edits and G4 cleaning are applied. The text is split contiguously: disease/epidemiology/standard-of-care paragraphs → 7.1; from the first paragraph about the investigational product, the pilot/prior studies or 'this study', plus all benefit–risk sub-sections → 7.2."
+    },
+    {
+      "id": "G15",
+      "name": "Section 14 completeness",
+      "rule": "Section 14 reproduces EVERY table, figure and listing in the supplied TLF package — none omitted — grouped and numbered per ICH E3: 14.1 demographic/baseline/administrative, 14.2 efficacy, 14.3 safety/exposure, 14.4 other listings; each in G13 format. Section 14 opens with an index table mapping each TLF to the CSR sections citing it. If the package contains no figures, state so explicitly."
+    },
+    {
+      "id": "G12",
+      "name": "Traceability",
+      "rule": "Every generated paragraph carries a trace record: target section id, source doc, version, source section/heading, page, extract mode, LLM prompt id (if any), reviewer status. Exported as a trace log alongside the CSR."
+    }
+  ],
+  "source_types": {
+    "PROTOCOL": "Clinical study protocol, final version + amendments (CIP for device studies).",
+    "SAP": "Statistical analysis plan, final signed version (may be embedded in the protocol PDF — split by its own title page).",
+    "TLF": "Tables, listings and figures (TLF / TFL) — final outputs, including supplementary/web tables.",
+    "CONDUCT": "Study conduct records not in protocol/SAP: CTMS/eTMF (ethics & regulatory approvals, site list with actual enrolment, FPFV/LPLV, amendment dates), EDC metadata, deviation log, audit certificates, report date. Supplied as a structured study-metadata file.",
+    "GENERATED": "Text already generated for other CSR sections (used by SYNTHESIS sections and the synopsis).",
+    "TEMPLATE": "Fixed boilerplate text carried in the template itself (retain, resolve tokens, delete when untrue for the study)."
+  },
+  "content_classes": {
+    "ADMIN": "Identity fields (title, numbers, names, dates). Exact-value extraction, no paraphrase.",
+    "BOILERPLATE": "Template text kept as-is with tokens resolved; conditional on study facts.",
+    "METHODS": "What was planned and done. PROTOCOL/SAP → past tense. No result numbers.",
+    "RESULTS": "What was found. TLF only; protocol/SAP only for one-line method pointer.",
+    "SYNTHESIS": "Interpretation built from generated RESULTS sections only.",
+    "CONDUCT": "Facts about how the study actually ran (approvals, dates, sites, amendments, deviations). CONDUCT records first; protocol only for planned values, labelled as planned.",
+    "INDEX": "Lists/cross-references to appendices and TLFs; no narrative."
+  },
+  "tlf_taxonomy": [
+    {
+      "category": "DISPOSITION",
+      "title_patterns": [
+        "disposition",
+        "consort",
+        "screen(ed|ing) fail",
+        "subject (status|accountability)",
+        "discontinu(ation|ed)",
+        "withdraw"
+      ],
+      "csr_targets": [
+        "10.1",
+        "synopsis.number_of_patients"
+      ],
+      "ich_e3_14": "14.1",
+      "expected_content": "screened, randomised, treated, completed, discontinued by reason, by arm"
+    },
+    {
+      "category": "PROTOCOL_DEVIATIONS",
+      "title_patterns": [
+        "protocol (deviation|violation)",
+        "major deviation"
+      ],
+      "csr_targets": [
+        "10.2"
+      ],
+      "ich_e3_14": "14.1"
+    },
+    {
+      "category": "ANALYSIS_SETS",
+      "title_patterns": [
+        "analysis (set|population)",
+        "populations? analy[sz]ed",
+        "full analysis set",
+        "per[- ]protocol"
+      ],
+      "csr_targets": [
+        "11.1",
+        "synopsis.number_of_patients"
+      ],
+      "ich_e3_14": "14.1"
+    },
+    {
+      "category": "DEMOGRAPHICS_BASELINE",
+      "title_patterns": [
+        "demograph",
+        "baseline (characteristic|disease)",
+        "characteristics of (patients|subjects|participants)",
+        "medical history",
+        "genotype",
+        "pathogenic variant"
+      ],
+      "csr_targets": [
+        "11.2"
+      ],
+      "ich_e3_14": "14.1"
+    },
+    {
+      "category": "SITE_INVESTIGATOR_CHARACTERISTICS",
+      "title_patterns": [
+        "characteristics of (trial |study )?(endoscopist|investigator|site|surgeon|operator)",
+        "by (study )?(centre|center|site)\\b.*enrol"
+      ],
+      "csr_targets": [
+        "11.2",
+        "9.1.2",
+        "6"
+      ],
+      "ich_e3_14": "14.1"
+    },
+    {
+      "category": "PRIOR_CONMED",
+      "title_patterns": [
+        "prior (and|or) concomitant",
+        "concomitant (medication|therap)",
+        "prior (medication|therap)",
+        "sedation"
+      ],
+      "csr_targets": [
+        "9.4.7",
+        "11.2"
+      ],
+      "ich_e3_14": "14.1"
+    },
+    {
+      "category": "EXPOSURE_COMPLIANCE",
+      "title_patterns": [
+        "exposure",
+        "compliance",
+        "dos(e|ing) (intensity|administered)",
+        "duration of (treatment|device use)",
+        "procedure (characteristic|time)"
+      ],
+      "csr_targets": [
+        "12.1",
+        "11.3",
+        "11.4"
+      ],
+      "ich_e3_14": "14.3.1"
+    },
+    {
+      "category": "EFFICACY_PRIMARY",
+      "title_patterns": [
+        "primary (end ?point|efficacy|analysis)",
+        "adenoma detection rate(?!.*by)",
+        "\\badr\\b(?!.*by)"
+      ],
+      "csr_targets": [
+        "11.5.1",
+        "synopsis.efficacy_results"
+      ],
+      "ich_e3_14": "14.2",
+      "rank": "primary — use the TLF with model-based estimate first, crude rates second"
+    },
+    {
+      "category": "EFFICACY_SECONDARY",
+      "title_patterns": [
+        "secondary (end ?point|efficacy)",
+        "detection rate",
+        "lesion",
+        "histolog",
+        "procedure (time|characteristic)",
+        "diagnostic (accuracy|performance)",
+        "sensitivity.*specificity",
+        "false positive"
+      ],
+      "csr_targets": [
+        "11.5.1"
+      ],
+      "ich_e3_14": "14.2"
+    },
+    {
+      "category": "EFFICACY_SUBGROUP",
+      "title_patterns": [
+        "\\bby (study )?(centre|center|site|endoscopist|investigator|genotype|region|age|sex|subgroup)",
+        "subgroup",
+        "according to",
+        "for .* with different",
+        "forest"
+      ],
+      "csr_targets": [
+        "11.5.1",
+        "11.5.2"
+      ],
+      "ich_e3_14": "14.2",
+      "note": "Also feeds 11.5.2 (multicentre/subgroup issues)."
+    },
+    {
+      "category": "EFFICACY_SENSITIVITY",
+      "title_patterns": [
+        "sensitivity analys",
+        "restricted to",
+        "per[- ]protocol (analysis|set)",
+        "worst[- ]case",
+        "imputation",
+        "exploratory sensitivity"
+      ],
+      "csr_targets": [
+        "11.5.2",
+        "11.5.2.1"
+      ],
+      "ich_e3_14": "14.2"
+    },
+    {
+      "category": "DOSE_RESPONSE_PKPD",
+      "title_patterns": [
+        "dose[- ]response",
+        "exposure[- ]response",
+        "pharmacokinetic",
+        "concentration"
+      ],
+      "csr_targets": [
+        "11.5.4"
+      ],
+      "ich_e3_14": "14.2"
+    },
+    {
+      "category": "AE_OVERVIEW",
+      "title_patterns": [
+        "overview of (treatment[- ]emergent )?adverse",
+        "summary of (all )?adverse events",
+        "adverse events? overview"
+      ],
+      "csr_targets": [
+        "12.2.1",
+        "synopsis.safety_results"
+      ],
+      "ich_e3_14": "14.3.1"
+    },
+    {
+      "category": "AE_INCIDENCE",
+      "title_patterns": [
+        "adverse events? by (system organ class|soc|preferred term|pt)",
+        "incidence of (treatment[- ]emergent )?adverse",
+        "teae",
+        "adverse events? by (severity|grade|intensity|agree)"
+      ],
+      "csr_targets": [
+        "12.2.2"
+      ],
+      "ich_e3_14": "14.3.1"
+    },
+    {
+      "category": "AE_RELATED",
+      "title_patterns": [
+        "(related|relationship|causal)",
+        "adverse device effect",
+        "\\bade\\b",
+        "procedure[- ]related"
+      ],
+      "csr_targets": [
+        "12.2.3"
+      ],
+      "ich_e3_14": "14.3.1"
+    },
+    {
+      "category": "AE_LISTING",
+      "title_patterns": [
+        "listing of (all )?adverse",
+        "adverse events? listing"
+      ],
+      "csr_targets": [
+        "12.2.4",
+        "16.2"
+      ],
+      "ich_e3_14": "16.2.7"
+    },
+    {
+      "category": "SAE_SIGNIFICANT",
+      "title_patterns": [
+        "serious adverse",
+        "\\bsae\\b",
+        "\\bsade\\b",
+        "adverse events? of special interest",
+        "leading to discontinuation",
+        "perforation|bleeding|post[- ]polypectomy"
+      ],
+      "csr_targets": [
+        "12.3"
+      ],
+      "ich_e3_14": "14.3.2"
+    },
+    {
+      "category": "DEATHS",
+      "title_patterns": [
+        "death",
+        "fatal"
+      ],
+      "csr_targets": [
+        "12.4"
+      ],
+      "ich_e3_14": "14.3.2"
+    },
+    {
+      "category": "LABORATORY",
+      "title_patterns": [
+        "laborator",
+        "haematolog|hematolog",
+        "chemistry",
+        "urinalysis",
+        "shift table"
+      ],
+      "csr_targets": [
+        "12.5",
+        "12.5.1"
+      ],
+      "ich_e3_14": "14.3.4"
+    },
+    {
+      "category": "VITALS_PE_ECG_OTHER",
+      "title_patterns": [
+        "vital sign",
+        "physical exam",
+        "\\becg\\b|electrocardiogram",
+        "comfort|tolerab",
+        "pain score"
+      ],
+      "csr_targets": [
+        "12.6"
+      ],
+      "ich_e3_14": "14.3"
+    },
+    {
+      "category": "INVESTIGATOR_LIST",
+      "title_patterns": [
+        "investigators?\\b(?!.*characteristic)",
+        "study personnel",
+        "contributors"
+      ],
+      "csr_targets": [
+        "6",
+        "16.1.4"
+      ],
+      "ich_e3_14": "16.1.4"
+    },
+    {
+      "category": "BY_PATIENT_LISTING",
+      "title_patterns": [
+        "^listing",
+        "by[- ]patient",
+        "individual (patient|subject)"
+      ],
+      "csr_targets": [
+        "11.5.3",
+        "11.5.5",
+        "16.2"
+      ],
+      "ich_e3_14": "16.2"
+    }
+  ],
+  "study_metadata_schema": {
+    "sponsor": "str",
+    "sponsor_signatory": "str",
+    "medical_officer": "str",
+    "report_date": "YYYY-MM-DD",
+    "fpfv": "YYYY-MM-DD",
+    "lplv": "YYYY-MM-DD",
+    "registry_ids": {
+      "NCT": "",
+      "EudraCT": "",
+      "CTIS": "",
+      "DRKS": ""
+    },
+    "ethics_approvals": [
+      {
+        "site": "",
+        "investigator": "",
+        "committee": "",
+        "chair": "",
+        "approvals": [
+          {
+            "protocol_version": "",
+            "date": ""
+          }
+        ]
+      }
+    ],
+    "regulatory_approvals": [
+      {
+        "authority": "",
+        "country": "",
+        "date": "",
+        "reference": ""
+      }
+    ],
+    "sites": [
+      {
+        "country": "",
+        "centre": "",
+        "pi": "",
+        "randomised": null
+      }
+    ],
+    "amendments": [
+      {
+        "version": "",
+        "date": "",
+        "summary": ""
+      }
+    ],
+    "publications": [
+      ""
+    ],
+    "audits": [
+      ""
+    ],
+    "batch_or_software_versions": [
+      ""
+    ]
+  },
+  "prompts": {
+    "METHODS_REWRITE": "You are a CSR medical writer. Rewrite the SOURCE blocks into the CSR section '{heading}' ({purpose}). Rules: past tense; no future/modal verbs; keep all facts, numbers, criteria and classifications exactly; do not add facts; remove page headers, document titles and bare cross-references to protocol/appendix section numbers — do NOT replace them with 'see Appendix …'; instead state the actual content present in the source for this section; ≤{max_words} words; output plain paragraphs/bullets only.",
+    "DESIGN_DISCUSSION": "Write ICH E3 §9.2 'Discussion of study design' from SOURCE only: justify control/comparator, randomisation and stratification, masking (and why masking was or was not possible), choice of primary endpoint, population. Past tense, ≤300 words, no new facts.",
+    "APPROPRIATENESS": "Write ICH E3 §9.5.2 from SOURCE only: why each primary/key measurement is standard, validated or guideline-endorsed. ≤200 words.",
+    "RESULTS_NARRATIVE": "Write the CSR results section '{heading}' from TLF rows only. Report n/N (%) and estimates with CI exactly as in the TLF, cite the TLF id after each statement, compare arms descriptively, state when analyses are exploratory per SAP, and do not interpret causality. Never use protocol/SAP text except one pointer sentence. Past tense.",
+    "CONCLUSIONS": "Summarise the GENERATED results sections into conclusions (≤{max_words} words). Use only statements supported by those sections; keep numbers identical; no new numbers.",
+    "TABLE_SUMMARY": "Write the summary paragraph that precedes '{title}' in the CSR. One paragraph, 10–15 lines (130–200 words). Cover, in order: what the display shows and its source (TLF id or protocol section); the population/analysis set and N; which protocol objective/endpoint and which SAP-specified analysis it supports; the key results quoted exactly from the display (both arms, with CIs/p where shown); how it relates to other displays or CSR sections; caveats (exploratory/post-hoc status per SAP, small cells, missing data). Use only values present in the display or in the cited source sections. Past tense. No causal interpretation.",
+    "DISCUSSION": "Write ICH E3 §13 from GENERATED sections (rationale, design discussion, efficacy and safety conclusions): main findings, consistency across subgroups/sensitivity analyses, limitations, benefit–risk. ≤500 words; numbers identical to body."
+  },
+  "sections": [
+    {
+      "id": "cover",
+      "template_heading": "Cover page",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "ADMIN",
+      "purpose": "Study title, study number, report date on the front cover.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "exact_value",
+          "priority": 1,
+          "headings": [
+            "^title page$",
+            "protocol title",
+            "study title"
+          ],
+          "m11_hint": "Title page",
+          "keywords": [
+            "title",
+            "trial code",
+            "protocol number",
+            "study number"
+          ]
+        },
+        {
+          "doc": "CONDUCT",
+          "extract": "exact_value",
+          "priority": 1,
+          "note": "report_date from study metadata"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [
+        {
+          "object": "[Study Title]",
+          "fill": "full official title (not the short title)"
+        },
+        {
+          "object": "[Study number]",
+          "fill": "protocol/trial code"
+        },
+        {
+          "object": "[Dd month yyyy]",
+          "fill": "report date, 'DD Month YYYY'"
+        }
+      ],
+      "output": {},
+      "fallback": null,
+      "qc": [
+        "title matches protocol title page verbatim (ignoring line breaks/hyphenation)"
+      ]
+    },
+    {
+      "id": "signatures",
+      "template_heading": "Signature pages",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "ADMIN",
+      "purpose": "Signatories: coordinating/principal investigator, sponsor medical officer, biostatistician, report author(s).",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "entity_list",
+          "priority": 1,
+          "headings": [
+            "signature",
+            "approval",
+            "trial administration",
+            "administrative structure"
+          ],
+          "keywords": [
+            "principal investigator",
+            "coordinating investigator",
+            "statistician",
+            "biometrician",
+            "sponsor"
+          ]
+        },
+        {
+          "doc": "SAP",
+          "extract": "entity_list",
+          "priority": 1,
+          "headings": [
+            "approv",
+            "signature"
+          ],
+          "keywords": [
+            "biometrician",
+            "statistician"
+          ]
+        },
+        {
+          "doc": "CONDUCT",
+          "extract": "entity_list",
+          "priority": 1,
+          "note": "signatory list if supplied"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "Print name / Affiliation / Address per signatory block; dates left blank"
+      },
+      "fallback": "Leave block blank; never invent signatories.",
+      "qc": []
+    },
+    {
+      "id": "1",
+      "template_heading": "TITLE PAGE",
+      "aliases": [],
+      "ich_e3": "1",
+      "content_class": "ADMIN",
+      "purpose": "ICH E3 §1 title page fields.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "exact_value",
+          "priority": 1,
+          "headings": [
+            "title page",
+            "synopsis",
+            "protocol summary"
+          ],
+          "m11_hint": "Title page / 1.1"
+        },
+        {
+          "doc": "CONDUCT",
+          "extract": "exact_value",
+          "priority": 1,
+          "note": "study dates (FPFV/LPLV), report date, sponsor signatory"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [
+        {
+          "field": "Study title",
+          "from": "PROTOCOL title page"
+        },
+        {
+          "field": "Name of Test Drug",
+          "from": "PROTOCOL investigational product/device section — trade name + manufacturer; device studies relabel as 'Investigational device'"
+        },
+        {
+          "field": "Indication studied",
+          "from": "PROTOCOL synopsis 'population/indication'"
+        },
+        {
+          "field": "Study description",
+          "from": "PROTOCOL synopsis 'design' — one sentence (design, randomisation, masking, arms, n)"
+        },
+        {
+          "field": "Sponsors",
+          "from": "PROTOCOL title page/sponsor section; for IITs the legal sponsor institution. If only a funder is named, write the funder and flag [CONFIRM LEGAL SPONSOR]"
+        },
+        {
+          "field": "Protocol number",
+          "from": "PROTOCOL trial code + registry IDs (NCT/EudraCT/CTIS/DRKS)"
+        },
+        {
+          "field": "Clinical Phase",
+          "from": "PROTOCOL phase; device/non-IMP → 'Not applicable (medical device investigation)'"
+        },
+        {
+          "field": "Study dates",
+          "from": "CONDUCT FPFV and LPLV (actual). If only planned dates exist, write them labelled '(planned)' and flag"
+        },
+        {
+          "field": "Investigators",
+          "from": "PROTOCOL coordinating/principal investigator (name, affiliation)"
+        },
+        {
+          "field": "Medical Officer",
+          "from": "CONDUCT/PROTOCOL sponsor responsible medical officer"
+        },
+        {
+          "field": "Sponsor signatory",
+          "from": "CONDUCT"
+        },
+        {
+          "field": "Date of report",
+          "from": "CONDUCT report_date"
+        }
+      ],
+      "output": {},
+      "fallback": null,
+      "qc": [
+        "no field left empty without a [DATA REQUIRED] tag",
+        "dates in DD Month YYYY"
+      ]
+    },
+    {
+      "id": "2",
+      "template_heading": "SYNOPSIS",
+      "aliases": [],
+      "ich_e3": "2",
+      "content_class": "SYNTHESIS",
+      "purpose": "ICH E3 §2 one-to-three-page summary. Generated LAST from the finished body; condensed and numerically identical to the body.",
+      "sources": [
+        {
+          "doc": "GENERATED",
+          "extract": "condense",
+          "priority": 1,
+          "note": "from body sections listed per field"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "condense",
+          "priority": 2,
+          "headings": [
+            "synopsis",
+            "protocol summary"
+          ],
+          "note": "design fields only if body not yet generated"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [
+        {
+          "field": "Name of sponsor / finished product / active ingredient",
+          "from": "1 TITLE PAGE fields; device: active ingredient 'Not applicable'"
+        },
+        {
+          "field": "Title of Study",
+          "from": "cover"
+        },
+        {
+          "field": "Investigator(s)",
+          "from": "6 — coordinating/principal investigator(s) only; full list → Appendix 16.1.4",
+          "max_words": 40
+        },
+        {
+          "field": "Study centre(s)",
+          "from": "9.1.2 — number of centres and countries ('9 centres in 5 European countries'); site list → Appendix"
+        },
+        {
+          "field": "Publication",
+          "from": "CONDUCT publications; else 'None at the time of reporting'"
+        },
+        {
+          "field": "Study period From/To",
+          "from": "1 TITLE PAGE study dates"
+        },
+        {
+          "field": "Phase of development",
+          "from": "1 TITLE PAGE Clinical Phase"
+        },
+        {
+          "field": "Objectives Primary/Secondary",
+          "from": "8 — primary verbatim; secondary condensed to a bullet list ≤ 8 items"
+        },
+        {
+          "field": "Methodology",
+          "from": "9.1 first paragraph — design, randomisation ratio, stratification, masking, visit structure",
+          "max_words": 120
+        },
+        {
+          "field": "Number of patients Planned/Analysed",
+          "from": "Planned: 9.7.2; Analysed: 11.1 (by analysis set and arm)"
+        },
+        {
+          "field": "Diagnosis and main criteria for inclusion",
+          "from": "9.3 — population + key inclusion criteria (not all exclusion criteria)",
+          "max_words": 80
+        },
+        {
+          "field": "Test product, dose and mode of administration",
+          "from": "9.4.1/9.4.2 — product/device name, manufacturer, model/batch, how used/administered"
+        },
+        {
+          "field": "Duration of treatment",
+          "from": "9.1.1 per-patient schedule (screening/treatment/follow-up durations) — NEVER the SoA grid"
+        },
+        {
+          "field": "Reference therapy",
+          "from": "9.4.1 comparator arm (add row if template lacks it)"
+        },
+        {
+          "field": "Criteria for evaluation Primary/Secondary",
+          "from": "9.5.3 — efficacy endpoints and safety variables; secondary condensed"
+        },
+        {
+          "field": "Statistical methods",
+          "from": "9.7.1 — primary analysis model, analysis sets, secondary methods, multiplicity",
+          "max_words": 120
+        },
+        {
+          "field": "SUMMARY CONCLUSIONS – EFFICACY RESULTS",
+          "from": "11.5.1 key results with numbers (primary first)"
+        },
+        {
+          "field": "SUMMARY CONCLUSIONS – SAFETY RESULTS",
+          "from": "12.2.1/12.3/12.4"
+        },
+        {
+          "field": "CONCLUSION",
+          "from": "13 — 2–4 sentences"
+        },
+        {
+          "field": "DATE OF THE REPORT",
+          "from": "1 TITLE PAGE"
+        }
+      ],
+      "output": {},
+      "fallback": null,
+      "qc": [
+        "every number equals the body value",
+        "no SoA grid / flow-chart text",
+        "no future tense",
+        "secondary objectives not duplicated in Methodology"
+      ]
+    },
+    {
+      "id": "3",
+      "template_heading": "TABLE OF CONTENTS",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "INDEX",
+      "purpose": "Regenerate Word TOC field after population (also list of in-text tables/figures).",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "update TOC field; do not hand-type"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "4",
+      "template_heading": "LIST OF ABBREVIATIONS & DEFINITION OF TERMS",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "INDEX",
+      "purpose": "Abbreviations actually used in the CSR body, alphabetical, with definitions.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "glossary_table",
+          "priority": 1,
+          "headings": [
+            "abbreviation",
+            "glossary",
+            "definition of terms"
+          ],
+          "m11_hint": "13"
+        },
+        {
+          "doc": "SAP",
+          "extract": "glossary_table",
+          "priority": 1,
+          "headings": [
+            "abbreviation"
+          ]
+        },
+        {
+          "doc": "GENERATED",
+          "extract": "scan",
+          "priority": 1,
+          "note": "scan final CSR body for undefined capitalised acronyms"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "2-column table; de-duplicate case-insensitively; drop entries not used in the CSR; add CSR-specific ones (CSR, TLF, FAS…)"
+      },
+      "fallback": null,
+      "qc": [
+        "every acronym in body defined",
+        "no duplicates (AE/AEs)",
+        "no truncated definitions"
+      ]
+    },
+    {
+      "id": "5",
+      "template_heading": "ETHICS AND REGULATORY APPROVAL",
+      "aliases": [],
+      "ich_e3": "5",
+      "content_class": "CONDUCT",
+      "purpose": "Parent heading — no body text.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "5.1",
+      "template_heading": "INDEPENDENT ETHICS COMMITTEE APPROVAL",
+      "aliases": [],
+      "ich_e3": "5.1",
+      "content_class": "CONDUCT",
+      "purpose": "IEC/IRB per site: committee name, approval dates of protocol and each amendment.",
+      "sources": [
+        {
+          "doc": "CONDUCT",
+          "extract": "table_fill",
+          "priority": 1,
+          "note": "ethics_approvals[]: site, investigator, committee, chair, approval dates per protocol version"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 2,
+          "exclude_headings": [
+            "clinical investigation procedures",
+            "monitoring",
+            "publication"
+          ],
+          "headings": [
+            "informed consent process",
+            "ethics committee",
+            "institutional review board",
+            "\\biec\\b|\\birb\\b",
+            "ethic"
+          ],
+          "m11_hint": "11.x Ethical",
+          "keywords": [
+            "submitted",
+            "approved",
+            "favourable opinion",
+            "amendment",
+            "DCGI",
+            "CDSCO"
+          ],
+          "max_words": 120,
+          "note": "process statement only (who submitted where)"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [
+        {
+          "object": "Table I: Ethics committees",
+          "fill": "one column per site from CONDUCT; rows per protocol version/amendment; add columns as needed"
+        }
+      ],
+      "output": {},
+      "fallback": "Not available",
+      "qc": [
+        "amendment rows = number of protocol amendments in 9.8.1"
+      ]
+    },
+    {
+      "id": "5.2",
+      "template_heading": "ETHICAL CONDUCT OF THE STUDY",
+      "aliases": [],
+      "ich_e3": "5.2",
+      "content_class": "BOILERPLATE",
+      "purpose": "Statement of compliance (Declaration of Helsinki, ICH GCP; ISO 14155 for devices; national law).",
+      "sources": [
+        {
+          "doc": "TEMPLATE",
+          "extract": "keep",
+          "priority": 1
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "exclude_headings": [
+            "front matter",
+            "synopsis",
+            "title page",
+            "^clinical investigational plan$"
+          ],
+          "headings": [
+            "compliance statement",
+            "ethics and good clinical practice",
+            "ethical conduct",
+            "regulatory.*ethical",
+            "compliance"
+          ],
+          "keywords": [
+            "Helsinki",
+            "GCP",
+            "ISO 14155",
+            "regulation",
+            "law",
+            "Declaration"
+          ],
+          "max_words": 120,
+          "note": "append study-specific standards"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "rule": "Replace the hard-coded Helsinki version in the template with 'the Declaration of Helsinki' unless the protocol names a version; add ISO 14155 / MDR when device"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "5.3",
+      "template_heading": "PATIENT INFORMATION AND CONSENT",
+      "aliases": [],
+      "ich_e3": "5.3",
+      "content_class": "BOILERPLATE",
+      "purpose": "How informed consent was obtained; reference to sample ICF in Appendix 16.1.3.",
+      "sources": [
+        {
+          "doc": "TEMPLATE",
+          "extract": "keep",
+          "priority": 1
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "exclude_headings": [
+            "clinical investigation procedures",
+            "screen failure",
+            "enrolled",
+            "monitoring",
+            "protocol violations"
+          ],
+          "headings": [
+            "^informed consent process$",
+            "informed consent process",
+            "informed consent"
+          ],
+          "m11_hint": "11.x Informed consent",
+          "keywords": [
+            "written",
+            "prior to",
+            "copy",
+            "legally acceptable representative",
+            "re-consent",
+            "IRB",
+            "IEC"
+          ],
+          "max_words": 250,
+          "note": "use §16.1 ICF process block, not §13 procedures intro"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "rule": "Merge template boilerplate with protocol specifics; remove boilerplate statements contradicted by protocol; set appendix ref to 16.1.3"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "5.4",
+      "template_heading": "REGULATORY APPROVAL",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "CONDUCT",
+      "purpose": "Competent authority approvals/notifications, registry identifiers.",
+      "sources": [
+        {
+          "doc": "CONDUCT",
+          "extract": "exact_value",
+          "priority": 1,
+          "note": "regulatory_approvals[]: authority, date, reference; registry IDs"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 2,
+          "exclude_headings": [
+            "amendment",
+            "study duration",
+            "duration of (the )?study",
+            "study design",
+            "clinical investigation procedures"
+          ],
+          "headings": [
+            "regulatory (approval|authorit)",
+            "competent authorit",
+            "registration",
+            "reporting requirements",
+            "DCGI",
+            "CDSCO"
+          ],
+          "keywords": [
+            "BfArM",
+            "competent authority",
+            "EudraCT",
+            "CTIS",
+            "NCT",
+            "DRKS",
+            "notified",
+            "DCGI",
+            "CDSCO",
+            "regulatory authority"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "rule": "Resolve [regulatory authorities]/[date]/[EudraCT]; device or IIT without EudraCT → use registry actually used"
+      },
+      "fallback": "Not available",
+      "qc": []
+    },
+    {
+      "id": "6",
+      "template_heading": "INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE",
+      "aliases": [],
+      "ich_e3": "6",
+      "content_class": "ADMIN",
+      "purpose": "Administrative structure: PI(s), sponsor, CRO/coordinating centre, statistician, data management, central labs, committees.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "entity_list",
+          "priority": 1,
+          "headings": [
+            "study contact",
+            "contact information",
+            "participating investigators",
+            "list of participating"
+          ],
+          "m11_hint": "Title page / 11",
+          "keywords": [
+            "sponsor",
+            "CRO",
+            "clinical research organization",
+            "investigator",
+            "phone",
+            "email"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "entity_list",
+          "priority": 2,
+          "exclude_headings": [
+            "reimbursement",
+            "contracting"
+          ],
+          "headings": [
+            "administrat(ion|ive) structure",
+            "trial administration",
+            "study personnel",
+            "responsibilities",
+            "sponsor and investigator"
+          ],
+          "m11_hint": "title page / 11",
+          "keywords": [
+            "principal investigator",
+            "coordinating",
+            "statistician",
+            "data management",
+            "monitor",
+            "laboratory",
+            "committee",
+            "sponsor"
+          ]
+        },
+        {
+          "doc": "TLF",
+          "extract": "entity_list",
+          "priority": 1,
+          "note": "TLF category INVESTIGATOR_LIST if provided"
+        },
+        {
+          "doc": "CONDUCT",
+          "extract": "entity_list",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "INVESTIGATOR_LIST"
+      ],
+      "template_objects": [
+        {
+          "object": "Table II: Principal study personnel",
+          "fill": "one row per role found; rename/delete shell rows (e.g. 'Laboratory investigator' → 'Central histopathology' or delete); full investigator list → Appendix 16.1.4"
+        }
+      ],
+      "output": {},
+      "fallback": null,
+      "qc": [
+        "names/affiliations exactly as source",
+        "no address/phone/email in body table"
+      ]
+    },
+    {
+      "id": "7",
+      "template_heading": "INTRODUCTION",
+      "aliases": [],
+      "ich_e3": "7",
+      "content_class": "METHODS",
+      "purpose": "Parent heading — no body text unless the template requires a lead-in.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "7.1",
+      "template_heading": "[THERAPEUTIC AREA]",
+      "aliases": [],
+      "ich_e3": "7",
+      "content_class": "METHODS",
+      "purpose": "Protocol introduction IN FULL (G14), part 1: introduction lead text and all disease background paragraphs (epidemiology, unmet need, standard of care, prior approaches) up to the first paragraph about the investigational product or this study. Heading placeholder is replaced by the disease/therapeutic area name.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "intro_full",
+          "priority": 1,
+          "role": "background",
+          "exclude_headings": [
+            "objective",
+            "endpoint",
+            "estimand"
+          ],
+          "headings": [
+            "^introduction$",
+            "^background",
+            "scientific background"
+          ],
+          "m11_hint": "2"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "heading_rule": "replace '[THERAPEUTIC AREA]' with indication name (e.g. 'LYNCH SYNDROME AND COLORECTAL CANCER SURVEILLANCE')",
+        "tense": "present for disease facts; G3 for study statements",
+        "keep_citations": true,
+        "summarize": false
+      },
+      "fallback": null,
+      "qc": [
+        "every protocol introduction paragraph present in 7.1 or 7.2 (paragraph count equals source)",
+        "citations kept and listed in 15 REFERENCES"
+      ]
+    },
+    {
+      "id": "7.2",
+      "template_heading": "RATIONALE FOR THE STUDY",
+      "aliases": [],
+      "ich_e3": "7",
+      "content_class": "METHODS",
+      "purpose": "Protocol introduction IN FULL (G14), part 2: from the first paragraph about the investigational product, prior/pilot data or this study, through the study aim, plus the complete benefit–risk assessment sub-section(s).",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "intro_full",
+          "priority": 1,
+          "role": "rationale",
+          "exclude_headings": [
+            "objective",
+            "endpoint",
+            "estimand"
+          ],
+          "headings": [
+            "^introduction$",
+            "^background",
+            "scientific background"
+          ],
+          "m11_hint": "2.1/2.2"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "tense": "G3 past tense for study statements",
+        "keep_citations": true,
+        "summarize": false
+      },
+      "fallback": null,
+      "qc": [
+        "no paragraph duplicated between 7.1 and 7.2",
+        "benefit–risk sub-section present"
+      ]
+    },
+    {
+      "id": "8",
+      "template_heading": "STUDY OBJECTIVES",
+      "aliases": [],
+      "ich_e3": "8",
+      "content_class": "METHODS",
+      "purpose": "Primary, secondary (and exploratory) objectives, each paired with its endpoint where the template allows.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "list",
+          "priority": 1,
+          "headings": [
+            "objectives?",
+            "primary objective",
+            "secondary objectives?",
+            "^study synopsis$",
+            "study synopsis"
+          ],
+          "m11_hint": "3",
+          "keywords": [
+            "objective"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "list",
+          "priority": 2,
+          "headings": [
+            "endpoints?"
+          ],
+          "m11_hint": "3",
+          "note": "pair objectives with endpoints when listed separately"
+        },
+        {
+          "doc": "SAP",
+          "extract": "list",
+          "priority": 3,
+          "headings": [
+            "endpoints?",
+            "estimand"
+          ],
+          "note": "use SAP endpoint wording if it refines the protocol"
+        }
+      ],
+      "prohibited_sources": [
+        "TLF"
+      ],
+      "tlf_categories": [],
+      "template_objects": [
+        {
+          "object": "Primary Objective / Secondary Objective labels",
+          "fill": "bulleted lists under each label; optional 2-col objective↔endpoint table"
+        }
+      ],
+      "output": {
+        "tense": "past ('The primary objective was to compare…')",
+        "dedupe": "remove near-duplicate objectives (e.g. two serrated-polyp items)"
+      },
+      "fallback": null,
+      "qc": [
+        "count of objectives equals source",
+        "no endpoints list duplicated in 9.5.3"
+      ]
+    },
+    {
+      "id": "9",
+      "template_heading": "INVESTIGATIONAL PLAN",
+      "aliases": [],
+      "ich_e3": "9",
+      "content_class": "METHODS",
+      "purpose": "Parent heading.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.1",
+      "template_heading": "OVERALL STUDY DESIGN AND PLAN",
+      "aliases": [],
+      "ich_e3": "9.1",
+      "content_class": "METHODS",
+      "purpose": "Design type, control, randomisation ratio, masking, arms, phases/visits, population size, centres.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "trial design",
+            "study design",
+            "^study design$",
+            "overall design",
+            "design of the (trial|study)",
+            "^clinical investigation$"
+          ],
+          "m11_hint": "4.1",
+          "keywords": [
+            "randomi",
+            "controlled",
+            "open-label",
+            "blind",
+            "arm",
+            "multicent",
+            "phase"
+          ],
+          "max_words": 250
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "list",
+          "priority": 2,
+          "headings": [
+            "treatment groups",
+            "study arms",
+            "interventions?"
+          ],
+          "m11_hint": "6.1"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "figure",
+          "priority": 3,
+          "headings": [
+            "study flow chart",
+            "schema",
+            "study scheme"
+          ],
+          "m11_hint": "1.2",
+          "note": "rebuild as clean figure; never paste OCR'd flow-chart text"
+        }
+      ],
+      "prohibited_sources": [
+        "TLF"
+      ],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "1–3 paragraphs + arm bullet list"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.1.1",
+      "template_heading": "STUDY TIMING",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "METHODS",
+      "purpose": "Per-patient phases and durations, overall recruitment period, planned and actual start/end. Figure I = study schematic.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "time schedule",
+            "study (duration|timing|period)",
+            "duration of (the )?(study|trial)",
+            "end of (trial|study)"
+          ],
+          "m11_hint": "4.4",
+          "keywords": [
+            "screening",
+            "treatment",
+            "follow-up",
+            "recruit",
+            "FPFV",
+            "LPLV",
+            "duration"
+          ]
+        },
+        {
+          "doc": "CONDUCT",
+          "extract": "exact_value",
+          "priority": 1,
+          "note": "actual FPFV/LPLV supersede planned dates"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "figure",
+          "priority": 1,
+          "headings": [
+            "study flow chart",
+            "schema"
+          ],
+          "note": "Figure I Schematic chart of Protocol"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [
+        {
+          "object": "Figure I Schematic chart of Protocol",
+          "fill": "regenerated schematic (arms × phases) from protocol flow chart"
+        }
+      ],
+      "output": {
+        "rule": "label planned dates as planned when CONDUCT dates missing"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.1.2",
+      "template_heading": "STUDY LOCATION",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "CONDUCT",
+      "purpose": "Centres that enrolled patients: site, city, country, PI. Actual enrolling sites (CONDUCT) preferred over protocol-planned list.",
+      "sources": [
+        {
+          "doc": "CONDUCT",
+          "extract": "table_fill",
+          "priority": 1,
+          "note": "sites[] with enrolment counts"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "entity_list",
+          "priority": 2,
+          "exclude_headings": [
+            "site file"
+          ],
+          "headings": [
+            "trial location",
+            "no\\. of centers",
+            "participating (trial )?sites",
+            "investigational (trial )?sites",
+            "(trial|study) (sites|centres|centers)\\b",
+            "administrat(ion|ive) structure",
+            "number of cent(er|re)s"
+          ],
+          "keywords": [
+            "participating",
+            "germany",
+            "university",
+            "hospital",
+            "india",
+            "sites"
+          ],
+          "note": "planned list; state 'as planned in the protocol'"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "SITE_INVESTIGATOR_CHARACTERISTICS"
+      ],
+      "template_objects": [],
+      "output": {
+        "form": "table: Country | Centre | Principal investigator (| Patients randomised if CONDUCT/TLF)"
+      },
+      "fallback": null,
+      "qc": [
+        "number of centres consistent with 9.1 and synopsis"
+      ]
+    },
+    {
+      "id": "9.2",
+      "template_heading": "DISCUSSION OF STUDY DESIGN",
+      "aliases": [],
+      "ich_e3": "9.2",
+      "content_class": "METHODS",
+      "purpose": "Justification of design choices: control/comparator, randomisation & stratification, masking feasibility, endpoint choice, population choice; known limitations of the design.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "rationale (for|of) (the )?(study )?design",
+            "design rationale",
+            "choice of (control|comparator)",
+            "discussion of (study )?design"
+          ],
+          "m11_hint": "4.2"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 2,
+          "headings": [
+            "randomi[sz]ation",
+            "blinding|masking"
+          ],
+          "keywords": [
+            "bias",
+            "stratif",
+            "cannot be blinded",
+            "minimi"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 3,
+          "headings": [
+            "primary endpoint"
+          ],
+          "keywords": [
+            "well-accepted",
+            "validated",
+            "associated"
+          ]
+        }
+      ],
+      "prohibited_sources": [
+        "TLF"
+      ],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "llm": true,
+        "prompt_id": "DESIGN_DISCUSSION",
+        "max_words": 300,
+        "tense": "past"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.3",
+      "template_heading": "SELECTION OF STUDY POPULATION",
+      "aliases": [],
+      "ich_e3": "9.3",
+      "content_class": "METHODS",
+      "purpose": "One-paragraph description of the population (indication, key characteristics, gender distribution).",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "(trial|study) population",
+            "^study population$",
+            "selection (criteria|of population)",
+            "gender distribution",
+            "population"
+          ],
+          "m11_hint": "5.1",
+          "keywords": [
+            "patients",
+            "subjects",
+            "male",
+            "female",
+            "diagnosis"
+          ],
+          "max_words": 100
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.3.1",
+      "template_heading": "INCLUSION CRITERIA",
+      "aliases": [],
+      "ich_e3": "9.3.1",
+      "content_class": "METHODS",
+      "purpose": "Full inclusion list, verbatim, grouped as in protocol.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "verbatim_list",
+          "priority": 1,
+          "headings": [
+            "inclusion criteria",
+            "subject selection",
+            "eligibility criteria"
+          ],
+          "m11_hint": "5.2/5.3"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "numbered list; keep sub-group labels (general / indication-specific)",
+        "tense": "lead-in in past tense: 'Patients were eligible if they met all of the following criteria:'"
+      },
+      "fallback": null,
+      "qc": [
+        "item count equals protocol (latest amendment)"
+      ]
+    },
+    {
+      "id": "9.3.2",
+      "template_heading": "EXCLUSION CRITERIA",
+      "aliases": [],
+      "ich_e3": "9.3.2",
+      "content_class": "METHODS",
+      "purpose": "Full exclusion list, verbatim.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "verbatim_list",
+          "priority": 1,
+          "headings": [
+            "exclusion criteria",
+            "screen failure"
+          ],
+          "m11_hint": "5.3/5.4"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "numbered list; keep sub-group labels"
+      },
+      "fallback": null,
+      "qc": [
+        "item count equals protocol"
+      ]
+    },
+    {
+      "id": "9.3.3",
+      "template_heading": "WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT",
+      "aliases": [],
+      "ich_e3": "9.3.3",
+      "content_class": "METHODS",
+      "purpose": "Withdrawal criteria (by patient, by investigator), procedures at withdrawal, replacement policy, data handling after withdrawal.",
+      "sources": [
+        {
+          "doc": "TEMPLATE",
+          "extract": "keep_conditional",
+          "priority": 1,
+          "note": "keep template text only where consistent; resolve [visit]; delete replacement sentence if protocol does not allow replacement"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "termination .* individual (subjects|patients)",
+            "withdrawal",
+            "discontinuation",
+            "premature (termination|discontinuation)",
+            "termination by the (subject|investigator)"
+          ],
+          "m11_hint": "7",
+          "keywords": [
+            "withdraw",
+            "discontinu",
+            "reason",
+            "follow-up",
+            "replace"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": [
+        "template [visit] tokens resolved",
+        "replacement statement matches protocol"
+      ]
+    },
+    {
+      "id": "9.4",
+      "template_heading": "TREATMENTS",
+      "aliases": [],
+      "ich_e3": "9.4",
+      "content_class": "METHODS",
+      "purpose": "Parent heading.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.4.1",
+      "template_heading": "TREATMENTS ADMINISTERED",
+      "aliases": [],
+      "ich_e3": "9.4.1",
+      "content_class": "METHODS",
+      "purpose": "What each arm received (product/device/procedure, comparator), how and when.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "treatment groups",
+            "(trial|study) (intervention|treatment)s?",
+            "treatment (\\(intervention\\) )?phase",
+            "arms?"
+          ],
+          "m11_hint": "6.1/6.3",
+          "keywords": [
+            "arm",
+            "group",
+            "receive",
+            "administ",
+            "examination"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 2,
+          "headings": [
+            "endoscopic examination|procedure",
+            "administration"
+          ],
+          "note": "procedure-specific steps per arm"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.4.2",
+      "template_heading": "DESCRIPTION OF INVESTIGATIONAL PRODUCTS",
+      "aliases": [],
+      "ich_e3": "9.4.2",
+      "content_class": "METHODS",
+      "purpose": "Identity of investigational product/device and comparator: name, manufacturer, formulation/model, version, batch/lot, CE/regulatory status, storage.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "table_fill",
+          "priority": 1,
+          "headings": [
+            "investigational (medicinal )?(product|device)",
+            "specification of investigational",
+            "description of investigational",
+            "study (drug|medication|device)"
+          ],
+          "m11_hint": "6.1/6.5",
+          "keywords": [
+            "name",
+            "manufacturer",
+            "model",
+            "version",
+            "CE",
+            "batch",
+            "lot",
+            "storage"
+          ]
+        },
+        {
+          "doc": "SAP",
+          "extract": "exact_value",
+          "priority": 2,
+          "headings": [
+            "index test",
+            "software version"
+          ]
+        },
+        {
+          "doc": "CONDUCT",
+          "extract": "exact_value",
+          "priority": 1,
+          "note": "batch/lot numbers, software versions actually used"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "attribute table + 1 paragraph"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.4.3",
+      "template_heading": "METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS",
+      "aliases": [],
+      "ich_e3": "9.4.3",
+      "content_class": "METHODS",
+      "purpose": "Randomisation method, ratio, stratification factors, system, who generated the list, timing.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "randomi[sz]ation",
+            "treatment assignment",
+            "allocation"
+          ],
+          "m11_hint": "6.6",
+          "keywords": [
+            "ratio",
+            "stratif",
+            "minimi",
+            "central",
+            "web",
+            "block"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": [
+        "stratification factors identical to 9.7.1 primary-model covariates"
+      ]
+    },
+    {
+      "id": "9.4.4",
+      "template_heading": "SELECTION OF DOSES IN THE STUDY",
+      "aliases": [],
+      "ich_e3": "9.4.4",
+      "content_class": "METHODS",
+      "purpose": "Rationale for dose(s)/regimen. Device/procedure studies: rationale for settings/mode of use; else state not applicable.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "dose (selection|rationale|justification)",
+            "rationale for (dose|dosing)",
+            "selection of dose"
+          ],
+          "m11_hint": "6.2"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 2,
+          "headings": [
+            "description of investigational",
+            "intended (purpose|use)"
+          ],
+          "note": "device: intended-purpose use"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": "Device/no-dose study: 'Not applicable. [Device] was used within its intended purpose as described in Section 9.4.2.'",
+      "qc": []
+    },
+    {
+      "id": "9.4.5",
+      "template_heading": "SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS",
+      "aliases": [],
+      "ich_e3": "9.4.5",
+      "content_class": "METHODS",
+      "purpose": "Per-patient dosing/titration and timing; device: when and how the device was activated/used during the procedure.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "dos(e|ing) (schedule|regimen|modification)",
+            "timing of (dose|administration)",
+            "endoscopic examination",
+            "procedure"
+          ],
+          "m11_hint": "6.3",
+          "keywords": [
+            "activated",
+            "switched",
+            "during",
+            "minimum",
+            "withdrawal",
+            "time"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.4.6",
+      "template_heading": "BLINDING",
+      "aliases": [],
+      "ich_e3": "9.4.6",
+      "content_class": "METHODS",
+      "purpose": "Who was/was not masked and why; procedures to maintain masking; unblinding.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "blind(ing)?",
+            "mask(ing)?",
+            "randomi[sz]ation"
+          ],
+          "m11_hint": "6.6/6.7",
+          "keywords": [
+            "blind",
+            "mask",
+            "open-label",
+            "cannot be",
+            "pathologist",
+            "unblind"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": "'This was an open-label study.' + any masked assessors",
+      "qc": []
+    },
+    {
+      "id": "9.4.7",
+      "template_heading": "PRIOR AND CONCOMITANT THERAPY",
+      "aliases": [],
+      "ich_e3": "9.4.7",
+      "content_class": "METHODS",
+      "purpose": "Recorded prior therapies, permitted/prohibited concomitant therapy and procedures.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "prior (and|&) concomitant",
+            "concomitant (therapy|medication)",
+            "prohibited",
+            "previous therapy"
+          ],
+          "m11_hint": "6.10",
+          "keywords": [
+            "prohibit",
+            "permitted",
+            "document",
+            "not allowed"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 2,
+          "headings": [
+            "endoscopic examination",
+            "procedure"
+          ],
+          "keywords": [
+            "not allowed",
+            "sedation",
+            "preparation",
+            "butylscopolamine"
+          ],
+          "note": "procedure-level co-interventions (sedation, bowel prep) belong here"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.4.8",
+      "template_heading": "TREATMENT COMPLIANCE",
+      "aliases": [],
+      "ich_e3": "9.4.8",
+      "content_class": "METHODS",
+      "purpose": "How compliance/adherence was ensured and measured. Template boilerplate (drug accountability) kept only for dispensed drugs.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "compliance",
+            "adherence",
+            "accountability"
+          ],
+          "m11_hint": "6.8"
+        },
+        {
+          "doc": "TEMPLATE",
+          "extract": "keep_conditional",
+          "priority": 1,
+          "note": "delete drug-accountability boilerplate for device/procedure studies administered by investigator"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.5",
+      "template_heading": "EFFICACY AND SAFETY VARIABLES",
+      "aliases": [],
+      "ich_e3": "9.5",
+      "content_class": "METHODS",
+      "purpose": "Parent heading.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.5.1",
+      "template_heading": "EFFICACY AND SAFETY MEASUREMENTS ASSESSED",
+      "aliases": [],
+      "ich_e3": "9.5.1",
+      "content_class": "METHODS",
+      "purpose": "Each assessment actually performed (how, when, by whom, scale/classification), followed by Table III Schedule of assessments.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "methods of assessment",
+            "(trial|study) (procedures|assessments)",
+            "clinical investigation procedures",
+            "efficacy assessments",
+            "safety assessments",
+            "assessments?"
+          ],
+          "m11_hint": "8",
+          "keywords": [
+            "defined",
+            "measured",
+            "assessed",
+            "classification",
+            "scale",
+            "documented"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 2,
+          "headings": [
+            "adverse events?$",
+            "\\baes?\\b"
+          ],
+          "note": "how AEs were collected and graded — 1–2 sentences, definitions → cross-ref"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "soa_table",
+          "priority": 1,
+          "headings": [
+            "schedule of (activities|assessments|events)",
+            "flow ?chart",
+            "visit schedule",
+            "time schedule of measurements"
+          ],
+          "m11_hint": "1.3"
+        }
+      ],
+      "prohibited_sources": [
+        "TLF"
+      ],
+      "tlf_categories": [],
+      "template_objects": [
+        {
+          "object": "Shell sub-labels (Performance status, CT scan, ECG, Injection site, Vital signs, Laboratory…)",
+          "fill": "REPLACE with the assessments in the protocol SoA; delete labels with no source"
+        },
+        {
+          "object": "Table III Schedule of examinations and procedures",
+          "fill": "rebuild rows = procedures, columns = visits/days from protocol SoA; footnotes kept"
+        }
+      ],
+      "output": {},
+      "fallback": null,
+      "qc": [
+        "every SoA row appears",
+        "no shell label left without content"
+      ]
+    },
+    {
+      "id": "9.5.2",
+      "template_heading": "APPROPRIATENESS OF MEASUREMENTS",
+      "aliases": [],
+      "ich_e3": "9.5.2",
+      "content_class": "METHODS",
+      "purpose": "Why the measures are standard/valid/reliable (validated scales, guideline-endorsed endpoints, quality indicators).",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "primary endpoint",
+            "methods of assessment",
+            "rationale"
+          ],
+          "keywords": [
+            "widely used",
+            "well-accepted",
+            "validated",
+            "guideline",
+            "classification",
+            "inversely associated"
+          ]
+        },
+        {
+          "doc": "SAP",
+          "extract": "summarize",
+          "priority": 2,
+          "headings": [
+            "introduction",
+            "general considerations"
+          ],
+          "keywords": [
+            "guideline",
+            "STARD",
+            "CONSORT",
+            "standard"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "llm": true,
+        "prompt_id": "APPROPRIATENESS",
+        "max_words": 200
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.5.3",
+      "template_heading": "EFFICACY VARIABLES",
+      "aliases": [],
+      "ich_e3": "9.5.3",
+      "content_class": "METHODS",
+      "purpose": "Definitions of primary and secondary efficacy variables (SAP wording preferred).",
+      "sources": [
+        {
+          "doc": "SAP",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "endpoints?",
+            "primary endpoint",
+            "secondary endpoints?",
+            "variables"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "list",
+          "priority": 2,
+          "headings": [
+            "(target variable|endpoint)s?",
+            "study endpoints?",
+            "primary target variable",
+            "secondary target variables",
+            "primary objective"
+          ],
+          "m11_hint": "3"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.5.3.1",
+      "template_heading": "Primary Analysis Variables",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "METHODS",
+      "purpose": "Primary endpoint definition (numerator, denominator, timing).",
+      "sources": [
+        {
+          "doc": "SAP",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "primary endpoint"
+          ],
+          "keywords": [
+            "defined as",
+            "proportion"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 2,
+          "headings": [
+            "primary (endpoint|target variable)"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.5.3.2",
+      "template_heading": "Secondary Analysis Variables",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "METHODS",
+      "purpose": "Secondary endpoints with operational definitions (lesion types, times, scores, diagnostic accuracy, safety variables).",
+      "sources": [
+        {
+          "doc": "SAP",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "secondary endpoints?",
+            "lesions",
+            "procedure times",
+            "differen(tia)?tion",
+            "false positives?"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "list",
+          "priority": 2,
+          "headings": [
+            "secondary (endpoints?|target variables)"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "grouped bullets: lesion endpoints / procedural endpoints / diagnostic-accuracy endpoints / safety variables"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.6",
+      "template_heading": "DATA QUALITY ASSURANCE",
+      "aliases": [],
+      "ich_e3": "9.6",
+      "content_class": "METHODS",
+      "purpose": "Monitoring, SDV, EDC and edit checks, data management plan, coding dictionaries, audits, central review/training.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "monitoring",
+            "source data verification",
+            "data (management|collection|handling)",
+            "quality (assurance|control)",
+            "electronic case report",
+            "archiving"
+          ],
+          "m11_hint": "11.x",
+          "keywords": [
+            "monitor",
+            "SDV",
+            "EDC",
+            "eCRF",
+            "query",
+            "validation",
+            "audit",
+            "training"
+          ],
+          "max_words": 250
+        },
+        {
+          "doc": "CONDUCT",
+          "extract": "exact_value",
+          "priority": 1,
+          "note": "audits performed → Appendix 16.1.9"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.7",
+      "template_heading": "STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE",
+      "aliases": [],
+      "ich_e3": "9.7",
+      "content_class": "METHODS",
+      "purpose": "Parent heading.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.7.1",
+      "template_heading": "STATISTICAL AND ANALYTICAL PLANS",
+      "aliases": [],
+      "ich_e3": "9.7.1",
+      "content_class": "METHODS",
+      "purpose": "Structured summary of the final SAP: general considerations & software; analysis sets; baseline summaries; primary analysis (model, covariates, hypothesis, alpha); secondary analyses; diagnostic-accuracy/other analyses; subgroup analyses; safety analyses; missing data; interim analyses; multiplicity.",
+      "sources": [
+        {
+          "doc": "SAP",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "general considerations",
+            "introduction"
+          ],
+          "keywords": [
+            "software",
+            "confirmatory",
+            "exploratory",
+            "multiplicity",
+            "missing"
+          ]
+        },
+        {
+          "doc": "SAP",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "analysis (populations|sets)",
+            "full analysis set",
+            "per[- ]protocol",
+            "safety (analysis )?set"
+          ]
+        },
+        {
+          "doc": "SAP",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "baseline"
+          ],
+          "max_words": 80
+        },
+        {
+          "doc": "SAP",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "primary endpoint",
+            "primary analysis"
+          ],
+          "keywords": [
+            "regression",
+            "adjust",
+            "hypothes",
+            "odds ratio",
+            "0.05"
+          ]
+        },
+        {
+          "doc": "SAP",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "statistical methods",
+            "secondary"
+          ]
+        },
+        {
+          "doc": "SAP",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "subgroup"
+          ]
+        },
+        {
+          "doc": "SAP",
+          "extract": "summarize",
+          "priority": 1,
+          "headings": [
+            "adverse",
+            "safety analys"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 2,
+          "headings": [
+            "interim analys",
+            "methods of analysis",
+            "statistical considerations",
+            "statistical analysis",
+            "statistical"
+          ],
+          "m11_hint": "10"
+        }
+      ],
+      "prohibited_sources": [
+        "TLF"
+      ],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "run-in bold sub-labels in this order: Analysis sets; General methods; Baseline characteristics; Primary analysis; Secondary analyses; Subgroup analyses; Safety analyses; Missing data; Interim analysis",
+        "max_words": 700,
+        "tense": "past"
+      },
+      "fallback": null,
+      "qc": [
+        "no SAP title page/approval block/TOC text",
+        "no page headers",
+        "covariates = 9.4.3 stratification factors",
+        "length ≤ 700 words; details → Appendix 16.1.10"
+      ]
+    },
+    {
+      "id": "9.7.2",
+      "template_heading": "DETERMINATION OF SAMPLE SIZE",
+      "aliases": [],
+      "ich_e3": "9.7.2",
+      "content_class": "METHODS",
+      "purpose": "Assumptions, effect size, power, alpha, test, dropout, resulting N per arm and total, software.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "sample size",
+            "statistical rationale",
+            "number of (subjects|patients)"
+          ],
+          "m11_hint": "10.9",
+          "keywords": [
+            "power",
+            "alpha",
+            "drop",
+            "per group",
+            "PASS",
+            "nQuery"
+          ]
+        },
+        {
+          "doc": "SAP",
+          "extract": "tense_shift",
+          "priority": 2,
+          "headings": [
+            "sample size"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": [
+        "arithmetic check: evaluable/(1−dropout) ≈ total",
+        "flag internal inconsistencies between protocol paragraphs"
+      ]
+    },
+    {
+      "id": "9.8",
+      "template_heading": "CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES",
+      "aliases": [],
+      "ich_e3": "9.8",
+      "content_class": "CONDUCT",
+      "purpose": "Changes in conduct (non-amendment) and changes in planned analyses (SAP vs protocol, post-hoc analyses).",
+      "sources": [
+        {
+          "doc": "SAP",
+          "extract": "tense_shift",
+          "priority": 1,
+          "headings": [
+            "changes (in|to) (the )?planned analys",
+            "deviations from (the )?protocol analys"
+          ]
+        },
+        {
+          "doc": "CONDUCT",
+          "extract": "summarize",
+          "priority": 1,
+          "note": "conduct changes (site closures, procedural changes)"
+        },
+        {
+          "doc": "GENERATED",
+          "extract": "diff",
+          "priority": 1,
+          "note": "auto-diff SAP analysis definitions vs protocol §statistics"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "two run-in labels: 'Changes in study conduct' / 'Changes in planned analyses'"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "9.8.1",
+      "template_heading": "PROTOCOL AMENDMENTS",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "CONDUCT",
+      "purpose": "Each amendment: number, date, key changes, rationale, number of patients enrolled before it.",
+      "sources": [
+        {
+          "doc": "CONDUCT",
+          "extract": "table_fill",
+          "priority": 1,
+          "note": "amendments[] version, date, summary"
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "table_fill",
+          "priority": 2,
+          "exclude_headings": [
+            "notification"
+          ],
+          "headings": [
+            "revision history",
+            "summary of changes",
+            "document history",
+            "amendment (history|summary)"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "exact_value",
+          "priority": 3,
+          "headings": [
+            "title page"
+          ],
+          "note": "current version/date at minimum"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "form": "table: Version | Date | Summary of changes"
+      },
+      "fallback": "Protocol Version 1.0 (Dated 12 Oct 2016). The clinical trial was conducted in full compliance with original Protocol Version 1.0 without subsequent formal protocol amendments.",
+      "qc": []
+    },
+    {
+      "id": "10",
+      "template_heading": "STUDY POPULATION",
+      "aliases": [],
+      "ich_e3": "10",
+      "content_class": "RESULTS",
+      "purpose": "Parent heading; optional CONSORT figure.",
+      "sources": [],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "DISPOSITION"
+      ],
+      "template_objects": [
+        {
+          "object": "CONSORT/disposition flow diagram",
+          "fill": "from DISPOSITION TLF only"
+        }
+      ],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "10.1",
+      "template_heading": "DISPOSITION OF PATIENTS",
+      "aliases": [],
+      "ich_e3": "10.1",
+      "content_class": "RESULTS",
+      "purpose": "Numbers screened, randomised, treated/examined, completed, discontinued with reasons, by arm; analysis-set membership.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1,
+          "note": "DISPOSITION; fall back to denominators in other TLFs only for analysed N, labelled as such"
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "DISPOSITION",
+        "ANALYSIS_SETS"
+      ],
+      "template_objects": [
+        {
+          "object": "Table IV Disposition of patients",
+          "fill": "columns = canonical arms + Total; rows from TLF (replace 'injection' rows); 'Source Data: Listing xx' → actual listing/TLF id"
+        }
+      ],
+      "output": {
+        "form": "2–4 sentence narrative + Table IV",
+        "tense": "past"
+      },
+      "fallback": "[DATA REQUIRED — Disposition TLF: screened, screen failures, randomised, examined, completed follow-up, discontinued by reason, by arm]",
+      "qc": [
+        "arm Ns equal 11.1",
+        "no protocol text"
+      ]
+    },
+    {
+      "id": "10.2",
+      "template_heading": "PROTOCOL DEVIATIONS",
+      "aliases": [],
+      "ich_e3": "10.2",
+      "content_class": "RESULTS",
+      "purpose": "Important deviations by category and arm/site; effect on analysis sets.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        },
+        {
+          "doc": "CONDUCT",
+          "extract": "table_fill",
+          "priority": 1,
+          "note": "deviation log"
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "PROTOCOL_DEVIATIONS"
+      ],
+      "template_objects": [
+        {
+          "object": "Table V Protocol deviations",
+          "fill": "categories from protocol/SAP deviation definitions; counts from TLF/log; never pre-fill zeros"
+        }
+      ],
+      "output": {},
+      "fallback": "[DATA REQUIRED — protocol deviation summary by category and arm]",
+      "qc": [
+        "template zeros removed unless sourced"
+      ]
+    },
+    {
+      "id": "11",
+      "template_heading": "EFFICACY EVALUATIONS",
+      "aliases": [],
+      "ich_e3": "11",
+      "content_class": "RESULTS",
+      "purpose": "Parent heading.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "11.1",
+      "template_heading": "DATA SETS ANALYSED",
+      "aliases": [],
+      "ich_e3": "11.1",
+      "content_class": "RESULTS",
+      "purpose": "Number of patients in each analysis set by arm, reasons for exclusion. One-sentence definitions with pointer to 9.7.1.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        },
+        {
+          "doc": "SAP",
+          "extract": "one_line_pointer",
+          "priority": 2,
+          "headings": [
+            "analysis (populations|sets)"
+          ],
+          "note": "≤1 sentence per set + 'see Section 9.7.1'"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "ANALYSIS_SETS",
+        "DISPOSITION",
+        "EFFICACY_PRIMARY",
+        "EFFICACY_SUBGROUP"
+      ],
+      "template_objects": [],
+      "output": {
+        "rule": "If no analysis-set TLF, derive N by arm from the denominators of the primary/overall rows of efficacy TLFs and label 'as reported in Table x'"
+      },
+      "fallback": null,
+      "qc": [
+        "no full SAP definitions pasted",
+        "Ns consistent with 10.1/11.2"
+      ]
+    },
+    {
+      "id": "11.2",
+      "template_heading": "DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS",
+      "aliases": [],
+      "ich_e3": "11.2",
+      "content_class": "RESULTS",
+      "purpose": "Summary of demographics, disease characteristics, relevant history by arm (+ site/operator characteristics where SAP lists them); comparability statement.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "DEMOGRAPHICS_BASELINE",
+        "SITE_INVESTIGATOR_CHARACTERISTICS",
+        "PRIOR_CONMED"
+      ],
+      "template_objects": [
+        {
+          "object": "Table XX Demographics of the Study Patients",
+          "fill": "rebuild from TLF; drop Height/Weight/BMI rows if not in TLF; add genotype/history rows if present"
+        }
+      ],
+      "output": {
+        "llm": true,
+        "prompt_id": "RESULTS_NARRATIVE",
+        "form": "narrative (key characteristics with numbers) + table(s)"
+      },
+      "fallback": "[DATA REQUIRED — baseline characteristics TLF per SAP baseline list, by arm]",
+      "qc": [
+        "every number traced to TLF"
+      ]
+    },
+    {
+      "id": "11.3",
+      "template_heading": "MEASUREMENTS OF TREATMENT COMPLIANCE",
+      "aliases": [],
+      "ich_e3": "11.3",
+      "content_class": "RESULTS",
+      "purpose": "Compliance results. Investigator-administered single-procedure/device studies: state that compliance was not applicable and why (protocol pointer).",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "one_line_pointer",
+          "priority": 2,
+          "headings": [
+            "compliance"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "EXPOSURE_COMPLIANCE"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "11.4",
+      "template_heading": "STUDY DURATION",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "RESULTS",
+      "purpose": "Actual duration of participation/follow-up by arm; overall study period.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        },
+        {
+          "doc": "CONDUCT",
+          "extract": "exact_value",
+          "priority": 1,
+          "note": "FPFV/LPLV"
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "EXPOSURE_COMPLIANCE",
+        "DISPOSITION"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": "Report FPFV–LPLV from CONDUCT; '[DATA REQUIRED — time on study by arm]'",
+      "qc": []
+    },
+    {
+      "id": "11.5",
+      "template_heading": "EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA",
+      "aliases": [],
+      "ich_e3": "11.4",
+      "content_class": "RESULTS",
+      "purpose": "Parent heading.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "11.5.1",
+      "template_heading": "ANALYSIS OF EFFICACY",
+      "aliases": [],
+      "ich_e3": "11.4.1",
+      "content_class": "RESULTS",
+      "purpose": "Primary endpoint result first (estimate, CI, p, analysis set, model), then sensitivity, then secondary endpoints in SAP order, then subgroups. Each with in-text table and TLF reference.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1,
+          "note": "ordered: EFFICACY_PRIMARY → EFFICACY_SECONDARY (SAP order) → EFFICACY_SUBGROUP"
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "EFFICACY_PRIMARY",
+        "EFFICACY_SECONDARY",
+        "EFFICACY_SUBGROUP"
+      ],
+      "template_objects": [],
+      "output": {
+        "llm": true,
+        "prompt_id": "RESULTS_NARRATIVE",
+        "form": "sub-labels per endpoint group; narrative + in-text tables",
+        "tense": "past",
+        "rules": [
+          "state confirmatory vs exploratory per SAP",
+          "report model-based estimate if TLF has it, else crude rates labelled 'crude'",
+          "no interpretation beyond the data"
+        ]
+      },
+      "fallback": "Per missing endpoint: '[DATA REQUIRED — <endpoint> per SAP §x: <statistic> by arm]'",
+      "qc": [
+        "primary result present or explicitly flagged",
+        "numbers traced",
+        "arm labels canonical"
+      ]
+    },
+    {
+      "id": "11.5.2",
+      "template_heading": "STATISTICAL/ANALYTICAL ISSUES",
+      "aliases": [],
+      "ich_e3": "11.4.2",
+      "content_class": "RESULTS",
+      "purpose": "Covariate adjustment, multicentre issues (centre effects), multiplicity, sensitivity analyses, subsets, deviations' impact.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1,
+          "note": "EFFICACY_SENSITIVITY, by-centre tables"
+        },
+        {
+          "doc": "SAP",
+          "extract": "one_line_pointer",
+          "priority": 2,
+          "headings": [
+            "general considerations",
+            "multiplicity",
+            "subgroup",
+            "covariate"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "EFFICACY_SENSITIVITY",
+        "EFFICACY_SUBGROUP"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "11.5.2.1",
+      "template_heading": "HANDLING OF DROPOUTS OR MISSING DATA",
+      "aliases": [],
+      "ich_e3": "11.4.2.2",
+      "content_class": "RESULTS",
+      "purpose": "How dropouts/missing data were handled (SAP pointer) and how much was actually missing (TLF). Replace the template's instruction text.",
+      "sources": [
+        {
+          "doc": "SAP",
+          "extract": "one_line_pointer",
+          "priority": 1,
+          "headings": [
+            "missing",
+            "general considerations"
+          ],
+          "keywords": [
+            "missing",
+            "imputation"
+          ]
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "one_line_pointer",
+          "priority": 2,
+          "headings": [
+            "drop-?outs?",
+            "missing data"
+          ]
+        },
+        {
+          "doc": "TLF",
+          "extract": "extract_footnotes",
+          "priority": 1,
+          "note": "TLF footnotes reporting missing/non-evaluable counts"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "EFFICACY_SENSITIVITY",
+        "DISPOSITION"
+      ],
+      "template_objects": [],
+      "output": {
+        "rule": "delete template instruction paragraph ('How if any dropouts were handled…')"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "11.5.3",
+      "template_heading": "TABULATION OF INDIVIDUAL RESPONSE DATA",
+      "aliases": [],
+      "ich_e3": "11.4.3",
+      "content_class": "INDEX",
+      "purpose": "Pointer to by-patient efficacy listings in 16.2.6.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "BY_PATIENT_LISTING"
+      ],
+      "template_objects": [],
+      "output": {
+        "form": "1 sentence cross-reference"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "11.5.4",
+      "template_heading": "DRUGDOSE AND RELATIONSHIP TO RESPONSE",
+      "aliases": [],
+      "ich_e3": "11.4.4",
+      "content_class": "RESULTS",
+      "purpose": "Dose/exposure–response results; if single dose/device, state not applicable.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "DOSE_RESPONSE_PKPD"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": "'Not applicable — the study did not include different doses/levels of exposure.' (only when protocol confirms single regimen)",
+      "qc": []
+    },
+    {
+      "id": "11.5.5",
+      "template_heading": "BY-PATIENT DISPLAYS",
+      "aliases": [],
+      "ich_e3": "11.4.6",
+      "content_class": "INDEX",
+      "purpose": "Pointer to patient-level displays (16.2.6).",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "BY_PATIENT_LISTING"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "11.5.6",
+      "template_heading": "EFFICACY CONCLUSIONS",
+      "aliases": [],
+      "ich_e3": "11.4.7",
+      "content_class": "SYNTHESIS",
+      "purpose": "Concise conclusions on primary then key secondary efficacy, consistent with results.",
+      "sources": [
+        {
+          "doc": "GENERATED",
+          "extract": "synthesize",
+          "priority": 1,
+          "note": "from 11.5.1, 11.5.2"
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "llm": true,
+        "prompt_id": "CONCLUSIONS",
+        "max_words": 200
+      },
+      "fallback": "Excimer Laser Coronary Atherectomy (ELCA®) demonstrated favorable efficacy in the treatment of patients with single or multivessel coronary artery disease. High procedural success rates and significant reductions in stenosis were achieved across treated lesions, supporting the efficacy of ELCA as an effective atherectomy modality in complex coronary lesions.",
+      "qc": []
+    },
+    {
+      "id": "12",
+      "template_heading": "SAFETY EVALUATION",
+      "aliases": [],
+      "ich_e3": "12",
+      "content_class": "RESULTS",
+      "purpose": "Parent heading.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "12.1",
+      "template_heading": "EXTENT OF EXPOSURE",
+      "aliases": [],
+      "ich_e3": "12.1",
+      "content_class": "RESULTS",
+      "purpose": "Exposure by arm: duration/number of doses; device/procedure studies: number of procedures, procedure/device-use time.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "EXPOSURE_COMPLIANCE"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": "[DATA REQUIRED — exposure TLF by arm]",
+      "qc": []
+    },
+    {
+      "id": "12.2",
+      "template_heading": "ADVERSE EVENTS (AE’s)",
+      "aliases": [],
+      "ich_e3": "12.2",
+      "content_class": "RESULTS",
+      "purpose": "Parent heading; one-line pointer to AE collection method in 9.5.1.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "12.2.1",
+      "template_heading": "BRIEF SUMMARY OF ADVERSE EVENTS",
+      "aliases": [],
+      "ich_e3": "12.2.1",
+      "content_class": "RESULTS",
+      "purpose": "Overview: patients with ≥1 AE, SAE, related AE, AE leading to discontinuation, deaths, by arm.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "AE_OVERVIEW"
+      ],
+      "template_objects": [],
+      "output": {
+        "llm": true,
+        "prompt_id": "RESULTS_NARRATIVE"
+      },
+      "fallback": "[DATA REQUIRED — AE overview table by arm (patients with ≥1 AE/SAE/ADE/SADE, deaths)]",
+      "qc": [
+        "no AE/SAE definitions",
+        "no causality scale text"
+      ]
+    },
+    {
+      "id": "12.2.2",
+      "template_heading": "INCIDENCE OFADVERSE EVENTS",
+      "aliases": [],
+      "ich_e3": "12.2.2",
+      "content_class": "RESULTS",
+      "purpose": "AEs by SOC/PT (or event type) and severity/grade by arm.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "AE_INCIDENCE"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": "[DATA REQUIRED — AE incidence by type/SOC/PT and severity (AGREE grade for endoscopy) by arm]",
+      "qc": []
+    },
+    {
+      "id": "12.2.3",
+      "template_heading": "TREATMENT RELATED ADVERSE EVENTS",
+      "aliases": [],
+      "ich_e3": "12.2.2",
+      "content_class": "RESULTS",
+      "purpose": "Related AEs (drug-/device-/procedure-related; ADE/SADE for devices) by arm.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "AE_RELATED"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": "[DATA REQUIRED — related AEs/ADEs by arm]",
+      "qc": []
+    },
+    {
+      "id": "12.2.4",
+      "template_heading": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+      "aliases": [],
+      "ich_e3": "12.2.4",
+      "content_class": "INDEX",
+      "purpose": "Pointer to Listing 16.2.7.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "AE_LISTING"
+      ],
+      "template_objects": [],
+      "output": {
+        "form": "1 sentence cross-reference with listing id"
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "12.3",
+      "template_heading": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+      "aliases": [],
+      "ich_e3": "12.3",
+      "content_class": "RESULTS",
+      "purpose": "SAEs/SADEs and other significant AEs (AESI, discontinuations) by arm with brief narratives.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "SAE_SIGNIFICANT"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": "[DATA REQUIRED — SAE/SADE table and narratives]",
+      "qc": []
+    },
+    {
+      "id": "12.4",
+      "template_heading": "DEATHS",
+      "aliases": [],
+      "ich_e3": "12.3.1.1",
+      "content_class": "RESULTS",
+      "purpose": "Deaths by arm with cause and relationship; 'No deaths were reported' only if a TLF states it.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "DEATHS",
+        "AE_OVERVIEW"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": "[DATA REQUIRED — deaths listing]",
+      "qc": []
+    },
+    {
+      "id": "12.5",
+      "template_heading": "CLINICAL LABORATORY EVALUATION",
+      "aliases": [],
+      "ich_e3": "12.4",
+      "content_class": "RESULTS",
+      "purpose": "Lab results; if no labs collected per protocol, state not applicable.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        },
+        {
+          "doc": "PROTOCOL",
+          "extract": "one_line_pointer",
+          "priority": 2,
+          "headings": [
+            "laborator"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "LABORATORY"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": "If protocol SoA has no laboratory assessments: 'No clinical laboratory evaluations were planned or performed.'",
+      "qc": []
+    },
+    {
+      "id": "12.5.1",
+      "template_heading": "EVALUATION OF EACH LABORATORY PARAMETER",
+      "aliases": [],
+      "ich_e3": null,
+      "content_class": "RESULTS",
+      "purpose": "Per-parameter shifts/abnormalities.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "LABORATORY"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": "Not applicable when 12.5 not applicable.",
+      "qc": []
+    },
+    {
+      "id": "12.6",
+      "template_heading": "VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY",
+      "aliases": [],
+      "ich_e3": "12.5",
+      "content_class": "RESULTS",
+      "purpose": "Vitals, physical exam, ECG, tolerability/comfort scales.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "table_rebuild",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "tlf_categories": [
+        "VITALS_PE_ECG_OTHER"
+      ],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "12.7",
+      "template_heading": "SAFETY CONCLUSIONS",
+      "aliases": [],
+      "ich_e3": "12.6",
+      "content_class": "SYNTHESIS",
+      "purpose": "Overall safety profile conclusion from 12.1–12.6.",
+      "sources": [
+        {
+          "doc": "GENERATED",
+          "extract": "synthesize",
+          "priority": 1
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "llm": true,
+        "prompt_id": "CONCLUSIONS",
+        "max_words": 150
+      },
+      "fallback": "The safety profile of Excimer Laser Coronary Atherectomy was favorable throughout the index procedure and 30-day clinical follow-up. There were no unanticipated serious adverse device effects, and the low incidence of major adverse cardiac events confirms the procedural safety of ELCA in the evaluated CAD population.",
+      "qc": []
+    },
+    {
+      "id": "13",
+      "template_heading": "DISCUSSION AND OVERALL CONCLUSIONS",
+      "aliases": [],
+      "ich_e3": "13",
+      "content_class": "SYNTHESIS",
+      "purpose": "Efficacy and safety results in context of rationale (7.2), design limitations (9.2), benefit–risk, implications.",
+      "sources": [
+        {
+          "doc": "GENERATED",
+          "extract": "synthesize",
+          "priority": 1,
+          "note": "from 7.2, 9.2, 11.5.6, 12.7"
+        }
+      ],
+      "prohibited_sources": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {
+        "llm": true,
+        "prompt_id": "DISCUSSION",
+        "max_words": 500
+      },
+      "fallback": null,
+      "qc": []
+    },
+    {
+      "id": "14",
+      "template_heading": "TABLES, FIGURES AND GRAPHS",
+      "aliases": [],
+      "ich_e3": "14",
+      "content_class": "INDEX",
+      "purpose": "ALL tables, figures and listings of the TLF package (G15), each in G13 format (title → 10–15-line summary → table → caption), grouped 14.1 demographic/administrative, 14.2 efficacy, 14.3 safety/exposure, 14.4 listings; preceded by an index table.",
+      "sources": [
+        {
+          "doc": "TLF",
+          "extract": "tlf_verbatim",
+          "priority": 1,
+          "note": "every TLF; values verbatim"
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [
+        "DISPOSITION",
+        "PROTOCOL_DEVIATIONS",
+        "ANALYSIS_SETS",
+        "DEMOGRAPHICS_BASELINE",
+        "SITE_INVESTIGATOR_CHARACTERISTICS",
+        "PRIOR_CONMED",
+        "EXPOSURE_COMPLIANCE",
+        "EFFICACY_PRIMARY",
+        "EFFICACY_SECONDARY",
+        "EFFICACY_SUBGROUP",
+        "EFFICACY_SENSITIVITY",
+        "DOSE_RESPONSE_PKPD",
+        "AE_OVERVIEW",
+        "AE_INCIDENCE",
+        "AE_RELATED",
+        "AE_LISTING",
+        "SAE_SIGNIFICANT",
+        "DEATHS",
+        "LABORATORY",
+        "VITALS_PE_ECG_OTHER",
+        "INVESTIGATOR_LIST",
+        "BY_PATIENT_LISTING"
+      ],
+      "template_objects": [],
+      "output": {
+        "form": "index table, then each TLF in G13 format",
+        "llm": true,
+        "prompt_id": "TABLE_SUMMARY"
+      },
+      "fallback": null,
+      "qc": [
+        "count of TLFs in Section 14 equals count in TLF package",
+        "every TLF has a summary of 10–15 lines",
+        "values identical to TLF"
+      ]
+    },
+    {
+      "id": "15",
+      "template_heading": "REFERENCES",
+      "aliases": [],
+      "ich_e3": "15",
+      "content_class": "INDEX",
+      "purpose": "Literature cited in the CSR body (Vancouver style), renumbered in order of citation.",
+      "sources": [
+        {
+          "doc": "PROTOCOL",
+          "extract": "citation_list",
+          "priority": 1,
+          "headings": [
+            "references",
+            "literature"
+          ]
+        },
+        {
+          "doc": "SAP",
+          "extract": "citation_list",
+          "priority": 1,
+          "headings": [
+            "references"
+          ]
+        }
+      ],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [],
+      "output": {},
+      "fallback": null,
+      "qc": [
+        "only references actually cited in the CSR",
+        "citation numbers renumbered consistently with body"
+      ]
+    },
+    {
+      "id": "16",
+      "template_heading": "APPENDICES",
+      "aliases": [],
+      "ich_e3": "16",
+      "content_class": "INDEX",
+      "purpose": "Appendix index; each 16.1.x item points to the source document or states not applicable.",
+      "sources": [],
+      "prohibited_sources": [],
+      "tlf_categories": [],
+      "template_objects": [
+        {
+          "object": "16.1.1 Protocol and Protocol Amendments",
+          "fill": "protocol final version + amendment list (9.8.1)"
+        },
+        {
+          "object": "16.1.2 Case Report Form",
+          "fill": "eCRF version (EDC system named in protocol)"
+        },
+        {
+          "object": "16.1.3 Ethics Committees and Subject Information",
+          "fill": "IEC list + sample ICF"
+        },
+        {
+          "object": "16.1.4 Regulatory Approval / Investigators",
+          "fill": "INVESTIGATOR_LIST TLF"
+        },
+        {
+          "object": "16.1.7 Randomisation Code",
+          "fill": "randomisation method/system (9.4.3)"
+        },
+        {
+          "object": "16.1.8 Study Drugs",
+          "fill": "batch/software versions (9.4.2)"
+        },
+        {
+          "object": "16.1.10 Statistical Analysis Plan",
+          "fill": "SAP version/date"
+        },
+        {
+          "object": "16.1.12 Publications based on the study",
+          "fill": "CONDUCT publications / TLF header citations"
+        },
+        {
+          "object": "16.2 Patient data listings",
+          "fill": "listing index from TLF (BY_PATIENT_LISTING, AE_LISTING)"
+        }
+      ],
+      "output": {},
+      "fallback": null,
+      "qc": []
+    }
+  ]
+}

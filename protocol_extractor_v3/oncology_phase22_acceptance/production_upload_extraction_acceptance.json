@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "boundary": "direct_service",
+  "browser_upload": "BLOCKED",
+  "reason_browser": "No browser automation tool is available in this session.",
+  "apptest_executed": false,
+  "gemma_extract_pdf": "NOT_RUN",
+  "handler_calls_process_upload": true,
+  "text_pdf_disposition": "legacy_extract",
+  "docx_disposition": "adapter_only",
+  "xlsx_formula": "=1+1",
+  "xlsx_cached_value": null,
+  "corrupt_status": "INCOMPLETE",
+  "file_hash_preserved": true,
+  "identity_status": [
+    "UNASSESSED"
+  ],
+  "scope": "Direct call of csr_upload_service.process_upload. This is not a Streamlit upload and not Gemma extraction."
+}

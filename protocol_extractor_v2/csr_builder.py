@@ -25,6 +25,7 @@ import os
 import re
 from dataclasses import dataclass, field
 from datetime import date
+from csr_exc import swallow
 
 # Where a value came from. Drives the provenance badge in the UI.
 SRC_METADATA = "metadata"      # structured extraction, highest trust
@@ -247,8 +248,8 @@ def _title_page_llm_context(result, max_chars: int = 42000) -> str:
         admin = _pdf_front_text(result, pages=6)
         if admin.strip():
             parts.append("Protocol cover / administrative pages:\n" + admin[:6000])
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_builder")
     blob = "\n\n---\n\n".join(p for p in parts if p.strip())
     return blob[:max_chars]
 
@@ -331,8 +332,8 @@ def _protocol_amendment_label(result) -> tuple[str, str]:
         anum = (prov.get("amendment_number") or "").strip()
         if sid and anum:
             return sid, anum
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_builder")
     return "", ""
 
 
@@ -369,8 +370,8 @@ def _apply_deterministic_identity(page, result) -> None:
         try:
             import study_package_gate as _spg
             page.cover_date = _spg.protocol_cover_date(getattr(result, "pdf_bytes", b"") or b"")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_builder")
     _pf = page.fields.get("protocol")
     if _pf is None or not _pf.filled or _title_value_is_placeholder(_pf.value):
         value = ""
@@ -397,8 +398,8 @@ def _apply_deterministic_identity(page, result) -> None:
             ctx = sc.extract_study_context(result)
             if ctx.sponsor.value:
                 page.fields["sponsors"] = CSRValue(ctx.sponsor.value, SRC_PROTOCOL, "labeled sponsor")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_builder")
     ctx_obj = getattr(page, "study_context", None)
     if ctx_obj is not None:
         _pn = getattr(getattr(ctx_obj, "protocol_number", None), "value", "") or ""
@@ -424,8 +425,8 @@ def _apply_deterministic_identity(page, result) -> None:
                 f"amendment {anum}", SRC_PROTOCOL, "Protocol Amendment line from amended protocol")
         elif _pn and (not cur_v or _title_value_is_placeholder(cur_v)):
             page.fields["protocol"] = CSRValue(_pn, SRC_PROTOCOL, "protocol number from package")
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_builder")
 
     _sdesc = page.fields.get("study_description")
     if _sdesc is None or not _sdesc.filled or _title_value_is_placeholder(_sdesc.value):
@@ -441,8 +442,8 @@ def _apply_deterministic_identity(page, result) -> None:
                 line = re.sub(r"\s+", " ", m.group(1)).strip()
                 if 20 <= len(line) <= 200:
                     short = line.split(". ")[0].strip() + ("." if ". " in line else "")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_builder")
         page.fields["study_description"] = CSRValue(short[:200], SRC_PROTOCOL, "planned design from synopsis")
 
     _td = page.fields.get("test_drug")
@@ -459,8 +460,8 @@ def _apply_deterministic_identity(page, result) -> None:
                 st = page.fields["study_title"].value
                 if "Deucrictibant" in st:
                     page.fields["test_drug"] = CSRValue("Deucrictibant", SRC_PROTOCOL, "from study title")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_builder")
 
     _ph = page.fields.get("clinical_phase")
     if _ph is None or not _ph.filled or _title_value_is_placeholder(_ph.value):
@@ -479,8 +480,8 @@ def _apply_deterministic_identity(page, result) -> None:
                     SRC_PROTOCOL,
                     "from latest-amendment synopsis",
                 )
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_builder")
     _ind2 = page.fields.get("indication")
     if _ind2 is None or not _ind2.filled:
         page.fields["indication"] = CSRValue(
@@ -498,8 +499,8 @@ def _apply_deterministic_identity(page, result) -> None:
                     SRC_PROTOCOL,
                     "verbatim sponsor from synopsis",
                 )
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_builder")
 
 
 def _protocol_date(result) -> str:
@@ -1315,7 +1316,28 @@ def _lift_summary_of_changes(pdf_bytes: bytes) -> str:
     body = _reflow_criteria("\n".join(kept).strip())
     body = re.sub(r"(?<=\S)\s+Deucrictibant\s+(?=•)", " ", body)
     body = re.sub(r"(?m)^Deucrictibant\s+(?=•)", "", body)
+    body = _format_amendment_bullets(body)
     return body[:18000].strip()
+
+
+def _format_amendment_bullets(text: str) -> str:
+    """User rule (Dec-16): render the §9.8.1 Protocol Amendments change list with EACH bullet on
+    its own line. PDF extraction + criteria reflow concatenate the Amendment 3.0/2.0 change bullets
+    into one run-on paragraph; this re-separates every top-level bullet (•), sub-bullet (−/–), and
+    amendment-section intro ("Substantive changes in Amendment X included the following:", "NOTE:",
+    "In addition, changes made in Amendment ...") onto its own line."""
+    t = text or ""
+    # Each top-level bullet starts a new line (collapse any leading whitespace before the glyph).
+    t = re.sub(r"[ \t]*•[ \t]*", "\n• ", t)
+    # Sub-bullets (en/em dash markers) start a new, indented line.
+    t = re.sub(r"[ \t]*[−–][ \t]+", "\n    − ", t)
+    # Amendment-section intros and notes onto their own line (blank line before for readability).
+    t = re.sub(r"[ \t]*(Substantive changes in Amendment\s+[\d.]+\s+included the following:)",
+               r"\n\n\1", t)
+    t = re.sub(r"[ \t]*(NOTE:\s*the current amendment)", r"\n\n\1", t, flags=re.I)
+    t = re.sub(r"[ \t]*(In addition, changes made in Amendment)", r"\n\n\1", t)
+    t = re.sub(r"\n{3,}", "\n\n", t)        # collapse excess blank lines
+    return re.sub(r"[ \t]+\n", "\n", t).strip()
 
 
 def extract_sec981_protocol_text(result, title_page: "CSRTitlePage | None" = None) -> str:
@@ -2014,8 +2036,8 @@ def _has_text_layer(result) -> bool:
                 doc.close()
                 return True
         doc.close()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_builder")
     return False
 
 
@@ -2521,7 +2543,7 @@ _LOCATION_PATS: list[re.Pattern] = [
 def _extract_study_location(result) -> CSRValue:
     """CSR §9.1.2 STUDY LOCATION, lifted from the protocol IF it has a study-location / study-sites
     / number-of-centres section. Many protocols don't state it as a section -- then this returns a
-    TODO and the UI's manual entry is used instead."""
+    writer completion is required and the UI's manual entry is used instead."""
     if not _has_text_layer(result):
         return CSRValue("", SRC_TODO, "No text layer (scanned PDF) — enter §9.1.2 manually")
     running = _running_lines(result) | _repeated_lines(result)
@@ -2731,10 +2753,9 @@ def extract_treatments(result, *, use_llm: bool = True) -> dict:
             else CSRValue("", SRC_TODO, _TREAT_TODO[key])
     for k in _TREAT_KEYS:
         out[k] = val(k)
-    # 9.4.7: assemble the four temporal buckets into one labelled block.
-    labels = [("Prior therapy", "prior_therapy"), ("Concomitant therapy", "concomitant_therapy"),
-              ("Prohibited / restricted therapy", "prohibited_therapy"),
-              ("Rescue / supportive therapy", "rescue_therapy")]
+    # 9.4.7: PRIOR and CONCOMITANT therapy only (user rule). Prohibited/restricted and
+    # rescue/supportive therapy are intentionally NOT rendered under §9.4.7.
+    labels = [("Prior therapy", "prior_therapy"), ("Concomitant therapy", "concomitant_therapy")]
     lines = []
     for lab, key in labels:
         v = clean(key)
@@ -3664,8 +3685,8 @@ def _protocol_design_discussion(result, cap: int = 12000) -> str:
                 body = _intro_reflow("\n".join(captured))
                 if len(body) >= 150:
                     return body[:cap]
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_builder")
 
     try:
         import fitz
@@ -3683,8 +3704,8 @@ def _protocol_design_discussion(result, cap: int = 12000) -> str:
             body = _intro_reflow(body)
             if len(body) >= 150:
                 return body[:cap]
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_builder")
     return ""
 
 
@@ -4074,8 +4095,8 @@ def _intro_figures(result) -> list[tuple[bytes, str]]:
                         if len(figs) >= 12:
                             doc.close()
                             return figs
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_builder")
     doc.close()
     return figs
 
@@ -4104,15 +4125,15 @@ def _figure_region(pg, cap_rect):
                     and not (r.width > pr.width * 0.95 and r.height > pr.height * 0.9)
                     and r.y0 < pr.height - 60):                    # skip the page footer bar
                 rects.append(r)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_builder")
     for im in pg.get_images(full=True):
         try:
             for rc in pg.get_image_rects(im[0]):
                 if rc.width >= 60 and rc.height >= 60:
                     rects.append(rc)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_builder")
     if not rects:
         return None
     rects.sort(key=lambda r: r.y0)
@@ -4140,6 +4161,61 @@ def _figure_region(pg, cap_rect):
     return reg
 
 
+# Crop ratios (x0,y0,x1,y1 as page-size fractions) for a FLAT full-page-image
+# study-design schematic: drop the running header at the top and the trailing
+# "6.1.1 Schedule of Events" line + page footer at the bottom, keeping the
+# "Figure 1: Study Design" caption, the Adults/Adolescents schematic, and its
+# abbreviation footnotes. Verified against this protocol's v1.0 (p.68) and
+# Amendment 4.1 (p.150), which are both single full-page images with no text layer.
+_SCHEMA_PAGE_CROP = (0.045, 0.082, 0.955, 0.775)
+
+
+def _full_page_study_schema(doc):
+    """Return (png_bytes, caption) for the protocol's own study-design schematic when
+    it is a FLAT full-page image (no text layer) -- the case the caption/vector logic
+    below cannot see. Identified as: a near-full-page image whose section-6.1 "Overall
+    Study Design" narrative immediately precedes it and whose following page is the
+    Schedule of Events (Table 4). Cropped per ``_SCHEMA_PAGE_CROP`` so the running
+    header and the trailing "6.1.1 Schedule of Events" line are removed. None if absent.
+    """
+    import fitz
+    N = doc.page_count
+    for i in range(N):
+        pg = doc[i]
+        if len((pg.get_text("text") or "").strip()) > 12:
+            continue                                   # has a text layer -> not a flat schematic
+        pr = pg.rect
+        full = False
+        for im in pg.get_images(full=True):
+            for rc in pg.get_image_rects(im[0]):
+                if rc.width > pr.width * 0.80 and rc.height > pr.height * 0.80:
+                    full = True
+                    break
+            if full:
+                break
+        if not full:
+            continue
+        prev = ((doc[i - 1].get_text("text") if i >= 1 else "") + " "
+                + (doc[i - 2].get_text("text") if i >= 2 else "")).lower()
+        nxt = ((doc[i + 1].get_text("text") if i + 1 < N else "") + " "
+               + (doc[i + 2].get_text("text") if i + 2 < N else "")).lower()
+        if "overall study design" not in prev:
+            continue
+        if "schedule of events" not in nxt and "schedule of assessments" not in nxt:
+            continue
+        cx0, cy0, cx1, cy1 = _SCHEMA_PAGE_CROP
+        W, H = pr.width, pr.height
+        clip = fitz.Rect(cx0 * W, cy0 * H, cx1 * W, cy1 * H)
+        try:
+            import csr_figures as _cf
+            png = _cf._clip_to_png(pg, clip, doc=doc)
+        except Exception:
+            png = None
+        if png:
+            return (png, "Figure 1: Study Design")
+    return None
+
+
 def _study_schema_figure(result):
     """The protocol's study-design schematic / flow figure for CSR §9.1.1, rendered to PNG with
     its caption -> (png_bytes, caption) or None. Skips the List-of-Figures/TOC entry (dotted
@@ -4149,6 +4225,16 @@ def _study_schema_figure(result):
         doc = fitz.open(stream=result.pdf_bytes, filetype="pdf")
     except Exception:
         return None
+    # PREFER the protocol's own full-page study-design schematic (a flat full-page
+    # image, e.g. "Figure 1: Study Design") over a publication supplementary "Figure
+    # S1" that a text caption would otherwise match first.
+    try:
+        _fp = _full_page_study_schema(doc)
+    except Exception:
+        _fp = None
+    if _fp is not None:
+        doc.close()
+        return _fp
     best = None
     for p in range(doc.page_count):
         pg = doc[p]
@@ -4469,8 +4555,8 @@ def build_csr_title_page(result, *, use_llm: bool = True,
             not cur_v or normalize_personnel_value(cur_v) != cur_v
         ):
             page.fields["medical_officer"] = CSRValue(mm_norm, SRC_PROTOCOL, mm_note)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_builder")
 
     _pf = page.fields.get("protocol")
     if _pf is not None and _pf.filled:
@@ -4590,15 +4676,15 @@ def build_csr_title_page(result, *, use_llm: bool = True,
             if _dr:
                 page.rationale = CSRValue(
                     _dr, SRC_PROTOCOL, "lifted from the protocol's 'Rationale for Study Design' section")
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_builder")
 
     # §15 References (lifted from the protocol's own References/Bibliography) and §16 Appendices
     # (standard ICH E3 appendix index). Study-agnostic; no data invented.
     try:
         import csr_assembly as _ca
         page.references = _ca.references_content(result)
-        page.appendices = _ca.appendices_index()
+        page.appendices = _ca.appendices_index(result)
     except Exception:
         page.references, page.appendices = None, None
 
@@ -4650,8 +4736,8 @@ def build_csr_title_page(result, *, use_llm: bool = True,
     try:
         import csr_section_integrity as _si
         _si.apply_page_integrity(page, result, raw_intro=raw_intro if raw_intro.strip() else None)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_builder")
     return page
 
 
@@ -4680,8 +4766,8 @@ def _apply_title_page_llm_fields(page: CSRTitlePage, result, data: dict) -> None
                 from csr_frontmatter import normalize_personnel_value
 
                 v = normalize_personnel_value(v)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_builder")
         page.fields[key] = CSRValue(v, SRC_PROTOCOL)
 
 

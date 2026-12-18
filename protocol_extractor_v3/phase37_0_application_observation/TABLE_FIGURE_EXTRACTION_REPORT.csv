@@ -1,0 +1,6 @@
+path,module,output,repeated_in_csr_build
+Ruled tables,pdfplumber/TableIntelligence,TableArtifact,read from ExtractionResult
+Borderless,_structural_table_pass,vision HTML,may re-vision
+Table Sn,csr_assembly.extract_sn_tables,markdown+summary,parallel vision
+LangExtract refine,lx_tables,row cells,cached per text hash
+Figures,visual.py + csr_figures,png + narrative,explain_figures LLM

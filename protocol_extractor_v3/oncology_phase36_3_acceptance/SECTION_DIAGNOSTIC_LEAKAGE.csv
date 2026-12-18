@@ -1,0 +1,4 @@
+section_id,sentence,leak_status,required_action,study_id,after_sanitize
+SYN-P36-CARD-1001,No directly matching source evidence was identified for this section.,PRESENT,Keep the finding in the audit ledger. Remove it from clinical narrative.,SYN-P36-CARD-1001,False
+SYN-P36-NEURO-2001,No directly matching source evidence was identified for this section.,PRESENT,Keep the finding in the audit ledger. Remove it from clinical narrative.,SYN-P36-NEURO-2001,False
+SYN-P36-ONC-3001,No directly matching source evidence was identified for this section.,PRESENT,Keep the finding in the audit ledger. Remove it from clinical narrative.,SYN-P36-ONC-3001,False

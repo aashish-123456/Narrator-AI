@@ -22,7 +22,7 @@ PROTO = Path(os.environ.get(
     r"\ceaceebc-c80b-46cf-8d57-47b138c08176"
     r"\A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_1.pdf",
 ))
-TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc")
+TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
 
 
 def sha256_file(p: Path) -> str:

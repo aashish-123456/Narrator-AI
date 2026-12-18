@@ -40,7 +40,7 @@ def main() -> int:
     ) if (ROOT / "oncology_phase36_9_acceptance" / "PROTECTED_ASSET_HASHES.json").is_file() else {}
 
     pip_hash = sha256_file(ROOT / "pip_bridge.py")
-    tpl = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc")
+    tpl = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
     tpl_hash = sha256_file(tpl) if tpl.is_file() else "MISSING"
 
     status = "BLOCKED"

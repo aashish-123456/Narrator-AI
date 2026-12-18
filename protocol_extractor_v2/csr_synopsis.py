@@ -22,6 +22,7 @@ import re
 from dataclasses import dataclass, field
 
 from csr_builder import CSRValue, SRC_PROTOCOL, SRC_TODO, SRC_MANUAL, SRC_METADATA
+from csr_exc import swallow
 
 
 # ----------------------------------------------------------------- field model
@@ -390,8 +391,8 @@ def _synopsis_region_text(result) -> str:
         study_id = _study_id_from_text(txt)
     try:
         setattr(result, "_csr_synopsis_provenance", {})
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_synopsis")
     start = None
     win = _amendment_synopsis_search_window(txt, study_id)
     if win is not None:
@@ -399,8 +400,8 @@ def _synopsis_region_text(result) -> str:
         start = _synopsis_heading_match(txt, w0, w1)
         try:
             setattr(result, "_csr_synopsis_provenance", meta)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_synopsis")
     if start is None:
         m0 = None
         for pat in (
@@ -1473,8 +1474,8 @@ def detect_amendment(result) -> dict:
     text = (_front_text(result) if result is not None else "")[:40000]
     try:
         text = text + "\n" + _all_text(result, pages=3)[:6000]   # ensure the real cover page is included
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_synopsis")
     out = {"is_amendment": False, "number": "", "version": "", "date": "", "label": ""}
     if not text:
         return out
@@ -1983,12 +1984,12 @@ def build_csr_synopsis(result, title_page=None, sap_result=None,
     if _enrich_ok:
         try:
             _semantic_fill(syn, result)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_synopsis")
         try:
             enrich_synopsis(syn, result, sap_result=sap_result, use_llm=use_llm)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_synopsis")
 
     if verbatim and _verb_snap:
         for _k, _c in _verb_snap.items():
@@ -1998,23 +1999,23 @@ def build_csr_synopsis(result, title_page=None, sap_result=None,
             syn.extracted[_k] = CSRValue(_c.value, _c.source, _c.note)
     try:
         apply_sponsor_resolution(syn, result)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_synopsis")
 
     if title_page is not None and _enrich_ok:
         try:
             _backfill_diagnosis_inclusion(syn, title_page)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_synopsis")
     try:
         _fix_duration_treatment(syn)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_synopsis")
     if _enrich_ok:
         try:
             _fill_eval_from_endpoints_section(syn, result)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_synopsis")
 
     # CONDUCT/RESULTS GATING (spec STEP 5/7.4): n_analysed and publication are knowable only once the
     # study has run -- never populate them from Protocol text; revert a protocol/metadata value to the
@@ -2215,12 +2216,12 @@ def build_csr_synopsis(result, title_page=None, sap_result=None,
                 )
                 syn.fields["study_centres"] = _cv
                 syn.extracted["study_centres"] = CSRValue(_cv.value, _cv.source, _cv.note)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_synopsis")
     try:
         _reconcile_synopsis_table_fields(syn, result)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_synopsis")
     return syn
 
 

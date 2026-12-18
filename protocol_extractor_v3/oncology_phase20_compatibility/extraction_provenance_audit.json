@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "docx_file_hash": "32372b6d710ae4ea722be4850246023bf8de7ec2ba5582ace71dde480b11735e",
+  "footnote_limitation": "An absent footnotes key still becomes an empty list in csr_post_extraction.normalize_evidence."
+}

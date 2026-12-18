@@ -1,0 +1,61 @@
+# Phase 36 tests
+
+Command: `python tests_phase36_acceptance.py`
+
+- hierarchy: True
+- three_areas: True
+- formats: True
+- study_isolation: True
+- title_pages: True
+- synopses: True
+- abbreviations: True
+- tables: True
+- figures: True
+- renders: True
+- idempotency: True
+- phase35_conflict: True
+- phase35_safety: True
+- phase35_foreign: True
+- phase35_deviation: True
+- phase35_empty_source: True
+- gates: True
+- extraction_equivalence: True
+
+- `python tests_phase36_1_repair.py` — PASS, exit 0, passed 4, failed 0
+- `python tests_phase9_gate.py` — PASS, exit 0, passed 16, failed 0
+- `python tests_phase10_table_integrity.py` — PASS, exit 0, passed 12, failed 0
+- `python tests_phase11_provenance.py` — PASS, exit 0, passed 2, failed 0
+- `python tests_phase12_provenance.py` — PASS, exit 0, passed 11, failed 0
+- `python tests_phase13_identity_review.py` — PASS, exit 0, passed 5, failed 0
+- `python tests_phase14_reviewer_adjudication.py` — PASS, exit 0, passed 6, failed 0
+- `python tests_phase15_reviewer_authorization.py` — PASS, exit 0, passed 4, failed 0
+- `python tests_phase16_oidc_validation.py` — PASS, exit 0, passed 4, failed 0
+- `python tests_regression.py` — PASS, exit 0, passed 137, failed 0
+- `python tests_export_bridge.py` — PASS, exit 0, passed 23, failed 0
+- `python tests_csr_intelligence.py` — PASS, exit 0, passed 18, failed 0
+- `python tests_master_prompt.py` — PASS, exit 0, passed 48, failed 0
+- `python tests_csr_section_integrity.py` — PASS, exit 0, passed 6, failed 0
+- `python tests_frontmatter_direct.py` — PASS, exit 0, passed 49, failed 0
+- `python tests_phase17_acceptance.py` — NOT_RUN. Would rewrite historical Phase 17 artifacts.
+- `python tests_phase18_compatibility.py` — NOT_RUN. Would rewrite historical Phase 18 artifacts.
+- `python tests_phase19_compatibility.py` — NOT_RUN. Would rewrite historical Phase 19 artifacts.
+- `python tests_phase20_compatibility.py` — NOT_RUN. Would rewrite historical Phase 20 artifacts.
+- `python tests_phase21_acceptance.py` — NOT_RUN. Would rewrite historical Phase 21 artifacts.
+- `python tests_phase22_acceptance.py` — NOT_RUN. Would rewrite historical Phase 22 artifacts.
+- `python tests_phase23_acceptance.py` — NOT_RUN. Would rewrite historical Phase 23 artifacts.
+- `python tests_phase24_acceptance.py` — NOT_RUN. Would rewrite historical Phase 24 artifacts.
+- `python tests_phase25_acceptance.py` — NOT_RUN. Would rewrite historical Phase 25 artifacts.
+- `python tests_phase26_acceptance.py` — NOT_RUN. Would rewrite historical Phase 26 artifacts.
+- `python tests_phase27_acceptance.py` — NOT_RUN. Would rewrite historical Phase 27 artifacts.
+- `python tests_phase28_acceptance.py` — NOT_RUN. Would rewrite historical Phase 28 artifacts.
+- `python tests_phase29_acceptance.py` — NOT_RUN. Would rewrite historical Phase 29 artifacts.
+- `python tests_phase30_acceptance.py` — NOT_RUN. Would rewrite historical Phase 30 artifacts.
+- `python tests_phase31_acceptance.py` — NOT_RUN. Would rewrite historical Phase 31 artifacts.
+- `python tests_phase32_acceptance.py` — NOT_RUN. Would rewrite historical Phase 32 artifacts.
+- `python tests_phase33_acceptance.py` — NOT_RUN. Would rewrite historical Phase 33 artifacts.
+- `python tests_phase34_acceptance.py` — NOT_RUN. Would rewrite historical Phase 34 artifacts.
+- `python tests_phase35_acceptance.py` — NOT_RUN. Would rewrite historical Phase 35 artifacts.
+- `python tests_frontmatter.py` — NOT_RUN. pytest is not installed.
+- `python tests_post_extraction.py` — NOT_RUN. Writes the oncology post-extraction pilot directory.
+- `production OIDC review` — BLOCKED. OIDC remains unconfigured.
+- `qualified clinical review` — NOT_RUN. No qualified clinical reviewer was available in this synthetic engineering run.

@@ -1,0 +1,390 @@
+{
+  "gate_version": "CSR_PHASE9_GATE_V1",
+  "counts": {
+    "PASSED": 0,
+    "FAILED": 19,
+    "UNVERIFIED": 0
+  },
+  "checks": [
+    {
+      "evidence_id": "EV-000789",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-000789",
+        "title": "",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 2,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Extracted table",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-001060",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-001060",
+        "title": "Parameter | HD-WL (n = 369) | CADe (n = 364)",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 13,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Parameter | HD-WL (n = 369) | CADe (n = 364)",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-000800",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-000800",
+        "title": "Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 3,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-000815",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-000815",
+        "title": "Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 4,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-000830",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-000830",
+        "title": "Endoscopist | Centre | HD-WL n/n [%] [95% CI] | CADe n/n [%] [95% CI] | Overall n/n [%] [95% CI]",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 5,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Endoscopist | Centre | HD-WL n/n [%] [95% CI] | CADe n/n [%] [95% CI] | Overall n/n [%] [95% CI]",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-001041",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-001041",
+        "title": "HD-WL (n = 7) | CADe (n = 5) | Total (n = 12)",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 12,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "HD-WL (n = 7) | CADe (n = 5) | Total (n = 12)",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-000867",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-000867",
+        "title": "Endoscopist | Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 6,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Endoscopist | Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-000877",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-000877",
+        "title": "Endoscopist | Centre | HD-WL n/n [%] [95% CI] | CADe n/n [%] [95% CI] | Overall n/n [%] [95% CI]",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 7,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Endoscopist | Centre | HD-WL n/n [%] [95% CI] | CADe n/n [%] [95% CI] | Overall n/n [%] [95% CI]",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-000913",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-000913",
+        "title": "Endoscopist | Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 8,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Endoscopist | Centre | HD-WL n/N (%) [95% CI] | CADe n/N (%) [95% CI] | Overall n/N (%) [95% CI]",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-000924",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-000924",
+        "title": "Outcome | HD-WL | CADe | Effect estimate (95% CI) | p value",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 9,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Outcome | HD-WL | CADe | Effect estimate (95% CI) | p value",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-000975",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-000975",
+        "title": "",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 10,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Extracted table",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-001023",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-001023",
+        "title": "",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 11,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Extracted table",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-001047",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-001047",
+        "title": "",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 12,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Extracted table",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-001052",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-001052",
+        "title": "",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 12,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Extracted table",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-001074",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-001074",
+        "title": "",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 13,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Extracted table",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-001080",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-001080",
+        "title": "Propofol use | ADR HD-WL n/N (%) [95% CI] | ADR CADe n/N (%) [95% CI] | Overall ADR n/N (%) [95% CI] | SSL-DR HD-WL n/N ",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 14,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Propofol use | ADR HD-WL n/N (%) [95% CI] | ADR CADe n/N (%) [95% CI] | Overall ADR n/N (%) [95% CI] | SSL-DR HD-WL n/N ",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-001135",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-001135",
+        "title": "Histological / reference-standard classification | HD-WL n/N (%) | CADe n/N (%) | Total n/N (%)",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 15,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "Histological / reference-standard classification | HD-WL n/N (%) | CADe n/N (%) | Total n/N (%)",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-001147",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-001147",
+        "title": "First names | Surnames | Affiliations",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 16,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "First names | Surnames | Affiliations",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    },
+    {
+      "evidence_id": "EV-001150",
+      "result": "FAILED",
+      "reason": "CANDIDATE_OMITTED_SOURCE_TABLE",
+      "canonical": {
+        "evidence_id": "EV-001150",
+        "title": "First names | Surnames | Affiliations",
+        "caption": "",
+        "footnotes": [],
+        "abbreviations": null,
+        "page_number": 17,
+        "document_id": "Oncology study tables..pdf",
+        "grid_present": false,
+        "original_table_present": true
+      },
+      "candidate_title": "First names | Surnames | Affiliations",
+      "candidate_caption": "",
+      "candidate_footnotes": [],
+      "eligible_implied": false
+    }
+  ]
+}

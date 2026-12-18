@@ -1,0 +1,104 @@
+{
+  "document": {
+    "id": "4ef096dd-08ec-4871-8457-44d47ffa9da8",
+    "filename": "protocol.pdf",
+    "type": "protocol",
+    "source_quality": "native_digital",
+    "page_count": 1,
+    "coverage_pct": 100.0,
+    "confidence": 99.5,
+    "metadata": {
+      "classification": {
+        "confidence": 50.0,
+        "text_page_ratio": 1.0,
+        "ocr_required": false,
+        "encrypted": false,
+        "has_outline": false
+      },
+      "index": {
+        "source": "inferred",
+        "entries": 0
+      },
+      "fields": {
+        "protocol_number": "SYN-P34-8801",
+        "study_id": null,
+        "nct_number": null,
+        "eudract_number": null,
+        "version": null,
+        "phase": null,
+        "sponsor": null,
+        "title": null,
+        "author": null
+      },
+      "field_coverage_pct": 11.1,
+      "qa": {
+        "issues": [],
+        "issue_count": 0,
+        "review_queue_size": 0,
+        "llm_calls": 4,
+        "llm_cost_usd": 0.0
+      }
+    }
+  },
+  "index": [],
+  "pages": [
+    {
+      "page_number": 1,
+      "kind": "native",
+      "size": {
+        "width": 595.0,
+        "height": 842.0
+      },
+      "coverage_pct": 100.0,
+      "coverage_detail": {
+        "image_area_ratio": 0.0,
+        "chars": 1013,
+        "vector_drawings": 0,
+        "text": 100.0,
+        "tables": 100.0,
+        "images": 100.0,
+        "diagrams": 100.0,
+        "captions": 100.0,
+        "orphans_recovered": 0,
+        "failed_regions": 0
+      },
+      "confidence": 99.5,
+      "regions": [
+        {
+          "id": "8c5c02a7-02aa-41b8-9594-2271b52739f6",
+          "category": "text_table",
+          "kind": "paragraph",
+          "status": "extracted",
+          "bbox": [
+            0.12100840336134454,
+            0.07146674493712654,
+            1.0,
+            0.34119833903188096
+          ],
+          "reading_order": 0,
+          "provenance": {
+            "page": 1,
+            "bbox": [
+              0.12100840336134454,
+              0.07146674493712654,
+              1.0,
+              0.34119833903188096
+            ],
+            "agent": "TextExtractor",
+            "confidence": 99.5,
+            "escalated_to_vlm": false
+          },
+          "notes": null,
+          "text": "Protocol Number: SYN-P34-8801\nWritten informed consent is required before any study procedure.\nThe study rationale is to estimate the response rate of the SYN-P34 stent at Week 24.\nThe primary objective is to estimate the response rate at Week 24.\nThe study design is a randomized comparison of Arm SYN and Arm ALPHA.\nThe study location is one synthetic center.\nInclusion criteria: patients aged 18 years or older.\nExclusion criteria: prior stent placement.\nTreatments administered: Arm SYN receives the SYN-P34 stent.\nBlinding: the study is open-label.\nEfficacy is assessed as the response rate at Week 24. Safety assessments include adverse events, laborato\nThe efficacy variable is the response rate at Week 24.\nThe SAP prespecifies estimation of the response rate at Week 24. No hypothesis test is specified.\nThe planned sample size is 20 patients.\nThe analysis set includes patients who received the assigned stent. The analysis set includes 20 patients.\nMissing Week 24 response assessments are not imputed.",
+          "markdown": "Protocol Number: SYN-P34-8801 Written informed consent is required before any study procedure.\nThe study rationale is to estimate the response rate of the SYN-P34 stent at Week 24.\nThe primary objective is to estimate the response rate at Week 24.\nThe study design is a randomized comparison of Arm SYN and Arm ALPHA.\nThe study location is one synthetic center.\nInclusion criteria: patients aged 18 years or older.\nExclusion criteria: prior stent placement.\nTreatments administered: Arm SYN receives the SYN-P34 stent.\nBlinding: the study is open-label.\nEfficacy is assessed as the response rate at Week 24. Safety assessments include adverse events, laborato The efficacy variable is the response rate at Week 24.\nThe SAP prespecifies estimation of the response rate at Week 24. No hypothesis test is specified.\nThe planned sample size is 20 patients.\nThe analysis set includes patients who received the assigned stent. The analysis set includes 20 patients.\nMissing Week 24 response assessments are not imputed.",
+          "ocr_engines": {
+            "native": {
+              "confidence": 100.0,
+              "source": "pdf_text_layer"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

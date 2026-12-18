@@ -1,0 +1,18 @@
+{
+  "non_clinical": true,
+  "endpoint": "http://127.0.0.1:11434",
+  "endpoint_local": true,
+  "model": "mistral-small3.2:latest",
+  "model_verified": true,
+  "timeout_s": 90,
+  "num_predict": 40,
+  "num_ctx": 1024,
+  "elapsed_s": 91.52,
+  "error": "TimeoutError",
+  "detail": "timed out",
+  "eval_count": null,
+  "prompt_eval_count": null,
+  "size_vram": 0,
+  "loaded_context_length": 4096,
+  "placement": "cpu"
+}

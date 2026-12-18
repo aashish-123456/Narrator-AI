@@ -1,0 +1,60 @@
+Before PDF: CORRECTED_CSR_baseline_before_rebuild.pdf (61 pages)
+After PDF:  CORRECTED_CSR.pdf (60 pages)
+
+=== Section 2 (PDF pages) ===
+  page range before: (4, 6)
+  page range after:  (4, 5)
+  chars before/after: 5551 / 4341
+  TEXT: CHANGED (sha ef820df0b2a8e7a2 vs 94130b3357e16144)
+  --- 
+  +++ 
+  @@ -3,3 +3,3 @@
+    
+  -Page 4 of 61
+  +Page 4 of 60
+    
+  @@ -15,3 +15,3 @@
+   Ingredient(s) 
+  -[to be entered] 
+  +deucrictibant 
+   Title of Study 
+  @@ -24,4 +24,8 @@
+   Study centre(s) 
+  -• RAPIDe-3 ethics committee/institutional review board approval 
+  -numbers by country • 
+  +Multicentre study; sites in Canada, Hong Kong (China), Italy, Bulgaria, 
+  +Poland, Brazil, United States, Sweden, Argentina, Czech Republic, 
+  +South Korea, Turkey, Austria, South Africa, Germany, Netherlands, 
+  +Hungary, Puerto Rico, Saudi Arabia, United Kingdom, Japan, France, 
+  +Australia, Spain, Romania, Ireland, Republic of North Macedonia, and 
+  +Singapore; individual site list provided as a separate document. 
+   Publication 
+  @@ -47,9 +51,19 @@
+   Methodology 
+  -This is a Phase 3, multicenter, randomized, double-blind, placebo-
+  -controlled, 2-period, 2-treatment cross-over study to evaluate the 
+  -efficacy and safety of orally administered deucrictibant for the on-
+  -Protocol, Version 1.0, 03 November 2023 
+  +A phase 3, multicentre, randomised, double-blind, placebo-controlled 
+  +crossover trial for the on-demand treatment of hereditary angioedema 
+  +attacks. Participants experiencing qualified non-laryngeal or non-
+  +severe laryngeal attacks self-administered the study drug (deucrictibant 
+  +or placebo). For qualified non-laryngeal attacks, a second capsule was 
+  +permitted ≥4 hours post first dose if symptoms persisted. Conventional 
+  ... (88 more diff lines)
+
+=== Section 4 (PDF pages) ===
+  page range before: None
+  page range after:  None
+  (could not map pages)
+
+=== Section 5 (PDF pages) ===
+  page range before: None
+  page range after:  None
+  (could not map pages)
+
+=== Section 6 (PDF pages) ===
+  page range before: (7, 6)
+  page range after:  (6, 5)
+  chars before/after: 0 / 0
+  TEXT: IDENTICAL (sha e3b0c44298fc1c14)

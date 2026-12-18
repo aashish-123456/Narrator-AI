@@ -1,0 +1,477 @@
+csr_section,content_class,source,content_excerpt,mode
+cover,ADMIN,[Study Title],Study:,exact_value
+cover,ADMIN,[Study number],: Phase: Country: PHA022121-C306 3 International,exact_value
+cover,ADMIN,[Dd month yyyy],31 October 2018,exact_value
+1,ADMIN,Name of Test Drug:,Excimer Laser Coronary Atherectomy (ELCA®) Catheter System,exact_value
+1,ADMIN,Sponsors:,[DATA REQUIRED — sponsor (study metadata)],exact_value
+1,ADMIN,Clinical Phase:,[DATA REQUIRED — phase (study metadata)],exact_value
+1,ADMIN,Investigators:,"Per protocol, site list provided separately (Appendix 16.1.4)",exact_value
+1,ADMIN,Medical Officer:,"Christopher DeMorett, Sr. Clinical Manager",exact_value
+5.1,CONDUCT,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),Protocol §14 QUALITY CONTROL AND QUALITY ASSURANCE,tense_shift
+5.1,CONDUCT,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),"participants, were reported and followed up according to the local IEC/IRB requirements. I",tense_shift
+5.1,CONDUCT,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",tense_shift
+5.1,CONDUCT,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),For adolescent participants (≥12 to <18 years of age) the language and expressions used in,tense_shift
+5.2,BOILERPLATE,PROTOCOL §8.3 'Treatment Compliance' (p.86),Protocol §8.3 Treatment Compliance,tense_shift
+5.2,BOILERPLATE,PROTOCOL §8.3 'Treatment Compliance' (p.86),Day 1 Visit Adolescents only (≥12 to <18 years): Deucrictibant for the Day 1 visit were ad,tense_shift
+5.3,BOILERPLATE,PROTOCOL §11.1 'Informed Consent' (p.93),Protocol §11.1 Informed Consent,tense_shift
+5.3,BOILERPLATE,PROTOCOL §11.1 'Informed Consent' (p.93),were required to provide written informed consent in order to continue study participation,tense_shift
+5.4,CONDUCT,PROTOCOL §13.2 'Audits and Inspections' (p.108),Protocol §13.2 Audits and Inspections,tense_shift
+5.4,CONDUCT,PROTOCOL §13.2 'Audits and Inspections' (p.108),"Authorized representatives of the Sponsor, a regulatory authority, an IEC or an IRB may vi",tense_shift
+6,ADMIN,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),contact information provided below. If the electronic data capture (EDC) system is unable ,entity_list
+6,ADMIN,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),by e-mail or fax to:,entity_list
+6,ADMIN,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),Medpace Clinical Safety,entity_list
+6,ADMIN,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),SAE Reporting Telephone,entity_list
+6,ADMIN,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),Line:,entity_list
+6,ADMIN,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),Safety Fax:,entity_list
+6,ADMIN,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),Email:,entity_list
+6,ADMIN,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),"If a paper SAE Report Form was utilized, the original paper form, together with the fax co",entity_list
+6,ADMIN,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",entity_list
+6,ADMIN,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),"made verbally, via email, or by telephone, a written form of the SAE had to follow within ",entity_list
+6,ADMIN,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),Investigators and other study personnel were appropriately trained by the Sponsor or its d,entity_list
+6,ADMIN,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),For adolescent participants (≥12 to <18 years of age) the language and expressions used in,entity_list
+6,ADMIN,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),"If an adolescent participant reaches the age of 18 years during study participation, the p",entity_list
+6,ADMIN,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),"If an ICF is updated as a result of a substantial protocol amendment, the new IEC/IRB appr",entity_list
+6,ADMIN,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),15.3. Participant Confidentiality The conduct of this study and the processing of any pers,entity_list
+7.1,METHODS,PROTOCOL §4.1 'Hereditary Angioedema' (p.59),Hereditary angioedema (HAE) is a rare disease that manifests as unpredictable and recurren,intro_full
+7.1,METHODS,PROTOCOL §4.1 'Hereditary Angioedema' (p.59),Three types of HAE have been characterized. HAE type 1 and type 2 (HAE-1/2) are defined by,intro_full
+7.1,METHODS,PROTOCOL §4.1 'Hereditary Angioedema' (p.59),BK is the principal mediator of the signs and symptoms associated with HAE attacks. Two BK,intro_full
+7.1,METHODS,PROTOCOL §4.1 'Hereditary Angioedema' (p.59),The bradykinin B2 receptor is expressed on the cell surface of the luminal side of vascula,intro_full
+7.1,METHODS,PROTOCOL §4.2 'Current Treatment Options for Hereditary Angioedema' (p.59),There are currently 2 treatment approaches to the management of HAE: acute (on-demand),intro_full
+7.1,METHODS,PROTOCOL §4.2 'Current Treatment Options for Hereditary Angioedema' (p.59),treatment of attacks and prevention of attacks with short- or long-term prophylactic thera,intro_full
+7.1,METHODS,PROTOCOL §4.2 'Current Treatment Options for Hereditary Angioedema' (p.59),Patients had to have access to a readily available on-demand HAE standard-of-care medicati,intro_full
+7.1,METHODS,PROTOCOL §4.2 'Current Treatment Options for Hereditary Angioedema' (p.59),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 The requirement for long-term proph",intro_full
+7.1,METHODS,PROTOCOL §4.2.1 'On-demand Treatments' (p.60),The bradykinin B2 receptor antagonist icatibant (Firazyr®) (Firazyr® prescribing informati,intro_full
+7.1,METHODS,PROTOCOL §4.2.2 'Prophylactic Treatments' (p.60),"The plasma-derived C1-INH concentrates (Cinryze and Haegarda®/Berinert® 2,000/3,000) are a",intro_full
+7.1,METHODS,PROTOCOL §4.3 'Unmet Medical Needs in Managing Bradykinin-Mediated' (p.60),Angioedema There is a high unmet medical need for efficacious oral medicines that can faci,intro_full
+7.1,METHODS,PROTOCOL §4.4 'Deucrictibant' (p.60),Deucrictibant is under development as an orally administered BK B2 receptor antagonist wit,intro_full
+7.1,METHODS,PROTOCOL §4.4 'Deucrictibant' (p.60),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306 Deucrictibant has been extensively ",intro_full
+7.1,METHODS,PROTOCOL §4.4 'Deucrictibant' (p.60),Deucrictibant had no adverse effects on male or female fertility or embryofetal developmen,intro_full
+7.1,METHODS,PROTOCOL §4.4 'Deucrictibant' (p.60),"Overall, in completed Phase 1 studies (using either deucrictibant oral solution or oral so",intro_full
+7.1,METHODS,PROTOCOL §4.4 'Deucrictibant' (p.60),"In Study PHA022121-C201, single-dose PK was characterized and participants treated up to 3",intro_full
+7.1,METHODS,PROTOCOL §4.4 'Deucrictibant' (p.60),"The 3-symptom composite visual analogue scale (VAS-3; Lumry 2011, Kusuma 2012) has been re",intro_full
+7.2,METHODS,PROTOCOL §4.4.1 'Risk-Benefit with Deucrictibant' (p.62),"Given the potential benefit to treat the HAE population, especially with the validated mec",intro_full
+7.2,METHODS,PROTOCOL §4.4.1 'Risk-Benefit with Deucrictibant' (p.62),Refer to the Investigator’s Brochure for details regarding the risk-benefit with deucricti,intro_full
+7.2,METHODS,PROTOCOL §4.4.1 'Risk-Benefit with Deucrictibant' (p.62),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",intro_full
+9.1,METHODS,PROTOCOL §6.1 'Overall Study Design' (p.66),Protocol §6.1 Overall Study Design,tense_shift
+9.1,METHODS,PROTOCOL §6.1 'Overall Study Design' (p.66),"This is a Phase 3, multicenter, randomized, double-blind, placebo-controlled, 2-period, 2-",tense_shift
+9.1.1,METHODS,PROTOCOL §6.4 'Study Duration and Dates' (p.80),Protocol §6.4 Study Duration and Dates,tense_shift
+9.1.1,METHODS,PROTOCOL §6.4 'Study Duration and Dates' (p.80),The duration of an individual’s participation depended on the time needed for the particip,tense_shift
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),The study was planned to be conducted at study sites in approximately 30 countries.,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Inclusion Criteria:,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Participants had to meet all of the following criteria to be enrolled in the study:,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),"1. Provision of written informed consent. If the participant is a minor (i.e., <18 years o",entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),3. Diagnosis of HAE-1/2 based upon all of the following:,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),"a. Documented clinical history consistent with HAE (subcutaneous or mucosal, nonpruritic s",entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),b. At least one of the following:,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),− Age ≤40 years at reported onset of first angioedema symptoms − Family history consistent,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),c. Diagnostic testing results to confirm HAE-1/2:,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),− Participants on long-term prophylactic HAE therapies with C1-INH or danazol at the time ,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),regimen for at least 6 months before the Screening Visit and intend to remain on the same ,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Exclusion Criteria:,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Participants who meet any of the following criteria were excluded from the study. 1. Any f,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),"Test therapy, dosage, and mode of administration:",entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),"Deucrictibant is the active ingredient, previously referred to as PHA121 or PHA-022121. Th",entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Timing of Treatment:,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Day 1 Visit Adolescents only (≥12 to <18 years) received deucrictibant (20 mg) in a non-at,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),"Rescue therapy, dosage, and mode of administration:",entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),The participant can use locally approved and available on-demand HAE standard-of-care medi,entity_list
+9.1.2,CONDUCT,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Criteria for evaluation:,entity_list
+9.2,METHODS,PROTOCOL §6.2 'Rationale for Study Design and Control Group' (p.79),Protocol §6.2 Rationale for Study Design and Control Group,summarize
+9.2,METHODS,PROTOCOL §6.2 'Rationale for Study Design and Control Group' (p.79),"In this study, a placebo control is utilized and randomization was used to assign particip",summarize
+9.2,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),Protocol §8.4 Randomization and Blinding,summarize
+9.2,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),"Adolescents only (≥12 to <18 years): Each adolescent participant was provided a single, or",summarize
+9.2,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",summarize
+9.2,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),"system. Randomization were stratified by age group (≥12 to <18 years, ≥18 years) and by us",summarize
+9.2,METHODS,PROTOCOL §6.1 'Overall Study Design' (p.66),Protocol §6.1 Overall Study Design,summarize
+9.2,METHODS,PROTOCOL §6.1 'Overall Study Design' (p.66),"This is a Phase 3, multicenter, randomized, double-blind, placebo-controlled, 2-period, 2-",summarize
+9.2,METHODS,PROTOCOL §12.2 'Determination of Sample Size' (p.103),Protocol §12.2 Determination of Sample Size,summarize
+9.2,METHODS,PROTOCOL §12.2 'Determination of Sample Size' (p.103),"The primary endpoint of the study is time to onset of symptom relief, defined as PGI-C rat",summarize
+9.2,METHODS,PROTOCOL §12.4.1 'Primary Efficacy Estimand and Analysis' (p.104),Protocol §12.4.1 Primary Efficacy Estimand and Analysis,summarize
+9.2,METHODS,PROTOCOL §12.4.1 'Primary Efficacy Estimand and Analysis' (p.104),The targeted treatment regimen to be used for this study is deucrictibant (20 mg strength),summarize
+9.3,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Protocol §STUDY_POPULA Study Population:,tense_shift
+9.3,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),The study enrolled approximately 120 adult and adolescent participants (≥12 to ≤75 years o,tense_shift
+9.3,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Inclusion Criteria:,tense_shift
+9.3,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Participants had to meet all of the following criteria to be enrolled in the study:,tense_shift
+9.3.1,METHODS,PROTOCOL §7.1 'Participant Inclusion Criteria' (p.81),Participants had to meet all of the following criteria to be enrolled in this study: 1. Pr,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.1 'Participant Inclusion Criteria' (p.81),3. Diagnosis of HAE-1/2 based upon all of the following:,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.1 'Participant Inclusion Criteria' (p.81),"a. Documented clinical history consistent with HAE (subcutaneous or mucosal, nonpruritic s",verbatim_list
+9.3.1,METHODS,PROTOCOL §7.1 'Participant Inclusion Criteria' (p.81),b. At least one of the following:,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.1 'Participant Inclusion Criteria' (p.81),− Age ≤40 years at reported onset of first angioedema symptoms − Family history consistent,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.1 'Participant Inclusion Criteria' (p.81),c. Diagnostic testing results to confirm HAE-1/2:,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.1 'Participant Inclusion Criteria' (p.81),− Participants on long-term prophylactic HAE therapies with C1-INH or danazol at the time ,verbatim_list
+9.3.1,METHODS,PROTOCOL §7.1 'Participant Inclusion Criteria' (p.81),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",verbatim_list
+9.3.1,METHODS,PROTOCOL §7.1 'Participant Inclusion Criteria' (p.81),"7. Capable of recording, without assistance, electronic HAE diary and ePRO data using an e",verbatim_list
+9.3.2,METHODS,PROTOCOL §7.2 'Participant Exclusion Criteria' (p.82),Participants who meet any of the following criteria were excluded from the study. 1. Any f,verbatim_list
+9.3.2,METHODS,PROTOCOL §7.2 'Participant Exclusion Criteria' (p.82),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",verbatim_list
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),Protocol §7.3 Participant Withdrawal Criteria,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),Participants are free to withdraw from participation in the study at any time upon their r,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),following reasons:,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),Pregnancy,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),A protocol or eligibility violation occurs,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),A serious or intolerable adverse event occurs,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),A clinically significant change in a laboratory parameter occurs,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),Other medical condition or situation occurs that negatively impacts that benefit-risk such,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),Sponsor termination of the study,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),Investigator considers it is in the participant’s best interest to withdraw,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),Participant request A participant were considered lost to follow-up if he or she fails to ,tense_shift
+9.3.3,METHODS,PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",tense_shift
+9.4.1,METHODS,"PROTOCOL §11.12 'Reporting of Study Treatment Errors, including Misuse/Abuse' (p.102)","Protocol §11.12 Reporting of Study Treatment Errors, including Misuse/Abuse",tense_shift
+9.4.1,METHODS,"PROTOCOL §11.12 'Reporting of Study Treatment Errors, including Misuse/Abuse' (p.102)","Medication errors are unintentional errors in the prescribing, dispensing, administration ",tense_shift
+9.4.1,METHODS,"PROTOCOL §11.12 'Reporting of Study Treatment Errors, including Misuse/Abuse' (p.102)","Protocol, Version 1.0, 03 November 2023 PHA022121-C306",tense_shift
+9.4.1,METHODS,PROTOCOL §9.4 'Administration' (p.89),Protocol §9.4 Administration,summarize
+9.4.1,METHODS,PROTOCOL §9.4 'Administration' (p.89),Day 1 Visit Adolescents only (≥12 to <18 years) administered a single deucrictibant soft c,summarize
+9.4.1,METHODS,PROTOCOL §TREATMENT 'treatment' (p.42),Protocol §TREATMENT treatment,summarize
+9.4.1,METHODS,PROTOCOL §TREATMENT 'treatment' (p.42),"7. Time to complete symptom resolution, defined as achieving PGI-S rating of “none” within",summarize
+9.4.1,METHODS,PROTOCOL §TREATMENT 'treatment' (p.42),Incidence of treatment-emergent adverse events (TEAEs) and serious AEs (SAEs),summarize
+9.4.1,METHODS,PROTOCOL §TREATMENT 'treatment' (p.42),"Change from baseline in clinical laboratory, vital sign, and electrocardiogram (ECG) param",summarize
+9.4.1,METHODS,PROTOCOL §TREATMENT 'treatment' (p.42),Deucrictibant plasma concentration-time profiles,summarize
+9.4.1,METHODS,PROTOCOL §TREATMENT 'treatment' (p.42),PK parameters Exploratory Endpoint,summarize
+9.4.1,METHODS,PROTOCOL §TREATMENT 'treatment' (p.42),Changes in health-related quality of life (QoL),summarize
+9.4.1,METHODS,PROTOCOL §TREATMENT 'treatment' (p.42),Study Design:,summarize
+9.4.1,METHODS,PROTOCOL §TREATMENT 'treatment' (p.42),"This is a Phase 3, multicenter, randomized, double-blind, placebo-controlled, 2-period, 2-",summarize
+9.4.1,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Protocol §STUDY_POPULA Study Population:,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),The study enrolled approximately 120 adult and adolescent participants (≥12 to ≤75 years o,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Inclusion Criteria:,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),Participants had to meet all of the following criteria to be enrolled in the study:,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),"1. Provision of written informed consent. If the participant is a minor (i.e., <18 years o",summarize
+9.4.1,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),3. Diagnosis of HAE-1/2 based upon all of the following:,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),"a. Documented clinical history consistent with HAE (subcutaneous or mucosal, nonpruritic s",summarize
+9.4.1,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),b. At least one of the following:,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),− Age ≤40 years at reported onset of first angioedema symptoms − Family history consistent,summarize
+9.4.1,METHODS,PROTOCOL §STUDY_POPULA 'Study Population:' (p.45),c. Diagnostic testing results to confirm HAE-1/2:,summarize
+9.4.3,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),Protocol §8.4 Randomization and Blinding,tense_shift
+9.4.3,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),"Adolescents only (≥12 to <18 years): Each adolescent participant was provided a single, or",tense_shift
+9.4.3,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",tense_shift
+9.4.3,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),"system. Randomization were stratified by age group (≥12 to <18 years, ≥18 years) and by us",tense_shift
+9.4.4,METHODS,,Not available,fallback
+9.4.5,METHODS,PROTOCOL §9.4.1 'Selection and Timing of Dose for Each Participant' (p.89),Protocol §9.4.1 Selection and Timing of Dose for Each Participant,summarize
+9.4.5,METHODS,PROTOCOL §9.4.1 'Selection and Timing of Dose for Each Participant' (p.89),Day 1 Visit Adolescents only (≥12 to <18 years) administered a single deucrictibant soft c,summarize
+9.4.5,METHODS,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),Protocol §14 QUALITY CONTROL AND QUALITY ASSURANCE,summarize
+9.4.5,METHODS,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),Procedures relevant to the clinical management of this study are either described in the a,summarize
+9.4.5,METHODS,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",summarize
+9.4.5,METHODS,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),For adolescent participants (≥12 to <18 years of age) the language and expressions used in,summarize
+9.4.5,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),Protocol §13.4 Data Monitoring Committee,summarize
+9.4.5,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),An Independent Data Monitoring Committee (IDMC) were assembled before the start of the stu,summarize
+9.4.5,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),"The responsibilities of the IDMC include, but are not limited to:",summarize
+9.4.5,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),To minimize the exposure of participants to an unsafe therapy or dose,summarize
+9.4.5,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),To make recommendations for changes in study processes where appropriate,summarize
+9.4.5,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),"To recommend continuation of the study if warranted Further details on the membership, res",summarize
+9.4.6,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),Protocol §8.4 Randomization and Blinding,tense_shift
+9.4.6,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),"Adolescents only (≥12 to <18 years): Each adolescent participant was provided a single, or",tense_shift
+9.4.6,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",tense_shift
+9.4.6,METHODS,PROTOCOL §8.4 'Randomization and Blinding' (p.86),"system. Randomization were stratified by age group (≥12 to <18 years, ≥18 years) and by us",tense_shift
+9.4.7,METHODS,PROTOCOL §8.2 'Concomitant Medications' (p.84),Protocol §8.2 Concomitant Medications,tense_shift
+9.4.7,METHODS,PROTOCOL §8.2 'Concomitant Medications' (p.84),Prior non-HAE therapies used by the participant within 30 days before the screening visit ,tense_shift
+9.4.7,METHODS,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),Protocol §14 QUALITY CONTROL AND QUALITY ASSURANCE,summarize
+9.4.7,METHODS,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),Procedures relevant to the clinical management of this study are either described in the a,summarize
+9.4.7,METHODS,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",summarize
+9.4.7,METHODS,PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109),For adolescent participants (≥12 to <18 years of age) the language and expressions used in,summarize
+9.4.7,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),Protocol §13.4 Data Monitoring Committee,summarize
+9.4.7,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),An Independent Data Monitoring Committee (IDMC) were assembled before the start of the stu,summarize
+9.4.7,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),"The responsibilities of the IDMC include, but are not limited to:",summarize
+9.4.7,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),To minimize the exposure of participants to an unsafe therapy or dose,summarize
+9.4.7,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),To make recommendations for changes in study processes where appropriate,summarize
+9.4.7,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),"To recommend continuation of the study if warranted Further details on the membership, res",summarize
+9.4.7,METHODS,PROTOCOL §11.11.1.1 'Adverse Event' (p.96),Protocol §11.11.1.1 Adverse Event,summarize
+9.4.7,METHODS,PROTOCOL §11.11.1.1 'Adverse Event' (p.96),An adverse event (AE) is defined as any untoward medical occurrence in a patient or clinic,summarize
+9.4.8,METHODS,PROTOCOL §8.3 'Treatment Compliance' (p.86),Protocol §8.3 Treatment Compliance,tense_shift
+9.4.8,METHODS,PROTOCOL §8.3 'Treatment Compliance' (p.86),Day 1 Visit Adolescents only (≥12 to <18 years): Deucrictibant for the Day 1 visit were ad,tense_shift
+9.5.1,METHODS,PROTOCOL §10 'ASSESSMENT OF EFFICACY' (p.91),Protocol §10 ASSESSMENT OF EFFICACY,tense_shift
+9.5.1,METHODS,PROTOCOL §10 'ASSESSMENT OF EFFICACY' (p.91),"The ePRO assessments include the PGI-C, PGI-S, and AMRA and are to be completed at the tim",tense_shift
+9.5.1,METHODS,PROTOCOL §11.11.3 'Recording Adverse Events' (p.98),Protocol §11.11.3 Recording Adverse Events,summarize
+9.5.1,METHODS,PROTOCOL §11.11.3 'Recording Adverse Events' (p.98),The Investigator or qualified designee was responsible for assessing AEs and SAEs. Reporti,summarize
+9.5.1,METHODS,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),Protocol §11.11.4 Reporting Adverse Events,summarize
+9.5.1,METHODS,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),All SAEs after signing of the informed consent through the End-of-Study Visit had to be re,summarize
+9.5.1,METHODS,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),by e-mail or fax to:,summarize
+9.5.1,METHODS,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),Medpace Clinical Safety,summarize
+9.5.1,METHODS,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),SAE Reporting Telephone,summarize
+9.5.1,METHODS,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),Line:,summarize
+9.5.1,METHODS,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),Safety Fax:,summarize
+9.5.1,METHODS,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),Email:,summarize
+9.5.1,METHODS,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),"If a paper SAE Report Form was utilized, the original paper form, together with the fax co",summarize
+9.5.1,METHODS,PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",summarize
+9.5.1,METHODS,PROTOCOL §11.11.1.1 'Adverse Event' (p.96),Protocol §11.11.1.1 Adverse Event,summarize
+9.5.1,METHODS,PROTOCOL §11.11.1.1 'Adverse Event' (p.96),An adverse event (AE) is defined as any untoward medical occurrence in a patient or clinic,summarize
+9.5.2,METHODS,PROTOCOL §6.2 'Rationale for Study Design and Control Group' (p.79),Protocol §6.2 Rationale for Study Design and Control Group,summarize
+9.5.2,METHODS,PROTOCOL §6.2 'Rationale for Study Design and Control Group' (p.79),"In this study, a placebo control is utilized and randomization was used to assign particip",summarize
+9.5.2,METHODS,PROTOCOL §12.2 'Determination of Sample Size' (p.103),Protocol §12.2 Determination of Sample Size,summarize
+9.5.2,METHODS,PROTOCOL §12.2 'Determination of Sample Size' (p.103),"The primary endpoint of the study is time to onset of symptom relief, defined as PGI-C rat",summarize
+9.5.2,METHODS,PROTOCOL §12.4.1 'Primary Efficacy Estimand and Analysis' (p.104),Protocol §12.4.1 Primary Efficacy Estimand and Analysis,summarize
+9.5.2,METHODS,PROTOCOL §12.4.1 'Primary Efficacy Estimand and Analysis' (p.104),The targeted treatment regimen to be used for this study is deucrictibant (20 mg strength),summarize
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Protocol §1 SYNOPSIS,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Name of Sponsor/Company:,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),"Pharvaris Netherlands B.V. (Leiden, The Netherlands)",list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Name of Investigational Product:,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Deucrictibant soft capsule,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Name of Active Ingredient:,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Deucrictibant Protocol Number: Phase: Country: PHA022121-C306 3 International,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Title of Study:,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),"A Phase 3, Randomized, Double-blind, Placebo-controlled, Cross-over Study of Oral Deucrict",list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),EU Trial Number:,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),2023-507268-37,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Objectives:,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Primary:,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on ,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Secondary:,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on ,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),To evaluate the safety and tolerability of deucrictibant compared with placebo for ondeman,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),To assess the pharmacokinetics (PK) of deucrictibant in adolescent participants (≥12 to <1,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Exploratory:,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),To evaluate participants’ quality of life (QoL),list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Study Endpoints:,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),Primary Efficacy Endpoint,list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),"Time to onset of symptom relief, defined as Patient Global Impression of Change (PGI-C) ra",list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",list
+9.5.3,METHODS,PROTOCOL §1 'SYNOPSIS' (p.41),"2. Time to substantial symptom relief, defined as achieving PGI-C rating of at least “bett",list
+9.5.3.1,METHODS,PROTOCOL §12.2 'Determination of Sample Size' (p.103),Protocol §12.2 Determination of Sample Size,tense_shift
+9.5.3.1,METHODS,PROTOCOL §12.2 'Determination of Sample Size' (p.103),"The primary endpoint of the study is time to onset of symptom relief, defined as PGI-C rat",tense_shift
+9.5.3.2,METHODS,PROTOCOL §12.1 'General Considerations' (p.103),Protocol §12.1 General Considerations,list
+9.5.3.2,METHODS,PROTOCOL §12.1 'General Considerations' (p.103),The analyses of the primary and secondary endpoints were primarily based on the Primary Ef,list
+9.6,METHODS,PROTOCOL §13.1 'Study Monitoring' (p.107),Protocol §13.1 Study Monitoring,summarize
+9.6,METHODS,PROTOCOL §13.1 'Study Monitoring' (p.107),The Sponsor is responsible for monitoring the clinical study to ensure that participants’ ,summarize
+9.6,METHODS,PROTOCOL §13.1 'Study Monitoring' (p.107),remote monitoring may include assessment of the following:,summarize
+9.6,METHODS,PROTOCOL §13.1 'Study Monitoring' (p.107),The investigational team is adhering to the study protocol,summarize
+9.6,METHODS,PROTOCOL §13.1 'Study Monitoring' (p.107),Informed consent has been obtained from all participants,summarize
+9.6,METHODS,PROTOCOL §13.1 'Study Monitoring' (p.107),AEs/SAEs are being reported as required,summarize
+9.6,METHODS,PROTOCOL §13.1 'Study Monitoring' (p.107),Data are accurately recorded in the eCRFs,summarize
+9.6,METHODS,PROTOCOL §13.1 'Study Monitoring' (p.107),Study drug is being stored correctly and drug accountability is being performed on an on-g,summarize
+9.6,METHODS,PROTOCOL §13.1 'Study Monitoring' (p.107),"Facilities are, and remain, acceptable throughout the study",summarize
+9.6,METHODS,PROTOCOL §13.1 'Study Monitoring' (p.107),The Investigator and site are receiving sufficient information and support throughout the ,summarize
+9.6,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),Protocol §13.4 Data Monitoring Committee,summarize
+9.6,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),An Independent Data Monitoring Committee (IDMC) were assembled before the start of the stu,summarize
+9.6,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),"The responsibilities of the IDMC include, but are not limited to:",summarize
+9.6,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),To minimize the exposure of participants to an unsafe therapy or dose,summarize
+9.6,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),To make recommendations for changes in study processes where appropriate,summarize
+9.6,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),"To recommend continuation of the study if warranted Further details on the membership, res",summarize
+9.6,METHODS,PROTOCOL §13.4 'Data Monitoring Committee' (p.108),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",summarize
+9.6,METHODS,PROTOCOL §16.1 'Inspection of Records' (p.113),Protocol §16.1 Inspection of Records,summarize
+9.6,METHODS,PROTOCOL §16.1 'Inspection of Records' (p.113),The Investigator and the study site had to accept monitoring and auditing by the Sponsor o,summarize
+9.7.1,METHODS,PROTOCOL §12.7 'Interim Analysis' (p.106),Protocol §12.7 Interim Analysis,tense_shift
+9.7.1,METHODS,PROTOCOL §12.7 'Interim Analysis' (p.106),Not applicable.,tense_shift
+9.7.1,METHODS,PROTOCOL §12.7 'Interim Analysis' (p.106),"Protocol, Version 1.0, 03 November 2023 PHA022121-C306",tense_shift
+9.7.2,METHODS,PROTOCOL §12.2 'Determination of Sample Size' (p.103),Protocol §12.2 Determination of Sample Size,tense_shift
+9.7.2,METHODS,PROTOCOL §12.2 'Determination of Sample Size' (p.103),"The primary endpoint of the study is time to onset of symptom relief, defined as PGI-C rat",tense_shift
+9.8.1,CONDUCT,,Not available,fallback
+10,RESULTS,TLF:narrative,A total of 120 adult and adolescent participants with HAE-1/2 were enrolled across approxi,exact_value
+10.1,RESULTS,Table s5,Table s5: Characteristics of attacks treated with study drug (primary efficacy analysis se,table_rebuild
+10.1,RESULTS,Table s5,Table s5: Characteristics of attacks treated with study drug (primary efficacy analysis se,table_rebuild
+10.1,RESULTS,Table s5,table 27 rows,table_rebuild
+10.1,RESULTS,Table s5,AMRA=Angioedema SyMptom Rating scAle. EDC=electronic data capture. IQR=interquartile range,table_rebuild
+10.1,RESULTS,Table s7,Table s7: Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis s,table_rebuild
+10.1,RESULTS,Table s7,Table s7: Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis s,table_rebuild
+10.1,RESULTS,Table s7,table 23 rows,table_rebuild
+10.1,RESULTS,Table s7,AMRA=Angioedema SyMptom Rating scAle. N’ is the number of participants with post-treatment,table_rebuild
+10.1,RESULTS,TLF:narrative,A total of 120 adult and adolescent participants with HAE-1/2 were enrolled across approxi,exact_value
+10.2,RESULTS,Table s4,Table s4: Important protocol deviations (all randomised participants) [Table s4],table_rebuild
+10.2,RESULTS,Table s4,Table s4: Important protocol deviations (all randomised participants) presents structured ,table_rebuild
+10.2,RESULTS,Table s4,table 16 rows,table_rebuild
+10.2,RESULTS,Table s4,"Note: % = 100 × n/N, where n is the number of participants in each category and N is the n",table_rebuild
+11.1,RESULTS,Figure shows,Figure shows: forest plot for time to onset of symptom relief (primary endpoint) across cl,figure_render
+11.1,RESULTS,Figure shows,Figure shows: forest plot for time to onset of symptom relief (primary endpoint) across cl,figure_render
+11.1,RESULTS,Figure shows,table 0 rows,figure_render
+11.1,RESULTS,Figure shows,Source: Figure shows (TLF category EFFICACY_SUBGROUP).,figure_render
+11.1,RESULTS,Figure s4,Figure s4: Subgroup analyses for primary endpoint [Figure s4],figure_render
+11.1,RESULTS,Figure s4,Figure s4: Subgroup analyses for primary endpoint presents structured figure data evaluate,figure_render
+11.1,RESULTS,Figure s4,table 0 rows,figure_render
+11.1,RESULTS,Figure s4,Source: Figure s4 (TLF category EFFICACY_SUBGROUP).,figure_render
+11.1,RESULTS,Table s5,Table s5: Characteristics of attacks treated with study drug (primary efficacy analysis se,table_rebuild
+11.1,RESULTS,Table s5,Table s5: Characteristics of attacks treated with study drug (primary efficacy analysis se,table_rebuild
+11.1,RESULTS,Table s5,table 27 rows,table_rebuild
+11.1,RESULTS,Table s5,AMRA=Angioedema SyMptom Rating scAle. EDC=electronic data capture. IQR=interquartile range,table_rebuild
+11.1,RESULTS,Table s7,Table s7: Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis s,table_rebuild
+11.1,RESULTS,Table s7,Table s7: Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis s,table_rebuild
+11.1,RESULTS,Table s7,table 23 rows,table_rebuild
+11.1,RESULTS,Table s7,AMRA=Angioedema SyMptom Rating scAle. N’ is the number of participants with post-treatment,table_rebuild
+11.1,RESULTS,Table s9,Table s9: Supplemental analyses for the primary endpoint* [Table s9],table_rebuild
+11.1,RESULTS,Table s9,Table s9: Supplemental analyses for the primary endpoint* presents structured in-text tabl,table_rebuild
+11.1,RESULTS,Table s9,table 28 rows,table_rebuild
+11.1,RESULTS,Table s9,PGI-C=Patient Global Impression of Change. N’ is the number of participants with post-trea,table_rebuild
+11.1,RESULTS,Table s10,Table s10: Efficacy outcomes for participants with hereditary angioedema with normal C1 in,table_rebuild
+11.1,RESULTS,Table s10,Table s10: Efficacy outcomes for participants with hereditary angioedema with normal C1 in,table_rebuild
+11.1,RESULTS,Table s10,table 18 rows,table_rebuild
+11.1,RESULTS,Table s10,*There were no placebo-treated attacks in participants with hereditary angioedema with nor,table_rebuild
+11.1,RESULTS,TLF:narrative,A total of 120 adult and adolescent participants with HAE-1/2 were enrolled across approxi,exact_value
+11.2,RESULTS,Table s3,Table s3: Demographics and characteristics of participants at baseline (primary efficacy a,table_rebuild
+11.2,RESULTS,Table s3,Table s3: Demographics and characteristics of participants at baseline (primary efficacy a,table_rebuild
+11.2,RESULTS,Table s3,table 51 rows,table_rebuild
+11.2,RESULTS,Table s3,Source: Table s3 (TLF category DEMOGRAPHICS_BASELINE).,table_rebuild
+11.2,RESULTS,,[DATA REQUIRED — Site Investigator Characteristics table (TLF category SITE_INVESTIGATOR_C,gap
+11.2,RESULTS,TLF:narrative,Prior and concomitant HAE and non-HAE treatments were documented. Participants on long-ter,exact_value
+11.3,RESULTS,PROTOCOL §8.3 'Treatment Compliance' (p.86),Protocol §8.3 Treatment Compliance,one_line_pointer
+11.3,RESULTS,PROTOCOL §8.3 'Treatment Compliance' (p.86),"For details of study procedures and schedules, see Protocol Section 8.3 (Treatment Complia",one_line_pointer
+11.3,RESULTS,Table s6,Table s6: Attacks treated with one or two capsules of study drug and with or without conve,table_rebuild
+11.3,RESULTS,Table s6,Table s6: Attacks treated with one or two capsules of study drug and with or without conve,table_rebuild
+11.3,RESULTS,Table s6,table 37 rows,table_rebuild
+11.3,RESULTS,Table s6,Source: Table s6 (TLF category EXPOSURE_COMPLIANCE).,table_rebuild
+11.4,RESULTS,Table s6,Table s6: Attacks treated with one or two capsules of study drug and with or without conve,table_rebuild
+11.4,RESULTS,Table s6,Table s6: Attacks treated with one or two capsules of study drug and with or without conve,table_rebuild
+11.4,RESULTS,Table s6,table 37 rows,table_rebuild
+11.4,RESULTS,Table s6,Source: Table s6 (TLF category EXPOSURE_COMPLIANCE).,table_rebuild
+11.4,RESULTS,TLF:narrative,A total of 120 adult and adolescent participants with HAE-1/2 were enrolled across approxi,exact_value
+11.5.1,RESULTS,Figure shows,Figure shows: forest plot for time to onset of symptom relief (primary endpoint) across cl,figure_render
+11.5.1,RESULTS,Figure shows,Figure shows: forest plot for time to onset of symptom relief (primary endpoint) across cl,figure_render
+11.5.1,RESULTS,Figure shows,table 0 rows,figure_render
+11.5.1,RESULTS,Figure shows,Source: Figure shows (TLF category EFFICACY_SUBGROUP).,figure_render
+11.5.1,RESULTS,Figure s3,Figure s3: AMRA-based secondary endpoints [Figure s3],figure_render
+11.5.1,RESULTS,Figure s3,Figure s3: AMRA-based secondary endpoints presents structured figure data evaluated for th,figure_render
+11.5.1,RESULTS,Figure s3,table 0 rows,figure_render
+11.5.1,RESULTS,Figure s3,Source: Figure s3 (TLF category EFFICACY_SECONDARY).,figure_render
+11.5.1,RESULTS,Figure s4,Figure s4: Subgroup analyses for primary endpoint [Figure s4],figure_render
+11.5.1,RESULTS,Figure s4,Figure s4: Subgroup analyses for primary endpoint presents structured figure data evaluate,figure_render
+11.5.1,RESULTS,Figure s4,table 0 rows,figure_render
+11.5.1,RESULTS,Figure s4,Source: Figure s4 (TLF category EFFICACY_SUBGROUP).,figure_render
+11.5.1,RESULTS,Table s1,Table s1: Primary and secondary efficacy endpoints and definitions [Table s1],table_rebuild
+11.5.1,RESULTS,Table s1,Table s1: Primary and secondary efficacy endpoints and definitions presents structured in-,table_rebuild
+11.5.1,RESULTS,Table s1,table 21 rows,table_rebuild
+11.5.1,RESULTS,Table s1,AMRA=Angioedema SyMptom Rating scAle. PGI-C=Patient Global Impression of Change. PGI-S=Pat,table_rebuild
+11.5.1,RESULTS,Table s9,Table s9: Supplemental analyses for the primary endpoint* [Table s9],table_rebuild
+11.5.1,RESULTS,Table s9,Table s9: Supplemental analyses for the primary endpoint* presents structured in-text tabl,table_rebuild
+11.5.1,RESULTS,Table s9,table 28 rows,table_rebuild
+11.5.1,RESULTS,Table s9,PGI-C=Patient Global Impression of Change. N’ is the number of participants with post-trea,table_rebuild
+11.5.1,RESULTS,Table s10,Table s10: Efficacy outcomes for participants with hereditary angioedema with normal C1 in,table_rebuild
+11.5.1,RESULTS,Table s10,Table s10: Efficacy outcomes for participants with hereditary angioedema with normal C1 in,table_rebuild
+11.5.1,RESULTS,Table s10,table 18 rows,table_rebuild
+11.5.1,RESULTS,Table s10,*There were no placebo-treated attacks in participants with hereditary angioedema with nor,table_rebuild
+11.5.2,RESULTS,Figure shows,Figure shows: forest plot for time to onset of symptom relief (primary endpoint) across cl,figure_render
+11.5.2,RESULTS,Figure shows,Figure shows: forest plot for time to onset of symptom relief (primary endpoint) across cl,figure_render
+11.5.2,RESULTS,Figure shows,table 0 rows,figure_render
+11.5.2,RESULTS,Figure shows,Source: Figure shows (TLF category EFFICACY_SUBGROUP).,figure_render
+11.5.2,RESULTS,Figure s4,Figure s4: Subgroup analyses for primary endpoint [Figure s4],figure_render
+11.5.2,RESULTS,Figure s4,Figure s4: Subgroup analyses for primary endpoint presents structured figure data evaluate,figure_render
+11.5.2,RESULTS,Figure s4,table 0 rows,figure_render
+11.5.2,RESULTS,Figure s4,Source: Figure s4 (TLF category EFFICACY_SUBGROUP).,figure_render
+11.5.2,RESULTS,Table s8,Table s8: Sensitivity analyses for the primary and secondary endpoints in the set of all p,table_rebuild
+11.5.2,RESULTS,Table s8,Table s8: Sensitivity analyses for the primary and secondary endpoints in the set of all p,table_rebuild
+11.5.2,RESULTS,Table s8,table 100 rows,table_rebuild
+11.5.2,RESULTS,Table s8,AMRA= Angioedema SyMptom Rating scAle. LS= Least Squares. PGI-C=Patient Global Impression ,table_rebuild
+11.5.2.1,RESULTS,Table s8,Table s8: Sensitivity analyses for the primary and secondary endpoints in the set of all p,table_rebuild
+11.5.2.1,RESULTS,Table s8,Table s8: Sensitivity analyses for the primary and secondary endpoints in the set of all p,table_rebuild
+11.5.2.1,RESULTS,Table s8,table 100 rows,table_rebuild
+11.5.2.1,RESULTS,Table s8,AMRA= Angioedema SyMptom Rating scAle. LS= Least Squares. PGI-C=Patient Global Impression ,table_rebuild
+11.5.2.1,RESULTS,TLF:narrative,A total of 120 adult and adolescent participants with HAE-1/2 were enrolled across approxi,exact_value
+11.5.4,RESULTS,TLF:narrative,Pharmacokinetic assessment was conducted in adolescent participants (12 to <18 years) who ,exact_value
+11.5.6,SYNTHESIS,,Not available,fallback
+12.1,RESULTS,Table s6,Table s6: Attacks treated with one or two capsules of study drug and with or without conve,table_rebuild
+12.1,RESULTS,Table s6,Table s6: Attacks treated with one or two capsules of study drug and with or without conve,table_rebuild
+12.1,RESULTS,Table s6,table 37 rows,table_rebuild
+12.1,RESULTS,Table s6,Source: Table s6 (TLF category EXPOSURE_COMPLIANCE).,table_rebuild
+12.2.1,RESULTS,Table s11,Table s11: Adverse events within 3 days of study drug administration (safety analysis set),table_rebuild
+12.2.1,RESULTS,Table s11,Table s11: Adverse events within 3 days of study drug administration (safety analysis set),table_rebuild
+12.2.1,RESULTS,Table s11,table 102 rows,table_rebuild
+12.2.1,RESULTS,Table s11,"CRF=case report form. MedDRA=Medical Dictionary for Regulatory Activities. %=100×n/N, wher",table_rebuild
+12.2.2,RESULTS,,[DATA REQUIRED — Ae Incidence table (TLF category AE_INCIDENCE)],gap
+12.2.3,RESULTS,TLF:narrative,"Treatment-related TEAEs were assessed by the investigator. In the deucrictibant group, rel",exact_value
+12.3,RESULTS,TLF:narrative,"No serious adverse events (SAEs) were reported during the study. No deaths, life-threateni",exact_value
+12.4,RESULTS,TLF:narrative,There were no deaths reported during the study.,exact_value
+12.5,RESULTS,Table 6,Table 6: List of Safety Laboratory Tests [Table 6],table_rebuild
+12.5,RESULTS,Table 6,Table 6: List of Safety Laboratory Tests presents structured in-text table data evaluated ,table_rebuild
+12.5,RESULTS,Table 6,table 304 rows,table_rebuild
+12.5,RESULTS,Table 6,Abbreviations: AST = aspartate aminotransferase; ALT = alanine aminotransferase; hCG = hum,table_rebuild
+12.5.1,RESULTS,Table 6,Table 6: List of Safety Laboratory Tests [Table 6],table_rebuild
+12.5.1,RESULTS,Table 6,Table 6: List of Safety Laboratory Tests presents structured in-text table data evaluated ,table_rebuild
+12.5.1,RESULTS,Table 6,table 304 rows,table_rebuild
+12.5.1,RESULTS,Table 6,Abbreviations: AST = aspartate aminotransferase; ALT = alanine aminotransferase; hCG = hum,table_rebuild
+12.6,RESULTS,TLF:narrative,"Vital signs, physical examinations, and 12-lead electrocardiograms (ECGs) were assessed at",exact_value
+12.7,RESULTS,TLF:narrative,Concomitant medications were coded using the WHO Drug Dictionary and classified by ATC cla,exact_value
+12.8,SYNTHESIS,,Not available,fallback
+14,INDEX,Figure s1,Figure s1: RAPIDe-3 trial design [Figure s1],figure_render
+14,INDEX,Figure s1,Figure s1: RAPIDe-3 trial design presents structured figure data evaluated for the study p,figure_render
+14,INDEX,Figure s1,table 0 rows,figure_render
+14,INDEX,Figure s1,Source: Figure s1 (TLF category UNCLASSIFIED).,figure_render
+14,INDEX,Figure s2,Figure s2: Proportion of study drug-treated attacks achieving efficacy endpoints within th,figure_render
+14,INDEX,Figure s2,Figure s2: Proportion of study drug-treated attacks achieving efficacy endpoints within th,figure_render
+14,INDEX,Figure s2,table 0 rows,figure_render
+14,INDEX,Figure s2,Source: Figure s2 (TLF category UNCLASSIFIED).,figure_render
+14,INDEX,Figure shows,Figure shows: forest plot for time to onset of symptom relief (primary endpoint) across cl,figure_render
+14,INDEX,Figure shows,Figure shows: forest plot for time to onset of symptom relief (primary endpoint) across cl,figure_render
+14,INDEX,Figure shows,table 0 rows,figure_render
+14,INDEX,Figure shows,Source: Figure shows (TLF category EFFICACY_SUBGROUP).,figure_render
+14,INDEX,Figure s3,Figure s3: AMRA-based secondary endpoints [Figure s3],figure_render
+14,INDEX,Figure s3,Figure s3: AMRA-based secondary endpoints presents structured figure data evaluated for th,figure_render
+14,INDEX,Figure s3,table 0 rows,figure_render
+14,INDEX,Figure s3,Source: Figure s3 (TLF category EFFICACY_SECONDARY).,figure_render
+14,INDEX,Figure s4,Figure s4: Subgroup analyses for primary endpoint [Figure s4],figure_render
+14,INDEX,Figure s4,Figure s4: Subgroup analyses for primary endpoint presents structured figure data evaluate,figure_render
+14,INDEX,Figure s4,table 0 rows,figure_render
+14,INDEX,Figure s4,Source: Figure s4 (TLF category EFFICACY_SUBGROUP).,figure_render
+14,INDEX,Table s1,Table s1: Primary and secondary efficacy endpoints and definitions [Table s1],table_rebuild
+14,INDEX,Table s1,Table s1: Primary and secondary efficacy endpoints and definitions presents structured in-,table_rebuild
+14,INDEX,Table s1,table 21 rows,table_rebuild
+14,INDEX,Table s1,AMRA=Angioedema SyMptom Rating scAle. PGI-C=Patient Global Impression of Change. PGI-S=Pat,table_rebuild
+14,INDEX,Table s2,Table s2: Participant location by country (all randomised participants) [Table s2],table_rebuild
+14,INDEX,Table s2,Table s2: Participant location by country (all randomised participants) presents structure,table_rebuild
+14,INDEX,Table s2,table 26 rows,table_rebuild
+14,INDEX,Table s2,Source: Table s2 (TLF category UNCLASSIFIED).,table_rebuild
+14,INDEX,Table s3,Table s3: Demographics and characteristics of participants at baseline (primary efficacy a,table_rebuild
+14,INDEX,Table s3,Table s3: Demographics and characteristics of participants at baseline (primary efficacy a,table_rebuild
+14,INDEX,Table s3,table 51 rows,table_rebuild
+14,INDEX,Table s3,Source: Table s3 (TLF category DEMOGRAPHICS_BASELINE).,table_rebuild
+14,INDEX,Table s4,Table s4: Important protocol deviations (all randomised participants) [Table s4],table_rebuild
+14,INDEX,Table s4,Table s4: Important protocol deviations (all randomised participants) presents structured ,table_rebuild
+14,INDEX,Table s4,table 16 rows,table_rebuild
+14,INDEX,Table s4,"Note: % = 100 × n/N, where n is the number of participants in each category and N is the n",table_rebuild
+14,INDEX,Table s5,Table s5: Characteristics of attacks treated with study drug (primary efficacy analysis se,table_rebuild
+14,INDEX,Table s5,Table s5: Characteristics of attacks treated with study drug (primary efficacy analysis se,table_rebuild
+14,INDEX,Table s5,table 27 rows,table_rebuild
+14,INDEX,Table s5,AMRA=Angioedema SyMptom Rating scAle. EDC=electronic data capture. IQR=interquartile range,table_rebuild
+14,INDEX,Table s6,Table s6: Attacks treated with one or two capsules of study drug and with or without conve,table_rebuild
+14,INDEX,Table s6,Table s6: Attacks treated with one or two capsules of study drug and with or without conve,table_rebuild
+14,INDEX,Table s6,table 37 rows,table_rebuild
+14,INDEX,Table s6,Source: Table s6 (TLF category EXPOSURE_COMPLIANCE).,table_rebuild
+14,INDEX,Table s7,Table s7: Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis s,table_rebuild
+14,INDEX,Table s7,Table s7: Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis s,table_rebuild
+14,INDEX,Table s7,table 23 rows,table_rebuild
+14,INDEX,Table s7,AMRA=Angioedema SyMptom Rating scAle. N’ is the number of participants with post-treatment,table_rebuild
+14,INDEX,Table s8,Table s8: Sensitivity analyses for the primary and secondary endpoints in the set of all p,table_rebuild
+14,INDEX,Table s8,Table s8: Sensitivity analyses for the primary and secondary endpoints in the set of all p,table_rebuild
+14,INDEX,Table s8,table 100 rows,table_rebuild
+14,INDEX,Table s8,AMRA= Angioedema SyMptom Rating scAle. LS= Least Squares. PGI-C=Patient Global Impression ,table_rebuild
+14,INDEX,Table s9,Table s9: Supplemental analyses for the primary endpoint* [Table s9],table_rebuild
+14,INDEX,Table s9,Table s9: Supplemental analyses for the primary endpoint* presents structured in-text tabl,table_rebuild
+14,INDEX,Table s9,table 28 rows,table_rebuild
+14,INDEX,Table s9,PGI-C=Patient Global Impression of Change. N’ is the number of participants with post-trea,table_rebuild
+14,INDEX,Table s10,Table s10: Efficacy outcomes for participants with hereditary angioedema with normal C1 in,table_rebuild
+14,INDEX,Table s10,Table s10: Efficacy outcomes for participants with hereditary angioedema with normal C1 in,table_rebuild
+14,INDEX,Table s10,table 18 rows,table_rebuild
+14,INDEX,Table s10,*There were no placebo-treated attacks in participants with hereditary angioedema with nor,table_rebuild
+14,INDEX,Table s11,Table s11: Adverse events within 3 days of study drug administration (safety analysis set),table_rebuild
+14,INDEX,Table s11,Table s11: Adverse events within 3 days of study drug administration (safety analysis set),table_rebuild
+14,INDEX,Table s11,table 102 rows,table_rebuild
+14,INDEX,Table s11,"CRF=case report form. MedDRA=Medical Dictionary for Regulatory Activities. %=100×n/N, wher",table_rebuild
+14,INDEX,Table 1,Table 1: Objectives and Endpoints [Table 1],table_rebuild
+14,INDEX,Table 1,Table 1: Objectives and Endpoints presents structured in-text table data evaluated for the,table_rebuild
+14,INDEX,Table 1,table 644 rows,table_rebuild
+14,INDEX,Table 1,"3. Time to substantial symptom relief by Patient 4. Time to complete symptom resolution, d",table_rebuild
+14,INDEX,Figure 1,Figure 1: Study Design ...................................................................,figure_render
+14,INDEX,Figure 1,Figure 1: Study Design ...................................................................,figure_render
+14,INDEX,Figure 1,table 0 rows,figure_render
+14,INDEX,Figure 1,3.          LIST OF ABBREVIATIONS AND DEFINITIONS OF TERMS Source: Figure 1 (TLF category ,figure_render
+14,INDEX,Table 2,Table 2: Abbreviations and Specialist Terms [Table 2],table_rebuild
+14,INDEX,Table 2,Table 2: Abbreviations and Specialist Terms presents structured in-text table data evaluat,table_rebuild
+14,INDEX,Table 2,table 219 rows,table_rebuild
+14,INDEX,Table 2,Abbreviation       Definition Abbreviation   Definition Abbreviation   Definition 4.      ,table_rebuild
+14,INDEX,Table 3,Table 3: ICEs and Corresponding Strategies [Table 3],table_rebuild
+14,INDEX,Table 3,Table 3: ICEs and Corresponding Strategies presents structured in-text table data evaluate,table_rebuild
+14,INDEX,Table 3,table 417 rows,table_rebuild
+14,INDEX,Table 3,* For endpoints requiring defined condition achieved and sustained for 2 consecutive timep,table_rebuild
+14,INDEX,Table 4,Table 4: Schedule of Events [Table 4],table_rebuild
+14,INDEX,Table 4,Table 4: Schedule of Events presents structured in-text table data evaluated for the study,table_rebuild
+14,INDEX,Table 4,table 543 rows,table_rebuild
+14,INDEX,Table 4,Abbreviations: EQ-5D-5L = EuroQol 5 Dimension 5 Level; AE = adverse event; AMRA-3 = Angioe,table_rebuild
+14,INDEX,Table 5,Table 5: Investigational Product [Table 5],table_rebuild
+14,INDEX,Table 5,Table 5: Investigational Product presents structured in-text table data evaluated for the ,table_rebuild
+14,INDEX,Table 5,table 327 rows,table_rebuild
+14,INDEX,Table 5,8.2.         Concomitant Medications 8.2.1.       Rescue Medication 8.2.2.      Allowed HA,table_rebuild
+14,INDEX,Table 6,Table 6: List of Safety Laboratory Tests [Table 6],table_rebuild
+14,INDEX,Table 6,Table 6: List of Safety Laboratory Tests presents structured in-text table data evaluated ,table_rebuild
+14,INDEX,Table 6,table 304 rows,table_rebuild
+14,INDEX,Table 6,Abbreviations: AST = aspartate aminotransferase; ALT = alanine aminotransferase; hCG = hum,table_rebuild
+14,INDEX,Table 7,Table 7: Guidance for Capturing the Study Treatment Errors Including [Table 7],table_rebuild
+14,INDEX,Table 7,Table 7: Guidance for Capturing the Study Treatment Errors Including presents structured i,table_rebuild
+14,INDEX,Table 7,table 678 rows,table_rebuild
+14,INDEX,Table 7,11.13.     Blood Volume Requirements 12.        STATISTICS 12.1.      General Consideratio,table_rebuild
+14,INDEX,Table 3table,Table 3table: 3 below summaries the ICEs and corresponding strategies for the primary and ,table_rebuild
+14,INDEX,Table 3table,Table 3table: 3 below summaries the ICEs and corresponding strategies for the primary and ,table_rebuild
+14,INDEX,Table 3table,table 1 rows,table_rebuild
+14,INDEX,Table 3table,Source: Table 3table (TLF category UNCLASSIFIED).,table_rebuild

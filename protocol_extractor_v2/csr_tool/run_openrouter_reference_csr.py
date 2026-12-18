@@ -49,6 +49,7 @@ from pip_bridge import extract_pdf, provider_info  # noqa: E402
 import csr_builder  # noqa: E402
 import csr_export  # noqa: E402
 from csr_tool.csr_build_package import extract_package  # noqa: E402
+from csr_exc import swallow
 
 
 def log(msg: str) -> None:
@@ -85,8 +86,8 @@ def main() -> int:
     try:
         sec981 = csr_builder.extract_sec981_protocol_text(
             pkg[0]["result"], title_page=page) or ""
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/run_openrouter_reference_csr")
 
     outdir = tempfile.mkdtemp(prefix="openrouter_csr_")
     res = csr_export.fill_template(

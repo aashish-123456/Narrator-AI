@@ -1,0 +1,36 @@
+{
+  "study_id": "SYN-P34-8801",
+  "synthetic": true,
+  "sources_inventoried": 6,
+  "sources_extracted_or_parsed": 4,
+  "headings": 75,
+  "drafts": 27,
+  "inserted": 27,
+  "diagnostic_counts": {
+    "SOURCE_NOT_PROVIDED": 21,
+    "MAPPING_REQUIRES_REVIEW": 23,
+    "CONTENT_READY_FOR_DRAFT": 23,
+    "CONFLICT_REQUIRES_REVIEW": 3,
+    "EXTRACTION_INCOMPLETE": 1,
+    "EXPLICITLY_NOT_APPLICABLE": 1,
+    "DEPENDENCY_NOT_READY": 3
+  },
+  "populated": 0,
+  "final_csr_authorized": false,
+  "model_calls": {
+    "drafting_gemma4_latest": "NOT_RUN",
+    "extraction_gemma4_31b": "EXECUTED",
+    "embeddings_nomic_embed_text": "NOT_RUN"
+  },
+  "extraction": {
+    "status": "PASS",
+    "llm_calls": 4,
+    "base_url": "http://127.0.0.1:11434",
+    "model": "gemma4:31b",
+    "study_present": true,
+    "objective": true,
+    "model_call": "EXECUTED"
+  },
+  "pdf_pages": 32,
+  "phase33_gap": "Phase 33 drafted only 11 allow-listed headings. Headings with no assigned source stayed empty for that reason, not because every heading had been searched."
+}

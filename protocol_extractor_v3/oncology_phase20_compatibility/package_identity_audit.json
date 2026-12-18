@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "cardiology": "VALID",
+  "cross_study": "INVALID",
+  "document_match_is_not_table_identity": true
+}

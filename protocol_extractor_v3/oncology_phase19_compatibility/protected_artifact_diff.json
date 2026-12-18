@@ -1,0 +1,11 @@
+{
+  "differences": [
+    {
+      "path": "csr_evidence.sqlite",
+      "before": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+      "after": "e3c7fdf610eed8a97bacc4927952b5ce2074e59f623facc2bc3ef953c6ff68b1",
+      "note": "tests_export_bridge.prepare wrote a synthetic STUDY-1 package into the default database. Those rows were deleted. MED1-202201 still has 1150 rows. The file bytes are not the Phase 17 baseline and the expected hash was not updated."
+    }
+  ],
+  "compared": 90
+}

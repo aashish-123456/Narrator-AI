@@ -22,13 +22,14 @@ from pip_bridge import visible_tables
 
 import csr_builder
 import lx_tables
+from csr_exc import swallow
 
 # Inserted in lifted §9 prose where the protocol pointed readers to §9.5.1; csr_export expands
 # it to the real Schedule of Assessments table at that position in the CSR.
 SOA_INLINE_MARKER = "[[[CSR_SOA_TABLE]]]"
 
 
-# CSR template section hierarchies (from Clinical_Study_Report_template_Version 2.0.doc).
+# CSR template section hierarchies (from Clinical_Study_Report_template_03.12.2026.doc).
 # The TLF dropdown lists the §9.5 sections; the SAP dropdown lists the §9.7 sections.
 # Tables/content are shown UNDER the chosen section, not enumerated in the dropdown.
 TLF_SECTIONS = [
@@ -275,9 +276,15 @@ def ae_tlf_routing(items, ae_context: str = "") -> dict:
         # "listing" (e.g. an appendix "Adverse Events by Subject" table). is_patient_level_listing
         # rejects aggregate n(%) / SOC-PT summaries, so those still fall through to their real
         # aggregate role (§12.2.3 relationship or §12.2.2 incidence). (issues-prompt P3/§14/§19)
+        # Relationship/causality is read from the TITLE + TABLE BODY only -- NOT the footnote. A
+        # footnote that merely DEFINES a "related to study drug" column marker does not make an
+        # incidence / treatment-emergent table a relationship table: e.g. "Adverse events within 3
+        # days of study drug administration" is an incidence DISPLAY (§12.2.2) whose footnote happens
+        # to define a relatedness marker -- it must not be mis-routed to §12.2.3.
+        rel_src = f"{name}\n{(getattr(it, 'markdown', '') or '')[:1500]}"
         if is_patient_level_listing(it):
             out["listing"].append(it)
-        elif _AE_RELATED_RE.search(blob):          # genuine relationship/causality -> §12.2.3
+        elif _AE_RELATED_RE.search(rel_src):       # genuine relationship/causality -> §12.2.3
             out["treatment_related"].append(it)
         elif _AE_INCIDENCE_RE.search(blob):        # incidence / aggregate display -> §12.2.2
             out["incidence"].append(it)
@@ -433,6 +440,46 @@ def vitals_tlf_routing(items) -> dict:
     return out
 
 
+def _ae_item_disallowed(it) -> bool:
+    """Reject a candidate for the §12.2.1 BRIEF-SUMMARY narrative when it is NON-DATA furniture
+    (ethics/site/admin/references/abbreviations/synopsis) or an EFFICACY-domain table, or when its
+    existing `.summary` would be suppressed as a fabricated/degenerate narrative. Dec-15 review: the
+    ethics-approval and synopsis tables were feeding "N=507,268 / ABC arm / 71 patients" prose into
+    §12.2.1. Study-agnostic; reuses the deterministic table-intelligence gate."""
+    try:
+        import csr_table_intelligence as _tic
+    except Exception:
+        return False
+    name = getattr(it, "name", "") or ""
+    md = getattr(it, "markdown", "") or ""
+    fn = getattr(it, "footnote", "") or ""
+    cap = getattr(it, "caption", "") or getattr(it, "formal_caption", "") or ""
+    fam = _tic.classify_table_family(name, md, footnote=fn, formal_caption=cap)
+    if _tic.is_nondata_family(fam):
+        return True
+    if _tic.table_is_efficacy_domain(name, md, footnote=fn, formal_caption=cap):
+        return True
+    summ = (getattr(it, "summary", "") or "").strip()
+    if summ and _tic.summary_should_be_suppressed(summ, fam):
+        return True
+    return False
+
+
+def _has_result_data(it) -> bool:
+    """True when a table item carries RESULT data (an N= denominator in its header, or >= 6 numeric
+    data cells). A protocol PROCEDURAL table ("Guidance for Capturing the Study Treatment Errors":
+    rows of 'Only if associated with an AE' / 'Yes') has no data and must never stand in for AE
+    RESULTS in §12.2.1. In a combined Protocol+SAP+TLF PDF every table carries source='tlf', so the
+    content -- not the source label -- decides (Dec-17 §12 routing audit)."""
+    rows = [ln for ln in (getattr(it, "markdown", "") or "").splitlines() if ln.lstrip().startswith("|")]
+    if not rows:
+        return False
+    if re.search(r"\(\s*N\s*=\s*\d+", " ".join(rows[:3])):
+        return True
+    cells = [c.strip() for ln in rows[2:] for c in ln.strip().strip("|").split("|")]
+    return sum(1 for c in cells if re.search(r"\d", c)) >= 6
+
+
 def ae_summary_evidence(items, primary=None, limit: int = 3, ae_context: str = "") -> list:
     """SUPPORTING AE-summary evidence for the §12.2.1 BRIEF SUMMARY, BEYOND the single primary
     headline (`ae_headline_summary`). This is the many-to-many enhancement: a table's existing
@@ -452,6 +499,10 @@ def ae_summary_evidence(items, primary=None, limit: int = 3, ae_context: str = "
             continue
         summ = (getattr(it, "summary", "") or "").strip()
         if not summ:
+            continue
+        if _ae_item_disallowed(it):                     # non-data / efficacy / fabricated -> never §12.2.1
+            continue
+        if not _has_result_data(it):                    # procedural protocol table -> not AE RESULTS
             continue
         name = getattr(it, "name", "")
         # score on title + table body + the existing SUMMARY, so a result-bearing summary counts
@@ -496,6 +547,11 @@ def ae_headline_summary(items, ae_context: str = ""):
         summ = (getattr(it, "summary", "") or "").strip()
         if not summ:
             continue                                    # reuse existing summaries only
+        if _ae_item_disallowed(it):                     # non-data / efficacy / fabricated -> never headline
+            continue
+        if not _has_result_data(it):                    # procedural protocol table (e.g. "Guidance for
+            continue                                    # Capturing Study Treatment Errors") is never the
+                                                        # AE RESULTS headline (Dec-17 §12 audit)
         name = getattr(it, "name", "")
         blob = f"{name}\n{(getattr(it, 'markdown', '') or '')[:1400]}".lower()
         if not _ae_is_candidate(name, blob, ae_context)[0]:
@@ -511,8 +567,11 @@ def ae_headline_summary(items, ae_context: str = ""):
             score += 1
         if re.search(r"by\s+system\s+organ\s+class|preferred\s+term|\bsoc\b|\bpt\b", blob):
             score -= 2                                  # a detailed breakdown is not the headline
+        # single-category check on the TITLE only: a by-SOC AE table legitimately contains an
+        # "Infections and infestations" ROW; scanning the body wrongly demoted S11 to score -1 so no
+        # headline was picked and the procedural Table 7 won instead (Dec-17 §12 audit).
         if re.search(r"neutropenia|an[a]?emia|thrombocyto|infection|specific|special\s+interest",
-                     blob) and not is_overall:
+                     name.lower()) and not is_overall:
             score -= 2                                  # a single-category table is not the headline
         if _AE_LISTING_RE.search(blob) or _AE_TREAT_RE.search(blob):
             score -= 4                                  # listings / treatment-related aren't headline
@@ -1027,17 +1086,58 @@ def _footnote_below(result, page_num: int, bbox, linecache: dict) -> str:
         pad = min(0.22, max(0.06, h * 0.5))
         return min(cap, float(table_bbox[3]) + pad)
 
+    _LEGEND_START = re.compile(
+        r"(?i)^(abbreviations?\b|notes?:|source:)"
+        r"|^\s*[\*\^†‡§¶#]\s*\S"              # a symbol-marked footnote line
+        r"|^[a-z][.\)]\s\S"                   # a lettered footnote 'a. ...' / 'a) ...'
+        r"|^[a-z]\s+is\s+the\s+(number|total)\b"
+    )
+
     def _scan(pn: int, top: float, bottom: float) -> str:
-        band = [(y, t) for y, t in _page_lines(result, pn, linecache) if top < y < bottom]
+        # Scan DOWN to the next caption (or page end), not just a narrow pad below the table, so a
+        # LONG footnote legend (several symbol/lettered notes) is captured in full, not cut off.
+        wide_bottom = max(bottom, _cap_bound(pn, top))
+        band = [(y, t) for y, t in _page_lines(result, pn, linecache) if top < y < wide_bottom]
         if not band:
             return ""
-        has_values = any(_value(t) for _y, t in band)
-        boundary = -1.0
-        for y, t in band:
-            if (_value(t) if has_values else _short(t)):
-                boundary = max(boundary, y)
-        if boundary < 0:
-            return ""
+        # Anchor on the FIRST footnote-legend line (symbol marker / 'Abbreviations:' / lettered
+        # note); everything from there down is the footnote. This stops a legend line that wraps
+        # into a short digit-bearing continuation (e.g. 'within 12 hours post-treatment') from being
+        # mistaken for a table data value and pushing the data boundary PAST the earlier footnotes --
+        # the bug that dropped §/†/‡ and kept only ¶ (S10) or dropped the whole legend (S3/S8).
+        legend_y = next((y for y, t in band if _LEGEND_START.match(t.strip())), None)
+        anchored = legend_y is not None
+        if anchored:
+            # Anchor the legend at the FIRST symbol-marked note, then extend the start UP to
+            # cover any contiguous abbreviation/definition lines ("CRF=case report form.
+            # MedDRA=...") that sit just above it and belong to the same legend block. The
+            # marker line itself MUST be included (boundary sits just above it) -- earlier the
+            # boundary equalled legend_y, so the skip `y <= boundary+0.001` dropped the marker
+            # line, and the wrapped continuation lines (which don't start with a marker) were
+            # then popped by the trim below, dropping the whole legend (S3 demographics, S11 AEs).
+            bs = sorted(band, key=lambda yt: yt[0])
+            si = next((i for i, (yy, _t) in enumerate(bs) if yy == legend_y), 0)
+            j = si
+            while j - 1 >= 0:
+                ps = bs[j - 1][1].strip()
+                if (not _value(ps) and len(ps.split()) >= 2
+                        and not re.fullmatch(r"\d{1,4}", ps)
+                        and re.search(r"[A-Za-z0-9%][\w /%\-]*\s*=\s*\S", ps)):
+                    j -= 1
+                else:
+                    break
+            boundary = bs[j][0] - 0.0025
+        else:
+            band = [(y, t) for y, t in band if y < bottom]   # no legend: keep the narrow band
+            if not band:
+                return ""
+            has_values = any(_value(t) for _y, t in band)
+            boundary = -1.0
+            for y, t in band:
+                if (_value(t) if has_values else _short(t)):
+                    boundary = max(boundary, y)
+            if boundary < 0:
+                return ""
         foot = []
         for y, t in band:
             if y <= boundary + 0.001:
@@ -1045,6 +1145,8 @@ def _footnote_below(result, page_num: int, bbox, linecache: dict) -> str:
             s = t.strip()
             if re.fullmatch(r"\d{1,4}", s) or _CAP_RE.match(s):
                 continue                      # page number / next caption
+            if re.fullmatch(r"(?i)page\s+\d+(\s+of\s+\d+)?", s):
+                continue                      # running page footer ("Page 31 of 35") — not a note
             if _SEC_BREAK.match(s):
                 break
             if re.match(r"(?i)^(confidential|analysis sets)\s*$", s):
@@ -1053,14 +1155,24 @@ def _footnote_below(result, page_num: int, bbox, linecache: dict) -> str:
         # Drop a leaked last-row LABEL that sits below the numeric boundary but BEFORE the real note
         # (pure-digit value cells don't move the boundary, so the final row's text label can leak in):
         # start the footnote at the first line that looks like a note -- a marker, a single-letter
-        # definition ("a is the number …"), or a note keyword.
-        while foot:
-            s0 = foot[0].strip()
-            if (s0[:1] in _MARK or re.match(r"^[A-Za-z]\s", s0)
-                    or re.search(r"(?i)\b(is the number|note|footnote|abbreviation|definition|"
-                                 r"source)\b|=\s", s0)):
-                break
-            foot.pop(0)
+        # definition ("a is the number …"), or a note keyword. Only for the fuzzy value-boundary
+        # branch: when anchored on an explicit legend marker the start is already correct, and the
+        # trim would wrongly pop the abbreviation lines ("CRF=...") that precede the first marker.
+        if not anchored:
+            while foot:
+                s0 = foot[0].strip()
+                if (s0[:1] in _MARK or re.match(r"^[A-Za-z]\s", s0)
+                        or re.search(r"(?i)\b(is the number|note|footnote|abbreviation|definition|"
+                                     r"source)\b|=\s", s0)
+                        # a wrapped legend line whose first line is an abbreviation key with a
+                        # 'term=definition' pair (e.g. "HAE-C1INH-type 1=hereditary angioedema …").
+                        # The pre-existing `=\s` only matched a space after '=', so demographics
+                        # legends (S3) whose keys read "1=hereditary" (no space) were popped
+                        # entirely and the footnote was lost. A stray leaked row label carries no
+                        # '=' pair, so this stays specific to genuine abbreviation legends.
+                        or re.search(r"[A-Za-z0-9%)\]]\s*=\s*[A-Za-z]", s0)):
+                    break
+                foot.pop(0)
         txt = re.sub(r"\s+", " ", " ".join(foot)).strip()
         if len(txt.split()) < 5 and not re.search(
             r"(?i)\b(note|footnote|abbreviation|definition|source:|excludes?:)\b|"
@@ -1748,8 +1860,8 @@ def extract_protocol_numbered_tables(result, progress=None, labels=None) -> list
                     it = fut.result()
                     if it:
                         out.append(it)
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_assembly")
                 done += 1
                 if progress:
                     progress(done / len(labels), f"Vision-reading protocol tables… {done}/{len(labels)}")
@@ -1800,8 +1912,8 @@ def collect_tlf_items(
             got = [g for g in got if is_captioned_table_name(getattr(g, "name", ""))]
         try:
             got = enrich_table_captions_and_footnotes(got, res)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_assembly")
         items += got
 
     if os.environ.get("CSR_VISION_RECOVER_TABLES", "1").strip().lower() not in (
@@ -2156,17 +2268,21 @@ def tlf_items(result) -> list[CSRItem]:
         tn = _table_number(name)
         patch = _TABLE_PATCHES.get(tn[1]) if tn[0] == 0 else None
         keep = set((patch or {}).get("keep_symbol_cols", []))
-        keep_all = bool((patch or {}).get("keep_symbols_all"))
+        # Dec-15-2026 review: source tables carry footnote markers (*, †, ‡, §, superscript
+        # letters) in BOTH cells and the footnote legend, but the CSR was showing them ONLY in
+        # the legend because EVERY cell/header was stripped by default. Markers link a cell to its
+        # legend line, so KEEP them by default — _strip_label_marker only ever removes a marker that
+        # was actually extracted, so nothing is invented. Opt out per-table via keep_symbols_all:
+        # False, or globally with CSR_STRIP_CELL_MARKERS=1.
+        _strip_markers = (os.environ.get("CSR_STRIP_CELL_MARKERS") == "1"
+                          or (patch or {}).get("keep_symbols_all") is False)
+        keep_all = (not _strip_markers) or bool((patch or {}).get("keep_symbols_all"))
 
         def _cell(c, j):
-            # keep_symbols_all / keep_symbol_cols: leave trailing footnote markers intact
-            # (S1's whole table; S5's "Other*"); every other cell has them stripped. Then
-            # the general normalisations: known-misread corrections, and splitting a
-            # run-together enumerated option list onto separate lines.
             c = _correct_text(c if (keep_all or j in keep) else _strip_label_marker(c))
             return _split_enumerated(c)
         clean = [[_cell(c, j) for j, c in enumerate(r)] if r else r for r in rows_c]
-        hdrs = [_correct_text(_strip_label_marker(c)) for c in e["headers"]]
+        hdrs = [_correct_text(c if keep_all else _strip_label_marker(c)) for c in e["headers"]]
 
         exclude = set()
         if patch:
@@ -2216,8 +2332,36 @@ _FN_BODY_BLEED_RE = re.compile(
 )
 
 
+_SOA_LEGEND_RE = re.compile(r"(?i)eq-?5d-?5l")
+_SOA_LETTERED_RE = re.compile(r"(?m)^\s*[a-y]\.\s")
+
+
+def _is_soa_legend(footnote: str) -> bool:
+    """The Schedule-of-Events/Assessments legend is a distinctive block: the EQ-5D-5L
+    abbreviation list, usually followed by the long a./b./…/y. lettered footnotes. It
+    belongs ONLY to the SoE/SoA table; when it lands under any other table (e.g. S2
+    'participant location', Table 5 'investigational products') it is a mis-binding --
+    the whole legend (or the first half of it) stranded under the wrong grid."""
+    fn = footnote or ""
+    if not _SOA_LEGEND_RE.search(fn):
+        return False
+    # EQ-5D-5L + (AMRA abbrev OR >=3 lettered footnotes) => the SoE legend, not a real
+    # footnote for an ordinary table.
+    if re.search(r"(?i)\bamra", fn) or len(_SOA_LETTERED_RE.findall(fn)) >= 3:
+        return True
+    return False
+
+
+def _is_soa_table(name: str, table_md: str) -> bool:
+    blob = f"{name or ''} {table_md or ''}".lower()
+    return bool(re.search(r"schedule\s+of\s+(events|assessment|activities)", blob))
+
+
 def _footnote_plausible_for_table(table_md: str, name: str, footnote: str) -> bool:
     """Reject footnotes pulled from unrelated body text below the grid (e.g. §12.3 Analysis Sets)."""
+    # The SoE/SoA abbreviation+lettered legend only belongs on the SoE/SoA table.
+    if _is_soa_legend(footnote) and not _is_soa_table(name, table_md):
+        return False
     fn = (footnote or "").strip()
     if not fn:
         return True
@@ -2251,6 +2395,18 @@ def _bbox_for_tlf_key(result, key: str) -> list[float] | None:
 def enrich_table_captions_and_footnotes(items, result=None) -> list:
     """Ensure CSR tables carry a formal caption and footnotes before Word export."""
     linecache: dict = {}
+    # DIAG (opt-in, CSR_FOOTNOTE_DIAG=1): log per-table WHICH branch set/dropped the footnote,
+    # so we can see why §11/§14 analysis tables render without footnotes. Logging only; no logic change.
+    import os as _os_fn
+    _diag = _os_fn.environ.get("CSR_FOOTNOTE_DIAG", "").strip().lower() in ("1", "true", "yes", "on")
+    _soa_strip_on = _os_fn.environ.get("CSR_SOA_FN_STRIP", "1").strip().lower() in ("1", "true", "yes", "on")
+    def _fd(_it, outcome):
+        if _diag:
+            try:
+                print(f"[FN-DIAG] {outcome:20s} key={getattr(_it, 'key', '')!r} "
+                      f"name={(getattr(_it, 'name', '') or '')[:45]!r}", flush=True)
+            except Exception:
+                pass
     for it in items or []:
         md = getattr(it, "markdown", "") or ""
         cap = (getattr(it, "formal_caption", None) or "").strip()
@@ -2264,33 +2420,53 @@ def enrich_table_captions_and_footnotes(items, result=None) -> list:
             if nm and is_valid_table_caption(nm, md):
                 it.formal_caption = nm
         foot = (getattr(it, "footnote", None) or "").strip()
+        # Strip a mis-bound Schedule-of-Events legend from any NON-SoE table, no matter how it
+        # was set (pre-set at extraction OR embedded in the grid markdown) -- these paths skip
+        # the below-grid plausibility guard, which is how the EQ-5D-5L/AMRA a..y legend leaked
+        # under S2 'participant location', Table 5 'investigational products', etc.
+        if _soa_strip_on and foot and _is_soa_legend(foot) and not _is_soa_table(it.name or "", md):
+            it.footnote = ""
+            foot = ""
+            _fd(it, "DROP:soe-legend-misbind")
         if not foot and md:
             _, _md_fn = _split_md_table_footnote(md)
-            if _md_fn.strip():
+            if _md_fn.strip() and not (
+                    _soa_strip_on and _is_soa_legend(_md_fn) and not _is_soa_table(it.name or "", md)):
                 it.footnote = _md_fn.strip()
                 foot = it.footnote
         if foot or result is None:
+            _fd(it, "has-foot" if foot else "no-result")
             continue
         bbox = _bbox_for_tlf_key(result, getattr(it, "key", "") or "")
         if not bbox:
+            _fd(it, "DROP:no-bbox")
             continue
         bbox = list(bbox)
         km = re.match(r"(?:tlf|sap)_(\d+)_", it.key or "", re.I)
         if not km:
+            _fd(it, "DROP:key-no-regex")
             continue
         page_num = int(km.group(1))
         foot = _footnote_below(result, page_num, bbox, linecache)
         if not foot and bbox[3] > 0.85:
             foot = _footnote_below(
                 result, page_num, [bbox[0], bbox[1], bbox[2], 0.995], linecache)
+        _below_found = bool(foot)
         if foot and not _footnote_plausible_for_table(md, it.name or "", foot):
             foot = ""
+            _fd(it, "DROP:implausible")
         if foot:
             it.footnote = foot
+            _fd(it, "SET:footnote-below")
         elif md:
             _, _md_fn = _split_md_table_footnote(md)
             if _md_fn.strip():
                 it.footnote = _md_fn.strip()
+                _fd(it, "SET:md-fallback")
+            elif not _below_found:
+                _fd(it, "DROP:below-empty")
+        elif not _below_found:
+            _fd(it, "DROP:below-empty")
     return items
 
 
@@ -2409,17 +2585,24 @@ _SUMMARY_SYSTEM = (
 # (counts, %, group comparisons, effect estimates + CIs) so they read as a Clinion-grade write-up.
 # v10: degenerate grids (header-only / generic 'colN' / serialized-key leak) get NO summary — so a
 # stale "the table contains N columns but no data rows …" summary is discarded and regenerated.
-SUMMARY_VERSION = 13
+# v14: Dec-15 review — non-data/efficacy summary suppression gate + "Table N below summaries …"
+# opener normalization; bump discards stale cached summaries (incl. fabricated admin-table ones).
+SUMMARY_VERSION = 14
 
 
+# Verb set a table-summary may open with (incl. the common misspelling "summaries" and the
+# British "summarise") — and an optional "below" ("Table 3 below summaries the ICEs …"), so the
+# normalizer strips the leading label and we never render a doubled "Table 3Table 3 …".
+_SUMM_VERB = (r"(?:presents|summari[sz]es|summaries|summarise|shows|lists|reports|describes|"
+              r"outlines|provides|documents)")
 _TABLE_LABEL_LEAD_RE = re.compile(
     r"^(?:this\s+table|the\s+table|the\s+schedule\s+of\s+assessments(?:\s+table)?)\s+"
-    r"(?:presents|summarizes|summarises|shows|lists|reports|describes|outlines|provides|documents)\s+",
+    r"(?:below\s+)?" + _SUMM_VERB + r"\s+",
     re.I,
 )
 _TABLE_SNUM_LEAD_RE = re.compile(
     r"^(?:table|listing|appendix\s+table)\s+[IVXLC0-9]+[A-Za-z0-9]*\s*[:.\-–—]?\s*"
-    r"(?:presents|summarizes|summarises|shows|lists|reports|describes|outlines|provides|documents)\s+",
+    r"(?:below\s+)?" + _SUMM_VERB + r"\s+",
     re.I,
 )
 _TABLE_BELOW_OPENER_RE = re.compile(r"^the table below\b", re.I)
@@ -2439,7 +2622,9 @@ def normalize_table_summary_opener(name: str, summary: str) -> str:
         if m:
             s = s[m.end() :].strip()
             break
-    s = re.sub(r"^presents\s+", "", s, flags=re.I)
+    # After the table label is stripped a bare "(below) <verb>" can remain ("Table 3" removed from
+    # "Table 3 below summaries the ICEs …" leaves "below summaries the ICEs …"): drop it too.
+    s = re.sub(r"^\s*(?:below\s+)?" + _SUMM_VERB + r"\s+", "", s, flags=re.I)
     if _TABLE_BELOW_OPENER_RE.match(s):
         return s.strip()
     if not s:
@@ -2942,8 +3127,8 @@ def _validate_summary_numbers(summary: str, table_md: str, name: str) -> str:
             fixed = (data.get("summary") or "").strip()
             if fixed and len(fixed) > 40:          # a real paragraph, not an empty/garbled reply
                 return fixed
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_assembly")
     return summary
 
 
@@ -3030,8 +3215,8 @@ def _sap_body_lines(result) -> list:
         doc.close()
         if lines:
             return lines
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_assembly")
     # Fallback: region text (only when the PDF has no usable text layer).
     lines = []
     for p in result.pages:
@@ -3392,8 +3577,8 @@ def _sap_content_stream(result, page_range=None) -> list:
                                 pg, rc, doc=doc, xref=img[0])
                             if png:
                                 items.append((rc.y0, "figure", png))
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_assembly")
         # prose text via the dict, so a span's superscript flag (bit 0) is visible
         for b in pdict.get("blocks", []):
             if b.get("type", 0) != 0:                              # skip image blocks
@@ -4123,8 +4308,8 @@ def _soa_render_page(pg, t, dpi, top_pad) -> bytes:
             ob = fitz.Rect(ot.bbox)
             if grid.y1 - 4 <= ob.y0 <= grid.y1 + 260:      # a block just beneath the grid
                 y1 = max(y1, ob.y1)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_assembly")
     for b in pg.get_text("dict").get("blocks", []):
         if b.get("type", 0) != 0:
             continue
@@ -4157,8 +4342,8 @@ def _soa_render_bands(pg, t, dpi, top_pad, target_pt: float = 58.0) -> list:
             ob = fitz.Rect(ot.bbox)
             if grid.y1 - 4 <= ob.y0 <= grid.y1 + 260:
                 y1 = max(y1, ob.y1)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_assembly")
     for b in pg.get_text("dict").get("blocks", []):
         if b.get("type", 0) != 0:
             continue
@@ -4191,9 +4376,33 @@ def _soa_render_bands(pg, t, dpi, top_pad, target_pt: float = 58.0) -> list:
     for a, b in zip(cuts, cuts[1:]):
         try:
             out.append(pg.get_pixmap(clip=fitz.Rect(x0, a, x1, b), dpi=dpi).tobytes("png"))
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_assembly")
     return [p for p in out if p]
+
+
+def _split_lettered_footnotes(text: str) -> str:
+    """One lettered SoA footnote per line. The PDF layout can merge many footnotes into ONE text
+    block ("Abbreviations: ... a. Screening ... b. For adult ... t. The body map ..."), while the
+    renderer emits one footnote per line. Split at SEQUENTIAL letter markers (a., then b. after it,
+    then c. ...), each followed by a capital / digit / opening symbol, so "e.g." or initials inside a
+    footnote can never cause a false split. The leading "Abbreviations:" legend stays its own line.
+    Returns the text unchanged when fewer than two sequential markers are found."""
+    flat = re.sub(r"\s+", " ", text or "").strip()
+    if not flat:
+        return ""
+    cuts, start = [], 0
+    for ch in "abcdefghijklmnopqrstuvwxyz":
+        m = re.compile(r"(?:(?<=\s)|^)" + ch + r"[.)]\s+(?=[A-Z0-9(\"“‘'≥≤<>±])").search(flat, start)
+        if not m:
+            break
+        cuts.append(m.start())
+        start = m.end()
+    if len(cuts) < 2:
+        return text
+    pieces = [flat[:cuts[0]].strip()]
+    pieces += [flat[c:(cuts[i + 1] if i + 1 < len(cuts) else len(flat))].strip() for i, c in enumerate(cuts)]
+    return "\n".join(p for p in pieces if p)
 
 
 def schedule_of_assessments(result, dpi: int = 200, page_cap: int = 20) -> "CSRItem | None":
@@ -4219,8 +4428,8 @@ def schedule_of_assessments(result, dpi: int = 200, page_cap: int = 20) -> "CSRI
                 _cleaned, _ = _spg.strip_superseded_protocol_versions(_raw)
                 if _cleaned:
                     _raw = _cleaned
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_assembly")
         doc = fitz.open(stream=_raw, filetype="pdf")
     except Exception:
         return None
@@ -4252,13 +4461,34 @@ def schedule_of_assessments(result, dpi: int = 200, page_cap: int = 20) -> "CSRI
             y1 = fitz.Rect(last_t.bbox).y1
 
             _STOP = re.compile(
-                r"(?i)^\s*(?:\d+(?:\.\d+){0,3}\s+[A-Z][a-z]|Table\s+\d|Figure\s+\d|"
+                r"(?i)^\s*(?:\d+(?:\.\d+){0,3}\.?\s+[A-Z][a-z]|Table\s+\d|Figure\s+\d|"
                 r"Appendix\s+\d|[A-Z][A-Z0-9 /&-]{7,}$)")
             _HDRFTR = re.compile(
                 r"(?i)^(?:confidential\b|deucrictibant\b|pharvaris\b|protocol\s+amendment\b|"
                 r"page\s+\d+(?:\s+of\s+\d+)?$|\d{1,2}\s+(?:january|february|march|april|may|june|"
                 r"july|august|september|october|november|december)\s+\d{4}$)")
             _FN_ITEM = re.compile(r"(?i)^(?:[a-z]\.\s|abbreviations?\s*:)")
+            # Protocol BODY prose that follows the SoA grid (section 6.1.x "Study Activities" /
+            # "Screening Phase" narrative) must NOT be captured as a footnote. The lettered legend
+            # runs a..y; whatever comes after is body text, and it routinely starts lowercase
+            # (mid-sentence) or with a "6.1.2." number that the generic _STOP missed. Matched on
+            # unmistakable body-text signals so real footnote wording is untouched. Dec-16 §9 QA.
+            # ANCHORED at block start and NEVER applied to a lettered footnote / "Abbreviations:"
+            # legend block: the legend itself legitimately mentions "Screening Phase", "Treatment
+            # Phase" etc. -- an unanchored .search() stopped on the very first legend block and
+            # silently dropped EVERY SoA footnote in fresh builds (Dec-17 regression fix).
+            _BODY_STOP = re.compile(
+                r"(?i)^\s*(?:\d+(?:\.\d+)*\.?\s+)?(?:all study procedures|study activities|"
+                r"screening phase\b|treatment phase\b|schedule of events provided|"
+                r"(?:the\s+)?following assessments will be performed|after signing the informed consent|"
+                r"an external vendor)")
+            # Running page footer "<version>: <study-id> <dd Month yyyy>" (e.g. "4.1: PHA022121-C306
+            # 17 January 2025") -- skipped like any header/footer, never treated as legend text.
+            _VER_FOOTER = re.compile(
+                r"(?i)^\s*\d+(?:\.\d+)?\s*:\s*[A-Z0-9][A-Z0-9-]{4,}\s+\d{1,2}\s+[A-Za-z]+\s+\d{4}\s*$")
+
+            def _is_body_stop(txt: str) -> bool:
+                return (not _FN_ITEM.match(txt)) and bool(_BODY_STOP.match(txt))
 
             def _page_blocks(pg, y_from):
                 res = []
@@ -4279,9 +4509,9 @@ def schedule_of_assessments(result, dpi: int = 200, page_cap: int = 20) -> "CSRI
 
             lines: list[str] = []
             for _y, txt in _page_blocks(doc[last_p], y1):
-                if _HDRFTR.match(txt):
+                if _HDRFTR.match(txt) or _VER_FOOTER.match(txt):
                     continue
-                if _STOP.match(txt):
+                if _STOP.match(txt) or _is_body_stop(txt):
                     break
                 lines.append(txt)
 
@@ -4290,15 +4520,17 @@ def schedule_of_assessments(result, dpi: int = 200, page_cap: int = 20) -> "CSRI
             pages_added = 0
             while saw_letters and pno < doc.page_count and pages_added < 3:
                 pblocks = [(y, t) for (y, t) in _page_blocks(doc[pno], doc[pno].rect.y0)
-                           if not _HDRFTR.match(t)]
+                           if not (_HDRFTR.match(t) or _VER_FOOTER.match(t))]
                 if not pblocks:
                     break
                 first = pblocks[0][1]
-                if not (_FN_ITEM.match(first) or first[:1].islower()):
+                # Accept a continuation page only when it genuinely continues the lettered legend
+                # (a new "x." item, or a lowercase mid-sentence wrap) AND is not body prose.
+                if _is_body_stop(first) or not (_FN_ITEM.match(first) or first[:1].islower()):
                     break                                  # next page is not footnote continuation
                 stop = False
                 for _y, txt in pblocks:
-                    if _STOP.match(txt):
+                    if _STOP.match(txt) or _is_body_stop(txt):
                         stop = True
                         break
                     lines.append(txt)
@@ -4307,7 +4539,7 @@ def schedule_of_assessments(result, dpi: int = 200, page_cap: int = 20) -> "CSRI
                     break
                 pno += 1
 
-            return "\n".join(lines).strip()[:12000]
+            return _split_lettered_footnotes("\n".join(lines).strip())[:12000]
         except Exception:
             return ""
 
@@ -4467,8 +4699,8 @@ def populate_soa_summary(item, *, glossary: str = "", protocol_result=None) -> s
                 )
                 if (s or "").strip() and s != _tic.SUMMARY_INCOMPLETE:
                     return s.strip()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_assembly")
     return soa_deterministic_summary(item, footnote=foot)
 
 
@@ -4871,8 +5103,8 @@ def objectives_content(result) -> "CSRItem | None":
                         parts.append('<img src="data:image/png;base64,%s" '
                                      'style="max-width:100%%;height:auto;" alt="Figure"/>'
                                      % base64.b64encode(payload).decode())
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_assembly")
 
     md = "\n\n".join(p for p in parts if p.strip())
     if not md.strip():
@@ -4880,8 +5112,8 @@ def objectives_content(result) -> "CSRItem | None":
     try:
         import csr_section_integrity as _si
         md = _si.repair_objectives_md(md)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_assembly")
     md = _clean_objectives_enumeration(md)
     # The 'Objectives and Endpoints' table is BORDERLESS, so fitz can't read it and the text above is
     # a flattened approximation. Vision-read the real table with the SAME gemma model the TLF path
@@ -4897,8 +5129,8 @@ def objectives_content(result) -> "CSRItem | None":
             _structured = _objectives_from_vision_table(_objtbl or "")
             if _structured:
                 md = _structured                       # the clean, aligned §8 hierarchy
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_assembly")
     return CSRItem("obj_8", "protocol", "8", "Study Objectives", "Study Objectives", md)
 
 
@@ -4992,6 +5224,39 @@ def _clean_objectives_enumeration(md: str) -> str:
 _REF_PATS = [re.compile(r"^(references?|bibliography|literature\s+cited|reference\s+list)$", re.I)]
 
 
+_REF_CITE_START = re.compile(
+    r"(?:ICH\b|[A-ZÀ-Ý][\wÀ-ÿ'’-]+"
+    r"(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]+)?,?\s+"
+    r"[A-ZÀ-Ý][\w.À-ÿ]*[.,])")
+_REF_CITE_END = re.compile(r"(?:\(?\d{4}\)?|\d+\s*[-–]\s*\d+)[.;:]?$")
+# Running-header / appendix boilerplate that bleeds in when the References window over-runs into
+# the SAP appendices ("Statistical Analysis Plan for PHA022121-C306 APPENDIX A: ...").
+_REF_TRAILER_RE = re.compile(
+    r"\s*(?:Statistical\s+Analysis\s+Plan\s+for\b|Clinical\s+Study\s+Protocol\b|"
+    r"APPENDIX\s+[A-Z0-9]+\b|Protocol\s+[A-Z0-9][A-Z0-9-]*\s+\d).*$",
+    re.I | re.S)
+
+
+def _split_unnumbered_refs(text: str) -> "list[str]":
+    """Split a reference block that has NO leading "1." / "[1]" markers into individual citations.
+    A new citation begins at an author surname (or "ICH ...") token that directly follows a
+    year / page-range terminal of the previous citation. Keeps citations verbatim."""
+    flat = re.sub(r"\s*\n\s*", " ", text or "").strip()
+    if not flat:
+        return []
+    bounds = [0]
+    for m in _REF_CITE_START.finditer(flat):
+        i = m.start()
+        if i == 0 or flat[i - 1] != " ":
+            continue
+        if _REF_CITE_END.search(flat[:i].rstrip()):
+            bounds.append(i)
+    bounds = sorted(set(bounds))
+    parts = [flat[bounds[k]:bounds[k + 1]].strip() for k in range(len(bounds) - 1)]
+    parts.append(flat[bounds[-1]:].strip())
+    return [p for p in parts if len(p) > 10]
+
+
 def references_content(results) -> "CSRItem | None":
     """CSR §15 References — the protocol's (or SAP's) own References / Bibliography section, lifted
     VERBATIM as a numbered list. Numbered citation lines are kept as list items (NOT renumbered as
@@ -5029,6 +5294,19 @@ def references_content(results) -> "CSRItem | None":
         # tidy any double spaces left by footer removal
         lines = [re.sub(r"\s{2,}", " ", ln).strip() for ln in lines]
         lines = [ln for ln in lines if len(ln) > 3][:200]
+        # Fallback: an UNNUMBERED reference list (citations with no leading "1."/"[1]") collapses
+        # into a single giant "item" because nothing starts with a number. Detect that -- fewer
+        # entries than distinct publication years -- and re-split at citation boundaries so each
+        # reference becomes its own line.
+        _yrs = len(re.findall(r"\b(?:19|20)\d{2}\b", win))
+        if _yrs >= 2 and len(lines) < max(2, _yrs - 1):
+            _joined = _REF_TRAILER_RE.sub("", " ".join(lines)).strip()
+            _resplit = _split_unnumbered_refs(_joined)
+            if len(_resplit) > len(lines):
+                lines = _resplit[:200]
+        # strip any running-header / appendix boilerplate that bled onto the final citation(s)
+        lines = [_REF_TRAILER_RE.sub("", ln).strip() for ln in lines]
+        lines = [ln for ln in lines if len(ln) > 3]
         if not lines:
             continue
         md = "\n".join(lines)
@@ -5073,9 +5351,100 @@ _APPENDIX_INDEX = (
 )
 
 
-def appendices_index() -> "CSRItem":
-    """CSR §16 Appendices — the standard ICH E3 appendix index (the appendices are the attached
-    source documents). Boilerplate structure, no study data invented."""
+_APPX_ACR = {"HAEA", "WAO", "EAACI", "PCSA", "EPRO", "ICH", "GCP", "CRF", "SAE",
+             "HAE", "US", "UK", "EU", "FDA", "CDER", "EQ", "IEC", "IRB"}
+_APPX_SMALL = {"of", "for", "and", "the", "a", "an", "to", "in", "on", "with", "by", "or", "each"}
+_APPX_HDR_RE = re.compile(r"(?im)^\s*APPENDIX\s+([A-Z0-9]+)\s*[:.\-]?\s*(.*)$")
+
+
+def _appx_tcword(w: str) -> str:
+    if "/" in w:
+        return "/".join(_appx_tcword(x) for x in w.split("/"))
+    bare = w.strip(".,:;()’'").upper()
+    if bare in _APPX_ACR:
+        return w.upper()
+    if bare == "EPRO":
+        return "ePRO"
+    if w.isupper() and len(w) > 1:
+        return w.capitalize()
+    return w
+
+
+def _appx_titlecase(t: str) -> str:
+    ws, out = t.split(), []
+    for i, w in enumerate(ws):
+        tc = _appx_tcword(w)
+        bare = w.strip(".,:;()").lower()
+        if i > 0 and bare in _APPX_SMALL and bare.upper() not in _APPX_ACR:
+            tc = w.lower()
+        out.append(tc)
+    return (" ".join(out)).replace("Epro", "ePRO").replace("EPRO", "ePRO")
+
+
+def _appx_clean_title(t: str) -> str:
+    t = re.sub(r"\s*\.{2,}.*$", "", t)                              # dotted leaders + page num
+    t = re.sub(r"\s*\d+\s*$", "", t)                               # trailing page num
+    t = re.sub(r"APPENDIX\s+[A-Z0-9]+\s*[:.]?\s*$", "", t, flags=re.I)  # duplicated suffix
+    t = re.sub(r"\s{2,}", " ", t).strip(" .:-)…")
+    return t
+
+
+def _extract_appendix_titles(results) -> "list[str]":
+    """Scan the supplied source document(s) for their own appendix headers ("APPENDIX 1: ...",
+    "APPENDIX A: ...") and return a clean, deduplicated, ordered list of 'Appendix K: Title'
+    strings. Numbered appendices first, then lettered. Best-effort; returns [] on any failure."""
+    try:
+        import fitz  # noqa
+    except Exception:
+        return []
+    best: "dict[str, tuple]" = {}
+    for result in (results if isinstance(results, (list, tuple)) else [results]):
+        pdf = getattr(result, "pdf_bytes", None) if result is not None else None
+        if not pdf:
+            continue
+        try:
+            doc = fitz.open(stream=pdf, filetype="pdf")
+        except Exception:
+            continue
+        try:
+            for pno in range(doc.page_count):
+                try:
+                    text = doc[pno].get_text("text")
+                except Exception:
+                    continue
+                for ln in text.splitlines():
+                    m = _APPX_HDR_RE.match(ln.strip())
+                    if not m:
+                        continue
+                    key = m.group(1).upper()
+                    title = _appx_clean_title(m.group(2))
+                    if len(title) < 4:
+                        continue
+                    # prefer a mixed-case (vs ALL-CAPS) and longer title for the same key
+                    score = (0 if title.isupper() else 1, len(title))
+                    if key not in best or score > best[key][0]:
+                        best[key] = (score, title)
+        finally:
+            try:
+                doc.close()
+            except Exception:
+                pass
+
+    def _sk(k):
+        return (0, int(k)) if k.isdigit() else (1, k)
+
+    return [f"Appendix {k}: {_appx_titlecase(best[k][1])}" for k in sorted(best, key=_sk)]
+
+
+def appendices_index(results=None) -> "CSRItem":
+    """CSR §16 Appendices index. When source documents are supplied, lists the study's OWN
+    appendices by their actual titles (from the Protocol/SAP). Falls back to the standard ICH E3
+    appendix index when no appendix headers are found. No study data invented."""
+    if results is not None:
+        titles = _extract_appendix_titles(results)
+        if len(titles) >= 2:
+            return CSRItem("appx_16", "protocol", "16", "Appendices", "Appendices",
+                           "\n".join(titles))
     return CSRItem("appx_16", "template", "16", "Appendices", "Appendices", _APPENDIX_INDEX)
 
 
@@ -5285,8 +5654,8 @@ def _abbr_doc_text(results) -> str:
             doc = fitz.open(stream=r.pdf_bytes, filetype="pdf")
             parts.append("\n".join(pg.get_text("text") for pg in doc))
             doc.close()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_assembly")
     return "\n".join(parts)
 
 

@@ -1,0 +1,379 @@
+{
+  "pipeline_version": "CSR_POST_EXTRACTION_V1",
+  "csr_status": "REVIEW_REQUIRED",
+  "production_population_map_updated": false,
+  "docx_written": false,
+  "sections": [
+    {
+      "heading_number": "2",
+      "heading_title": "Synopsis",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "5",
+      "heading_title": "Ethics and Regulatory Approval",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "6",
+      "heading_title": "Investigators and Study Administrative Structure",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "7",
+      "heading_title": "Introduction",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "8",
+      "heading_title": "Study Objectives",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.1",
+      "heading_title": "Overall Study Design and Plan",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.1.1",
+      "heading_title": "Study Timing",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.1.2",
+      "heading_title": "Study Location",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.2",
+      "heading_title": "Discussion of Study Design",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.3.1",
+      "heading_title": "Inclusion Criteria",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.3.2",
+      "heading_title": "Exclusion Criteria",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.4.1",
+      "heading_title": "Treatments Administered",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.4.6",
+      "heading_title": "Blinding",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.4.7",
+      "heading_title": "Prior and Concomitant Therapy",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.5.3",
+      "heading_title": "Efficacy and Safety Variables",
+      "status": "BLOCKED_MISSING_EVIDENCE",
+      "missing_evidence": [
+        "OBSERVED_TLF_RESULT",
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.6",
+      "heading_title": "Data Quality Assurance",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.7.1",
+      "heading_title": "Statistical and Analytical Plans",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.7.2",
+      "heading_title": "Determination of Sample Size",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "9.8",
+      "heading_title": "Protocol Amendments",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "10.1",
+      "heading_title": "Disposition of Patients",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "10.2",
+      "heading_title": "Protocol Deviations",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "11.2",
+      "heading_title": "Demographic and Baseline Characteristics",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "11.3",
+      "heading_title": "Measurements of Treatment Compliance",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "11.5",
+      "heading_title": "Efficacy Results",
+      "status": "BLOCKED_MISSING_EVIDENCE",
+      "missing_evidence": [
+        "OBSERVED_TLF_RESULT",
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "12.1",
+      "heading_title": "Extent of Exposure",
+      "status": "BLOCKED_MISSING_EVIDENCE",
+      "missing_evidence": [
+        "OBSERVED_TLF_RESULT",
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "12.2",
+      "heading_title": "Adverse Events",
+      "status": "BLOCKED_MISSING_EVIDENCE",
+      "missing_evidence": [
+        "OBSERVED_TLF_RESULT",
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "12.3",
+      "heading_title": "Serious Adverse Events",
+      "status": "BLOCKED_MISSING_EVIDENCE",
+      "missing_evidence": [
+        "OBSERVED_TLF_RESULT",
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "12.4",
+      "heading_title": "Deaths",
+      "status": "BLOCKED_MISSING_EVIDENCE",
+      "missing_evidence": [
+        "OBSERVED_TLF_RESULT",
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "12.5",
+      "heading_title": "Clinical Laboratory Evaluation",
+      "status": "BLOCKED_MISSING_EVIDENCE",
+      "missing_evidence": [
+        "OBSERVED_TLF_RESULT",
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "12.6",
+      "heading_title": "Vital Signs and Physical Findings",
+      "status": "BLOCKED_MISSING_EVIDENCE",
+      "missing_evidence": [
+        "OBSERVED_TLF_RESULT",
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "12.7",
+      "heading_title": "Safety Conclusions",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "13",
+      "heading_title": "Discussion and Overall Conclusions",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    },
+    {
+      "heading_number": "14",
+      "heading_title": "Tables, Figures and Graphs",
+      "status": "REVIEW_REQUIRED",
+      "missing_evidence": [
+        "NO_MATCHING_EXTRACTED_PASSAGE"
+      ],
+      "selected_evidence_ids": [],
+      "model_invoked": false,
+      "eligible_for_population": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "ocr_executed": false,
+  "detection": {
+    "status": "REVIEW_REQUIRED",
+    "text_values": [
+      null
+    ]
+  },
+  "tesseract_on_path": false,
+  "prerequisite": "A local tesseract binary on PATH, with English language data, is required. pytesseract is not installed. Scan detection is not OCR success. No hosted OCR service was called."
+}

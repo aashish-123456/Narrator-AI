@@ -1,0 +1,163 @@
+{
+  "suites": [
+    {
+      "command": "python tests_phase9_gate.py",
+      "exit_code": 0,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.94,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_phase10_table_integrity.py",
+      "exit_code": 0,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.24,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_phase11_provenance.py",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.35,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_phase12_provenance.py",
+      "exit_code": 0,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.0,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_phase13_identity_review.py",
+      "exit_code": 0,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.54,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_phase14_reviewer_adjudication.py",
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.25,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_phase15_reviewer_authorization.py",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.24,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_phase16_oidc_validation.py",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.66,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_regression.py",
+      "exit_code": 0,
+      "passed": 137,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 25.45,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_export_bridge.py",
+      "exit_code": 0,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 3.02,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_csr_intelligence.py",
+      "exit_code": 0,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 2.47,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_master_prompt.py",
+      "exit_code": 0,
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 2.17,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_csr_section_integrity.py",
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.24,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_frontmatter.py",
+      "exit_code": 1,
+      "passed": null,
+      "failed": null,
+      "skipped": 0,
+      "duration_seconds": 0.08,
+      "status": "BLOCKED"
+    },
+    {
+      "command": "python -c \"import tests_tlf_render_v4 and call test_*\"",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.0,
+      "status": "PASS"
+    },
+    {
+      "command": "python -c \"import tests_population_prompts and call test_*\"",
+      "exit_code": 0,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.01,
+      "status": "PASS"
+    },
+    {
+      "command": "python tests_phase18_compatibility.py",
+      "exit_code": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "duration_seconds": 0,
+      "status": "NOT_TESTED",
+      "reason": "The Phase 18 script rewrites Phase 18 reports. Its fixture files were re-read here instead."
+    }
+  ],
+  "abbreviations": {
+    "status": "PASS",
+    "ae_conflict": "UNRESOLVED",
+    "llm_used": false
+  }
+}

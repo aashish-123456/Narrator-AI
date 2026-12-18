@@ -1,0 +1,4 @@
+build_id,model,provider,input_tokens,output_tokens,duration_ms,prompt_chars,has_images,cache_hit,retry_count,status,error
+ddad454b4dc24f24,nvidia/nemotron-3.5-super-vl-120b-a12b,ollama,2883,710,0.2,18160,0,0,0,COMPLETE,
+ddad454b4dc24f24,nvidia/nemotron-3.5-super-vl-120b-a12b,ollama,1093,695,0.1,3869,0,0,0,COMPLETE,
+ddad454b4dc24f24,nvidia/nemotron-3.5-super-vl-120b-a12b,ollama,5961,99,0.2,21532,0,0,0,COMPLETE,

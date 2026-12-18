@@ -1,0 +1,43 @@
+{
+  "local_endpoint": "http://127.0.0.1:11434",
+  "extraction": {
+    "configured_model": "gemma4:31b",
+    "calls": 0,
+    "status": "NOT_RUN"
+  },
+  "drafting": {
+    "configured_model": "gemma4:latest",
+    "studies": [
+      {
+        "study_id": "SYN-P36-CARD-1001",
+        "model": "gemma4:latest",
+        "model_call": "EXECUTED",
+        "calls": 1,
+        "used": 6,
+        "error": ""
+      },
+      {
+        "study_id": "SYN-P36-NEURO-2001",
+        "model": "gemma4:latest",
+        "model_call": "EXECUTED",
+        "calls": 1,
+        "used": 2,
+        "error": ""
+      },
+      {
+        "study_id": "SYN-P36-ONC-3001",
+        "model": "gemma4:latest",
+        "model_call": "EXECUTED",
+        "calls": 1,
+        "used": 2,
+        "error": ""
+      }
+    ]
+  },
+  "embeddings": {
+    "configured_model": "nomic-embed-text:latest",
+    "status": "NOT_RUN",
+    "reason": "Not required by labelled-package retrieval."
+  },
+  "external_inference": false
+}

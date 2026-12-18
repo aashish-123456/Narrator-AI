@@ -1,0 +1,6 @@
+PASS test_unauthenticated_and_typed_names_are_refused
+PASS test_role_expiry_and_mapping_do_not_promote_identity
+PASS test_ambiguous_candidates_and_invalid_input_stay_unresolved
+PASS test_isolated_review_renders_the_queue_without_extraction_or_registry_writes
+4 passed, 0 failed, 4 total
+

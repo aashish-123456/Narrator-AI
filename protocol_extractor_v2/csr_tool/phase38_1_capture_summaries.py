@@ -16,8 +16,8 @@ try:
     from dotenv import load_dotenv
 
     load_dotenv(ROOT / ".env")
-except Exception:
-    pass
+except Exception as _csr_exc:
+    swallow(_csr_exc, "csr_tool/phase38_1_capture_summaries")
 os.environ.setdefault("CSR_RENUMBER_FIGURES", "1")
 
 import csr_assembly as CA
@@ -25,6 +25,7 @@ import csr_figures as CF
 import csr_speed as cs
 import pip_bridge
 import study_package_gate as spg
+from csr_exc import swallow
 
 PROTO = Path(
     os.environ.get(
@@ -77,8 +78,8 @@ def main() -> int:
     glossary = ""
     try:
         glossary = CA.abbreviation_glossary(sources)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/phase38_1_capture_summaries")
 
     soa = CA.schedule_of_assessments(r)
     CA.merge_soa_invest_plan_footnotes(soa, r)

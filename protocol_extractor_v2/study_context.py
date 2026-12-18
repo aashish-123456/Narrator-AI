@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 
 # ------------------------------------------------------------------ normalization
@@ -202,8 +203,8 @@ def extract_study_context(result, *, max_pages: int = 6) -> StudyContext:
                 if ctx.protocol_number.value and ctx.sponsor.value:
                     break
             doc.close()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "study_context")
     return ctx
 
 

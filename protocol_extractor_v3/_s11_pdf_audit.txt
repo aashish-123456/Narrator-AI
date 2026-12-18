@@ -1,0 +1,1306 @@
+---PAGE 78---
+Clinical Study Report   
+ 
+Page 78 of 152
+ 
+ 
+11 EFFICACY EVALUATIONS 
+This section presents the efficacy evaluations, including the analysis data sets, 
+participant characteristics and treatment compliance, study duration, and the analysis 
+of the efficacy endpoints, as detailed in the subsections below. 
+11.1 DATA SETS ANALYSED  
+The Primary Efficacy Analysis Set (PEAS) consists of all randomized participants who 
+had an attack treated with study drug in each of the 2 attack periods, namely, those 
+who had 2 attacks treated with study drug. The Supportive Efficacy Analysis Set 
+(SEAS) is defined as all randomized participants who had at least one attack treated 
+with study drug. The Safety Analysis Set includes all enrolled participants who received 
+any dose of study drug. The Pharmacokinetic Analysis Set is defined as all adolescent 
+participants (12 to <18 years at the time of screening) who receive the Day 1 non-
+attack dose of study drug and have at least 
+11.2 DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS 
+Table S3: Demographics and characteristics of participants at baseline (primary 
+efficacy analysis set) 
+This table presents the baseline demographics and clinical characteristics of the 
+participants included in the primary efficacy analysis set (N=88) to establish the 
+baseline profile of the study population. The cohort is balanced by sex, with 47 males 
+(47%) and 47 females (53%), and is predominantly White (68%), followed by Asian 
+(18%), Black or African American (5%), Other (3%), and American Indian or Alaska 
+Native (1%). Geographically, the largest proportion of participants is from Europe 
+(43%), followed by the Rest of world (35%) and North America (22%). Key physical 
+and diagnostic metrics include a median age of 36.5 years (IQR 28.0–49.5), a median 
+body mass index of 25.3 (IQR 22.3–28.7), and a median time since hereditary 
+angioedema diagnosis of 15.0 years (IQR 7.0–24.5). The majority of participants have 
+HAE-C1INH-type 1 (90%), with HAE-C1INH-type 2 (9%) and unspecified type 1 or 2 
+(1%) also represented. Regarding prior treatment and disease activity, 23% used 
+long-term 
+hereditary angioedema 
+prophylaxis 
+prior to screening, 
+including 
+lanadelumab, berotralstat, complement C1 esterase inhibitor, and other agents. Most 
+participants (68%) experienced 2–5 hereditary angioedema attacks in the 3 months 
+prior to screening. These data are essential for the safety evaluation and for ensuring 
+the study population aligns with the target hereditary angioedema patient profile. 
+Characteristic 
+Primary efficacy analysis set* 
+(N=88) 
+Age, years 
+ 
+Median (IQR) 
+36·5 (28·0–49·5) 
+Sex,† n (%) 
+ 
+Male 
+41 (47) 
+Female 
+47 (53) 
+Race, n (%) 
+ 
+White 
+60 (68) 
+
+---PAGE 79---
+Clinical Study Report   
+ 
+Page 79 of 152
+ 
+ 
+Characteristic 
+Primary efficacy analysis set* 
+(N=88) 
+American Indian or Alaska Native 
+1 (1) 
+Asian 
+16 (18) 
+Black or African American 
+4 (5) 
+Other 
+3 (3) 
+Not reported 
+4 (5) 
+Geographic region, n (%) 
+ 
+North America 
+19 (22) 
+Europe 
+38 (43) 
+Rest of world 
+31 (35) 
+Body mass index 
+ 
+Median (IQR) 
+25·3 (22·3–28·7) 
+Hereditary angioedema type, n (%) 
+ 
+HAE-C1INH-type 1 
+79 (90) 
+HAE-C1INH-type 2 
+8 (9) 
+HAE-nC1INH 
+0 
+Unspecified type 1 or 2 
+1 (1) 
+Time since hereditary angioedema diagnosis, years 
+ 
+Median (IQR) 
+15·0 (7·0–24·5) 
+Long-term hereditary angioedema prophylaxis use prior to 
+screening 
+ 
+Yes 
+20 (23) 
+No 
+68 (77) 
+Concomitant long-term hereditary angioedema prophylaxis use, n (%) 
+ 
+Lanadelumab 
+7 (8) 
+Berotralstat 
+5 (6) 
+Complement C1 esterase inhibitor 
+4 (5) 
+Other 
+2 (2) 
+Hereditary angioedema attacks in the last 3 months prior to 
+screening, n (%) 
+ 
+1 
+0 
+2–5 
+60 (68) 
+6–10 
+18 (21) 
+11–15 
+6 (7) 
+16–20 
+2 (2) 
+Other 
+2 (2) 
+Unknown 
+0 
+Table S3: Demographics and characteristics of participants at baseline (primary efficacy analysis set) 
+
+---PAGE 80---
+Clinical Study Report   
+ 
+Page 80 of 152
+ 
+ 
+ 
+11.3 MEASUREMENTS OF TREATMENT COMPLIANCE 
+Treatment administration and compliance were monitored as described in Section 
+9.4.8. No separate treatment-compliance summary table was included among the 
+source documents provided for this report. 
+11.4 STUDY DURATION 
+The following describes the planned study duration from the protocol. Actual treatment 
+and follow-up durations by subject are reported from the study-duration TLF when that 
+output is available in the source package. 
+As planned in the protocol, the study duration was as follows. The actual study 
+duration is determined from the study results. 
+The average duration is estimated to be approximately 42 weeks for each participant 
+(but actual duration may vary from 6 to >60 weeks). 
+ 
+
+---PAGE 81---
+Clinical Study Report   
+ 
+Page 81 of 152
+ 
+ 
+ 
+11.5 EFFICACY RESULTS AND TABULATIONS OF PATIENT DATA 
+11.5.1 
+ANALYSIS OF EFFICACY 
+Figure S2: Proportion of study drug-treated attacks achieving efficacy endpoints 
+within the pre-defined 
+This figure presents a graphical summary of proportion of study drug-treated attacks 
+achieving efficacy endpoints within the pre-defined. It displays the elements shown in 
+the source figure across the assessment or analysis dimensions depicted. The figure 
+provides visual context for the corresponding results in the study report. Additional 
+source context may be required to provide a more specific interpretation of the 
+displayed pattern. 
+ 
+Proportion of study drug-treated attacks achieving efficacy endpoints within the pre-defined 
+Figure S3: AMRA-based secondary endpoints 
+This figure presents a graphical summary of amra-based secondary endpoints. It 
+displays the elements shown in the source figure across the assessment or analysis 
+dimensions depicted. The figure provides visual context for the corresponding results 
+in the study report. Additional source context may be required to provide a more 
+specific interpretation of the displayed pattern. 
+
+---PAGE 82---
+Clinical Study Report   
+ 
+Page 82 of 152
+ 
+ 
+ 
+AMRA-based secondary endpoints 
+Figure S4: Subgroup analyses for primary endpoint 
+This figure presents a graphical summary of subgroup analyses for primary endpoint. 
+It displays the elements shown in the source figure across the assessment or analysis 
+dimensions depicted. The figure provides visual context for the corresponding results 
+in the study report. Additional source context may be required to provide a more 
+specific interpretation of the displayed pattern. 
+
+---PAGE 83---
+Clinical Study Report   
+ 
+Page 83 of 152
+ 
+ 
+ 
+Subgroup analyses for primary endpoint 
+Primary Efficacy Results 
+time to onset of symptom relief. PGI-C rating of at least “a little better” for 2 
+consecutive timepoints within 12 hours post-treatment 
+Analysis (SAP): For the primary endpoint of time to onset of symptom relief by PGI-C 
+(defined as PGI-C rating of at least “a little better” for 2 consecutive timepoints within 
+12 hours post-treatment), the Gehan’s generalized Wilcoxon test will be used to test 
+the null hypotheses that there is no difference in time to onset of symptom relief by 
+PGI-C between the treatment with deucrictibant and with placebo. (analysis population: 
+analysis set) 
+Results: no validated efficacy table or figure was identified for this endpoint in the 
+uploaded TLF package; the result cannot be reported here and must be supplied from 
+the study's efficacy outputs (Section 14). 
+Other Efficacy Results 
+Alternative Endpoint Definition of Sustained Outcomes. require the outcome to be 
+sustained through the end of the timeframe 
+Analysis (SAP): Using this alternative definition, each of the previously described 
+analytical approaches – Gehan’s generalized Wilcoxon test (on PEAS), the LMM 
+based on Gehan score transformation (on SEAS), and the mCPHM (on SEAS) – will 
+be repeated as sensitivity analyses to assess the robustness of the primary efficacy 
+conclusion. (analysis population: analysis set) 
+Results: no validated efficacy table or figure was identified for this endpoint in the 
+uploaded TLF package; the result cannot be reported here and must be supplied from 
+the study's efficacy outputs (Section 14). 
+Table S1: Primary and secondary efficacy endpoints and definitions 
+Table S1 presents the primary and secondary efficacy endpoints and their 
+corresponding definitions to establish the operational framework for assessing the 
+efficacy of the investigational medicinal product. These endpoints are critical for 
+evaluating the treatment's impact on hereditary angioedema attacks, utilizing specific 
+instruments to ensure standardized measurement. The primary endpoint focuses on 
+
+---PAGE 84---
+Clinical Study Report   
+ 
+Page 84 of 152
+ 
+ 
+the time to onset of symptom relief as measured by the Patient Global Impression of 
+Change (PGI-C). Secondary endpoints further evaluate attack resolution through 
+multiple parameters, including the proportion of attacks achieving onset of symptom 
+relief, time to substantial symptom relief, time to reduction in attack severity, time to 
+complete symptom resolution, time to end of progression in attack symptoms, the use 
+of conventional on-demand treatment as rescue medication, and the proportion of 
+attacks achieving complete symptom resolution with one study-drug dose. 
+Additionally, the AMRA instrument is employed to measure time to substantial 
+symptom relief, time to almost complete or complete symptom resolution, proportion 
+of attacks achieving almost complete or complete symptom resolution, and time to 
+end of progression in attack symptoms. These combined metrics support the study's 
+objective of quantifying the speed and depth of symptom resolution, as detailed in the 
+table below. 
+Endpoint 
+Instrument 
+Endpoint definition 
+Primary endpoint 
+ 
+ 
+Time to onset of symptom relief 
+PGI-C 
+Time to a PGI-C rating of at least ‘a little better’ for two 
+consecutive time points within 12 hours post treatment 
+Secondary endpoints 
+ 
+ 
+Proportion of attacks achieving 
+onset of symptom relief 
+PGI-C 
+Proportion of study drug-treated attacks achieving a 
+PGI-C rating of at least “a little better” at 4 hours post 
+treatment 
+Time to substantial symptom relief 
+PGI-C 
+Time to a PGI-C rating of at least ‘better’ for two 
+consecutive time points within 12 hours post treatment 
+Time to reduction in attack severity 
+PGI-S 
+Time to an at least one-point reduction in PGI-S score 
+from pre-treatment for two consecutive time points 
+within 12 hours post treatment 
+Time to complete symptom 
+resolution 
+PGI-S 
+Time to PGI-S rating of “none” within 48 hours post 
+treatment 
+Time to end of progression in 
+attack symptoms 
+PGI-C 
+Time to the earliest post-treatment time point after 
+which all subsequent PGI-C ratings are stable or 
+improved within 12 hours 
+Use of conventional on-demand 
+treatment as rescue medication 
+ 
+Proportion of study drug-treated attacks using 
+conventional on-demand treatment as rescue 
+medication to treat an attack within 24 hours post 
+treatment 
+Proportion of attacks achieving 
+complete symptom resolution with 
+one study-drug dose 
+PGI-S 
+Percentage of attacks achieving PGI-S rating of “none” 
+with one dose of study drug at 24 hours post treatment 
+Time to substantial symptom relief 
+AMRA 
+Time to $\le$50% reduction in AMRA composite score 
+from pre-treatment for two consecutive time points 
+within 12 hours post treatment 
+Time to almost complete or 
+complete symptom resolution 
+AMRA 
+Time to all AMRA item scores $\le$10 for two 
+consecutive time points within 24 hours post treatment 
+Proportion of attacks achieving 
+almost complete or complete 
+symptom resolution 
+AMRA 
+Proportion of attacks with AMRA item scores $\le$10 at 
+24 hours post treatment 
+
+---PAGE 85---
+Clinical Study Report   
+ 
+Page 85 of 152
+ 
+ 
+Endpoint 
+Instrument 
+Endpoint definition 
+Time to end of progression in 
+attack symptoms 
+AMRA 
+Time to the earliest post-treatment time point after 
+which all subsequent AMRA item scores are stable or 
+improved within 12 hours 
+Table S1: Primary and secondary efficacy endpoints and definitions 
+Table 3: 
+Table 3 presents the primary and secondary objectives and their associated endpoints 
+to define the efficacy evaluation framework for deucrictibant as an on-demand 
+treatment for hereditary angioedema attacks compared with placebo. This mapping is 
+essential for the clinical study report to align the operational study goals with the 
+specific measurements used to determine therapeutic success. The primary objective 
+focuses on the onset of symptom relief, which is operationally defined by the time to 
+achieve a Patient Global Impression of Change (PGI-C) rating of at least “a little 
+better” for two consecutive timepoints within 12 hours following treatment. Additionally, 
+the table identifies the secondary objectives specifically related to efficacy. By 
+detailing these endpoints, the table establishes the basis for the safety and efficacy 
+evaluation of the investigational medicinal product in managing acute attacks. These 
+predefined metrics ensure that the analysis of symptom resolution is standardized and 
+reproducible across the study population. 
+Objectives 
+Endpoints 
+Primary 
+ 
+• To evaluate the efficacy of deucrictibant as on-demand 
+treatment compared with placebo on the onset of symptom 
+relief during HAE attacks 
+• Time to onset of symptom relief, defined 
+as Patient Global Impression of Change 
+(PGI- 
+C) rating of at least “a little better” for 2 
+consecutive timepoints within 12 hours 
+post-treatment 
+Secondary (Efficacy) 
+ 
+Table 3: 
+Table S5: Characteristics of attacks treated with study drug (primary efficacy 
+analysis set and all participants with at least one treated attack) 
+This table presents the characteristics of attacks treated with study drug to evaluate 
+the baseline clinical state and operational timing of treatment administration. The 
+analysis includes the primary efficacy analysis set (N=88 per group) and all 
+participants with at least one treated attack (N=101 for deucentirumab and N=100 for 
+placebo). Regarding attack severity at pre-treatment, the majority of attacks were 
+moderate across both groups, with mild, moderate, severe, and very severe 
+categories reported. Primary attack location at pre-treatment was predominantly 
+laryngeal, though peripheral, abdominal, and laryngeal locations were identified. 
+Operational metrics include the time from attack symptom onset to first study drug 
+administration and the time from first study drug administration to second study drug 
+administration. In the primary efficacy analysis set, the median time from onset to first 
+administration was 21 hours for deucentirumab and 61 hours for placebo. These data 
+
+---PAGE 86---
+Clinical Study Report   
+ 
+Page 86 of 152
+ 
+ 
+are essential for the safety evaluation and efficacy assessment to ensure 
+comparability of treated attacks between the active and control arms. 
+Primary efficacy 
+analysis set* 
+Deucentirumab 
+(A=88) 
+Placebo 
+(A=88) 
+All participants with at 
+least one treated attack† 
+Deucentirumab (A=101) 
+Placebo 
+(A=100) 
+Attack severity at pre-
+treatment, a (%)‡ 
+14 (16) 
+12 (14) 
+18 (18) 
+12 (12) 
+Mild 
+53 (60) 
+43 (49) 
+60 (59) 
+47 (47) 
+Moderate 
+16 (18) 
+22 (25) 
+16 (16) 
+27 (27) 
+Severe 
+0 
+2 (2) 
+1 (1) 
+2 (2) 
+Very severe 
+5 (6) 
+9 (10) 
+6 (6) 
+12 (12) 
+Missing 
+52 (59) 
+50 (57) 
+58 (57) 
+54 (54) 
+Attack primary location at 
+pre-treatment, a (%)§ 
+32 (36) 
+35 (40) 
+38 (38) 
+42 (42) 
+Peripheral 
+1 (1) 
+0 
+2 (2) 
+0 
+Abdominal 
+3 (3) 
+3 (3) 
+2 (2) 
+4 (4) 
+Laryngeal 
+88 
+88 
+101 
+100 
+Missing information 
+1·5 (0·6–2·9) 
+1·5 (0–
+5·3·3) 
+1·6 (0–7·3–0) 
+1·5 (0–
+5·3–1) 
+Time from attack symptom 
+onset to first study drug 
+administration, hours 
+21 
+61 
+24 
+66 
+Median (IQR) 
+4·3 (0–12·3) 
+4·3 (4·1–
+4·9) 
+4·2 (4·0–9·1) 
+4·3 (4·1–
+4·9) 
+Time from first study drug 
+administration to second 
+study drug administration, 
+hours 
+ 
+ 
+ 
+ 
+Median (IQR) 
+ 
+ 
+ 
+ 
+Table S5: Characteristics of attacks treated with study drug (primary efficacy analysis set and all participants 
+with at least one treated attack) 
+Table S6: Attacks treated with one or two capsules of study drug and with or 
+without conventional on-demand treatment as rescue medication (primary efficacy 
+analysis set)* 
+This table presents the dosing requirements and rescue medication usage for attacks 
+treated within 12 and 24 hours, which is essential for evaluating the efficacy of the 
+investigational medicinal product in the primary efficacy analysis set (N=88 for 
+Deucrictibant and N=88 for Placebo). The data demonstrate that a significantly higher 
+proportion of attacks in the Deucrictibant group were managed with a single dose of 
+study drug compared to the Placebo group. For all attacks within 12 hours, 83% of 
+Deucrictibant attacks required only one dose, whereas 67% of Placebo attacks 
+required two doses. Numerical highlights for all attacks within 12 hours include those 
+treated with one dose of study drug, two doses of study drug, one dose of study drug 
+and rescue medication, and two doses of study drug and rescue medication. Similar 
+
+---PAGE 87---
+Clinical Study Report   
+ 
+Page 87 of 152
+ 
+ 
+trends were observed for all attacks within 24 hours and specifically for non-laryngeal 
+attacks. Laryngeal attacks were rare, occurring in only 1 patient in the Deucrictibant 
+group and 0 in the Placebo group. These findings indicate that Deucrictibant reduces 
+the need for additional dosing and rescue medication, supporting the study's efficacy 
+objectives. 
+Deucrictibant (N=88) 
+(A=88) 
+Placebo (N=88) 
+(A=88) 
+Within 12 hours 
+ 
+ 
+All attacks, a (%) 
+ 
+ 
+Treated with one dose of study drug 
+73 (83) 
+29 (33) 
+Treated with two doses of study drug 
+15 (17) 
+59 (67) 
+Treated with one dose of study drug and rescue 
+medication 
+3 (3) 
+7 (8) 
+Treated with two doses of study drug and rescue 
+medication 
+3 (3) 
+25 (28) 
+Non-laryngeal attacks, a (%) 
+ 
+ 
+a 
+87 
+88 
+Treated with one dose of study drug 
+72 (83) 
+29 (33) 
+Treated with two doses of study drug 
+15 (17) 
+59 (67) 
+Treated with one dose of study drug and rescue 
+medication 
+3 (3) 
+7 (8) 
+Treated with two doses of study drug and rescue 
+medication 
+3 (3) 
+25 (28) 
+Laryngeal attacks, a (%) 
+ 
+ 
+a 
+1 
+0 
+Treated with one dose of study drug 
+1 (100) 
+0 
+Treated with one dose of study drug and rescue 
+medication 
+0 
+0 
+Within 24 hours 
+ 
+ 
+All attacks, a (%) 
+ 
+ 
+Treated with one dose of study drug 
+69 (78) 
+27 (31) 
+Treated with two doses of study drug 
+19 (22) 
+61 (69) 
+Treated with one dose of study drug and rescue 
+medication 
+3 (3) 
+7 (8) 
+Treated with two doses of study drug and rescue 
+medication 
+5 (6) 
+32 (36) 
+Non-laryngeal attacks, a (%) 
+ 
+ 
+a 
+87 
+88 
+Treated with one dose of study drug 
+68 (78) 
+27 (31) 
+Treated with two doses of study drug 
+19 (22) 
+61 (69) 
+Treated with one dose of study drug and rescue 
+medication 
+3 (3) 
+7 (8) 
+
+---PAGE 88---
+Clinical Study Report   
+ 
+Page 88 of 152
+ 
+ 
+Deucrictibant (N=88) 
+(A=88) 
+Placebo (N=88) 
+(A=88) 
+Treated with two doses of study drug and rescue 
+medication 
+5 (6) 
+32 (36) 
+Laryngeal attacks, a (%) 
+ 
+ 
+a 
+1 
+0 
+Treated with one dose of study drug 
+1 (100) 
+0 
+Treated with one dose of study drug and rescue 
+medication 
+0 
+0 
+Table S6: Attacks treated with one or two capsules of study drug and with or without conventional on-
+demand treatment as rescue medication (primary efficacy analysis set)* 
+Table S7: Secondary efficacy endpoints as measured using AMRA (primary 
+efficacy analysis set)* 
+This table presents secondary efficacy endpoints as measured using AMRA for the 
+primary efficacy analysis set, comparing deucrictibant (N=88) and placebo (N=88) to 
+evaluate the speed and extent of symptom resolution in attacks. The data 
+demonstrate that deucrictibant significantly reduced the time to relief across all 
+measured parameters compared to placebo. Specifically, the median time to 
+substantial relief was 3.37 (95% CI 2.56–4.95) hours for deucrictibant versus >12 (>12 
+to >12) hours for placebo. For the time to almost complete or complete symptom 
+resolution, deucrictibant showed a median time of 6.94 (95% CI 4.70–13.44) hours 
+compared to >24 (>24 to >24) hours for placebo, with 75.0% (66/88) of deucrictibant-
+treated attacks reaching this state within 24 hours versus 34.1% (30/88) for placebo. 
+Furthermore, the median time to end of progression in attack symptoms was 25.25 
+(95% CI 17.82–30.25) minutes for deucrictibant compared to 272.09 (95% CI 147.57 
+to >720) minutes for placebo. These findings indicate a clinically meaningful 
+acceleration in symptom resolution and stabilization, supporting the study's efficacy 
+objectives. 
+Endpoints 
+Deucrictibant 
+(N=88) 
+Placebo (N=88) 
+Time to substantial relief 
+ 
+ 
+N 
+85 
+88 
+Median time (95% CI), hours 
+3·37 (2·56–4·95) 
+>12 (>12 to >12) 
+p-value 
+<0·0001 
+ 
+Time to almost complete or complete symptom resolution 
+ 
+ 
+N 
+88 
+88 
+Median time (95% CI), hours 
+6·94 (4·70–13·44) 
+>24 (>24 to >24) 
+p-value 
+<0·0001 
+ 
+Proportion of study drug-treated attacks reaching almost complete 
+or complete symptom resolution within 24 hours\ 
+\ 
+ 
+N 
+88 
+88 
+n (%) 
+66 (75·0) 
+30 (34·1) 
+
+---PAGE 89---
+Clinical Study Report   
+ 
+Page 89 of 152
+ 
+ 
+Endpoints 
+Deucrictibant 
+(N=88) 
+Placebo (N=88) 
+p-value 
+<0·0001 
+ 
+Time to end of progression in attack symptoms 
+ 
+ 
+N 
+88 
+88 
+Median time (95% CI), minutes 
+25·25 (17·82–
+30·25) 
+272·09 (147·57 
+to >720) 
+p-value 
+<0·0001 
+ 
+Table S7: Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis set)* 
+Table S8. Sensitivity analyses for the primary and secondary endpoints in the set 
+of all participants with at least one treated attack 
+This table presents sensitivity analyses for the primary and secondary endpoints in a 
+set of all participants with at least one treated attack (Deucrictibant N=101, Placebo 
+N=100), provided to support the robust evaluation of efficacy. Deucrictibant 
+demonstrated a clinically significant and statistically superior effect compared to 
+Placebo across all measured parameters (p < 0.0001 for time-to-event endpoints). For 
+the primary endpoint, the median time to onset of symptom relief as measured using 
+PGI-C was 1.28 (95% CI 1.05–1.41) hours for Deucrictibant versus 9.99 (5.57 to >12) 
+hours for Placebo, with an HR 3.52 (95% CI 2.411–5.151). Secondary endpoints also 
+showed strong trends, including the proportion of attacks achieving onset of symptom 
+relief at 4 hours post treatment as measured using PGI-C OR 11.22 (95% CI 5.317–
+23.671), time to substantial symptom relief as measured using PGI-C HR 3.78 (95% 
+CI 2.558–5.589), time to reduction in attack severity as measured using PGI-S HR 
+5.06 (95% CI 3.123–8.191), time to complete symptom resolution as measured using 
+PGI-S HR 3.56 (95% CI 2.329–5.440), time to end of progression in attack symptoms 
+as measured using PGI-C HR 2.48 (95% CI 1.772–3.462), proportion of attacks using 
+conventional on-demand therapy as rescue medication within 24 hours OR 0.15 (95% 
+CI 0.066–0.337), and proportion of attacks achieving complete symptom resolution 
+with one dose of study drug at 24 hours as measured using PGI-S OR 6.68 (95% CI 
+3.246–13.735). Additionally, AMRA endpoints included time to substantial symptom 
+relief HR 3.42 (95% CI 2.365–4.954), time to almost complete or complete symptom 
+resolution HR 3.38 (95% CI 2.243–5.093), proportion of study drug–treated attacks 
+reaching almost complete or complete symptom resolution within 24 hours OR 5.03 
+(95% CI 2.643–9.577), and time to end of progression in attack symptoms HR 2.52 
+(95% CI 1.781–3.556). These findings confirm the consistent efficacy of Deucrictibant 
+in reducing the duration and severity of attacks, aligning with the study objectives. 
+Endpoint 
+Deucrictibant 
+(N=101) 
+Placebo 
+(N=100) 
+Primary endpoint 
+ 
+ 
+Time to onset of symptom relief, as measured using PGI-C*, 
+ 
+ 
+N’ 
+96 
+98 
+Median time (95% CI), hours 
+1·28 (1·05–1·41) 
+9·99 (5·57 to 
+>12) 
+
+---PAGE 90---
+Clinical Study Report   
+ 
+Page 90 of 152
+ 
+ 
+Endpoint 
+Deucrictibant 
+(N=101) 
+Placebo 
+(N=100) 
+Marginal Cox proportional hazards model - hazard ratio (95% CI) 
+3·52 (2·411–5·151) 
+ 
+Gehan score LS mean 
+-61·00 
+36·29 
+LS means difference from Placebo (95% CI) 
+-97·29 (-125·01–-
+69·57) 
+ 
+p-value 
+<0·0001 
+ 
+Secondary endpoints 
+ 
+ 
+Proportion of attacks achieving onset of symptom relief at 4 hours 
+post treatment, as measured using PGI-C 
+ 
+ 
+N’ 
+96 
+98 
+n (%) 
+80 (83·3) 
+31 (31·6) 
+Odds ratio (95% CI) 
+11·22 (5·317–
+23·671) 
+ 
+Time to substantial symptom relief, as measured using PGI-
+C§, 
+ 
+ 
+N’ 
+96 
+98 
+Median time (95% CI), hours 
+2·86 (2·14–3·35) 
+>12 (10·11 to 
+>12) 
+Marginal Cox proportional hazards model - hazard ratio (95% CI) 
+3·78 (2·558–5·589) 
+ 
+Gehan score LS mean 
+-65·04 
+34·30 
+LS means difference from Placebo (95% CI) 
+-99·35 (-126·32–-
+72·38) 
+ 
+p-value 
+<0·0001 
+ 
+Time to reduction in attack severity, as measured using PGI-
+S‖, 
+ 
+ 
+N’ 
+96 
+94 
+Endpoint 
+Deucrictibant 
+(N=101) 
+Placebo 
+(N=100) 
+Median time (95% CI), hours 
+2·53 (1·70–2·98) 
+>12 (12·10 to 
+>12) 
+Marginal Cox proportional hazards model - hazard ratio (95% CI) 
+5·06 (3·123–8·191) 
+ 
+Gehan score LS mean 
+-64·82 
+38·35 
+LS means difference from Placebo (95% CI) 
+-103·17 (-127·32–-
+79·02) 
+ 
+p-value 
+<0·0001 
+ 
+Time to complete symptom resolution, as measured using 
+PGI-S, 
+ 
+ 
+N’ 
+96 
+98 
+Median time (95% CI), hours 
+12·04 (8·64–21·79) 
+>48 (>48 to 
+>48) 
+Marginal Cox proportional hazards model - hazard ratio (95% CI) 
+3·56 (2·329–5·440) 
+ 
+Gehan score LS mean 
+-59·14 
+24·77 
+
+---PAGE 91---
+Clinical Study Report   
+ 
+Page 91 of 152
+ 
+ 
+Endpoint 
+Deucrictibant 
+(N=101) 
+Placebo 
+(N=100) 
+LS means difference from Placebo (95% CI) 
+-83·90 (-111·15–-
+56·65) 
+ 
+p-value 
+<0·0001 
+ 
+Time to end of progression in attack symptoms, as measured 
+using PGI-C††, 
+ 
+ 
+N’ 
+96 
+98 
+Median time (95% CI), minutes 
+17·75 (16·27–
+19·58) 
+178·07 (32·82–
+357·32) 
+Marginal Cox proportional hazards model - hazard ratio (95% CI) 
+2·48 (1·772–3·462) 
+ 
+Gehan score LS mean 
+-25·40 
+45·09 
+LS means difference from Placebo (95% CI) 
+-70·49 (-99·75–-
+41·23) 
+ 
+p-value 
+<0·0001 
+ 
+Proportion of attacks using conventional on-demand therapy as 
+rescue medication within 24 hours 
+ 
+ 
+n (%) 
+10 (9·9) 
+42 (42·0) 
+Odds ratio (95% CI) 
+0·15 (0·066–0·337) 
+ 
+Proportion of attacks achieving complete symptom resolution with 
+one dose of study drug at 24 hours, as measured using PGI-S 
+ 
+ 
+Endpoint 
+Deucrictibant 
+(N=101) 
+Placebo 
+(N=100) 
+N’ 
+96 
+99 
+n (%) 
+56 (58·3) 
+17 (17·2) 
+Odds ratio (95% CI) 
+6·68 (3·246–
+13·735) 
+ 
+AMRA endpoints 
+ 
+ 
+Time to substantial symptom relief 
+ 
+ 
+N’ 
+98 
+100 
+Median time (95% CI), hours 
+3·37 (2·84–4·93) 
+>12 (11·15 to 
+>12) 
+Marginal Cox proportional hazards model - hazard ratio (95% CI) 
+3·42 (2·365–4·954) 
+ 
+Gehan score LS mean 
+-48·56 
+49·29 
+LS means difference from Placebo (95% CI) 
+-97·85 (-124·08–-
+71·62) 
+ 
+p-value 
+<0·0001 
+ 
+Time to almost complete or complete symptom resolution 
+ 
+ 
+N’ 
+101 
+100 
+Median time (95% CI), hours 
+6·82 (4·51–11·53) 
+>24 (>24 to 
+>24) 
+Marginal Cox proportional hazards model - hazard ratio (95% CI) 
+3·38 (2·243–5·093) 
+ 
+Gehan score LS mean 
+-46·48 
+48·13 
+
+---PAGE 92---
+Clinical Study Report   
+ 
+Page 92 of 152
+ 
+ 
+Endpoint 
+Deucrictibant 
+(N=101) 
+Placebo 
+(N=100) 
+LS means difference from Placebo (95% CI) 
+-94·62 (-122·46–-
+66·77) 
+ 
+p-value 
+<0·0001 
+ 
+Proportion of study drug–treated attacks reaching almost complete 
+or complete symptom resolution within 24 hours 
+ 
+ 
+N’ 
+101 
+100 
+n (%) 
+75 (74·3) 
+36 (36·0) 
+Odds ratio (95% CI) 
+5·03 (2·643–9·577) 
+ 
+Time to end of progression in attack symptoms 
+ 
+ 
+N’ 
+101 
+100 
+Endpoint 
+Deucrictibant 
+(N=101) 
+Placebo 
+(N=100) 
+Median time (95% CI), minutes 
+25·25 (18·03–
+29·38) 
+252·48 
+(115·25–
+641·10) 
+Marginal Cox proportional hazards model - hazard ratio (95% CI) 
+2·52 (1·781–3·556) 
+ 
+Gehan score LS mean 
+-37·23 
+38·99 
+LS means difference from Placebo (95% CI) 
+-76·22 (-106·92–-
+45·53) 
+ 
+p-value 
+<0·0001 
+ 
+Table S8. Sensitivity analyses for the primary and secondary endpoints in the set of all participants with at 
+least one treated attack 
+Table S9: Supplemental analyses for the primary endpoint* 
+Table S9 presents supplemental analyses for the primary endpoint to evaluate the 
+efficacy of Deucrictibant compared to placebo, specifically addressing the time to 
+resolution of attacks. These analyses are essential for verifying the robustness of the 
+primary findings across different populations and treatment policy strategies. In the 
+primary analysis method (N=83 for Deucrictibant, N=87 for placebo), Deucrictibant 
+demonstrated a significantly shorter median time to resolution of 1.28 (95% CI 1.05–
+1.52) hours compared to >12 (95% CI 5.82 to >12) hours for placebo (p<0.001). This 
+trend remained consistent across the per-protocol analysis set (N=76 and N=77), 
+where the median times were 1.28 (95% CI 1.03–1.41) and 9.99 (95% CI 5.57 to >12) 
+hours, respectively. Similarly, for the primary efficacy analysis set using a treatment 
+policy strategy (N=83 and N=85), median times were 1.24 (95% CI 1.04–1.41) and 
+5.74 (95% CI 2.83–7.08) hours. Finally, among all participants with at least one 
+treated attack (N=96 and N=95), median times were 1.26 (95% CI 1.03–1.34) and 
+5.68 (95% CI 2.96–6.63) hours. These results confirm that Deucrictibant significantly 
+reduces the time to attack resolution, supporting the study's primary efficacy objective. 
+Deucrictibant 
+Placebo 
+Primary analysis method 
+ 
+ 
+N 
+83 
+87 
+
+---PAGE 93---
+Clinical Study Report   
+ 
+Page 93 of 152
+ 
+ 
+Deucrictibant 
+Placebo 
+Median time (95% CI), hours 
+1·28 (1·05–1·52) 
+>12 (5·82 to 
+>12) 
+p-value 
+<0·001 
+ 
+Supplementary analyses 
+ 
+ 
+Analysis using per-protocol analysis set 
+ 
+ 
+N 
+76 
+77 
+Median time (95% CI), hours 
+1·28 (1·03–1·41) 
+9·99 (5·57 to 
+>12) 
+Gehan score least squares mean 
+-54·04 
+23·52 
+Least squares mean difference from placebo (95% CI) 
+-77·56 (-103·11 to -
+52·01) 
+ 
+p-value 
+<0·001 
+ 
+Analysis using primary efficacy analysis set? (treatment 
+policy strategy) 
+ 
+ 
+N 
+83 
+85 
+Median time (95% CI), hours 
+1·24 (1·04–1·41) 
+5·74 (2·83–
+7·08) 
+p-value 
+<0·001 
+ 
+Analysis using all participants with at least one treated 
+attack§ (treatment policy strategy) 
+ 
+ 
+N 
+96 
+95 
+Median time (95% CI), hours 
+1·26 (1·03–1·34) 
+5·68 (2·96–
+6·63) 
+Gehan score least squares mean 
+-60·97 
+30·63 
+Least squares mean difference from placebo (95% CI) 
+-91·59 (-117·66 to -
+65·52) 
+ 
+p-value 
+<0·001 
+ 
+Table S9: Supplemental analyses for the primary endpoint* 
+Table S10. Efficacy outcomes for participants with hereditary angioedema with 
+normal C1 inhibitor who treated one attack with deucrictibant* 
+This table presents efficacy outcomes for two participants (N=2) with hereditary 
+angioedema with normal C1 inhibitor who treated one attack with deucrictibant, 
+serving to provide individual-level data on the drug's performance during acute 
+attacks. In relation to the, this analysis characterizes the speed and extent of symptom 
+resolution. Both participants shared the plasminogen genetic variant, used a single 
+capsule of study drug only, and required no rescue medication. Measured parameters 
+include time to onset of symptom relief (PGI-C), time to substantial symptom relief 
+(PGI-C), time to reduction in attack severity (PGI-S), time to complete symptom 
+resolution (PGI-S), and time to end of progression in attack symptoms (PGI-C). 
+Participant A, experiencing a moderate peripheral (facial) attack, reached complete 
+symptom resolution in 35.89 hours, whereas Participant B, experiencing a mild 
+abdominal attack, achieved resolution in 12.04 hours. These individual metrics 
+
+---PAGE 94---
+Clinical Study Report   
+ 
+Page 94 of 152
+ 
+ 
+support the safety and efficacy evaluation by demonstrating the timeframe for attack 
+resolution across different severities and locations. Data are presented in 
+Participant A 
+Participant 
+B 
+Genetic variant 
+Plasminogen 
+Plasminogen 
+Time to onset of symptom relief, as measured using PGI-C†, hours 
+1.53 
+0.84 
+Time to substantial symptom relief, as measured using PGI-C‡, hours 
+3.55 
+2.42 
+Time to reduction in attack severity, as measured using PGI-S§, hours 
+4.05 
+12.04 
+Time to complete symptom resolution as measured using PGI-S‖, hours 
+35.89 
+12.04 
+Time to end of progression in attack symptoms as measured using PGI-
+C¶, minutes 
+13.02 
+11.20 
+Use of single capsule of study drug only 
+Yes 
+Yes 
+Rescue medication use 
+No 
+No 
+Primary attack location 
+Peripheral 
+(facial) 
+Abdominal 
+Attack severity 
+Moderate 
+Mild 
+Table S10. Efficacy outcomes for participants with hereditary angioedema with normal C1 inhibitor who 
+treated one attack with deucrictibant* 
+ 
+11.5.2 
+STATISTICAL/ANALYTICAL ISSUES 
+Not applicable. No statistical or analytical issues affecting the interpretation of the 
+efficacy analyses were identified beyond the statistical methods described in Section 
+9.7 and the handling of missing data below. 
+11.5.2.1 
+HANDLING OF DROPOUTS OR MISSING DATA 
+Not Applicable 
+11.5.3 
+TABULATION OF INDIVIDUAL RESPONSE DATA 
+The individual response data for each patient are presented in the patient data listings 
+(Section 16, Appendices). 
+11.5.4 
+DRUG DOSE AND RELATIONSHIP TO RESPONSE 
+Not applicable. The study did not evaluate different dose or exposure levels, so a 
+relationship between drug dose and response was not assessed. 
+11.5.5 
+BY-PATIENT DISPLAYS 
+Individual patient data obtained during the study are presented in the patient data 
+listings (Section 16, Appendices). 
+11.5.6 
+EFFICACY CONCLUSIONS 
+The efficacy conclusions are a results-driven synthesis and are derived from the actual 
+efficacy analyses (Section 11.5) — they are not pre-stated in the protocol. No pre-
+specified efficacy conclusion text is available; the conclusion should be written from the 
+validated study results. 
+
+---PAGE 95---
+Clinical Study Report   
+ 
+Page 95 of 152
+ 
+ 
+12 SAFETY EVALUATION 
+This section presents the safety evaluation, including the extent of exposure, adverse 
+events, deaths and other serious adverse events, and clinical laboratory, vital sign and 
+other safety findings, as detailed in the subsections below. 
+12.1 EXTENT OF EXPOSURE  
+On-study period duration will be calculated as date of early discontinuation/end of 
+study - date of Day 1 Visit + 
+1. Days on the study will be summarized by treatment sequence based on the Safety 
+Analysis Set with exposure summarized in the following categories: 
+• Frequencies and percentages of participants o Treated with study drug at Non-Attack 
+Visit o Treated 1 attack with study drug o Treated 2 attacks with study drug 
+• Frequencies and percentages of attacks treated with one dose vs two doses of study 
+drug, by treatment and treatment sequence 
+The time of administration of study drug as well as HAE rescue medication must be 
+recorded in the electronic device. 
+Refer to Section 6.1.2.3.1 for attack qualification and treatment procedures. 
+Each time study drug is administered, meal intake before and after study drug 
+administration will be documented in the electronic device for all participants. 
+AMRA score (AMRA-3 for non-laryngeal attacks/AMRA-5 for non-severe laryngeal 
+attacks without breathing difficulties or stridor): pre-treatment at the time the 
+Investigator is consulted to confirm qualification of the attack, at 15 and 30 minutes 
+after self-administration of study drug, then every 30 minutes drug or rescue 
+medication, the AMRA should be recorded on the electronic device just before taking 
+the second dose and/or rescue medication. 
+For participants who discontinue from the study prematurely, final assessments (see 
+End-of- Study Visit) will be performed 10 (±5) days after the last administration of study 
+drug or as soon as possible after the decision to discontinue study participation is 
+communicated to Investigator/designee. 
+Based on prior clinical study experience, the average duration is estimated to be 
+approximately 42 weeks for each participant (but actual duration may vary from 6 to 
+>60 weeks). 
+Dose Adjustment Criteria — No study drug dose adjustments are permitted. 
+No study drug dose adjustments are permitted. 
+Treatment Compliance — Day 1 Visit Adolescents only (≥12 to <18 years): 
+deucrictibant for the Day 1 visit will be administered for PK assessment at the study 
+site under the supervision of the study staff, thus ensuring treatment compliance. 
+Adults and adolescents: Participants will record the dates and times of administration 
+of the study drug in the electronic device. 
+Study Drug Accountability — The study drug must be dispensed under the supervision 
+of the Investigator or designee using the IRT system. The Investigator or designee 
+pharmacist will maintain up-to-date accountability records recording receipt, 
+dispensing, return, and destruction (Section 9.6) of all clinical study supplies. Local 
+regulations must be adhered to. 
+The PROs must be completed pre- treatment (with the exception of PGI-C) at the time 
+the investigator is consulted to confirm qualification of the attack for treatment with 
+study drug, and at 15 and 30 minutes after self- administration of study drug, then 

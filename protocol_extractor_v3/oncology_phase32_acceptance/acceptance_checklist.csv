@@ -1,0 +1,14 @@
+check_id,area,expected,status,evidence
+P32-01,baseline,Hashes recorded before the run,PASS,baseline_hashes.json
+P32-02,conflict,Ages 64 and 70 remain open,PASS,clinical_conflict_regression.csv
+P32-03,retrieval,AE SAE and foreign study stay separated,PASS,section selection
+P32-04,quality,Engine stays REVIEW_REQUIRED,PASS,REVIEW_REQUIRED
+P32-05,review,Conflict approval stale hash tamper and typed name are rejected,PASS,validation_scenarios.json
+P32-06,population,Population flag stays false,PASS,"{""REVIEW_REQUIRED"": 74, ""NOT_APPLICABLE"": 1}"
+P32-07,extraction,extract_pdf on an isolated text PDF,PASS,NOT_RUN
+P32-08,export,Fresh DOCX and PDF,PASS,pages 31 tables 29
+P32-09,browser,Review page exercised in a browser,NOT_RUN,This session has no browser automation tool. Playwright was not installed. Code inspection was not counted as a browser test.
+P32-10,authentication,Production OIDC,BLOCKED_NOT_CONFIGURED,secrets present: False
+P32-11,backup,Byte-level backup independently checked,NOT_VERIFIED,No separate production-database byte backup was found. A hash comparison is not a backup. No backup was created.
+P32-12,regression,Current suites,PASS,test_results.md
+P32-13,release,Clinical release blocked,BLOCKED,"Critical age conflict remains open, authentication is not configured, and no authorized reviewer decision exists."

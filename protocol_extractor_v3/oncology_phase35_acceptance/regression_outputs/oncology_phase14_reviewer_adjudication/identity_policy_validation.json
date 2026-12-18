@@ -1,0 +1,189 @@
+{
+  "version": "CSR_PHASE14_REVIEWER_ADJUDICATION_V1",
+  "authorized_reviewer_available": false,
+  "missing_identity_rule": "No existing rule promotes an evidence row from UNASSESSED to a table-level match. study_package_gate.ACCEPTED_FOR_PACKAGE confirms a document hash for a package and does not record an authenticated reviewer or set evidence identity_status.",
+  "insufficient_identity_evidence": [
+    "package_study_id",
+    "filename",
+    "supplement_doi",
+    "page_order",
+    "proximity",
+    "supplementary_table_label",
+    "CADLY2 investigators"
+  ],
+  "mapping_does_not_confirm_identity": true,
+  "identity_changes_applied": 0,
+  "candidates": [
+    {
+      "evidence_id": "EV-000789",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-001060",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": true,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-000800",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-000815",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-000830",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-000867",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-000877",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-000913",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-001147",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-001150",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-000924",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-001080",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-001041",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": true,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-000975",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-001023",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-001047",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": true,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-001052",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": true,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-001074",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": true,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    },
+    {
+      "evidence_id": "EV-001135",
+      "identity_status": "UNASSESSED",
+      "identity_change_allowed": false,
+      "mapping_acceptance_confirms_identity": false,
+      "ambiguous_candidate": false,
+      "reason": "INSUFFICIENT_TABLE_IDENTITY_EVIDENCE",
+      "policy_rule": "MISSING_TABLE_LEVEL_PROMOTION_RULE"
+    }
+  ]
+}

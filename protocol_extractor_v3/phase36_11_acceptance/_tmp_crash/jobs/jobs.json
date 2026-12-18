@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "job_id": "1c589ebb30654c27a36a7a6e263609cf",
+      "source_sha256": "9abe6fbbaad566247ac9e104129ace32ede596b0f593eed7c1c188105b541c57",
+      "source_name": "source.bin",
+      "source_path": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\phase36_11_acceptance\\_tmp_crash\\source.bin",
+      "state": "EXTRACTION_FAILED",
+      "pid": 40736,
+      "parent_pid": 23884,
+      "created_at": "2026-11-30T07:40:52Z",
+      "started_at": "2026-11-30T07:40:52Z",
+      "started_epoch": 1796024452.5477383,
+      "finished_at": "2026-11-30T07:40:52Z",
+      "deadline_seconds": 30,
+      "request_timeout_seconds": 600,
+      "failure_class": "worker_crash",
+      "exit_code": null,
+      "stdout_path": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\phase36_11_acceptance\\_tmp_crash\\jobs\\logs\\1c589ebb30654c27a36a7a6e263609cf.stdout",
+      "stderr_path": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\phase36_11_acceptance\\_tmp_crash\\jobs\\logs\\1c589ebb30654c27a36a7a6e263609cf.stderr",
+      "coverage_pct": null,
+      "intermediate_text_regions": 0,
+      "coverage_validator_ran": false,
+      "library_visible_as_complete": false,
+      "detail": "",
+      "command": [
+        "C:\\Users\\aashish\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+        "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\phase36_11_acceptance\\_tmp_crash\\crash.py"
+      ]
+    }
+  ]
+}

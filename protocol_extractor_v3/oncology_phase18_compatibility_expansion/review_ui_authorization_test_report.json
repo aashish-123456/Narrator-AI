@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "candidates": 19,
+  "logged_out_refused": true,
+  "oidc_operational": false,
+  "production_submissions_enabled": false,
+  "browser_tested": false,
+  "identities": [
+    "UNASSESSED"
+  ],
+  "passed": true
+}

@@ -1,0 +1,28 @@
+CSR Section 5 — fixed text from Clinical Study Report template Version 2.0
+(Source: _template_working.doc / user-provided template; export MUST keep this wording.)
+
+5 ETHICS AND REGULATORY APPROVAL
+
+5.1 INDEPENDENT ETHICS COMMITTEE APPROVAL
+The study protocol and all its amendments, and the patient information sheet(s) were reviewed
+and approved by the appropriate independent ethics committees as detailed in table one below.
+Table I: Ethics committees (Centre name, Investigator, Ethics committee, Chairman, amendment dates)
+
+5.2 ETHICAL CONDUCT OF THE STUDY
+The study was performed in accordance with the current version of the declaration of Helsinki
+(52nd WMA General Assembly, Edinburgh, Scotland, October 2000). The trial was conducted in
+agreement with the International Conference on Harmonisation (ICH) guidelines for Good Clinical
+Practice (GCP) ...
+
+5.3 PATIENT INFORMATION AND CONSENT
+All patients provided written informed consent to participate in the study prior to being screened.
+The patient information sheet detailed the procedures involved in the study ...
+
+5.4 REGULATORY APPROVAL
+The study was performed in compliance with the requirements of the [regulatory authorities].
+The study gained full regulatory approval from the on [date], SPONSOR was issued with the
+following EudraCT number [ ]. ...
+The study gained full approval from [EC] on [insert] a copy can be found in appendix [insert]
+
+Export fills ONLY: Table I cells, [regulatory authorities], SPONSOR, EudraCT, [EC], [date],
+[insert], appendix [insert] — from protocol/synopsis where available.

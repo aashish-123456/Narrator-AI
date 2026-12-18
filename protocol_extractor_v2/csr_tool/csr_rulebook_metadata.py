@@ -2,7 +2,11 @@
 from __future__ import annotations
 
 import re
+import sys
+from pathlib import Path
 from typing import Any
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from csr_exc import swallow
 
 
 def normalize_metadata(raw: dict | None) -> dict:
@@ -115,8 +119,8 @@ def _personnel_from_contact_block(block, rows: list, seen: set) -> None:
                     if val:
                         _append_personnel(rows, seen, role, val)
                 extracted = True
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/csr_rulebook_metadata")
     if not extracted or len(rows) < 3:
         lines = [l.strip() for l in (getattr(block, "lines", None) or []) if l.strip()]
         if lines:

@@ -1,0 +1,9 @@
+process,locations,trigger,reuse_exists,severity,evidence
+Full PDF extract,intake + CLI extract_package,new upload or force=True,SHA-256 pip.db row,high,pip_bridge.extract_pdf
+Protocol LLM population,Step 1 every build,csr_content_built cleared,session partial only,medium,_last_build_timing protocol 175s
+All table summaries,Step 1,SUMMARY_VERSION bump or cache miss,csr_tlf_summaries,medium,summarize_table per item
+study_package_gate,"intake, fill_template, export prep",each export,session cache partial,low,grep assess_package
+Word full assembly,each Build CSR,no incremental fill,none,high,NOT_MEASURED word stage
+Evidence router,export prep,each export unless cached gen,evidence_router._CACHE,medium,route_section
+Vision table re-read,csr_assembly borderless,per collect if not cached,json_cache,medium,tlf_builder
+Abbreviation LLM fill,Step 1,each build,partial,low,_abbr_ai_fill_map

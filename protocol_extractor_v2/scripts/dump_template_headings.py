@@ -10,7 +10,7 @@ csr_export._ensure_pywin32()
 import pythoncom
 import win32com.client as win32
 
-TEMPLATE = r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc"
+TEMPLATE = r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc"
 OUT = r"c:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\template_headings.json"
 
 

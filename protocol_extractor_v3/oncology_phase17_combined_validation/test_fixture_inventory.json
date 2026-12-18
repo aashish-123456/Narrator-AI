@@ -1,0 +1,16 @@
+{
+  "synthetic": [
+    "ELCA-1016 protocol",
+    "ELCA-1016 SAP",
+    "A-101-WART-303 SAP",
+    "VGCV-TB-204 TLF",
+    "numeric table EV-SYN-NUM",
+    "non-PDF bytes"
+  ],
+  "real_documents_reextracted": [],
+  "existing_oncology_fixture_reused": [
+    "Phase 14 reviewer queue",
+    "Phase 6 protected outputs"
+  ],
+  "ground_truth_invented": false
+}

@@ -5,6 +5,7 @@ import re
 
 from composite_schemas import DocumentBoundariesReport, DocumentComponent
 import composite_document_inventory as cdi
+from csr_exc import swallow
 
 _DATE_RE = cdi._DATE_RE
 
@@ -68,8 +69,8 @@ class DocumentBoundaryDetectionAgent:
                 dm = _DATE_RE.search(win[:2500])
                 if dm:
                     comp.document_date = f"{dm.group(1)} {dm.group(2).title()} {dm.group(3)}"
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "document_boundary_detector")
             components.append(comp)
 
         # --- SAP segments
@@ -101,8 +102,8 @@ class DocumentBoundaryDetectionAgent:
                 dm = _DATE_RE.search(head)
                 if dm:
                     comp.document_date = f"{dm.group(1)} {dm.group(2).title()} {dm.group(3)}"
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "document_boundary_detector")
             components.append(comp)
 
         # --- TLF / supplementary blocks (may include published appendix)

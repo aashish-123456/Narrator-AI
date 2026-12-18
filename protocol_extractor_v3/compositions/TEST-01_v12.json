@@ -1,0 +1,97 @@
+{
+  "composition_version": "v12",
+  "study_key": "TEST-01",
+  "created_at": "2026-09-24T17:02:50",
+  "tables": [
+    {
+      "table_id": "t_inc",
+      "section": "12.4",
+      "selected": true,
+      "order": 1,
+      "table_title": "Table 14.3.1 Incidence of Adverse Events by SOC/PT",
+      "table_type": "AE_INCIDENCE_TABLE",
+      "ai_recommended": true,
+      "user_selected": true
+    },
+    {
+      "table_id": "t_tr",
+      "section": "12.2.3",
+      "selected": true,
+      "order": 1,
+      "table_title": "Table 14.3.3 Treatment-Related Adverse Events by SOC/PT",
+      "table_type": "TREATMENT_RELATED_AE_TABLE",
+      "ai_recommended": true,
+      "user_selected": true
+    },
+    {
+      "table_id": "t_list",
+      "section": "12.2.4",
+      "selected": true,
+      "order": 0,
+      "table_title": "Table 16.2.7 Listing of Adverse Events by Subject",
+      "table_type": "PATIENT_LEVEL_AE_LISTING",
+      "ai_recommended": true,
+      "user_selected": true
+    },
+    {
+      "table_id": "t_sae",
+      "section": "12.2.3",
+      "selected": true,
+      "order": 0,
+      "table_title": "Table 14.3.5 Serious Adverse Events by Preferred Term",
+      "table_type": "SAE_SUMMARY_TABLE",
+      "ai_recommended": true,
+      "user_selected": true
+    },
+    {
+      "table_id": "t_dth",
+      "section": "12.4",
+      "selected": true,
+      "order": 0,
+      "table_title": "Table 14.3.6 Summary of Deaths",
+      "table_type": "DEATH_SUMMARY_TABLE",
+      "ai_recommended": true,
+      "user_selected": true
+    },
+    {
+      "table_id": "t_exp",
+      "section": "12.1",
+      "selected": true,
+      "order": 0,
+      "table_title": "Table 14.1.1 Extent of Exposure - Duration of Treatment",
+      "table_type": "EXPOSURE_TABLE",
+      "ai_recommended": true,
+      "user_selected": true
+    },
+    {
+      "table_id": "t_lab",
+      "section": "12.5",
+      "selected": true,
+      "order": 0,
+      "table_title": "Table 14.4.1 Haematology - Mean Change from Baseline",
+      "table_type": "LAB_TABLE",
+      "ai_recommended": true,
+      "user_selected": true
+    },
+    {
+      "table_id": "t_vit",
+      "section": "12.6",
+      "selected": true,
+      "order": 0,
+      "table_title": "Table 14.5.1 Vital Signs - Blood Pressure Summary",
+      "table_type": "VITAL_SIGN_TABLE",
+      "ai_recommended": true,
+      "user_selected": true
+    },
+    {
+      "table_id": "t_eff",
+      "section": "9.5",
+      "selected": false,
+      "order": 0,
+      "table_title": "Table 14.2 Efficacy - Primary Endpoint Response",
+      "table_type": "OTHER",
+      "ai_recommended": true,
+      "user_selected": false
+    }
+  ]
+}

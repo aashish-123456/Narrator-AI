@@ -1,0 +1,33 @@
+{
+  "version": "CSR_PHASE16_OIDC_VALIDATION_V1",
+  "phase_status": "BLOCKED",
+  "provider": null,
+  "provider_documented_by_deployment": false,
+  "python_version": "3.12.10",
+  "streamlit_version": "1.56.0",
+  "streamlit_oidc_api": true,
+  "authlib_required_by_installed_streamlit": ">=1.3.2",
+  "authlib_version": "1.9.1",
+  "authlib_installed": true,
+  "lockfile_present": false,
+  "requirements_file": "requirements.txt",
+  "secrets_file_present": false,
+  "oidc_settings": {
+    "redirect_uri": "absent",
+    "cookie_secret": "absent",
+    "client_id": "absent",
+    "client_secret": "absent",
+    "server_metadata_url": "absent"
+  },
+  "redirect_uri": "absent",
+  "secret_values_recorded": false,
+  "submissions_enabled": false,
+  "identity_promotion_enabled": false,
+  "review_mode": "READ_ONLY",
+  "permitted_role": "evidence_identity_reviewer",
+  "role_claim_source": "not_configured",
+  "role_claim_note": "Production decisions accept a role only from the Streamlit OIDC user token. No identity provider is configured to emit evidence_identity_reviewer, so submissions stay disabled.",
+  "enforcement_point": "persist_mapping",
+  "preview_route": "nav=review&preview=identity-queue",
+  "csr_status": "REVIEW_REQUIRED"
+}

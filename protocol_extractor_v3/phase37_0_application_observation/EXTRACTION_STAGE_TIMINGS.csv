@@ -1,0 +1,8 @@
+stage,module,typical_duration,measured,source
+upload_preflight,csr_upload_service,seconds,NOT_MEASURED,—
+extract_pdf_total,pip_bridge/pipeline,minutes-large PDF,803832ms partial,EXTRACTION_TIMING_REPORT cad_protocol stopped
+classify,agents/classify,per-page,NOT_MEASURED,—
+ocr_consensus,agents/textable,per scanned page,NOT_MEASURED,gated in v2
+table_intelligence,agents/textable,per table region,NOT_MEASURED,—
+collect_result,pip_bridge._collect,seconds,NOT_MEASURED,—
+csr_collect_tlf,csr_assembly,seconds-minutes,NOT_MEASURED,—

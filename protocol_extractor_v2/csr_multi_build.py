@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import types
+from csr_exc import swallow
 
 
 def _ns(pdf_bytes, filename: str, doc_id: str):
@@ -69,8 +70,8 @@ def build_one_csr_from_plan(
     try:
         import csr_section_integrity as si5
         v_sec5 = si5.repair_sec5_subs(v_sec5)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_multi_build")
     v_pers = csr_sections_56.extract_section6_personnel(v_page, v_res)
     try:
         pp = csr_sections_56.extract_section6_personnel_from_protocol(v_res)
@@ -79,8 +80,8 @@ def build_one_csr_from_plan(
         for k, v in (pp or {}).items():
             if v and len(v) > len(v_pers.get(k, "")):
                 v_pers[k] = v
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_multi_build")
 
     v_tlf_items = tlf_items_from_bytes(tlf_bytes, f"TLF_{safe.upper()}")
     v_sap_951 = sap_951_from_bytes(sap_bytes, f"SAP_{safe.upper()}") if sap_bytes else []

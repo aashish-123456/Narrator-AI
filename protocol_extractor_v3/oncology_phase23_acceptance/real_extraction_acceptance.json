@@ -1,0 +1,35 @@
+{
+  "adapter_status": "PASS",
+  "adapter_scope": "direct service call of process_upload; browser upload was not run",
+  "browser_upload": "BLOCKED_TOOL_UNAVAILABLE",
+  "file_hash": "94ef6b162f9e4c0a2e2d3c317f09dae619defea23c2b655db5d1837b9bb52719",
+  "identity_status": [
+    "UNASSESSED"
+  ],
+  "extract_pdf": {
+    "status": "RETURNED",
+    "page_count": 1,
+    "regions": [
+      {
+        "page": 1,
+        "kind": "paragraph",
+        "text": "Protocol Number: SYN-P23-8801\nSYN-P23-8801 efficacy marker\nTable P23 Efficacy\nArm SYN\nRate 12.0%\nFootnote: p23 exact footnote"
+      }
+    ],
+    "llm": {
+      "provider": "ollama",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "calls": 0,
+      "cost_usd": 0.0,
+      "budget": 120
+    },
+    "route": "NVIDIA",
+    "base_url": "https://integrate.api.nvidia.com",
+    "marker_found": true,
+    "rate_found": true,
+    "gemma_invoked": false,
+    "execution_path": "pip_bridge.extract_pdf on a text-layer PDF with CSR_LLM_ROUTING=local and external sockets blocked",
+    "scope": "actual extraction entry point on a synthetic PDF; not a browser upload and not a hosted Gemma call",
+    "acceptance": "PASS"
+  }
+}

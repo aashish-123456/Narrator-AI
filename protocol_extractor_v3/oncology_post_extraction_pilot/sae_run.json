@@ -1,0 +1,35 @@
+{
+  "pipeline_version": "CSR_POST_EXTRACTION_V1",
+  "jev_sdk": "NOT_INSTALLED",
+  "model_invoked": false,
+  "extracted_rows_read": 1150,
+  "heading_number": "12.3",
+  "section_status": "BLOCKED_MISSING_EVIDENCE",
+  "csr_status": "REVIEW_REQUIRED",
+  "selected_evidence_ids": [
+    "EV-000372",
+    "EV-000376",
+    "EV-000113",
+    "EV-000284",
+    "EV-000754",
+    "EV-000670",
+    "EV-000774",
+    "EV-000766"
+  ],
+  "missing_evidence": [
+    "OBSERVED_TLF_RESULT"
+  ],
+  "production_population_map_updated": false,
+  "docx_written": false,
+  "data_flow": [
+    "evidence_store.load_items",
+    "normalize_evidence",
+    "csr_template_intelligence.contract_for_heading",
+    "heading_intent",
+    "retrieve narrative and TLF separately",
+    "evidence_packet",
+    "deterministic draft unless CSR_POST_EXTRACTION_USE_LLM",
+    "validate_candidate",
+    "candidate map in oncology_post_extraction_pilot"
+  ]
+}

@@ -5,6 +5,7 @@ import json
 import uuid
 from pathlib import Path
 from typing import Any
+from csr_exc import swallow
 
 SESSION_BUILD_ID = "csr_e2e_build_id"
 SESSION_MANIFEST = "csr_e2e_manifest"
@@ -44,13 +45,13 @@ def begin_session_recorder(session: Any, label: str):
         bid = uuid.uuid4().hex[:16].lower()
         try:
             session[SESSION_BUILD_ID] = bid
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_phase37_bridge")
     rec = mod.BuildExecutionRecorder.start(label, build_id=bid)
     try:
         rec.note("session_label", label)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_phase37_bridge")
     return rec
 
 
@@ -94,8 +95,8 @@ def finish_session_recorder(
     try:
         session[SESSION_MANIFEST] = manifest
         session["csr_phase37_build_dir"] = str(out_dir)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_phase37_bridge")
     return out_dir
 
 

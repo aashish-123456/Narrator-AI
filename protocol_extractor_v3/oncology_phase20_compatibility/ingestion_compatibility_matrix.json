@@ -1,0 +1,40 @@
+{
+  "entries": {
+    "text_pdf": {
+      "status": "PASS",
+      "ingestion": "pymupdf-text",
+      "scope": "synthetic"
+    },
+    "scanned_pdf": {
+      "status": "REVIEW_REQUIRED",
+      "ingestion": "detection-plus-ocr-status",
+      "ocr": {
+        "available": false,
+        "binary": null,
+        "engine": null
+      },
+      "scope": "synthetic fixture, OCR engine not required"
+    },
+    "docx": {
+      "status": "PASS",
+      "ingestion": "ooxml",
+      "scope": "synthetic"
+    },
+    "xlsx": {
+      "status": "PASS",
+      "ingestion": "openpyxl",
+      "scope": "synthetic"
+    },
+    "encrypted_pdf": {
+      "status": "PASS",
+      "ingestion": "explicit-password-argument",
+      "scope": "synthetic; password is not stored in the result"
+    },
+    "corrupt_pdf": {
+      "status": "PASS",
+      "ingestion": "pymupdf",
+      "scope": "synthetic"
+    }
+  },
+  "scope": "synthetic adapters; not production upload and not Gemma extraction"
+}

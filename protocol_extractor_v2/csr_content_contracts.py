@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 # content actions (spec §10)
 USE_DIRECT_SOURCE = "USE_DIRECT_SOURCE"
@@ -327,8 +328,8 @@ def build_content_contract(section: str, heading: str, parent: str = "") -> CSRC
         c = _er.derive_contract(section, heading)
         domain = c.get("domain", "")
         forbidden = c.get("forbidden_domains", [])
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_content_contracts")
     return CSRContentContract(
         heading_id=section, heading_title=clean, parent_heading=parent, purpose=purpose,
         expected_text=t, expected_tables=tab, expected_figures=fig, expected_listings=lst,

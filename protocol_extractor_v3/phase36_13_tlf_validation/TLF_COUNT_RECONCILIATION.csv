@@ -1,0 +1,12 @@
+metric,value,explanation
+detected_table_records,61,One row per table candidate
+unique_table_bearing_pages,61,Distinct physical pages with ≥1 candidate
+pages_with_multiple_candidates,0,Multi-table pages
+ALL_TABLE_PAGES_manifest,61,Structural inventory pages
+RESULTS_TLF_pages_manifest,34,Semantic results layer pages
+summary_results_candidates,34,Records with results_tlf_classification=CANDIDATE
+category_SAP,3,Classified SAP tables
+category_PROTOCOL_DESIGN,2,Protocol design tables
+category_SUPPLEMENTARY,9,Supplementary results
+category_UNRESOLVED,17,Unresolved + other
+manifest_minus_unique_pages,0,Non-zero if structural inventory includes pages without intelligence candidates

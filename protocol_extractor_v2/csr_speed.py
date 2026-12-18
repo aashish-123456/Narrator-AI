@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any, Callable
+from csr_exc import swallow
 
 _TRUTHY = frozenset({"1", "true", "yes", "on"})
 
@@ -32,9 +33,51 @@ def env_optimized_disabled() -> bool:
     return _falsy(os.environ.get("CSR_OPTIMIZED_BUILD", ""))
 
 
+# Free-tier-safe concurrency: ~6 concurrent NVIDIA calls stays under the 429 threshold. Above
+# this the free tier 429-storms, and the retry backoff turns a ~90-min build into 4+ hours (the
+# observed 240+-min Composer run). These are the same values the CLI/UI launchers set explicitly.
+_FREETIER_CAPS = {
+    "CSR_TABLE_WORKERS": "6",
+    "CSR_FIGURE_WORKERS": "6",
+    "CSR_LLM_CONCURRENCY": "6",
+    "CSR_BUNDLE_WORKERS": "1",
+    "PIP_VISION_CONCURRENCY": "4",
+    "CSR_TLF_INSERT_BATCH": "3",
+}
+
+
+def _freetier_active() -> bool:
+    """True when the build runs on the NVIDIA free tier with its rate-limit guard ON (the default
+    for provider=nvidia). The free tier 429-storms above ~6 concurrent calls -- the documented
+    cause of a ~90-min build ballooning past 4 hours. Set ``CSR_FREETIER_CAPS=0`` to opt out
+    (e.g. a paid NVIDIA key with higher limits)."""
+    if os.environ.get("CSR_LLM_PROVIDER", "").strip().lower() != "nvidia":
+        return False
+    return not _falsy(os.environ.get("CSR_FREETIER_CAPS", "1"))
+
+
+def apply_freetier_caps() -> bool:
+    """Pin every concurrency knob to free-tier-safe values on the NVIDIA free tier, so NO path can
+    re-open the 429 storm: not a bare launcher, not csr_assembly's CSR_TABLE_WORKERS fallback of
+    24, not an 'optimized' toggle bumping to 24-30. Uses setdefault, so an explicit launcher/.env
+    value always wins; also pins HIGH_PARALLEL/OPTIMIZED off (which makes is_optimized_build and
+    high_parallel_enabled return False downstream). No-op off the free tier. Returns whether it
+    applied -- callers short-circuit their own worker-bumping when True."""
+    if not _freetier_active():
+        return False
+    for _k, _v in _FREETIER_CAPS.items():
+        os.environ.setdefault(_k, _v)
+    os.environ.setdefault("CSR_HIGH_PARALLEL", "0")
+    os.environ.setdefault("CSR_OPTIMIZED_BUILD", "0")
+    return True
+
+
 def is_optimized_build(session=None) -> bool:
-    """Default build path unless fast mode or ``CSR_OPTIMIZED_BUILD=0``."""
+    """Default build path unless fast mode, ``CSR_OPTIMIZED_BUILD=0``, or the NVIDIA free tier
+    (which must stay at low parallelism to avoid a 429 storm)."""
     if is_fast_build(session):
+        return False
+    if _freetier_active():
         return False
     return not env_optimized_disabled()
 
@@ -111,6 +154,10 @@ def parallel_table_summaries(
 
 
 def bundle_workers() -> int:
+    # On the NVIDIA free tier, run section bundles (§9/§12/§11.5) one at a time: each fires several
+    # LLM calls, so 3 in parallel multiplies concurrent calls past the free-tier 429 threshold.
+    if _freetier_active():
+        return 1
     try:
         return max(1, min(4, int(os.environ.get("CSR_BUNDLE_WORKERS", "3"))))
     except ValueError:
@@ -134,13 +181,24 @@ def ensure_full_quality_steps() -> None:
 
 
 def high_parallel_enabled() -> bool:
-    """24–30 table workers for LLM-heavy steps (default on; set ``CSR_HIGH_PARALLEL=0`` to cap at 12)."""
+    """24–30 table workers for LLM-heavy steps (default on; set ``CSR_HIGH_PARALLEL=0`` to cap at 12).
+    Forced OFF on the NVIDIA free tier -- 24-30 concurrent calls trigger the 429 storm."""
     if env_optimized_disabled():
+        return False
+    if _freetier_active():
         return False
     return not _falsy(os.environ.get("CSR_HIGH_PARALLEL", "1"))
 
 
 def table_worker_cap() -> int:
+    # On the NVIDIA free tier, never exceed the free-tier-safe table-worker count (default 6),
+    # regardless of the optimized/high-parallel settings -- this is the hard ceiling that keeps a
+    # direct caller (one that skips apply_build_env) from re-opening the 429 storm.
+    if _freetier_active():
+        try:
+            return max(1, min(6, int(os.environ.get("CSR_TABLE_WORKERS", "6") or "6")))
+        except ValueError:
+            return 6
     try:
         lo = int(os.environ.get("CSR_TABLE_WORKERS_MIN", "24"))
         hi = int(os.environ.get("CSR_TABLE_WORKERS_MAX", "30"))
@@ -154,6 +212,9 @@ def table_worker_cap() -> int:
 
 def apply_parallel_workers() -> None:
     """Set worker env for the current build tier."""
+    # Free tier: pin safe caps and do NOT bump anything to 24-30 (or figure workers to 8-10).
+    if apply_freetier_caps():
+        return
     tw = table_worker_cap()
     try:
         cur = int(os.environ.get("CSR_TABLE_WORKERS", "0") or "0")
@@ -192,8 +253,11 @@ def apply_build_env(*, session=None, fast: bool | None = None, optimized: bool |
         import csr_phase37_bridge as _p37
 
         _p37.install_llm_hooks()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_speed")
+    # Normalize free-tier caps up front so EVERY downstream default (incl. csr_assembly's
+    # CSR_TABLE_WORKERS fallback of 24, read during standard-mode assembly) sees safe values.
+    apply_freetier_caps()
     if fast is None:
         fast = is_fast_build(session)
     if optimized is None:
@@ -256,8 +320,8 @@ def run_bundle_tasks(tasks: list[tuple[str, Callable[[], dict]]]) -> dict:
         for _label, fn in tasks:
             try:
                 out.update(fn() or {})
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_speed")
         return out
     out = {}
     with ThreadPoolExecutor(max_workers=min(workers, len(tasks))) as ex:
@@ -265,8 +329,8 @@ def run_bundle_tasks(tasks: list[tuple[str, Callable[[], dict]]]) -> dict:
         for fut in as_completed(futs):
             try:
                 out.update(fut.result() or {})
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_speed")
     return out
 
 

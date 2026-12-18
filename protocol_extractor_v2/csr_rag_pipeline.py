@@ -23,6 +23,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
+from csr_exc import swallow
 
 # --------------------------------------------------------------------------- #
 # Configuration & Environment Defaults
@@ -65,8 +66,8 @@ class JevClient:
                 val = str(getattr(res, "value", res)).strip()
                 if val in schema:
                     return val
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_rag_pipeline")
 
         # Deterministic / System 1 heuristic triage
         text_lower = chunk_text.lower()
@@ -128,8 +129,8 @@ class JevClient:
                 formatted_prompt = prompt.format(csr_heading=csr_heading)
                 res = self._sdk.Score(prompt=formatted_prompt, context=chunk_text)
                 return float(getattr(res, "value", res))
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_rag_pipeline")
 
         # Deterministic scoring based on heading concepts and clinical data
         heading_tokens = set(re.findall(r"\w{3,}", csr_heading.lower()))
@@ -180,8 +181,8 @@ class JevClient:
                 sources_concat = "\n\n---\n\n".join(source_chunks)
                 res = self._sdk.Noul(prompt=prompt, context=f"Source:\n{sources_concat}\n\nDraft:\n{assembled_text}")
                 return bool(getattr(res, "value", res))
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_rag_pipeline")
 
         # Deterministic numeric and factual cross-verification
         # Extract p-values, counts, percentages from assembled text
@@ -256,8 +257,8 @@ class VectorDB:
                     vec_float = [float(x) for x in vec]
                     self._embed_cache[cache_key] = vec_float
                     return vec_float
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_rag_pipeline")
 
         # Deterministic lightweight fallback dense vector
         h = hashlib.sha256(clean_text.encode("utf-8")).digest()
@@ -463,8 +464,8 @@ def generate_search_intents(csr_heading: str, gemma_client: Optional[GemmaClient
         intents = json.loads(cleaned)
         if isinstance(intents, dict) and "protocol_intent" in intents and "sap_intent" in intents and "tlf_intent" in intents:
             return intents
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_rag_pipeline")
 
     # Safe guaranteed fallback
     return {

@@ -1,7 +1,7 @@
 """Build {tlf_id: {title, rows, footnote}} from segmented TLF pages. No model."""
 from __future__ import annotations
 
-import tlf_layout
+import csr_tool.tlf_layout as tlf_layout
 
 
 def structure_tlfs(tlfs) -> dict:

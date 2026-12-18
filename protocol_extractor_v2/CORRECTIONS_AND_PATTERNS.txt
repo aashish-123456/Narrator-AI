@@ -2853,3 +2853,377 @@ narrative (reuse csr_section95_model); 11.3 treatment-compliance protocol narrat
   Concurrency kept at 3 (free route rate-limits under load). CLOUD = network-bound, so parallelism
   DOES help here (unlike local CPU) -> ~45-min free build is plausible. PATTERN: find free cloud
   vision via the router's /models `can_route==true` + "vision" capability, NOT by trial-and-error.
+
+================================================================================
+2026-12-17 — Batch-9 QA fixes (§6/§7/§8 headings, SoE footnotes, §15 refs, §16 appendices)
+================================================================================
+Senior-medical-writer QA pass on the RAPIDe-3 CSR. All items below are coded,
+146/146 regression tests pass, and verified either directly against the cached
+protocol result or on the built DOCX. Files: csr_export.py, csr_assembly.py,
+csr_builder.py.
+
+A) GENERAL PATTERNS (apply to every file)
+
+  - POST-SAVE CONTENT SCRUB (NO COM): new `_scrub_saved_docx_content(path)` in
+    csr_export.py, called just before `_justify_saved_docx` on the saved .docx.
+    Two cleanups, both idempotent and lock-retried:
+      * Removes the redundant lead line "Table :shows the principal study
+        personnel involved in the study." (regex `_PERSONNEL_JUNK_RE`). The real
+        personnel table caption ("Table :Principal study personnel") is KEPT.
+      * Collapses a doubled table label "Table 3Table 3 ..." -> "Table 3 ..."
+        (regex `_TABLE_DOUBLE_RE`, matches "Table <N>Table <N>" for any arabic or
+        roman N). RULE (reaffirmed): cosmetic doc-wide passes = python-docx
+        post-save, NEVER COM.
+
+  - HEADING INDENT NORMALISATION: `_justify_saved_docx` now zeroes left_indent /
+    first_line_indent on any paragraph whose style starts "heading" (fixes §6,
+    §6.1 and the general "zig-zag" between a main heading and its side-headings).
+
+  - SIDE-HEADING NUMBERING SCOPE (render-stage, `_number_side_headings`):
+      * `CSR_STRIP_SIDEHEADING_MARKERS` default "7,9" -> "7,8,9": §7 side-headings
+        (7.1.1-7.1.7 Therapeutic-Area sub-topics) render with NO heading number.
+        §7.1 Therapeutic Area / §7.2 Rationale keep their numbers (they are real
+        level-2 headings, not whole-bold side-headings).
+      * `CSR_SIDEHEAD_DECIMAL_SECTIONS` default "7,9" -> "8,9": §8 Primary /
+        Secondary / Exploratory objectives render as 8.1 / 8.2 / 8.3.
+    Both are wired in two places in csr_export.py (build + export paths). .env does
+    NOT override them.
+
+  - AMENDMENT BULLETS ONE-PER-LINE: `_freetext_html` renders every bullet line
+    (glyphs • ● ▪ ◦ ‣ − –) as its own <p>; sub-bullets (−/–) indented 18pt. The
+    "Summary of protocol amendments" block now shows each amendment on its own
+    line instead of a run-together paragraph.
+
+  - SoE FOOTNOTE OVER-CAPTURE: `_clean_soa_footnote_lines` (wired into `_soa_html`)
+    keeps only genuine footnote/legend lines and cuts the trailing
+    "<version>: <study-id> <date>" footer (e.g. "4.1: PHA022121-C306 17 January
+    2025") plus any body text that bled past footnote y. Stops the legend at the
+    next numbered section heading.
+
+  - §15 REFERENCES — UNNUMBERED-LIST SPLIT: a protocol/SAP reference list with NO
+    "1." / "[1]" markers used to collapse into ONE giant item (every citation
+    joined). New `csr_assembly._split_unnumbered_refs` splits at a citation
+    boundary = an author surname / "ICH ..." token that directly follows a
+    year-or-page terminal of the previous citation (`_REF_CITE_START` /
+    `_REF_CITE_END`). `_REF_TRAILER_RE` cuts running-header / appendix boilerplate
+    that bleeds in when the References window over-runs into the SAP appendices.
+    Fallback fires only when parsed entries < distinct publication years.
+    RAPIDe-3: 1 -> 7 clean citations; renders as 7 separate paragraphs in §15.
+
+  - §16 APPENDICES — REAL TITLES (index, not verbatim): USER DECISION — §16 lists
+    the study's OWN appendices by their actual titles, NOT a verbatim reproduction
+    of the ~60-page appendix content. `csr_assembly.appendices_index(results)`
+    scans the source pdf for `APPENDIX <K>: <title>` headers, cleans them
+    (`_appx_clean_title`: strip dotted leaders / page numbers / duplicated
+    "APPENDIX X:" suffix) and title-cases acronym-aware (`_appx_titlecase`,
+    `_APPX_ACR` keeps HAEA/WAO/EAACI/PCSA/ePRO/ICH..., `_APPX_SMALL` lowercases
+    of/for/and/the...). Dedupes per appendix key (prefers mixed-case + longest),
+    orders numbered-then-lettered. Falls back to the generic ICH E3 index
+    (`_APPENDIX_INDEX`) only when < 2 appendix headers are found. Wired
+    csr_builder.py -> `appendices_index(result)`. The generic ICH E3 index was
+    NOT in the template — it is inserted by export from page.appendices only when
+    §16 is empty, so returning real titles replaces it with no template surgery.
+    RAPIDe-3 (6 entries): App 1 HAEA and WAO/EAACI Guidelines; App 2 Summary of
+    Changes; App A List of PCSA Criteria; App B Attack ePRO Data Entry Windows for
+    Scheduled Timepoints; App C Gehan Transformation ...; App D Diagram for
+    Endpoint Derivation for each Attack.
+
+B) VERIFICATION / BUILD NOTES
+  - Build-stage artifacts (§15 refs, §16 appendices) come from page.references /
+    page.appendices set in csr_builder; a headless REPLAY of the cached snapshot
+    carries the OLD values, so replay_fill.py was patched to refresh both from the
+    cached protocol result before fill_template -> one replay verifies all 9 items.
+  - Word COM builds MUST use venv Python (venv/Scripts/python.exe) for pythoncom;
+    never run two concurrent COM sessions; provider stays nvidia (NOT Claude).
+
+--------------------------------------------------------------------------------
+2026-12-17 (follow-up after verification build) — 2 items that did NOT reflect
+--------------------------------------------------------------------------------
+Verification build (replay, 99 placed / 0 missing) showed 6/9 + 1 checker false positive
+(SoE footnotes were actually clean -- the check had searched the whole doc and hit the
+legitimate study id / amendment date on the title page, synopsis and §9.8). Two real misses:
+
+  - AMENDMENT BULLETS (root cause): the extractor flattened the whole Amendment 3.0 + 2.0
+    change history onto ONE 6,078-char line with INLINE "•" bullets, so the line-start bullet
+    splitter could not see them -> one giant paragraph. FIX in `_freetext_html`: `_explode`
+    breaks every inline main bullet (• ● ▪) onto its own line and gives the lead-ins
+    "NOTE:", "Substantive changes in Amendment X included the following:" and "In addition,
+    changes made in Amendment ..." their own line; also forces a break after a jammed
+    "Summary of protocol amendments" heading. RAPIDe-3: 1 block -> 54 paragraphs, max 1 bullet
+    each. PATTERN: never assume list items arrive one-per-line -- split inline bullet glyphs too.
+
+  - §16 APPENDICES (wrong assumption corrected): the template's §16 is NOT empty -- it ships its
+    own generic "16.1 STUDY INFORMATION / 16.2 PATIENT DATA LISTINGS / CASE REPORT FORMS" index,
+    so the export kept it and skipped the real titles. FIX = post-save python-docx
+    `_apply_real_appendix_index` (called from `_scrub_saved_docx_content(path, appendix_lines=)`;
+    lines come from page.appendices when source=="protocol"): keeps the APPENDICES heading + lead
+    paragraph, removes the template index up to the next level-1 heading (never touching sectPr),
+    inserts one paragraph per real title formatted like the lead. Idempotent (re-run -> still 6),
+    verified on the built docx. PATTERN: check whether a template section is pre-populated before
+    relying on an "insert only if empty" branch.
+
+================================================================================
+2026-12-17 — Root-cause audit (medical-writer + AI-pipeline review of all fixes)
+================================================================================
+Method: every fix proven IN THE GENERATED DOCX (prove_all.py), PLUS the real build-stage functions
+called directly on the real protocol extraction (probe_build_stage.py), PLUS a numeric grounding audit
+of every table value against the source PDF. Replays now rebuild SoA + §9.8.1 FRESH (as the UI does,
+pdf_extractor_ui.py:1806) instead of reading them from the cached snapshot.
+
+  1. REGRESSION — SoA footnotes silently dropped in FRESH builds (csr_assembly._soa_footnotes_from_pdf).
+     Root cause: the Dec-16 `_BODY_STOP` regex used an UNANCHORED .search() over words like
+     "Screening Phase" / "Treatment Phase" / the study id. The first block under the SoA grid is the
+     "Abbreviations: ... Screening Phase ..." legend, so capture stopped BEFORE any footnote -> zero
+     footnotes. Every replay proof MISSED it because replays used a SoA cached before the change.
+     Fix: `_BODY_STOP` anchored at block start and NEVER applied to a lettered footnote / Abbreviations
+     block (`_is_body_stop`); the "<ver>: <study-id> <date>" running footer is SKIPPED (`_VER_FOOTER`),
+     not treated as a stop. Plus `_split_lettered_footnotes`: the PDF can merge many footnotes into one
+     text block, so the legend is re-split at SEQUENTIAL letter markers (a., then b. after it ...).
+     Result: fresh legend a..y (25), footnote c now COMPLETE (cached copy was truncated mid-sentence).
+     PATTERN: a stop/filter regex must be anchored and must exempt the very content it protects; and a
+     proof that reads a cached build artifact does NOT prove the build stage -- rebuild it fresh.
+
+  2. DATA INTEGRITY — Table S7 efficacy value misread by the vision table reader:
+     source "3·37 (2·56–4·95)" extracted as "3:37 (2:56-4-95)" (middle-dot -> colon, en-dash -> hyphen).
+     Audit: 200/202 decimal tokens in all CSR tables were verbatim in the source; only these 2 were not.
+     Fix: NUMERIC GROUNDING GUARD `csr_export._ground_table_numbers` (called in fill_template for every
+     TLF item): a decimal/range token not present verbatim in the source PDF text is replaced ONLY when
+     exactly one separator variant (: · . - –) is grounded; otherwise left unchanged + logged. Also
+     applied to the item summary. Idempotent; changed S7 only.
+     PATTERN: every number in a CSR results table must be grounded in the source text layer.
+
+  3. ROUTING — §12.7 Concomitant Medication was NEVER populated (the Dec-15 "fix" wrote to the wrong
+     section). `_find_heading(idx, "CONCOMIT" in t)` returns the FIRST hit = §9.4.7 "PRIOR AND
+     CONCOMITANT THERAPY", so the §12.7 safety paragraph landed under §9.4.7 and §12.7 was swept to
+     "Not Applicable". Fix: both §12.7 matchers exclude "PRIOR"/"THERAP" (works for the template's
+     "CONCOMITTANT" spelling too). Audit of all ten §12 matchers: only 12.7 was out of range.
+     PATTERN: substring heading matchers must be checked against the WHOLE heading list -- a match
+     earlier in the document silently mis-routes content.
+
+  4. BUILD RESILIENCE — after an intermittent Word COM crash mid-§12 (RPC call failed) both retries
+     failed instantly with CO_E_SERVER_EXEC_FAILURE because the retry settle was 2.5 s while WER/C2R
+     still held the dying WINWORD. Fix: settle 20 s then 40 s for crash/launch-failure codes.
+     Preflight still kills only INVISIBLE orphan Word -- the user's visible Word is never touched.
+
+  Checker false positives corrected (not tool defects): §9.1/§9.5.1 "32/28 paragraphs" counted the SoA
+  footnote legend -- the narrative is exactly 2 connected paragraphs in each; "S7 crammed cell" was the
+  §2 Synopsis statistical-methods prose cell -- S7 itself is 17x3 with 0 newlines per cell.
+
+================================================================================
+2026-12-17 — §12 SAFETY routing & content audit (medical-writer + RAG review)
+================================================================================
+TABLE/FIGURE ROUTING was CORRECT: the package has 11 TLF tables (S1-S11) + 5 figures; S11 is the ONLY
+safety table and sits in §12.2.2 Incidence; no efficacy table/figure is in §12. The defects were in
+the CONTENT feeding §12 (text, summaries, symbols):
+
+  1. PRIOR-STUDY CONTAMINATION (most serious). csr_context_synth retrieved sentences from the WHOLE
+     protocol by keyword overlap; protocol §4 INTRODUCTION (§4.4 Deucrictibant -- the completed
+     Phase 2 study: "No treatment-related severe TEAEs or SAEs were reported", "no TEAEs leading to
+     ... discontinuation", "well-tolerated at all 3 dose levels") ranked HIGHEST for safety concepts,
+     and the planned-tense prompt re-voiced them as "the protocol planned that no severe TEAEs ...
+     would be considered related" in §12.2.1 / §12.2.3 / §12.3 / §12.5.1.
+     FIX (provenance-aware retrieval): `_methods_lines` drops whole top-level chapters titled
+     INTRODUCTION / BACKGROUND / TOC / LIST OF ... / REFERENCES / APPENDICES / PUBLICATION POLICY /
+     SUMMARY OF CHANGES; `_OBSERVED_RESULT_RE` drops any remaining sentence that reports an OBSERVED
+     outcome ("were reported/observed", "well-tolerated", "in N participants each", "there were no",
+     "identified to date"). Proven: all prior-study sentences unretrievable; every §12 subsection
+     still gets 2-8 methods passages.
+     PATTERN: RAG for a CSR section must know WHERE a sentence comes from; a protocol's only observed
+     results are prior-study data and must never feed planned context.
+  2. SPLICED OBJECTIVES. §12.8 said safety was evaluated "in participants under 18 years during a
+     non-attack state" -- two objectives fused when a line was lost ("...HAE attacks <18 years) in a
+     non-attack state"). FIX: bullets split as sentence boundaries; a passage with an ORPHAN ")" (more
+     ")" than "(") is a truncated splice and is dropped.
+  3. PROCEDURAL TABLE AS AE RESULTS. §12.2.1 carried the summary of protocol Table 7 "Guidance for
+     Capturing Study Treatment Errors" (no data) with no table beneath it. In a combined PDF every
+     table has source='tlf', so the label cannot discriminate. FIX `csr_assembly._has_result_data`:
+     only tables with an (N=..) header or >= 6 numeric cells feed §12.2.1.
+  4. DUPLICATED 400-WORD SUMMARY. §12.2.1 re-printed the full S11 summary already shown in §12.2.2.
+     FIX `_ae_brief_summary`: §12.2.1 = grounded digest COMPUTED from the table (events per group
+     from its 'No. of events' columns: 0 non-attack / 17 deucrictibant / 3 placebo) + investigator-
+     related events quoted from its § footnote.
+  5. FOOTNOTE SYMBOLS LOST AT EXTRACTION. Source S11 prints 'Event‡', 'Dyspepsia§' ... 'Pruritus§';
+     the CSR table had none, leaving ‡/§ footnotes orphaned. FIX `_ground_table_symbols`: restore a
+     symbol on a row label ONLY if (a) the table's own footnote defines it, (b) the table's OWN source
+     page prints that label + symbol, (c) the source marks it at least as many times as the table
+     repeats the label (S6 marks only 1 of 4 identical rows -> none guessed), (d) the label carries no
+     marker already (S8 'PGI-C*,'). 14 restorations, all hand-verified (S3, S6, S9, S11).
+  6. GENERATOR META-COMMENTARY in table summaries document-wide ("belongs in the CSR because",
+     "must not be equated", "The table spans 29 data rows", "Footnote markers ... not present in any
+     cell") and a counting-unit claim CONTRADICTING S11's footnote (N = participants, not attacks).
+     FIX `_scrub_summary_meta` at CLAUSE level (keeps data in the same sentence); a unit claim is
+     dropped only when it contradicts the item's own footnote.
+  7. §12.2.3 had no results although S11's § footnote lists the related events. FIX: when no
+     treatment-related TLF exists, §12.2.3 states them quoted from that footnote (`_ae_related_sentence`).
+  8. §12.5.1 carried a §8 population-rationale sentence (long-term prophylaxis target) -> added to the
+     §12.5/12.6 non-safety filter.
+  Truncated item footnotes are completed (prefix-only, never rewritten) via `_complete_footnotes`
+  because the combined package has kind='protocol' only, so fill-time enrichment is skipped.
+
+================================================================================
+2026-12-17 — §15 References / §16 Appendices re-implemented to the Dec-17 master prompt
+================================================================================
+New module csr_s15_s16.py, run as a POST-SAVE python-docx step in csr_export._fill_once (after the
+content scrub, before justification). Supersedes this morning's "§16 = protocol/SAP appendix titles"
+(that REPLACED the template's §16 index; the spec makes the TEMPLATE the structural authority).
+
+  SOURCE DISCOVERY: the combined upload is split into its real documents by running header
+  (`segment_documents`): publication supplementary appendix (pp 1-36, Riedl MA et al., Lancet 2026,
+  doi 10.1016/S0140-6736(26)01296-1), Protocol Amendment 4.1 PHA022121-C306 17 Jan 2025 (pp 37-128;
+  amendment history 1.2/2.0/3.0/4.1 read from its Summary of Changes), SAP Version 1.0 23 Sep 2025
+  (pp 129-185). Identity is read from the text, never assumed.
+
+  §15: ALL reference lists are parsed (protocol LIST OF REFERENCES, SAP REFERENCES, publication
+  Supplementary references; contents pages skipped). Unnumbered lists are split on LINE structure
+  (new entry = "Surname Initials," / "Surname, Firstname," / organisation, after a completed entry) --
+  the flat-text splitter merged Kusuma+Lara-Marquez, Li+Lumry, Busse+Cichon+CTCG because entries end
+  in ".e24." / "S30." rather than a year. Publication year = the JOURNAL year ("2021;9(1)"), not a title
+  year ("2020 guidelines"). The finished CSR body (excluding §15/§16/TOC) is scanned for author-year
+  citations; §15 = only the CITED entries (one per citation; protocol/SAP version preferred), verbatim,
+  numbered. RAPIDe-3: 32 entries found, 11 citations, 10 included, 19 uncited excluded, 1 flagged
+  ("Firazyr® prescribing information, 2021" -- no source entry; NOT invented).
+
+  §16: template headings kept verbatim (16.1.1-16.1.13, 16.2, CRF sections); under each an italic
+  "Status: PROVIDED / PROVIDED (PARTIAL) / CROSS-REFERENCE / NOT PROVIDED" line with evidence and source
+  pages. Protocol + SAP + publication PROVIDED (their OWN appendices listed as sub-items); ethics and
+  investigators PROVIDED (PARTIAL) from the publication supplement (+ §5/§6); CRF, regulatory approval,
+  randomisation, batches, audit, lab QA, patient listings, CRFs NOT PROVIDED. Summary TLF tables stay
+  in Section 14. §16 lead no longer claims every appendix is attached. Idempotent.
+
+  REPORT (spec outputs C + D): <docx stem>_S15_S16_traceability.md / .json next to the CSR --
+  source documents, reference inclusion/exclusion matrix, appendix index, validation counts.
+  PATTERN: §15 is driven by what the CSR CITES, §16 by what the TEMPLATE asks and the SOURCES prove.
+  USER RULE (Dec-17, §15/§16): anything NOT available shows the bare marker "Not Applicable" under its
+  subsection (no "Status: NOT PROVIDED ..." text in the CSR); §15 with no cited reference -> "Not
+  Applicable". The reason is kept in the _S15_S16_traceability report for the medical writer.
+  Available items keep their "Status: PROVIDED / PROVIDED (PARTIAL) / CROSS-REFERENCE" evidence line.
+  POPULATION REVIEW (Dec-17, medical-writer check of the §15/§16 output) -- 5 corrections:
+   1. Feingold entry carried the next protocol reference "Firazyr® (icatibant) prescribing information"
+      glued on: the line splitter did not treat a TRADE-NAME line ("Name®"/"Name™") as a new entry.
+      -> `_ORG_START` accepts "[A-Z]...[®™]".
+   2. Consequence of 1: the CSR citation "(Firazyr® prescribing information, 2021)" was wrongly reported
+      as having NO source entry. It exists in the protocol list; now resolved and included (11 refs).
+   3. Last entry picked up the next chapter number ("...AB375. 19." from "19. APPENDICES") ->
+      `_TRAILING_CHAPTER` strips a bare trailing number.
+   4. Amendment history listed by version (1.2 before 2.0) though 1.2 is dated 03 Jul 2024 and 2.0
+      19 May 2024 -> listed CHRONOLOGICALLY by date.
+   5. Appendix titles wrapped onto a lower-case next line were cut ("... and Gehan score") -> joined
+      ("... and Gehan score transformation").
+
+==========================================================================================
+2026-12-18  TOOL-BUILD REGRESSION AUDIT — one fix at a time, verified against the TOOL
+==========================================================================================
+WHY FIXES "CAME BACK" IN THE TOOL: the headless replay used csr_tool/_last_export_package.pkl,
+which only the CLI reference builder writes (last 16-Dec). The Streamlit app runs its own content
+build (fresh extraction, fresh evidence-router bundles), so tool-only code paths were never
+exercised by the replay proofs. Code on disk was NOT reverted (newest edit 17-Dec 16:21).
+
+FIX 1 — §9.1 protocol Table of Contents back in the tool CSR
+  Symptom : "Table" + hallucinated summary + 27x3 "Section | Title SPONSOR SIGNATURE PAGE … | Page"
+            under 9.1 OVERALL STUDY DESIGN AND PLAN (tool export 18-Dec 00:18).
+  Root    : in a fresh combined-PDF build every table is a TLF item, incl. the protocol ToC; the
+            evidence router's §9.1 bundle selected it, and router-selected §9 / §5-§8 tables are
+            rendered with _tlf_html() DIRECTLY — bypassing the _is_structural_noise_table filter
+            that only _insert_tlf_items_after / _wrap_md_table apply.
+  Fix     : csr_export.py §9 router block (_s9_tabs) and §5-§8 router block (_t) now drop
+            _is_structural_noise_table items. Scope: those two insertion points only.
+  Verified: filter rejects the exact tool table, keeps all 50 other tables; 146/146 regression.
+
+TOOLING — csr_export.fill_template now snapshots its exact inputs to
+  csr_tool/_last_fill_inputs.pkl (best-effort, CSR_SNAPSHOT_FILL_INPUTS=0 disables), so every
+  later fix is replayed against what the TOOL actually passed, not an old CLI package.
+
+FIX 2 — §9.1 Study-Design schematic image shows "6.1.1 Schedule of Events / … Table 4" again
+  Symptom : Figure 1 image (in §9.1, §9.2 and §14) ends with the protocol's next heading
+            "6.1.1 Schedule of Events" + "The Schedule of Events is presented in Table 4".
+  Root    : the precise crop (_full_page_study_schema / _SCHEMA_PAGE_CROP, csr_builder.py) still
+            exists, but csr_figures.collect_figures used it ONLY as a fallback "if no Protocol
+            Figure 1 was collected". The List-of-Figures path (figlof_*) already collects that page
+            as Protocol Figure 1 with a LOOSE crop, so the precise crop was never used.
+            The old check (A7) only tested captions, never the image -> false PASS.
+  Fix     : csr_figures.collect_figures — when the flat full-page study-design schematic is
+            detected, its precise PNG REPLACES the png of the existing Protocol Figure 1 whose
+            title/caption says "study design" (same id/caption/narrative; nothing else touched).
+  Verified: collect_figures on the real protocol: swap OFF -> exactly the tool's bad image
+            (pixel diff 0.2); swap ON -> precise crop (diff 0.0). 146/146 regression.
+            New proof check A7b compares the DOCX image to the precise crop (precise<5, loose≈24).
+
+NOTE — A1 (§9.1 two-paragraph summary) was NOT broken in the tool: both paragraphs are present; the
+  checker stops at the first "Table" line, which was the leaked ToC (Fix 1). A3 likewise mistook the
+  ToC grid for the SoA. Both resolve with Fix 1.
+
+FIX 3 — USER RULE: HEADING INDENTATION = OLD TEMPLATE; everything else = new template
+  Request : "the indentation of headings alone make it as it was in our old template, others follow
+            new template". Old = Clinical_Study_Report_template_Version 2.0; new = _03.12.2026.doc.
+  Finding : Headings 2-5 indent identically in both templates. Only Heading 1 differs — new template
+            adds a style indent (left 710 / hanging 992 tw) and numbering level 0 left 2276 / tab 2276;
+            old = no style indent, numbering 432/432, tab 432. Old-template heading paragraphs carry
+            NO paragraph-level indent (inherit style+numbering). The Dec-17 pass instead ZEROED
+            heading indents -> matched neither template.
+  Fix     : csr_export._apply_old_template_heading_indents (post-save python-docx, NO COM) sets the
+            heading style + linked numbering-level ind/tab to the old values (_OLD_TEMPLATE_HEADING_IND);
+            _justify_saved_docx removes paragraph-level w:ind from heading paragraphs (replaces the
+            zeroing) so every heading inherits the old-template indent -> same-level headings align.
+            Toggle CSR_HEADING_INDENT_OLD_TEMPLATE=0 to disable.
+  Verified: on a copy of the 18-Dec tool CSR: style + numbering levels 1-5 identical to the old
+            template; heading overrides 4 -> 0; tables byte-identical; 0 body paragraphs use the heading
+            list; idempotent (2nd run changes 0); 146/146 regression.
+
+FIX 4 (isolated) — §9.2 Discussion of Study Design showed the Schedule of Events TWICE
+  Symptom : two consecutive "Table: Schedule of Events" 32x6 grids under §9.2 (tool CSR 18-Dec);
+            §9.1 and §9.5.1 each correctly have one.
+  Root    : active §9.2 branch (13-Nov path OFF, SoA-at-reference ON): _place_soa_in_section()
+            places the SoE in §9.2, THEN the rationale text gets an SoA inline marker appended and
+            _prose_with_soa_html() expands it into a second copy.
+  Fix     : csr_export §9.2 rationale block — when _place_soa_in_section already placed it
+            (_soa92 True), strip the inline markers instead of adding one. If that placement fails,
+            the marker path still shows the SoE once. Nothing else changed.
+  Verified: real protocol rationale rendered: before 1 inline + 1 placed = 2; after 0 + 1 = 1.
+            146/146 regression.
+
+FIX 4 VERIFIED IN TOOL (13:14 export): §9.2 now has ONE Schedule of Events; §9.1 TOC gone, schematic
+  precise crop, heading indents = old template (prove_all A1/A2/A7b/B1 PASS).
+
+------------------------------------------------------------------------------------------
+2026-12-18 — batch from 13:14 tool export (each isolated; nothing else changed)
+------------------------------------------------------------------------------------------
+FIX 5 — §11.5.5 heading showed "Y-PATIENT DISPLAYS"
+  Root : template §11.5.4 "DRUG DOSE AND RELATIONSHIP TO RESPONSE" has NO body; _replace_between
+         called Range.Delete() on the EMPTY range between the two headings — Word deletes the NEXT
+         character on an empty-range Delete -> the "B" of "BY-PATIENT DISPLAYS" was removed.
+  Fix  : _replace_between deletes only when body.End > body.Start. Only heading affected (verified:
+         all 73 template headings compared with the output; this was the single truncation).
+
+FIX 6 — §11.4 Study Duration: keep only "As planned in the protocol, the study duration was as follows.
+  The average duration …"; the synthesised context paragraph ("The Protocol specified that all AEs …
+  death", off-topic AE follow-up) is no longer added when s11["11.4"] already carries the protocol lines.
+
+FIX 7 — §9.3.3 Withdrawal: removed the "lost to follow-up … 7.3.1." paragraph and "Replacement Policy …"
+  (_drop_s933_tail on the withdrawal text) and the "Table: Planned study population (protocol synopsis)"
+  table that _population_plan_table_html placed at the end of §9.3 (now opt-in CSR_S93_POPULATION_TABLE=1).
+  Withdrawal reasons/bullets unchanged (verified on the tool's own text).
+
+FIX 8 — USER RULE: only TWO tables from Protocol/SAP (SYNOPSIS + SCHEDULE OF EVENTS); every other
+  Protocol/SAP table a subsection needs becomes ONE paragraph conveying the table's ENTIRE content; all
+  other CSR tables are TLF only; §14 = TLF tables only.
+  Classification (_is_source_doc_table): page -> document map from running headers
+    (csr_s15_s16.segment_documents: publication 1-36, protocol 37-128, SAP 129-185); a table item on a
+    protocol/SAP page -> prose; a TLF-document DEFINITION table with no result data ('Grade|Description'
+    CTCAE scale) -> prose; numbered TLF tables (Table S1..S11) never converted. Template-built tables
+    (title page, synopsis x2, §4 abbreviations, §5 ethics, §6 personnel, §9.1.2 sites) untouched.
+  Render paths covered: _tlf_html (+cached; bundles, §11, §12), _render_md_block (protocol lifts, e.g.
+    §9.4.2), _sap_html (SAP text); §14 lists (both deferred + normal) drop source tables. SoA renderer
+    unchanged. Same converted table never explained twice in one export (Table 3 objectives was x2).
+  Prose (_table_prose_text): NVIDIA LLM, 3 attempts with 2 prompt variants, each FIDELITY-CHECKED
+    (_prose_is_faithful: every data number present — list enumerators ignored — and >=80% of content
+    words); layout references ("the footnote clarifies") and footnote asterisks stripped; deterministic
+    row-by-row fallback (header-as-data rows, doubled-phrase and asterisk cleanup). Cached in memory +
+    csr_tool/_table_prose_cache.json; pre-computed in warm_export_caches_before_word (outside Word).
+  Verified on the tool's exact inputs: classification exactly the non-TLF tables; CTCAE/Table 7/Table 3
+    objectives/Table 5 -> accepted LLM prose 3/3 runs; ICE table -> faithful deterministic; lift path no
+    <table>; SoA + Table S11 still tables; §12.2.2 mixed group -> 1 table + 2 paragraphs; 146/146.
+  Pitfall found: a prompt with literal examples was ECHOED by the model on a garbled grid ("Grade 3 …
+    the strategy is …") — the fidelity check rejected it; never put concrete example text in prompts.
+
+TOOLING — fill-input snapshot now written only for real exports (template file exists); unit tests had
+  overwritten the tool's snapshot with dummy inputs. prove_all.py gained group G (G1-G6) for these items.

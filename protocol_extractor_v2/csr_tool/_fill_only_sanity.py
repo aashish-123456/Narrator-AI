@@ -19,6 +19,7 @@ load_dotenv(ROOT / ".env")
 from csr_tool.csr_build_package import extract_package
 import csr_builder
 import csr_export as ce
+from csr_exc import swallow
 
 ATT = Path(
     r"c:\Users\aashish\.cursor\projects\c-Users-aashish-Downloads-AI-Tool-Stack"
@@ -35,8 +36,8 @@ def main() -> int:
     sec981 = ""
     try:
         sec981 = csr_builder.extract_sec981_protocol_text(pkg[0]["result"], title_page=page) or ""
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/_fill_only_sanity")
     outdir = tempfile.mkdtemp(prefix="sanity_")
     res = ce.fill_template(
         ce.DEFAULT_TEMPLATE, page, items, "Deucrictibant_openrouter_e2e", outdir,

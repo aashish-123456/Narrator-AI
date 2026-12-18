@@ -1,0 +1,17 @@
+requirement,acceptance_criteria,status,weight,counts_as_complete,evidence
+Supervised job identity and state machine,Job id source hash and terminal states persist atomically,VERIFIED_IMPLEMENTED,1,yes,tests_phase36_9_worker.py
+Cancellation stops child and grandchild,After cancel both processes are gone and the job is CANCELLED,VERIFIED_IMPLEMENTED,1,yes,test_cancel_stops_the_child_and_grandchild
+Deadline crash and user cancel are distinct,failure_class is job_deadline worker_crash or user_cancellation,VERIFIED_IMPLEMENTED,1,yes,test_deadline_and_crash_are_distinct
+Idempotent submission,A second submit of the same bytes does not start another worker,VERIFIED_IMPLEMENTED,1,yes,test_duplicate_submit_does_not_start_a_second_worker
+Incomplete work is not completed,VALIDATION_FAILED and PARTIALLY_EXTRACTED stay out of the completed library flag,VERIFIED_IMPLEMENTED,1,yes,test_completed_result_requires_validation_and_partial_stays_incomplete
+Zero coverage explanation,Intermediate text regions are not reported as coverage,VERIFIED_IMPLEMENTED,1,yes,library_row coverage_reason for the contained ELCA job
+Study package identity and foreign exclusion,ELCA match stays ineligible; foreign TLF and A-101-WART-303 SAP stay excluded,VERIFIED_IMPLEMENTED,1,yes,tests_phase36_7_package.py and test_real_package_dependencies_and_synthetic_match
+Enforcement mode,Default remains advisory; CSR_ENFORCE_STUDY_PACKAGE=1 still blocks a foreign package,VERIFIED_IMPLEMENTED,1,yes,dependency_report enforcement_mode ADVISORY; test_enforced_export_blocks_before_a_document_is_written
+Package dependency checklist,Protocol SAP and TLF match flags are reported before generation,VERIFIED_IMPLEMENTED,1,yes,csr_package_readiness.dependency_report
+Evidence mapping rejects another study,Foreign study id maps to SOURCE_NOT_PROVIDED and eligible false,VERIFIED_IMPLEMENTED,1,yes,map_evidence E2 A-101-WART-303
+Authorization fails closed,Unauthenticated acceptance returns BLOCKED_NOT_CONFIGURED and does not populate,VERIFIED_IMPLEMENTED,1,yes,tests_phase36_9_security.py and tests_phase36_5_review.py
+Protected assets,pip_bridge and the CSR template hashes match the baseline after the render,VERIFIED_IMPLEMENTED,1,yes,PROTECTED_ASSET_HASHES.json
+Native supervised extraction,A one-page text PDF finishes under the supervisor without a model call,PARTIALLY_IMPLEMENTED,1,no,native extract COMPLETED llm_calls 0 coverage 100; stored text is shorter than the source sentence
+Synthetic CSR render contains the study evidence,Rendered DOCX and PDF include the synthetic claims tables and figures,PARTIALLY_IMPLEMENTED,1,no,28-page PDF rendered; SYN-P369-8801 is absent from the PDF text
+Scanned-page recovery for ELCA-1016,Page 3 transcript completes on an authorized local path,BLOCKED_EXTERNAL_DEPENDENCY,1,no,No GPU; nvidia-smi absent; prior CPU vision call exceeded 600s; Tesseract binary absent
+Table and figure insertion,Verified tables and figures from the matched package appear in the CSR,NOT_IMPLEMENTED,1,no,Synthetic TLF sentence was not written into the rendered PDF

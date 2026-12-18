@@ -1,0 +1,417 @@
+csr_section,content_class,source,content_excerpt,mode
+cover,ADMIN,[Study Title],Real-time use of artificial intelligence (CAD EYE) in the co,exact_value
+cover,ADMIN,[Study number],MED1-202201,exact_value
+cover,ADMIN,[Dd month yyyy],[DATA REQUIRED — report date],exact_value
+1,ADMIN,Study title:,Real-time use of artificial intelligence (CAD EYE) in the colorectal cancer surv,exact_value
+1,ADMIN,Name of Test Drug:,"CAD EYE (Endoscopy Support Program; model/type EW10-EC02), FUJIFILM Corporation ",exact_value
+1,ADMIN,Indication studied:,Colorectal cancer surveillance in patients with Lynch syndrome ((likely) pathoge,exact_value
+1,ADMIN,Study description:,"Prospective, international, multicentre, randomised (1:1), controlled, open-labe",exact_value
+1,ADMIN,Sponsors:,Investigator-initiated trial; financially sponsored by the Department of Interna,exact_value
+1,ADMIN,Protocol number:,"MED1-202201 (CADLYII); DRKS00030695; final protocol Version 6.0, 02 April 2025",exact_value
+1,ADMIN,Clinical Phase:,Not applicable (medical device investigation),exact_value
+1,ADMIN,Study dates:,"May 2023 (first patient first visit, planned) to December 2025 (last patient las",exact_value
+1,ADMIN,Investigators:,Prof. Dr. med. Jacob Nattermann (Principal Investigator) and Dr. med. Robert Hün,exact_value
+1,ADMIN,Medical Officer:,[DATA REQUIRED — medical officer (study metadata)],exact_value
+1,ADMIN,Sponsor signatory:,[DATA REQUIRED — sponsor signatory (study metadata)],exact_value
+1,ADMIN,Date of report:,[DATA REQUIRED — report date],exact_value
+2,SYNTHESIS,Title of Study,Real-time use of artificial intelligence (CAD EYE) in the colorectal cancer surv,condense
+2,SYNTHESIS,Investigator(s),Prof. Dr. med. Jacob Nattermann (Principal Investigator) and Dr. med. Robert Hün,condense
+2,SYNTHESIS,Study centre(s),"The protocol planned the study at experienced centres in Germany (Bonn, Magdebur",condense
+2,SYNTHESIS,Publication,"Hüneburg R, van Bokhorst QNE, Pellisé M, et al. Lancet Gastroenterol Hepatol 202",condense
+2,SYNTHESIS,Objectives,Primary Objective The primary objective was to compare the adenoma detection rat,condense
+2,SYNTHESIS,Methodology,"CADLY II was a prospective, international, multicentre, randomised, controlled, ",condense
+2,SYNTHESIS,Number of patients,Analysis sets were defined in Section 9.7.1. The FAS comprised 733 patients (HD-,condense
+2,SYNTHESIS,Diagnosis and main criteria for inclusion,Male and female adults with Lynch syndrome undergoing surveillance colonoscopy w,condense
+2,SYNTHESIS,"Test product, dose and mode of administration",Table 9-2 summarises the identity and regulatory status of the investigational d,condense
+2,SYNTHESIS,Duration of treatment,"Per patient, participation comprised screening (day −90 to day 0), the study col",condense
+2,SYNTHESIS,Criteria for evaluation,"Endpoint definitions are taken from the final SAP (Version 1.0, 12 November 2025",condense
+2,SYNTHESIS,Statistical methods,"General methods Analyses followed the final SAP (Version 1.0, 12 November 2025),",condense
+4,INDEX,PROTOCOL §3 + SAP §9.1 + CSR body scan,Table 4-1 List of abbreviations,llm
+4,INDEX,PROTOCOL §3 + SAP §9.1 + CSR body scan,table 48 rows,llm
+4,INDEX,PROTOCOL §3 + SAP §9.1 + CSR body scan,Source: PROTOCOL §3 + SAP §9.1 + CSR body scan.,llm
+5.1,CONDUCT,LLM:METHODS_REWRITE,"The study protocol, its amendments, the subject information and the informed consent form ",llm
+5.1,CONDUCT,,"[DATA REQUIRED — ethics committee name, chair and approval date of the final protocol and ",gap
+5.2,BOILERPLATE,LLM:METHODS_REWRITE,"The study was conducted in accordance with the Declaration of Helsinki, the ICH Guideline ",llm
+5.3,BOILERPLATE,LLM:METHODS_REWRITE,All patients gave written informed consent before any study-specific procedure. In accorda,llm
+5.3,BOILERPLATE,LLM:METHODS_REWRITE,"In addition, patients were asked whether their primary care physician could be informed of",llm
+5.4,CONDUCT,LLM:METHODS_REWRITE,The study was registered in the Deutsches Register Klinischer Studien (DRKS00030695). CAD ,llm
+5.4,CONDUCT,,"[DATA REQUIRED — competent authority approvals/notifications per country (dates, reference",gap
+6,ADMIN,LLM:METHODS_REWRITE,The complete list of CADLY2 investigators and their affiliations is provided in Appendix 1,llm
+6,ADMIN,Investigator list,Investigator list: CADLY2 investigators [Investigator list],table_rebuild
+6,ADMIN,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+6,ADMIN,Investigator list,table 21 rows,table_rebuild
+6,ADMIN,Investigator list,The CADLY2 investigators listed contributed to the conduct of the trial but did not meet t,table_rebuild
+7.1,METHODS,,[DATA REQUIRED — protocol introduction],fallback
+7.2,METHODS,,[DATA REQUIRED — protocol introduction],fallback
+9.1,METHODS,LLM:METHODS_REWRITE,"CADLY II was a prospective, international, multicentre, randomised, controlled, open-label",llm
+9.1,METHODS,LLM:METHODS_REWRITE,Arm 1: standard high-definition white-light endoscopy (HD-WLE);,llm
+9.1,METHODS,LLM:METHODS_REWRITE,Arm 2: standard high-definition white-light endoscopy with additional use of CAD EYE (HD-W,llm
+9.1,METHODS,LLM:METHODS_REWRITE,"Randomisation was stratified by previous CRC, underlying pathogenic variant, centre, sex a",llm
+9.1.1,METHODS,LLM:METHODS_REWRITE,"Per patient, participation comprised screening (day −90 to day 0), the study colonoscopy (",llm
+9.1.1,METHODS,,[DATA REQUIRED — actual FPFV and LPLV dates (CTMS)],gap
+9.1.1,METHODS,"PROTOCOL §2 Study Flow Chart, §6.5",Figure I Schematic chart of Protocol,llm
+9.1.1,METHODS,"PROTOCOL §2 Study Flow Chart, §6.5",Figure I presents the overall design of CADLY II as specified in the protocol Study Flow C,llm
+9.1.1,METHODS,"PROTOCOL §2 Study Flow Chart, §6.5",table 3 rows,llm
+9.1.1,METHODS,"PROTOCOL §2 Study Flow Chart, §6.5","Source: PROTOCOL §2 Study Flow Chart, §6.5.",llm
+9.1.2,CONDUCT,LLM:METHODS_REWRITE,"The protocol planned the study at experienced centres in Germany (Bonn, Magdeburg, Bochum,",llm
+9.1.2,CONDUCT,PROTOCOL §4 Trial administration structure,Table 9-1 Participating centres (as planned in the protocol),llm
+9.1.2,CONDUCT,PROTOCOL §4 Trial administration structure,Table 9-1 lists the participating centres and their principal investigators as named in th,llm
+9.1.2,CONDUCT,PROTOCOL §4 Trial administration structure,table 11 rows,llm
+9.1.2,CONDUCT,PROTOCOL §4 Trial administration structure,Source: PROTOCOL §4 Trial administration structure.,llm
+9.1.2,CONDUCT,,[CONFIRM — protocol §6.3 states 9 centres (5 German) but lists 6 German sites + 4 other; m,gap
+9.2,METHODS,LLM:DESIGN_DISCUSSION,A randomised parallel-group design with HD-WLE as control was chosen because HD-WLE is the,llm
+9.2,METHODS,LLM:DESIGN_DISCUSSION,"Endoscopists could not be blinded to the use of CAD EYE. To limit ascertainment bias, hist",llm
+9.2,METHODS,LLM:DESIGN_DISCUSSION,"ADR was selected as primary endpoint because it is a widely used, well-accepted quality en",llm
+9.3,METHODS,LLM:METHODS_REWRITE,Male and female adults with Lynch syndrome undergoing surveillance colonoscopy were enroll,llm
+9.3.3,METHODS,LLM:METHODS_REWRITE,Patients could withdraw from the study at any time without giving reasons and without disa,llm
+9.3.3,METHODS,LLM:METHODS_REWRITE,Patients randomised but not analysable because of insufficient bowel preparation (BBPS < 2,llm
+9.4.1,METHODS,LLM:METHODS_REWRITE,All patients received standard bowel preparation according to local practice; sedation was,llm
+9.4.1,METHODS,LLM:METHODS_REWRITE,Arm 1 (HD-WLE): withdrawal with standard high-definition white light.,llm
+9.4.1,METHODS,LLM:METHODS_REWRITE,Arm 2 (HD-WLE + CAD EYE): withdrawal with HD-WLE and CAD EYE detection active; detected su,llm
+9.4.1,METHODS,LLM:METHODS_REWRITE,"In both arms, detected polyps were described by size, location and Paris classification; t",llm
+9.4.2,METHODS,PROTOCOL §8.1–8.2; SAP §5.2.3,Table 9-2 Investigational device,llm
+9.4.2,METHODS,PROTOCOL §8.1–8.2; SAP §5.2.3,Table 9-2 summarises the identity and regulatory status of the investigational device as s,llm
+9.4.2,METHODS,PROTOCOL §8.1–8.2; SAP §5.2.3,table 8 rows,llm
+9.4.2,METHODS,PROTOCOL §8.1–8.2; SAP §5.2.3,Source: PROTOCOL §8.1–8.2; SAP §5.2.3.,llm
+9.4.2,METHODS,LLM:METHODS_REWRITE,"The detection network was trained and tested on images of 1,596 histologically confirmed p",llm
+9.4.3,METHODS,LLM:METHODS_REWRITE,Patients were randomised 1:1 at the baseline visit (day 0) or at screening once eligibilit,llm
+9.4.4,METHODS,LLM:METHODS_REWRITE,Not applicable. CAD EYE has no dose; it was used within its CE-marked intended purpose wit,llm
+9.4.5,METHODS,LLM:METHODS_REWRITE,"In Arm 2, CAD EYE detection was switched on by a button on the endoscope and used during w",llm
+9.4.6,METHODS,LLM:METHODS_REWRITE,This was an open-label study: endoscopists could not be blinded to the use of CAD EYE. Pat,llm
+9.4.7,METHODS,LLM:METHODS_REWRITE,"Previous treatments for the study-specific condition (pathogenic germline variant, previou",llm
+9.4.7,METHODS,LLM:METHODS_REWRITE,"Other techniques to enhance polyp or adenoma detection (Linked Color Imaging, G-EYE, dye s",llm
+9.4.8,METHODS,LLM:METHODS_REWRITE,Not applicable as a patient-compliance measure: CAD EYE was operated by the investigator d,llm
+9.5.1,METHODS,,Medical history and demographics,label
+9.5.1,METHODS,LLM:METHODS_REWRITE,"Age, sex, pathogenic variant, previous Lynch syndrome-associated cancer and surgery, and f",llm
+9.5.1,METHODS,,Lesion detection and characterisation,label
+9.5.1,METHODS,LLM:METHODS_REWRITE,"All detected lesions were documented with size (estimated with endoscopic equipment, e.g. ",llm
+9.5.1,METHODS,,Histopathology,label
+9.5.1,METHODS,LLM:METHODS_REWRITE,All specimens were assessed by blinded gastrointestinal pathologists according to the Vien,llm
+9.5.1,METHODS,,Procedure times and quality parameters,label
+9.5.1,METHODS,LLM:METHODS_REWRITE,"Procedure time (insertion to extraction), caecal intubation time, withdrawal (inspection) ",llm
+9.5.1,METHODS,,False positives of CAD EYE,label
+9.5.1,METHODS,LLM:METHODS_REWRITE,Lesions detected by CAD EYE (>2 s bounding box) and judged non-neoplastic with high confid,llm
+9.5.1,METHODS,,Adverse events,label
+9.5.1,METHODS,LLM:METHODS_REWRITE,"AEs and SAEs were recorded from randomisation until the follow-up call, graded with the AG",llm
+9.5.1,METHODS,PROTOCOL §1 Schedule of Activities,Table III Schedule of examinations and procedures,llm
+9.5.1,METHODS,PROTOCOL §1 Schedule of Activities,"Table III reproduces the protocol Schedule of Activities (protocol Section 1), which defin",llm
+9.5.1,METHODS,PROTOCOL §1 Schedule of Activities,table 8 rows,llm
+9.5.1,METHODS,PROTOCOL §1 Schedule of Activities,¹ If not already performed at screening. Follow-up by telephone. Source: PROTOCOL §1 Sched,llm
+9.5.2,METHODS,LLM:APPROPRIATENESS,"ADR is a widely used and well-accepted endpoint in colonoscopy studies, including in Lynch",llm
+9.5.3,METHODS,LLM:METHODS_REWRITE,"Endpoint definitions are taken from the final SAP (Version 1.0, 12 November 2025), which r",llm
+9.5.3.1,METHODS,LLM:METHODS_REWRITE,"The primary endpoint was the adenoma detection rate (ADR), defined as the proportion of pa",llm
+9.5.3.2,METHODS,,Lesion endpoints,label
+9.5.3.2,METHODS,LLM:METHODS_REWRITE,"For polyps (all types), adenomas, advanced adenomas (≥10 mm and/or high-grade dysplasia), ",llm
+9.5.3.2,METHODS,,Procedural endpoints,label
+9.5.3.2,METHODS,LLM:METHODS_REWRITE,"Total procedure time, caecal intubation time, withdrawal time, intervention time, BBPS (su",llm
+9.5.3.2,METHODS,,CAD EYE differentiation,label
+9.5.3.2,METHODS,LLM:METHODS_REWRITE,"Sensitivity, specificity, PPV and NPV (95% CIs) of the CAD EYE neoplastic/hyperplastic cla",llm
+9.5.3.2,METHODS,,Safety variables,label
+9.5.3.2,METHODS,LLM:METHODS_REWRITE,"Number and proportion of patients with AEs/SAEs by type, relationship to procedure/device,",llm
+9.6,METHODS,LLM:METHODS_REWRITE,Sites were monitored by personnel of the coordinating centre according to a monitoring pla,llm
+9.6,METHODS,,[DATA REQUIRED — audits performed (Appendix 16.1.9)],gap
+9.7.1,METHODS,,General methods,label
+9.7.1,METHODS,LLM:METHODS_REWRITE,"Analyses followed the final SAP (Version 1.0, 12 November 2025), developed according to ST",llm
+9.7.1,METHODS,,Analysis sets,label
+9.7.1,METHODS,LLM:METHODS_REWRITE,"Full analysis set (FAS, ITT): all randomised patients with valid informed consent and vali",llm
+9.7.1,METHODS,,Baseline characteristics,label
+9.7.1,METHODS,LLM:METHODS_REWRITE,"Demographics, genetic and clinical background, colorectal and extracolonic history, sympto",llm
+9.7.1,METHODS,,Primary analysis,label
+9.7.1,METHODS,LLM:METHODS_REWRITE,ADR was compared by multivariable logistic regression with adenoma detected (yes/no) as de,llm
+9.7.1,METHODS,,Secondary analyses,label
+9.7.1,METHODS,LLM:METHODS_REWRITE,Secondary endpoints were analysed descriptively and with regression models adjusted as for,llm
+9.7.1,METHODS,,Subgroup analyses,label
+9.7.1,METHODS,LLM:METHODS_REWRITE,"Exploratory analyses of all endpoints by previous colonoscopy result, interval since previ",llm
+9.7.1,METHODS,,Safety analyses,label
+9.7.1,METHODS,LLM:METHODS_REWRITE,"AEs and SAEs were summarised descriptively overall and by arm (patients with ≥1 event, num",llm
+9.7.2,METHODS,LLM:METHODS_REWRITE,"Based on the CADLY pilot trial (ADR 26.1% with HD-WLE vs 36.0% with CADe), 362 evaluable p",llm
+9.7.2,METHODS,,[REVIEW — protocol §11.2.8 states '724 subjects need to be enrolled to obtain 362 evaluabl,gap
+9.8,CONDUCT,,Changes in study conduct,label
+9.8,CONDUCT,,[DATA REQUIRED — changes in study conduct not covered by amendments (e.g. site activation/,gap
+9.8,CONDUCT,,Changes in planned analyses,label
+9.8,CONDUCT,LLM:METHODS_REWRITE,The final SAP changed the definition of CAD EYE false positives because real-time alarm lo,llm
+9.8,CONDUCT,LLM:METHODS_REWRITE,The exploratory analyses restricted to the two largest and the seven smaller recruiting ce,llm
+9.8.1,CONDUCT,LLM:METHODS_REWRITE,The study was conducted under protocol Version 6.0 dated 02 April 2025 (final version).,llm
+9.8.1,CONDUCT,,"[DATA REQUIRED — amendment history: version numbers, dates, summary and rationale of chang",gap
+10,RESULTS,,[DATA REQUIRED — Disposition table (TLF category DISPOSITION)],gap
+10.1,RESULTS,LLM:METHODS_REWRITE,A total of 733 patients were included in the full analysis set: 369 in the HD-WLE arm and ,llm
+10.1,RESULTS,Supplementary Table 2 (FAS row); others DATA REQUIRED,Table IV Disposition of patients,llm
+10.1,RESULTS,Supplementary Table 2 (FAS row); others DATA REQUIRED,"Table IV is intended to present the flow of patients through the study by randomised arm, ",llm
+10.1,RESULTS,Supplementary Table 2 (FAS row); others DATA REQUIRED,table 8 rows,llm
+10.1,RESULTS,Supplementary Table 2 (FAS row); others DATA REQUIRED,[DR] = DATA REQUIRED from disposition/CONSORT TLF. Source Data: FAS counts from Supplement,llm
+10.1,RESULTS,,"[DATA REQUIRED — Disposition TLF / CONSORT flow: screened, screen failures, randomised, co",gap
+10.1,RESULTS,,[DATA REQUIRED — Disposition table (TLF category DISPOSITION)],gap
+10.1,RESULTS,,[DATA REQUIRED — Analysis Sets table (TLF category ANALYSIS_SETS)],gap
+10.2,RESULTS,,"[DATA REQUIRED — protocol deviation summary by category (missed evaluations, incorrect tim",gap
+10.2,RESULTS,,[DATA REQUIRED — Protocol Deviations table (TLF category PROTOCOL_DEVIATIONS)],gap
+11.1,RESULTS,LLM:METHODS_REWRITE,Analysis sets were defined in Section 9.7.1. The FAS comprised 733 patients (HD-WLE 369; H,llm
+11.1,RESULTS,,"[DATA REQUIRED — number randomised, safety analysis set and PPS by arm with reasons for ex",gap
+11.1,RESULTS,Supplementary table 2,Supplementary table 2: Adenoma detection rate by study centre [Supplementary table 2],table_rebuild
+11.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.1,RESULTS,Supplementary table 2,table 11 rows,table_rebuild
+11.1,RESULTS,Supplementary table 2,HD-WL=high-definition white light; CADe=computer-aided detection. HD-WL=high-definition wh,table_rebuild
+11.1,RESULTS,Supplementary table 3,Supplementary table 3: Sessile serrated lesion detection rate by study centre [Supplementa,table_rebuild
+11.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.1,RESULTS,Supplementary table 3,table 11 rows,table_rebuild
+11.1,RESULTS,Supplementary table 3,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,table_rebuild
+11.1,RESULTS,Supplementary table 4,Supplementary table 4: Adenoma detection rates by endoscopist [Supplementary table 4],table_rebuild
+11.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.1,RESULTS,Supplementary table 4,table 40 rows,table_rebuild
+11.1,RESULTS,Supplementary table 4,HD-WL=high-definition white light; CADe=computer-aided detection. HD-WL=high-definition wh,table_rebuild
+11.1,RESULTS,Supplementary table 5,Supplementary table 5: Sessile serrated lesion detection rates by endoscopist [Supplementa,table_rebuild
+11.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.1,RESULTS,Supplementary table 5,table 40 rows,table_rebuild
+11.1,RESULTS,Supplementary table 5,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,table_rebuild
+11.1,RESULTS,Supplementary table 7,Supplementary table 7: Adenoma detection rates for Lynch syndrome patients with different ,table_rebuild
+11.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.1,RESULTS,Supplementary table 7,table 6 rows,table_rebuild
+11.1,RESULTS,Supplementary table 7,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,table_rebuild
+11.1,RESULTS,Supplementary table 8,Supplementary table 8: Sessile serrated lesions detection rates for Lynch syndrome patient,table_rebuild
+11.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.1,RESULTS,Supplementary table 8,table 6 rows,table_rebuild
+11.1,RESULTS,Supplementary table 8,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,table_rebuild
+11.1,RESULTS,Supplementary table 11,Supplementary table 11: Adenoma and sessile serrated lesion detection rates according to p,table_rebuild
+11.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.1,RESULTS,Supplementary table 11,table 4 rows,table_rebuild
+11.1,RESULTS,Supplementary table 11,Four patients in the full analysis set had missing or non-evaluable data on colonoscopy se,table_rebuild
+11.1,RESULTS,,[DATA REQUIRED — Analysis Sets table (TLF category ANALYSIS_SETS)],gap
+11.1,RESULTS,,[DATA REQUIRED — Disposition table (TLF category DISPOSITION)],gap
+11.1,RESULTS,,[DATA REQUIRED — Efficacy Primary table (TLF category EFFICACY_PRIMARY)],gap
+11.2,RESULTS,LLM:RESULTS_NARRATIVE,A complete baseline characteristics table per SAP Section 4 was not included in the source,llm
+11.2,RESULTS,Supplementary Tables 7 and 2 (derived: denominators by stratum),Table 11-1 Pathogenic variant and centre by arm (FAS),llm
+11.2,RESULTS,Supplementary Tables 7 and 2 (derived: denominators by stratum),Table 11-1 shows the distribution of the underlying pathogenic germline variant and of the,llm
+11.2,RESULTS,Supplementary Tables 7 and 2 (derived: denominators by stratum),table 11 rows,llm
+11.2,RESULTS,Supplementary Tables 7 and 2 (derived: denominators by stratum),"Percentages derived from TLF denominators (rule G6, tagged 'derived' in trace). Source: Su",llm
+11.2,RESULTS,LLM:RESULTS_NARRATIVE,Patients with colorectal cancer detected at the study colonoscopy (n = 12) had a median ag,llm
+11.2,RESULTS,LLM:RESULTS_NARRATIVE,The 37 participating endoscopists all routinely performed LS surveillance and were trained,llm
+11.2,RESULTS,,"[DATA REQUIRED — baseline table per SAP §4 by arm: age, sex, age at LS diagnosis, number o",gap
+11.2,RESULTS,Supplementary table 1,Supplementary table 1: Characteristics of trial endoscopists (n=37) [Supplementary table 1,table_rebuild
+11.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.2,RESULTS,Supplementary table 1,table 10 rows,table_rebuild
+11.2,RESULTS,Supplementary table 1,*ADR available for a subset of endoscopists. CADe=computer-aided detection. *ADR available,table_rebuild
+11.2,RESULTS,Supplementary table 9,Supplementary table 9: Characteristics of patients with colorectal cancer [Supplementary t,table_rebuild
+11.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.2,RESULTS,Supplementary table 9,table 13 rows,table_rebuild
+11.2,RESULTS,Supplementary table 9,"Tumour stage categories are based on pathological T stage (Tis–T4), with metastatic diseas",table_rebuild
+11.2,RESULTS,,[DATA REQUIRED — Prior Conmed table (TLF category PRIOR_CONMED)],gap
+11.3,RESULTS,LLM:METHODS_REWRITE,Not applicable: CAD EYE was operated by the investigator during a single procedure (protoc,llm
+11.3,RESULTS,Supplementary table 10,Supplementary table 10: Procedure characteristics by study arm [Supplementary table 10],table_rebuild
+11.3,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.3,RESULTS,Supplementary table 10,table 18 rows,table_rebuild
+11.3,RESULTS,Supplementary table 10,"*Withdrawal time excludes time spent on cleaning, lesion assessment, biopsy, polypectomy, ",table_rebuild
+11.4,RESULTS,LLM:METHODS_REWRITE,Each patient underwent one study colonoscopy and a follow-up call within 30 days.,llm
+11.4,RESULTS,,[DATA REQUIRED — actual study period (FPFV–LPLV) and time from colonoscopy to follow-up ca,gap
+11.4,RESULTS,Supplementary table 10,Supplementary table 10: Procedure characteristics by study arm [Supplementary table 10],table_rebuild
+11.4,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.4,RESULTS,Supplementary table 10,table 18 rows,table_rebuild
+11.4,RESULTS,Supplementary table 10,"*Withdrawal time excludes time spent on cleaning, lesion assessment, biopsy, polypectomy, ",table_rebuild
+11.4,RESULTS,,[DATA REQUIRED — Disposition table (TLF category DISPOSITION)],gap
+11.5.1,RESULTS,,Primary endpoint: adenoma detection rate,label
+11.5.1,RESULTS,LLM:RESULTS_NARRATIVE,"In the FAS, at least one adenoma was detected in 114 of 369 patients (30.9%; 95% CI 26.4–3",llm
+11.5.1,RESULTS,,[DATA REQUIRED — confirmatory primary analysis — adjusted logistic regression: OR (HD-WLE ,gap
+11.5.1,RESULTS,,Secondary endpoints,label
+11.5.1,RESULTS,"Supplementary Tables 2, 3, 7, 8, 9",Table 11-2 Detection rates by arm (FAS),llm
+11.5.1,RESULTS,"Supplementary Tables 2, 3, 7, 8, 9",Table 11-2 brings together the patient-level detection rates for the primary endpoint and ,llm
+11.5.1,RESULTS,"Supplementary Tables 2, 3, 7, 8, 9",table 6 rows,llm
+11.5.1,RESULTS,"Supplementary Tables 2, 3, 7, 8, 9","Source: Supplementary Tables 2, 3, 7, 8, 9.",llm
+11.5.1,RESULTS,LLM:RESULTS_NARRATIVE,"Colorectal cancer was detected in 12 patients (HD-WLE 7, HD-WLE + CAD EYE 5). Of those wit",llm
+11.5.1,RESULTS,Supplementary Table 12,Table 11-3 Histological classification of evaluable detected lesions,llm
+11.5.1,RESULTS,Supplementary Table 12,Table 11-3 presents the histological reference-standard classification of all evaluable le,llm
+11.5.1,RESULTS,Supplementary Table 12,table 9 rows,llm
+11.5.1,RESULTS,Supplementary Table 12,"Of 1396 documented lesions, 29 were not retrieved or otherwise not evaluable and were excl",llm
+11.5.1,RESULTS,LLM:RESULTS_NARRATIVE,Procedure times were similar between arms: mean (SD) withdrawal time 14.8 (4.8) vs 15.3 (5,llm
+11.5.1,RESULTS,,"[DATA REQUIRED — lesion counts per colonoscopy, size and Paris morphology, proximal adenom",gap
+11.5.1,RESULTS,,"[DATA REQUIRED — CAD EYE differentiation 2×2 tables: sensitivity, specificity, PPV, NPV (p",gap
+11.5.1,RESULTS,,[DATA REQUIRED — false positives: proportion of colonoscopies with ≥1 potential false posi,gap
+11.5.1,RESULTS,,Subgroup analyses (exploratory),label
+11.5.1,RESULTS,LLM:RESULTS_NARRATIVE,"By pathogenic variant, ADR with HD-WLE vs HD-WLE + CAD EYE was 31.3% vs 36.7% (MLH1), 29.7",llm
+11.5.1,RESULTS,,"[DATA REQUIRED — subgroups by previous colonoscopy result, interval since previous colonos",gap
+11.5.1,RESULTS,Supplementary table 2,Supplementary table 2: Adenoma detection rate by study centre [Supplementary table 2],table_rebuild
+11.5.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.1,RESULTS,Supplementary table 2,table 11 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 2,HD-WL=high-definition white light; CADe=computer-aided detection. HD-WL=high-definition wh,table_rebuild
+11.5.1,RESULTS,Supplementary table 3,Supplementary table 3: Sessile serrated lesion detection rate by study centre [Supplementa,table_rebuild
+11.5.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.1,RESULTS,Supplementary table 3,table 11 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 3,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,table_rebuild
+11.5.1,RESULTS,Supplementary table 4,Supplementary table 4: Adenoma detection rates by endoscopist [Supplementary table 4],table_rebuild
+11.5.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.1,RESULTS,Supplementary table 4,table 40 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 4,HD-WL=high-definition white light; CADe=computer-aided detection. HD-WL=high-definition wh,table_rebuild
+11.5.1,RESULTS,Supplementary table 5,Supplementary table 5: Sessile serrated lesion detection rates by endoscopist [Supplementa,table_rebuild
+11.5.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.1,RESULTS,Supplementary table 5,table 40 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 5,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,table_rebuild
+11.5.1,RESULTS,Supplementary table 7,Supplementary table 7: Adenoma detection rates for Lynch syndrome patients with different ,table_rebuild
+11.5.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.1,RESULTS,Supplementary table 7,table 6 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 7,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,table_rebuild
+11.5.1,RESULTS,Supplementary table 8,Supplementary table 8: Sessile serrated lesions detection rates for Lynch syndrome patient,table_rebuild
+11.5.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.1,RESULTS,Supplementary table 8,table 6 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 8,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,table_rebuild
+11.5.1,RESULTS,Supplementary table 11,Supplementary table 11: Adenoma and sessile serrated lesion detection rates according to p,table_rebuild
+11.5.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.1,RESULTS,Supplementary table 11,table 4 rows,table_rebuild
+11.5.1,RESULTS,Supplementary table 11,Four patients in the full analysis set had missing or non-evaluable data on colonoscopy se,table_rebuild
+11.5.1,RESULTS,,[DATA REQUIRED — Efficacy Primary table (TLF category EFFICACY_PRIMARY)],gap
+11.5.2,RESULTS,LLM:METHODS_REWRITE,The primary model adjusted for all minimisation factors (Section 9.7.1). Because two centr,llm
+11.5.2,RESULTS,"Supplementary Tables 6a, 6b",Table 11-4 Exploratory sensitivity analyses by centre size,llm
+11.5.2,RESULTS,"Supplementary Tables 6a, 6b",Table 11-4 summarises two exploratory sensitivity analyses that examined whether the compa,llm
+11.5.2,RESULTS,"Supplementary Tables 6a, 6b",table 6 rows,llm
+11.5.2,RESULTS,"Supplementary Tables 6a, 6b","Effect estimates adjusted for previous CRC, pathogenic variant, sex and interval since las",llm
+11.5.2,RESULTS,LLM:METHODS_REWRITE,"No adjustment for multiplicity was applied to secondary or subgroup analyses, which are ex",llm
+11.5.2,RESULTS,Supplementary table 2,Supplementary table 2: Adenoma detection rate by study centre [Supplementary table 2],table_rebuild
+11.5.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2,RESULTS,Supplementary table 2,table 11 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 2,HD-WL=high-definition white light; CADe=computer-aided detection. HD-WL=high-definition wh,table_rebuild
+11.5.2,RESULTS,Supplementary table 3,Supplementary table 3: Sessile serrated lesion detection rate by study centre [Supplementa,table_rebuild
+11.5.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2,RESULTS,Supplementary table 3,table 11 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 3,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,table_rebuild
+11.5.2,RESULTS,Supplementary table 4,Supplementary table 4: Adenoma detection rates by endoscopist [Supplementary table 4],table_rebuild
+11.5.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2,RESULTS,Supplementary table 4,table 40 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 4,HD-WL=high-definition white light; CADe=computer-aided detection. HD-WL=high-definition wh,table_rebuild
+11.5.2,RESULTS,Supplementary table 5,Supplementary table 5: Sessile serrated lesion detection rates by endoscopist [Supplementa,table_rebuild
+11.5.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2,RESULTS,Supplementary table 5,table 40 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 5,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,table_rebuild
+11.5.2,RESULTS,Supplementary table 6a,Supplementary table 6a: Exploratory sensitivity analysis restricted to the two largest rec,table_rebuild
+11.5.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2,RESULTS,Supplementary table 6a,table 5 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 6a,ADR=adenoma detection rate. CADe=computer-aided detection. HD-WL=high-definition white-lig,table_rebuild
+11.5.2,RESULTS,Supplementary table 6b,Supplementary table 6b: Exploratory sensitivity analysis restricted to the seven smaller r,table_rebuild
+11.5.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2,RESULTS,Supplementary table 6b,table 2 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 6b,ADR=adenoma detection rate. CADe=computer-aided detection. HD-WL=high-definition white-lig,table_rebuild
+11.5.2,RESULTS,Supplementary table 7,Supplementary table 7: Adenoma detection rates for Lynch syndrome patients with different ,table_rebuild
+11.5.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2,RESULTS,Supplementary table 7,table 6 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 7,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,table_rebuild
+11.5.2,RESULTS,Supplementary table 8,Supplementary table 8: Sessile serrated lesions detection rates for Lynch syndrome patient,table_rebuild
+11.5.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2,RESULTS,Supplementary table 8,table 6 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 8,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,table_rebuild
+11.5.2,RESULTS,Supplementary table 11,Supplementary table 11: Adenoma and sessile serrated lesion detection rates according to p,table_rebuild
+11.5.2,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2,RESULTS,Supplementary table 11,table 4 rows,table_rebuild
+11.5.2,RESULTS,Supplementary table 11,Four patients in the full analysis set had missing or non-evaluable data on colonoscopy se,table_rebuild
+11.5.2.1,RESULTS,LLM:METHODS_REWRITE,"Per protocol and SAP, patients excluded after randomisation for insufficient bowel prepara",llm
+11.5.2.1,RESULTS,,[DATA REQUIRED — number of randomised patients excluded for insufficient bowel preparation,gap
+11.5.2.1,RESULTS,Supplementary table 6a,Supplementary table 6a: Exploratory sensitivity analysis restricted to the two largest rec,table_rebuild
+11.5.2.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2.1,RESULTS,Supplementary table 6a,table 5 rows,table_rebuild
+11.5.2.1,RESULTS,Supplementary table 6a,ADR=adenoma detection rate. CADe=computer-aided detection. HD-WL=high-definition white-lig,table_rebuild
+11.5.2.1,RESULTS,Supplementary table 6b,Supplementary table 6b: Exploratory sensitivity analysis restricted to the seven smaller r,table_rebuild
+11.5.2.1,RESULTS,,[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)],gap
+11.5.2.1,RESULTS,Supplementary table 6b,table 2 rows,table_rebuild
+11.5.2.1,RESULTS,Supplementary table 6b,ADR=adenoma detection rate. CADe=computer-aided detection. HD-WL=high-definition white-lig,table_rebuild
+11.5.2.1,RESULTS,,[DATA REQUIRED — Disposition table (TLF category DISPOSITION)],gap
+11.5.3,INDEX,LLM:METHODS_REWRITE,Individual efficacy response data are presented in by-patient listings in Appendix 16.2.6.,llm
+11.5.3,INDEX,,[DATA REQUIRED — listing identifiers],gap
+11.5.4,RESULTS,LLM:METHODS_REWRITE,Not applicable. The study compared the presence versus absence of a device without differe,llm
+11.5.4,RESULTS,,[DATA REQUIRED — Dose Response Pkpd table (TLF category DOSE_RESPONSE_PKPD)],gap
+11.5.5,INDEX,LLM:METHODS_REWRITE,By-patient displays of lesion findings are provided in Appendix 16.2.6.,llm
+11.5.5,INDEX,,[DATA REQUIRED — listing identifiers],gap
+11.5.6,SYNTHESIS,,[PENDING — efficacy conclusions are generated only after the confirmatory adjusted primary,gap
+12.1,RESULTS,LLM:METHODS_REWRITE,Each patient in the FAS underwent one study colonoscopy: 369 with HD-WLE and 364 with HD-W,llm
+12.1,RESULTS,Supplementary Table 10,Table 12-1 Procedure characteristics by arm,llm
+12.1,RESULTS,Supplementary Table 10,"Table 12-1 describes the extent of exposure to the study intervention, expressed as proced",llm
+12.1,RESULTS,Supplementary Table 10,table 10 rows,llm
+12.1,RESULTS,Supplementary Table 10,"Withdrawal time excludes cleaning, lesion assessment, biopsy, polypectomy and other therap",llm
+12.1,RESULTS,,[DATA REQUIRED — safety analysis set N by arm (all randomised patients with a study colono,gap
+12.2,RESULTS,LLM:METHODS_REWRITE,Adverse events were collected and graded as described in Section 9.5.1.,llm
+12.2.1,RESULTS,,"[DATA REQUIRED — AE overview by arm: patients with ≥1 AE, SAE, procedure-related AE, ADE/S",gap
+12.2.1,RESULTS,,[DATA REQUIRED — Ae Overview table (TLF category AE_OVERVIEW)],gap
+12.2.2,RESULTS,,"[DATA REQUIRED — AEs by type (perforation, bleeding, post-polypectomy syndrome, sedation-r",gap
+12.2.2,RESULTS,,[DATA REQUIRED — Ae Incidence table (TLF category AE_INCIDENCE)],gap
+12.2.3,RESULTS,,"[DATA REQUIRED — procedure-related and device-related events (ADE/SADE, ISO 14155) by arm]",gap
+12.2.3,RESULTS,,[DATA REQUIRED — Ae Related table (TLF category AE_RELATED)],gap
+12.2.4,INDEX,LLM:METHODS_REWRITE,Adverse events by patient are listed in Appendix 16.2.7.,llm
+12.2.4,INDEX,,[DATA REQUIRED — listing identifier],gap
+12.3,RESULTS,,[DATA REQUIRED — SAEs and SADEs by arm with narratives; other significant AEs (perforation,gap
+12.3,RESULTS,,[DATA REQUIRED — Sae Significant table (TLF category SAE_SIGNIFICANT)],gap
+12.4,RESULTS,,[DATA REQUIRED — deaths by arm with cause and relationship — state 'no deaths' only if the,gap
+12.4,RESULTS,,[DATA REQUIRED — Deaths table (TLF category DEATHS)],gap
+12.4,RESULTS,,[DATA REQUIRED — Ae Overview table (TLF category AE_OVERVIEW)],gap
+12.5,RESULTS,LLM:METHODS_REWRITE,No clinical laboratory evaluations were planned or performed (protocol Schedule of Activit,llm
+12.5,RESULTS,,[DATA REQUIRED — Laboratory table (TLF category LABORATORY)],gap
+12.5.1,RESULTS,LLM:METHODS_REWRITE,Not applicable.,llm
+12.5.1,RESULTS,,[DATA REQUIRED — Laboratory table (TLF category LABORATORY)],gap
+12.6,RESULTS,LLM:METHODS_REWRITE,"Vital signs, physical examination and ECG were not study assessments. Patient comfort (Mod",llm
+12.6,RESULTS,,[DATA REQUIRED — Vitals Pe Ecg Other table (TLF category VITALS_PE_ECG_OTHER)],gap
+12.7,SYNTHESIS,,[PENDING — safety conclusions require the AE/SAE/ADE tables (Sections 12.2–12.4)],gap
+13,SYNTHESIS,,[PENDING — discussion and overall conclusions are generated after Sections 11.5.6 and 12.7,gap
+14,INDEX,TLF package; rulebook TLF taxonomy,Table 14.0 Index of TLF displays reproduced in Section 14,llm
+14,INDEX,TLF package; rulebook TLF taxonomy,Table 14.0 indexes all displays of the TLF package supplied for MED1-202201 and the CSR se,llm
+14,INDEX,TLF package; rulebook TLF taxonomy,table 15 rows,llm
+14,INDEX,TLF package; rulebook TLF taxonomy,No figures were present in the supplied TLF package. Source: TLF package; rulebook TLF tax,llm
+14,INDEX,,"14.1 Demographic, baseline and administrative data",label
+14,INDEX,Supplementary table 1,Table 14.1.1 Characteristics of trial endoscopists (n=37) [Supplementary table 1],tlf_verbatim
+14,INDEX,Supplementary table 1,Table 14.1.1 (Supplementary Table 1) describes the 37 endoscopists who performed study col,tlf_verbatim
+14,INDEX,Supplementary table 1,table 10 rows,tlf_verbatim
+14,INDEX,Supplementary table 1,*ADR available for a subset of endoscopists. CADe=computer-aided detection. Arm headers st,tlf_verbatim
+14,INDEX,Supplementary table 9,Table 14.1.2 Characteristics of patients with colorectal cancer [Supplementary table 9],tlf_verbatim
+14,INDEX,Supplementary table 9,Table 14.1.2 (Supplementary Table 9) characterises the 12 patients in whom colorectal canc,tlf_verbatim
+14,INDEX,Supplementary table 9,table 13 rows,tlf_verbatim
+14,INDEX,Supplementary table 9,"Tumour stage categories are based on pathological T stage (Tis–T4), with metastatic diseas",tlf_verbatim
+14,INDEX,,14.2 Efficacy data,label
+14,INDEX,Supplementary table 2,Table 14.2.1 Adenoma detection rate by study centre [Supplementary table 2],tlf_verbatim
+14,INDEX,Supplementary table 2,"Table 14.2.1 (Supplementary Table 2) reports the adenoma detection rate (ADR), the primary",tlf_verbatim
+14,INDEX,Supplementary table 2,table 11 rows,tlf_verbatim
+14,INDEX,Supplementary table 2,HD-WL=high-definition white light; CADe=computer-aided detection. Arm headers standardised,tlf_verbatim
+14,INDEX,Supplementary table 3,Table 14.2.2 Sessile serrated lesion detection rate by study centre [Supplementary table 3,tlf_verbatim
+14,INDEX,Supplementary table 3,Table 14.2.2 (Supplementary Table 3) presents the sessile serrated lesion detection rate (,tlf_verbatim
+14,INDEX,Supplementary table 3,table 11 rows,tlf_verbatim
+14,INDEX,Supplementary table 3,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,tlf_verbatim
+14,INDEX,Supplementary table 4,Table 14.2.3 Adenoma detection rates by endoscopist [Supplementary table 4],tlf_verbatim
+14,INDEX,Supplementary table 4,Table 14.2.3 (Supplementary Table 4) lists the adenoma detection rate for each of the 37 e,tlf_verbatim
+14,INDEX,Supplementary table 4,table 40 rows,tlf_verbatim
+14,INDEX,Supplementary table 4,HD-WL=high-definition white light; CADe=computer-aided detection. Arm headers standardised,tlf_verbatim
+14,INDEX,Supplementary table 5,Table 14.2.4 Sessile serrated lesion detection rates by endoscopist [Supplementary table 5,tlf_verbatim
+14,INDEX,Supplementary table 5,Table 14.2.4 (Supplementary Table 5) shows the sessile serrated lesion detection rate for ,tlf_verbatim
+14,INDEX,Supplementary table 5,table 40 rows,tlf_verbatim
+14,INDEX,Supplementary table 5,HD-WL=high-definition white light; CADe=computer-aided detection. SSL=sessile serrated les,tlf_verbatim
+14,INDEX,Supplementary table 6a,Table 14.2.5 Exploratory sensitivity analysis restricted to the two largest recruiting cen,tlf_verbatim
+14,INDEX,Supplementary table 6a,Table 14.2.5 (Supplementary Table 6a) presents an exploratory sensitivity analysis restric,tlf_verbatim
+14,INDEX,Supplementary table 6a,table 5 rows,tlf_verbatim
+14,INDEX,Supplementary table 6a,ADR=adenoma detection rate. CADe=computer-aided detection. HD-WL=high-definition white-lig,tlf_verbatim
+14,INDEX,Supplementary table 6b,Table 14.2.6 Exploratory sensitivity analysis restricted to the seven smaller recruiting c,tlf_verbatim
+14,INDEX,Supplementary table 6b,Table 14.2.6 (Supplementary Table 6b) complements Table 14.2.5 with the corresponding post,tlf_verbatim
+14,INDEX,Supplementary table 6b,table 2 rows,tlf_verbatim
+14,INDEX,Supplementary table 6b,ADR=adenoma detection rate. CADe=computer-aided detection. HD-WL=high-definition white-lig,tlf_verbatim
+14,INDEX,Supplementary table 7,Table 14.2.7 Adenoma detection rates for Lynch syndrome patients with different genotypes ,tlf_verbatim
+14,INDEX,Supplementary table 7,Table 14.2.7 (Supplementary Table 7) presents the adenoma detection rate and the advanced ,tlf_verbatim
+14,INDEX,Supplementary table 7,table 6 rows,tlf_verbatim
+14,INDEX,Supplementary table 7,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,tlf_verbatim
+14,INDEX,Supplementary table 8,Table 14.2.8 Sessile serrated lesions detection rates for Lynch syndrome patients with dif,tlf_verbatim
+14,INDEX,Supplementary table 8,Table 14.2.8 (Supplementary Table 8) reports the sessile serrated lesion detection rate an,tlf_verbatim
+14,INDEX,Supplementary table 8,table 6 rows,tlf_verbatim
+14,INDEX,Supplementary table 8,MSH2 and EPCAM variant carriers were analysed together because EPCAM 3′ deletions leading ,tlf_verbatim
+14,INDEX,Supplementary table 11,Table 14.2.9 Adenoma and sessile serrated lesion detection rates according to propofol use,tlf_verbatim
+14,INDEX,Supplementary table 11,Table 14.2.9 (Supplementary Table 11) explores adenoma and sessile serrated lesion detecti,tlf_verbatim
+14,INDEX,Supplementary table 11,table 4 rows,tlf_verbatim
+14,INDEX,Supplementary table 11,Four patients in the full analysis set had missing or non-evaluable data on colonoscopy se,tlf_verbatim
+14,INDEX,Supplementary table 12,Table 14.2.10 Histological classification of evaluable detected lesions included in diagno,tlf_verbatim
+14,INDEX,Supplementary table 12,Table 14.2.10 (Supplementary Table 12) gives the histological reference-standard classific,tlf_verbatim
+14,INDEX,Supplementary table 12,table 9 rows,tlf_verbatim
+14,INDEX,Supplementary table 12,Data are n/N (%). This table includes detected lesions with an evaluable reference-standar,tlf_verbatim
+14,INDEX,,14.3 Safety and exposure data,label
+14,INDEX,Supplementary table 10,Table 14.3.1 Procedure characteristics by study arm [Supplementary table 10],tlf_verbatim
+14,INDEX,Supplementary table 10,"Table 14.3.1 (Supplementary Table 10) summarises sedation, procedure times and patient com",tlf_verbatim
+14,INDEX,Supplementary table 10,table 18 rows,tlf_verbatim
+14,INDEX,Supplementary table 10,"*Withdrawal time excludes time spent on cleaning, lesion assessment, biopsy, polypectomy, ",tlf_verbatim
+14,INDEX,,14.4 Listings,label
+14,INDEX,Investigator list,Listing 14.4.1 CADLY2 investigators (contributors not meeting full authorship criteria) [I,tlf_verbatim
+14,INDEX,Investigator list,Listing 14.4.1 reproduces the list of CADLY2 investigators provided with the TLF package: ,tlf_verbatim
+14,INDEX,Investigator list,table 21 rows,tlf_verbatim
+14,INDEX,Investigator list,The CADLY2 investigators listed contributed to the conduct of the trial but did not meet t,tlf_verbatim
+14,INDEX,,Figures,label
+14,INDEX,LLM:TABLE_SUMMARY,The supplied TLF package contained no figures; Figure I (Section 9.1.1) is the only figure,llm
+14,INDEX,,"[DATA REQUIRED — main TLF package: disposition, baseline characteristics, adjusted primary",gap
+15,INDEX,LLM:METHODS_REWRITE,"References are numbered as in the protocol reference list (protocol Section 19, references",llm
+15,INDEX,LLM:METHODS_REWRITE,"Hüneburg R, van Bokhorst QNE, Pellisé M, et al. Artificial intelligence-assisted detection",llm
+15,INDEX,,[AUTO — renumber references in citation order after medical review],gap
+template,DISPLAY,Table I:,"Table I is intended to document, for each participating centre, the independent ",table_summary
+template,DISPLAY,Table II:,Table II lists the principal study personnel and organisations responsible for t,table_summary

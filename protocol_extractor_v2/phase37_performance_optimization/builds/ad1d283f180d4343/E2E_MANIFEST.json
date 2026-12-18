@@ -1,0 +1,115 @@
+{
+  "build_id": "ad1d283f180d4343",
+  "content": {
+    "total_s": 294.26,
+    "label": "CSR content",
+    "stages": [
+      {
+        "stage": "protocol_title_synopsis",
+        "elapsed_s": 202.77,
+        "delta_s": 202.77
+      },
+      {
+        "stage": "tlf_summaries",
+        "elapsed_s": 220.74,
+        "delta_s": 17.97
+      },
+      {
+        "stage": "figures_sap_95_abbr",
+        "elapsed_s": 288.06,
+        "delta_s": 67.31
+      },
+      {
+        "stage": "content_done",
+        "elapsed_s": 294.2,
+        "delta_s": 6.15
+      }
+    ]
+  },
+  "export": {
+    "total_s": 2709.96,
+    "label": "CSR Word export",
+    "stages": [
+      {
+        "stage": "env_parallel",
+        "elapsed_s": 0.03,
+        "delta_s": 0.03,
+        "workers": 6
+      },
+      {
+        "stage": "rag_optional",
+        "elapsed_s": 0.21,
+        "delta_s": 0.18
+      },
+      {
+        "stage": "prep_bundles",
+        "elapsed_s": 44.91,
+        "delta_s": 44.7
+      },
+      {
+        "stage": "word_template_opened",
+        "elapsed_s": 86.88,
+        "delta_s": 41.97
+      },
+      {
+        "stage": "word_body_assembly_done",
+        "elapsed_s": 2673.02,
+        "delta_s": 2586.14
+      },
+      {
+        "stage": "word_toc_save",
+        "elapsed_s": 2699.43,
+        "delta_s": 26.42,
+        "seconds": 22.77
+      },
+      {
+        "stage": "word_tlf_html",
+        "elapsed_s": 2699.43,
+        "delta_s": 0.0,
+        "seconds": 0.0,
+        "cache_hits": 33,
+        "cache_miss": 0
+      },
+      {
+        "stage": "word_tlf_insert",
+        "elapsed_s": 2699.43,
+        "delta_s": 0.0,
+        "seconds": 19.23
+      },
+      {
+        "stage": "word_insert_file_total",
+        "elapsed_s": 2699.43,
+        "delta_s": 0.0,
+        "seconds": 24.18
+      },
+      {
+        "stage": "word_fill_template",
+        "elapsed_s": 2709.74,
+        "delta_s": 10.31,
+        "placed": 96,
+        "tlf_insert_count": null,
+        "tlf_items_in": null,
+        "tlf_html_s": 0.0034124008379876614,
+        "tlf_insert_s": 19.229505699593574,
+        "insert_file_s": 24.183903703000396,
+        "tlf_html_cache_hit": 33
+      },
+      {
+        "stage": "copy_downloads",
+        "elapsed_s": 2709.76,
+        "delta_s": 0.02
+      },
+      {
+        "stage": "validation",
+        "elapsed_s": 2709.84,
+        "delta_s": 0.07
+      },
+      {
+        "stage": "multi_protocol_optional",
+        "elapsed_s": 2709.84,
+        "delta_s": 0.0
+      }
+    ]
+  },
+  "e2e_total_s": 3004.22
+}

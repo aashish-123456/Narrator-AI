@@ -1,0 +1,28 @@
+{
+  "diabetes_mellitus": {
+    "name": "Diabetes Mellitus",
+    "icd10": "E11.9",
+    "snomed_ct": "73211009",
+    "synonyms": ["Type 2 diabetes", "DM", "Hyperglycemia"],
+    "lay_terms": ["sugar disease", "high sugar"],
+    "symptoms": ["polyuria", "polydipsia", "fatigue"],
+    "multilingual_terms": {
+      "Hindi": ["मधुमेह", "डायबिटीज"],
+      "Spanish": ["diabetes"],
+      "French": ["diabete"]
+    }
+  },
+  "hypertension": {
+    "name": "Hypertension",
+    "icd10": "I10",
+    "snomed_ct": "38341003",
+    "synonyms": ["High blood pressure", "HTN"],
+    "lay_terms": ["high bp", "pressure high"],
+    "symptoms": ["headache", "dizziness"],
+    "multilingual_terms": {
+      "Hindi": ["उच्च रक्तचाप"],
+      "Spanish": ["hipertension"],
+      "French": ["hypertension"]
+    }
+  }
+}

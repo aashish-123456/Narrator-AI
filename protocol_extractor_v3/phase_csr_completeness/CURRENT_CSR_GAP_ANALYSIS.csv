@@ -1,0 +1,11 @@
+gap_id,domain,reference_benchmark,current_output,severity,root_cause_hypothesis
+G001,Document size,Reference ~152 pages,~76 pages (est. from prior export),CRITICAL,Results TLFs not in Word body
+G002,Table S* in body,Present throughout ref,0 caption hits; 9 w:tbl in DOCX,CRITICAL,Export assembly not inserting TLF grids
+G003,§11.5.1 efficacy tables,Primary/secondary result tables,No placed log line; pending conclusions,CRITICAL,§11.5.1 insert path / late-doc heading
+G004,§14 display set,Full TLF mirror,Section heading only; no registry insert,CRITICAL,§14 block not completing
+G005,§10 results,Disposition/deviation TLFs,Not Applicable narrative,HIGH,§10 named-table routing / no bundle
+G006,§12.2.2 AE incidence,TEAE tables,no source evidence,HIGH,Safety TLF routing
+G007,Figures,Study figures in §9/§14,0 figure caption hits,HIGH,Figure PNG filter / placement
+G008,LLM routing,Master spec: local inference,.env uses OpenRouter hosted,MEDIUM,Policy vs deployment mismatch
+G009,SAP in package,Dedicated SAP identity,Often embedded in protocol PDF only,MEDIUM,Package classifier
+G010,Composer vs CLI,Full RAG bundles,CLI uses deterministic path only,MEDIUM,Missing section_bundles

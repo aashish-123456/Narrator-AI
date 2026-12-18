@@ -19,6 +19,7 @@ VIS = OUT / "visual_pages"
 sys.path.insert(0, str(ROOT))
 
 import phase36_15_protocol_evidence as ev  # noqa: E402
+from csr_exc import swallow
 
 PROTO = Path(os.environ.get(
     "RAPIDE3_PROTOCOL_PDF",
@@ -28,7 +29,7 @@ PROTO = Path(os.environ.get(
 ))
 TEMPLATE = Path(os.environ.get(
     "CSR_TEMPLATE",
-    r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc",
+    r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc",
 ))
 PHASE36_14_HASH = ROOT / "phase36_14_csr_content_correction" / "PROTECTED_HASH_VERIFICATION.txt"
 
@@ -79,8 +80,8 @@ def _build_package_like_ui(proto_result, sap_result, tlf_views: list):
     try:
         import csr_section_integrity as si5
         sec5_subs = si5.repair_sec5_subs(sec5_subs)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "scripts/run_phase36_15_end_to_end_acceptance")
     personnel = csr_sections_56.extract_section6_personnel(page, proto_result)
     tlf_items: list = []
     for tv in tlf_views:
@@ -94,16 +95,16 @@ def _build_package_like_ui(proto_result, sap_result, tlf_views: list):
     try:
         figures = csr_figures.collect_figures(
             proto_result, tlf_views, sap_result, getattr(page, "study_context", None))
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "scripts/run_phase36_15_end_to_end_acceptance")
     section95_model = None
     try:
         import csr_section95_model
         section95_model = csr_section95_model.build_variable_model(
             getattr(page, "section95", {}), sap_result, tlf_items, figures,
             getattr(page, "study_context", None))
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "scripts/run_phase36_15_end_to_end_acceptance")
     abbr_rows = csr_assembly.abbreviations_table(
         [x for x in [proto_result, sap_result] + tlf_views if x is not None])
     return {

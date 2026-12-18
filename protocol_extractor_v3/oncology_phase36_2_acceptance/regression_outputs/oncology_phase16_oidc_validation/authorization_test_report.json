@@ -1,0 +1,34 @@
+{
+  "phase_status": "BLOCKED",
+  "passed": 4,
+  "failed": 0,
+  "total": 4,
+  "tests": [
+    {
+      "name": "test_configuration_reports_presence_without_secret_values",
+      "result": "PASS"
+    },
+    {
+      "name": "test_logged_out_and_untrusted_claims_cannot_submit",
+      "result": "PASS"
+    },
+    {
+      "name": "test_mapping_audit_does_not_promote_identity_or_touch_the_registry",
+      "result": "PASS"
+    },
+    {
+      "name": "test_phase15_and_protected_artifacts_and_phase16_remains_blocked",
+      "result": "PASS"
+    }
+  ],
+  "phase15_command": "python tests_phase15_reviewer_authorization.py",
+  "phase16_command": "python tests_phase16_oidc_validation.py",
+  "interpreter": "C:\\Users\\aashish\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+  "llm_invoked": false,
+  "network_calls": 0,
+  "document_extraction": false,
+  "browser_tested": false,
+  "submissions_enabled": false,
+  "identity_promotions": 0,
+  "csr_status": "REVIEW_REQUIRED"
+}

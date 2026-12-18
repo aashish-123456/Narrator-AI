@@ -1,0 +1,11 @@
+case,expected,actual,persisted,accepted_for_population,status
+OIDC unconfigured,BLOCKED_NOT_CONFIGURED,BLOCKED_NOT_CONFIGURED,false,false,PASS
+Authenticated claims on this host,BLOCKED_NOT_CONFIGURED,BLOCKED_NOT_CONFIGURED,false,false,PASS
+Typed reviewer name,TYPED_NAME_REJECTED,TYPED_NAME_REJECTED,false,false,PASS
+Wrong issuer on a disposable config,ISSUER_MISMATCH,ISSUER_MISMATCH,false,false,PASS
+Wrong audience on a disposable config,AUDIENCE_MISMATCH,AUDIENCE_MISMATCH,false,false,PASS
+Expired token on a disposable config,REVIEWER_NOT_AUTHORIZED,REVIEWER_NOT_AUTHORIZED,false,false,PASS
+Cross-study evidence map,SOURCE_NOT_PROVIDED,SOURCE_NOT_PROVIDED,false,false,PASS
+Foreign package hard block,StudyPackageBlocked,StudyPackageBlocked,false,false,PASS
+Placeholder secrets,PRODUCTION_SECURITY_INCOMPLETE,PRODUCTION_SECURITY_INCOMPLETE,false,false,PASS
+Production OIDC on this host,not ready,BLOCKED_NOT_CONFIGURED,false,false,PASS

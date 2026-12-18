@@ -1,0 +1,17 @@
+{
+  "sections": [
+    {
+      "heading_number": "8",
+      "status": "CANDIDATE",
+      "evidence_ids": [
+        "EV-TABLE"
+      ],
+      "model_name": "injected-shadow-client",
+      "model_version": "not-a-production-model",
+      "prompt_version": "phase20-shadow-1",
+      "accepted_for_population": false,
+      "retryable": false,
+      "validation_findings": []
+    }
+  ]
+}

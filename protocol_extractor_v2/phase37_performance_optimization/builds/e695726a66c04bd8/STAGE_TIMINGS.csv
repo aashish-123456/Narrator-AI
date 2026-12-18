@@ -1,0 +1,5 @@
+build_id,stage,status,duration_ms,elapsed_ms,memory_mb
+e695726a66c04bd8,content/protocol_title_synopsis,COMPLETED,258780.0,258817.0,285.8
+e695726a66c04bd8,content/tlf_summaries,COMPLETED,31390.0,290211.2,484.7
+e695726a66c04bd8,content/figures_sap_95_abbr,COMPLETED,125310.0,415524.8,567.7
+e695726a66c04bd8,content/content_done,COMPLETED,10200.0,425727.9,580.6

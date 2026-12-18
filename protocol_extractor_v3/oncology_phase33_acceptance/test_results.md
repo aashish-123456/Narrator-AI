@@ -1,0 +1,65 @@
+# Phase 33 tests
+
+Command: `python tests_phase33_acceptance.py`
+
+- heading_count: True
+- parent_link: True
+- depths: True
+- conflict_quotes_both: True
+- conflict_not_chosen: True
+- ae_scope: True
+- sae_scope: True
+- foreign_not_drafted: True
+- zero_not_drafted: True
+- na_scoped: True
+- parent_not_copied: True
+- gate: True
+- draft_not_approved: True
+- approval_blocked_9.1.1: True
+- approval_blocked_11.2: True
+- approval_blocked_11.4: True
+- quality_open: True
+- authorization_blocked: True
+- sae_rejected_for_ae: True
+- inserted_conflict: True
+- inserted_ae: True
+- inserted_sae: True
+- heading_count_after_insert: True
+- no_duplicate_draft: True
+- rerun_idempotent: True
+- foreign_absent_docx: True
+- study_id_present: True
+- pdf_reopened: True
+- pdf_pages: 32
+
+- `python tests_phase9_gate.py` — PASS, exit 0, passed 16, failed 0
+- `python tests_phase10_table_integrity.py` — PASS, exit 0, passed 12, failed 0
+- `python tests_phase11_provenance.py` — PASS, exit 0, passed 2, failed 0
+- `python tests_phase12_provenance.py` — PASS, exit 0, passed 11, failed 0
+- `python tests_phase13_identity_review.py` — PASS, exit 0, passed 5, failed 0
+- `python tests_phase14_reviewer_adjudication.py` — PASS, exit 0, passed 6, failed 0
+- `python tests_phase15_reviewer_authorization.py` — PASS, exit 0, passed 4, failed 0
+- `python tests_phase16_oidc_validation.py` — PASS, exit 0, passed 4, failed 0
+- `python tests_regression.py` — PASS, exit 0, passed 137, failed 0
+- `python tests_export_bridge.py` — PASS, exit 0, passed 23, failed 0
+- `python tests_csr_intelligence.py` — PASS, exit 0, passed 18, failed 0
+- `python tests_master_prompt.py` — PASS, exit 0, passed 48, failed 0
+- `python tests_csr_section_integrity.py` — PASS, exit 0, passed 6, failed 0
+- `python tests_phase17_combined.py` — NOT_RUN. Would rewrite Phase 17 reports.
+- `python tests_phase18_compatibility.py` — NOT_RUN. Would rewrite Phase 18 reports.
+- `python tests_phase19_compatibility.py` — NOT_RUN. Exits on the historical sqlite mismatch.
+- `python tests_phase20_compatibility.py` — NOT_RUN. Would rewrite Phase 20 reports.
+- `python tests_phase21_acceptance.py` — NOT_RUN. Would rewrite Phase 21 reports.
+- `python tests_phase22_acceptance.py` — NOT_RUN. Would rewrite Phase 22 reports.
+- `python tests_phase23_acceptance.py` — NOT_RUN. Would rewrite Phase 23 reports.
+- `python tests_phase24_acceptance.py` — NOT_RUN. Would rewrite Phase 24 reports.
+- `python tests_phase25_acceptance.py` — NOT_RUN. Would rewrite Phase 25 reports.
+- `python tests_phase26_acceptance.py` — NOT_RUN. Would rewrite the Phase 26 report. Existing status PASS.
+- `python tests_phase27_acceptance.py` — NOT_RUN. Would rewrite the Phase 27 report. Existing status PARTIAL.
+- `python tests_phase28_acceptance.py` — NOT_RUN. Would rewrite the Phase 28 report. Existing status PARTIAL.
+- `python tests_phase29_acceptance.py` — NOT_RUN. Would rewrite the Phase 29 report. Existing status PARTIAL.
+- `python tests_phase30_acceptance.py` — NOT_RUN. Would rewrite the Phase 30 report. Existing status PARTIAL.
+- `python tests_phase31_acceptance.py` — NOT_RUN. Would rewrite the Phase 31 report. Existing status PARTIAL.
+- `python tests_phase32_acceptance.py` — NOT_RUN. Would rewrite the Phase 32 report. Existing status PARTIAL.
+- `python tests_frontmatter.py` — NOT_RUN. pytest is not installed.
+- `python tests_post_extraction.py` — NOT_RUN. It writes the oncology post-extraction pilot directory.

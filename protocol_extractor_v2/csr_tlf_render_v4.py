@@ -8,6 +8,7 @@ import hashlib
 import re
 from typing import Callable
 
+from csr_exc import swallow
 from csr_flush_typography import (
     P_FIG_CAP,
     P_FIG_DESC,
@@ -44,8 +45,8 @@ def table_footnote_text(item) -> str:
         import csr_protocol_ref_scrub as _prs
 
         foot = _prs.scrub_protocol_section_refs(foot)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tlf_render_v4")
     return foot
 
 
@@ -84,6 +85,25 @@ def _tag_home_in_csr_body() -> bool:
     )
 
 
+def _fallback_caption_from_grid(md: str) -> str:
+    """Derive a sensible caption for a table that has no name/caption, from its header row,
+    so no table renders with a blank title (csr-verify: uncaptioned §12.2.2 grade table).
+    Recognises the common CTCAE/severity 'Grade | Description' reference table; otherwise
+    builds a neutral caption from the first two column headers."""
+    first = ""
+    for line in (md or "").splitlines():
+        if line.strip():
+            first = line
+            break
+    cells = [c.strip().lower() for c in first.split("|") if c.strip()]
+    if not cells:
+        return "Table"
+    if "grade" in cells and ("description" in cells or "severity" in " ".join(cells)):
+        return "Adverse Event Severity Grading"
+    heads = [c.title() for c in cells[:2] if c and not c.isdigit()]
+    return "Table: " + " by ".join(heads) if heads else "Table"
+
+
 def render_table_block_v4(
     item,
     *,
@@ -93,6 +113,8 @@ def render_table_block_v4(
 ) -> str:
     """One table: bold caption → summary → verbatim grid → footnotes (normal body, per protocol)."""
     name = table_display_name(item)
+    if not (name or "").strip():
+        name = _fallback_caption_from_grid(getattr(item, "markdown", "") or "")
     foot = table_footnote_text(item)
     md = getattr(item, "markdown", "") or ""
     summ = _trim_summary_redundancy(name, (getattr(item, "summary", None) or "").strip())
@@ -101,8 +123,8 @@ def render_table_block_v4(
             import csr_protocol_ref_scrub as _prs
 
             summ = _prs.scrub_protocol_section_refs(summ)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tlf_render_v4")
     try:
         import csr_table_intelligence as _tic
         import csr_assembly as _asm
@@ -113,8 +135,8 @@ def render_table_block_v4(
             summ = ""
         elif summ and _asm._grid_is_degenerate(md):
             summ = ""
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tlf_render_v4")
     parts: list[str] = []
     if tag_home and not _tag_home_in_csr_body():
         tag_home = False
@@ -131,6 +153,15 @@ def render_table_block_v4(
     except Exception:
         _degenerate = False
     if _degenerate:
+        # The grid could not be parsed into a usable table. Emitting the stub + its orphaned
+        # footnotes only adds noise to the delivered CSR (the data is lost either way, and the
+        # footnotes stranded here read as another table's footnotes under the wrong heading).
+        # So by default render NOTHING for a degenerate table; set CSR_SHOW_BROKEN_TABLES=1 to
+        # restore the "could not be extracted" stub for debugging / source triage.
+        import os as _os
+        if _os.environ.get("CSR_SHOW_BROKEN_TABLES", "0").strip().lower() not in (
+                "1", "true", "yes", "on"):
+            return ""
         parts.append(
             f"<p style='{P_TABLE_SUMMARY}'><i>[Table could not be extracted into a readable grid "
             f"from the source — review the source document and re-extract.]</i></p>")

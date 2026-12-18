@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "cardiology": "VALID",
+  "copd_protocol_with_diabetes_sap": "INVALID",
+  "diabetes": "VALID",
+  "device": "VALID",
+  "amendment_conflict": "REVIEW_REQUIRED",
+  "adapter_identity_statuses": [
+    "UNASSESSED"
+  ],
+  "document_match_is_not_table_identity": true,
+  "scope": "synthetic package gate; oncology package was not reassessed"
+}

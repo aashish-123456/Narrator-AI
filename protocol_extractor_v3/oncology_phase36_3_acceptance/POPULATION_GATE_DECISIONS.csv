@@ -1,0 +1,226 @@
+heading_number,primary_reason,population_status,accepted_for_population,candidate_available,evidence_ids,gate,study_id,heading_text
+1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,TITLE PAGE
+2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,SYNOPSIS
+3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,TABLE OF CONTENTS
+4,HUMAN_REVIEW_REQUIRED,REVIEW_REQUIRED,False,True,"[""EV-SYN-P36-CARD-1001-ABBR""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,LIST OF ABBREVIATIONS & DEFINITION OF TERMS
+5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,ETHICS AND REGULATORY APPROVAL
+5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,INDEPENDENT ETHICS COMMITTEE APPROVAL
+5.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,ETHICAL CONDUCT OF THE STUDY
+5.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,PATIENT INFORMATION AND CONSENT
+5.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,REGULATORY APPROVAL
+6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE
+7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,INTRODUCTION
+7.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,[THERAPEUTIC AREA]
+7.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,RATIONALE FOR THE STUDY
+8,HUMAN_REVIEW_REQUIRED,REVIEW_REQUIRED,False,True,"[""EV-SYN-P36-CARD-1001-OBJ""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,STUDY OBJECTIVES
+9,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,INVESTIGATIONAL PLAN
+9.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,OVERALL STUDY DESIGN AND PLAN
+9.1.1,UNRESOLVED_CONFLICT,REVIEW_REQUIRED,False,True,"[""EV-P34-BASE"", ""EV-P34-BASE2""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,STUDY TIMING
+9.1.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,STUDY LOCATION
+9.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,DISCUSSION OF STUDY DESIGN
+9.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,SELECTION OF STUDY POPULATION
+9.3.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,INCLUSION CRITERIA
+9.3.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,EXCLUSION CRITERIA
+9.3.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT
+9.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,TREATMENTS
+9.4.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,TREATMENTS ADMINISTERED
+9.4.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,DESCRIPTION OF INVESTIGATIONAL PRODUCTS
+9.4.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS
+9.4.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,SELECTION OF DOSES IN THE STUDY
+9.4.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS
+9.4.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,BLINDING
+9.4.7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,PRIOR AND CONCOMITANT THERAPY
+9.4.8,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,TREATMENT COMPLIANCE
+9.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,EFFICACY AND SAFETY VARIABLES
+9.5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,EFFICACY AND SAFETY MEASUREMENTS ASSESSED
+9.5.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,APPROPRIATENESS OF MEASUREMENTS
+9.5.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,EFFICACY VARIABLES
+9.6,EXTRACTION_INCOMPLETE,REVIEW_REQUIRED,False,True,"[""EV-P35-DQ""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,DATA QUALITY ASSURANCE
+9.7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE
+9.7.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,STATISTICAL AND ANALYTICAL PLANS
+9.7.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,DETERMINATION OF SAMPLE SIZE
+9.8,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES
+9.8.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,PROTOCOL AMENDMENTS
+10,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,STUDY POPULATION
+10.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,DISPOSITION OF PATIENTS
+10.2,HUMAN_REVIEW_REQUIRED,REVIEW_REQUIRED,False,True,"[""EV-P35-DEVIATION""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,PROTOCOL DEVIATIONS
+11,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,EFFICACY EVALUATIONS
+11.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,DATA SETS ANALYSED
+11.2,UNRESOLVED_CONFLICT,REVIEW_REQUIRED,False,True,"[""EV-P34-BASE"", ""EV-P34-BASE2""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS
+11.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,MEASUREMENTS OF TREATMENT COMPLIANCE
+11.4,UNRESOLVED_CONFLICT,REVIEW_REQUIRED,False,True,"[""EV-P34-BASE"", ""EV-P34-BASE2""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,STUDY DURATION
+11.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA
+11.5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,ANALYSIS OF EFFICACY
+11.5.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,STATISTICAL/ANALYTICAL ISSUES
+11.5.2.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,HANDLING OF DROPOUTS OR MISSING DATA
+11.5.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,TABULATION OF INDIVIDUAL RESPONSE DATA
+11.5.4,EXPLICITLY_NOT_APPLICABLE,NOT_APPLICABLE,False,True,"[""EV-P35-NA""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,DRUGDOSE AND RELATIONSHIP TO RESPONSE
+11.5.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,BY-PATIENT DISPLAYS
+11.5.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,EFFICACY CONCLUSIONS
+12,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,SAFETY EVALUATION
+12.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,EXTENT OF EXPOSURE
+12.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,ADVERSE EVENTS (AE’s)
+12.2.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,BRIEF SUMMARY OF ADVERSE EVENTS
+12.2.2,HUMAN_REVIEW_REQUIRED,REVIEW_REQUIRED,False,True,"[""EV-P34-AE""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,INCIDENCE OFADVERSE EVENTS
+12.2.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,TREATMENT RELATED ADVERSE EVENTS
+12.2.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,LISTING OF ADVERSE EVENTS BY PATIENTS
+12.3,HUMAN_REVIEW_REQUIRED,REVIEW_REQUIRED,False,True,"[""EV-P34-SAE""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS
+12.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,DEATHS
+12.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,CLINICAL LABORATORY EVALUATION
+12.5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,EVALUATION OF EACH LABORATORY PARAMETER
+12.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,"VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY"
+12.7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,SAFETY CONCLUSIONS
+13,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,DISCUSSION AND OVERALL CONCLUSIONS
+14,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,"TABLES, FIGURES AND GRAPHS"
+15,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,REFERENCES
+16,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-CARD-1001,APPENDICES
+1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,TITLE PAGE
+2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,SYNOPSIS
+3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,TABLE OF CONTENTS
+4,HUMAN_REVIEW_REQUIRED,REVIEW_REQUIRED,False,True,"[""EV-SYN-P36-NEURO-2001-ABBR""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,LIST OF ABBREVIATIONS & DEFINITION OF TERMS
+5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,ETHICS AND REGULATORY APPROVAL
+5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,INDEPENDENT ETHICS COMMITTEE APPROVAL
+5.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,ETHICAL CONDUCT OF THE STUDY
+5.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,PATIENT INFORMATION AND CONSENT
+5.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,REGULATORY APPROVAL
+6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE
+7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,INTRODUCTION
+7.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,[THERAPEUTIC AREA]
+7.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,RATIONALE FOR THE STUDY
+8,HUMAN_REVIEW_REQUIRED,REVIEW_REQUIRED,False,True,"[""EV-SYN-P36-NEURO-2001-OBJ""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,STUDY OBJECTIVES
+9,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,INVESTIGATIONAL PLAN
+9.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,OVERALL STUDY DESIGN AND PLAN
+9.1.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,STUDY TIMING
+9.1.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,STUDY LOCATION
+9.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,DISCUSSION OF STUDY DESIGN
+9.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,SELECTION OF STUDY POPULATION
+9.3.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,INCLUSION CRITERIA
+9.3.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,EXCLUSION CRITERIA
+9.3.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT
+9.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,TREATMENTS
+9.4.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,TREATMENTS ADMINISTERED
+9.4.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,DESCRIPTION OF INVESTIGATIONAL PRODUCTS
+9.4.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS
+9.4.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,SELECTION OF DOSES IN THE STUDY
+9.4.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS
+9.4.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,BLINDING
+9.4.7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,PRIOR AND CONCOMITANT THERAPY
+9.4.8,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,TREATMENT COMPLIANCE
+9.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,EFFICACY AND SAFETY VARIABLES
+9.5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,EFFICACY AND SAFETY MEASUREMENTS ASSESSED
+9.5.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,APPROPRIATENESS OF MEASUREMENTS
+9.5.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,EFFICACY VARIABLES
+9.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,DATA QUALITY ASSURANCE
+9.7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE
+9.7.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,STATISTICAL AND ANALYTICAL PLANS
+9.7.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,DETERMINATION OF SAMPLE SIZE
+9.8,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES
+9.8.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,PROTOCOL AMENDMENTS
+10,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,STUDY POPULATION
+10.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,DISPOSITION OF PATIENTS
+10.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,PROTOCOL DEVIATIONS
+11,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,EFFICACY EVALUATIONS
+11.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,DATA SETS ANALYSED
+11.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS
+11.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,MEASUREMENTS OF TREATMENT COMPLIANCE
+11.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,STUDY DURATION
+11.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA
+11.5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,ANALYSIS OF EFFICACY
+11.5.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,STATISTICAL/ANALYTICAL ISSUES
+11.5.2.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,HANDLING OF DROPOUTS OR MISSING DATA
+11.5.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,TABULATION OF INDIVIDUAL RESPONSE DATA
+11.5.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,DRUGDOSE AND RELATIONSHIP TO RESPONSE
+11.5.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,BY-PATIENT DISPLAYS
+11.5.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,EFFICACY CONCLUSIONS
+12,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,SAFETY EVALUATION
+12.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,EXTENT OF EXPOSURE
+12.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,ADVERSE EVENTS (AE’s)
+12.2.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,BRIEF SUMMARY OF ADVERSE EVENTS
+12.2.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,INCIDENCE OFADVERSE EVENTS
+12.2.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,TREATMENT RELATED ADVERSE EVENTS
+12.2.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,LISTING OF ADVERSE EVENTS BY PATIENTS
+12.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS
+12.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,DEATHS
+12.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,CLINICAL LABORATORY EVALUATION
+12.5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,EVALUATION OF EACH LABORATORY PARAMETER
+12.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,"VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY"
+12.7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,SAFETY CONCLUSIONS
+13,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,DISCUSSION AND OVERALL CONCLUSIONS
+14,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,"TABLES, FIGURES AND GRAPHS"
+15,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,REFERENCES
+16,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-NEURO-2001,APPENDICES
+1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,TITLE PAGE
+2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,SYNOPSIS
+3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,TABLE OF CONTENTS
+4,HUMAN_REVIEW_REQUIRED,REVIEW_REQUIRED,False,True,"[""EV-SYN-P36-ONC-3001-ABBR""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,LIST OF ABBREVIATIONS & DEFINITION OF TERMS
+5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,ETHICS AND REGULATORY APPROVAL
+5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,INDEPENDENT ETHICS COMMITTEE APPROVAL
+5.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,ETHICAL CONDUCT OF THE STUDY
+5.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,PATIENT INFORMATION AND CONSENT
+5.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,REGULATORY APPROVAL
+6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE
+7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,INTRODUCTION
+7.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,[THERAPEUTIC AREA]
+7.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,RATIONALE FOR THE STUDY
+8,HUMAN_REVIEW_REQUIRED,REVIEW_REQUIRED,False,True,"[""EV-SYN-P36-ONC-3001-OBJ""]",accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,STUDY OBJECTIVES
+9,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,INVESTIGATIONAL PLAN
+9.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,OVERALL STUDY DESIGN AND PLAN
+9.1.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,STUDY TIMING
+9.1.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,STUDY LOCATION
+9.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,DISCUSSION OF STUDY DESIGN
+9.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,SELECTION OF STUDY POPULATION
+9.3.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,INCLUSION CRITERIA
+9.3.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,EXCLUSION CRITERIA
+9.3.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT
+9.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,TREATMENTS
+9.4.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,TREATMENTS ADMINISTERED
+9.4.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,DESCRIPTION OF INVESTIGATIONAL PRODUCTS
+9.4.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS
+9.4.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,SELECTION OF DOSES IN THE STUDY
+9.4.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS
+9.4.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,BLINDING
+9.4.7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,PRIOR AND CONCOMITANT THERAPY
+9.4.8,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,TREATMENT COMPLIANCE
+9.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,EFFICACY AND SAFETY VARIABLES
+9.5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,EFFICACY AND SAFETY MEASUREMENTS ASSESSED
+9.5.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,APPROPRIATENESS OF MEASUREMENTS
+9.5.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,EFFICACY VARIABLES
+9.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,DATA QUALITY ASSURANCE
+9.7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE
+9.7.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,STATISTICAL AND ANALYTICAL PLANS
+9.7.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,DETERMINATION OF SAMPLE SIZE
+9.8,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES
+9.8.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,PROTOCOL AMENDMENTS
+10,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,STUDY POPULATION
+10.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,DISPOSITION OF PATIENTS
+10.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,PROTOCOL DEVIATIONS
+11,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,EFFICACY EVALUATIONS
+11.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,DATA SETS ANALYSED
+11.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS
+11.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,MEASUREMENTS OF TREATMENT COMPLIANCE
+11.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,STUDY DURATION
+11.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA
+11.5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,ANALYSIS OF EFFICACY
+11.5.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,STATISTICAL/ANALYTICAL ISSUES
+11.5.2.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,HANDLING OF DROPOUTS OR MISSING DATA
+11.5.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,TABULATION OF INDIVIDUAL RESPONSE DATA
+11.5.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,DRUGDOSE AND RELATIONSHIP TO RESPONSE
+11.5.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,BY-PATIENT DISPLAYS
+11.5.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,EFFICACY CONCLUSIONS
+12,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,SAFETY EVALUATION
+12.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,EXTENT OF EXPOSURE
+12.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,ADVERSE EVENTS (AE’s)
+12.2.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,BRIEF SUMMARY OF ADVERSE EVENTS
+12.2.2,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,INCIDENCE OFADVERSE EVENTS
+12.2.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,TREATMENT RELATED ADVERSE EVENTS
+12.2.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,LISTING OF ADVERSE EVENTS BY PATIENTS
+12.3,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS
+12.4,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,DEATHS
+12.5,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,CLINICAL LABORATORY EVALUATION
+12.5.1,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,EVALUATION OF EACH LABORATORY PARAMETER
+12.6,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,"VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY"
+12.7,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,SAFETY CONCLUSIONS
+13,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,DISCUSSION AND OVERALL CONCLUSIONS
+14,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,"TABLES, FIGURES AND GRAPHS"
+15,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,REFERENCES
+16,SOURCE_NOT_PROVIDED,REVIEW_REQUIRED,False,False,[],accepted_for_population remains false until an authenticated reviewer accepts the section.,SYN-P36-ONC-3001,APPENDICES

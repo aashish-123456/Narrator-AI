@@ -15,6 +15,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
+from csr_exc import swallow
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -53,8 +54,8 @@ def _set_model(name: str) -> None:
         from pip_api.config import get_settings
 
         get_settings.cache_clear()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "benchmark_csr_models_consolidated")
 
 
 def _cell(text: Any, *, source: str = "protocol/extract", gated_markers: tuple[str, ...] = (
@@ -218,8 +219,8 @@ def build_snapshot(model: str, proto, sap, tlf) -> BuildSnapshot:
                     top, proto, sap, tlf_by_section={}, use_llm=True
                 )
             )
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "benchmark_csr_models_consolidated")
 
     cells: dict[str, PopCell] = {}
     cells.update(_title_fields(tp))

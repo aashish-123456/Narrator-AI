@@ -1,0 +1,33 @@
+{
+  "status": "NOT_READY",
+  "target_study": "ELCA-1016",
+  "csr_generation": "NOT_RUN",
+  "reason": "Protocol extraction is processing, and the supplied TLF and SAP are foreign to ELCA-1016.",
+  "authorized_sources": [],
+  "excluded": [
+    {
+      "filename": "Tables and figures.pdf",
+      "classification": "FOREIGN",
+      "eligible": false
+    },
+    {
+      "filename": "SAP_002(Common Warts).pdf",
+      "classification": "FOREIGN",
+      "study_id": "A-101-WART-303",
+      "eligible": false
+    }
+  ],
+  "protocol": {
+    "filename": "coronary artery disease.pdf",
+    "identity": "MATCH",
+    "study_id": "ELCA-1016",
+    "extraction_status": "processing",
+    "eligible_for_csr_evidence": false,
+    "missing_dependencies": ["verified same-study TLF", "verified same-study SAP", "completed protocol extraction"]
+  },
+  "population": {
+    "accepted_for_population": false,
+    "populated": 0
+  },
+  "fabricated_results": false
+}

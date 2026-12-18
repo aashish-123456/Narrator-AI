@@ -1,0 +1,30 @@
+route=LOCAL model=gemma4:latest vision=''
+pdf=c:\Users\aashish\.cursor\projects\c-Users-aashish-Downloads-AI-Tool-Stack\attachments\ceaceebc-c80b-46cf-8d57-47b138c08176\A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf
+extract_pdf (may use cache)...
+pages=267
+layout_tlf_items=44
+missing_captioned_S_tables=[]
+unique_table_names=19
+  - Table
+  - Table 1 Objectives and Endpoints
+  - Table 2:
+  - Table 3. ICEs and Corresponding Strategies
+  - Table 3:
+  - Table 4:
+  - Table 5:
+  - Table 7:
+  - Table S10. Efficacy outcomes for participants with hereditary angioedema with no
+  - Table S11: Adverse events within 3 days of study drug administration (safety ana
+  - Table S1: Primary and secondary efficacy endpoints and definitions
+  - Table S2: Participant location by country (all randomised participants)
+  - Table S3: Demographics and characteristics of participants at baseline (primary 
+  - Table S4: Important protocol deviations (all randomised participants)
+  - Table S5: Characteristics of attacks treated with study drug (primary efficacy a
+  - Table S6: Attacks treated with one or two capsules of study drug and with or wit
+  - Table S7: Secondary efficacy endpoints as measured using AMRA (primary efficacy 
+  - Table S8. Sensitivity analyses for the primary and secondary endpoints in the se
+  - Table S9: Supplemental analyses for the primary endpoint*
+after_dedupe=41 dropped=3 with_footnote=12
+
+REFERENCE (prior good build): ~41 tables after dedupe, 12+ footnotes, recover S1/S6 if missing
+GAP: captioned S-labels still missing without vision recover: []

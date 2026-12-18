@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import study_package_gate as spg
+from csr_exc import swallow
 from tlf_table_detection import (
     TableCandidate,
     _text_layout_score,
@@ -168,8 +169,8 @@ def discover_document(
             for pg in extraction_result.pages:
                 pn = int(getattr(pg, "number", 0))
                 ext_pages[pn] = any(_vt(pg.regions))
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "tlf_page_discovery")
 
     heuristic_pages = set()
     try:
@@ -177,8 +178,8 @@ def discover_document(
             lo, hi = seg["pages"]
             for p in range(lo, hi + 1):
                 heuristic_pages.add(p)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "tlf_page_discovery")
 
     scan_set = set(pages or [])
     scan_set |= set(spg.list_document_table_pages(pdf_bytes))

@@ -16,8 +16,8 @@ TOOL = Path(__file__).resolve().parent / "csr_tool"
 if str(TOOL) not in sys.path:
     sys.path.insert(0, str(TOOL))
 
-ORIGINAL_TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc")
-ORIGINAL_TEMPLATE_HASH = "c2434c646ca4441b06bb0735ead8d1a00e85da8d3fc3bf782dc8f0747875dd77"
+ORIGINAL_TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
+ORIGINAL_TEMPLATE_HASH = "ea5c92f11cebbf9ae9b4136a40da95a1e13782a18f46184c347a4319bfc78fe2"
 MED1_DIR = TOOL / "studies" / "MED1-202201"
 POPPLER_BIN = Path(
     r"C:\Users\aashish\AppData\Local\Microsoft\WinGet\Packages"

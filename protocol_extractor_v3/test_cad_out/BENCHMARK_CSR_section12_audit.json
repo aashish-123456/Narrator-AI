@@ -1,0 +1,2947 @@
+{
+  "accepted": 350,
+  "rejected": 320,
+  "rejections": [
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_22_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_23_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_56_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_139_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_24_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_63_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_25_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:CONCOMITANT_MEDICATION",
+        "WRONG_TABLE_TYPE:CONCOMITANT_MEDICATION_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "CONCOMITANT_MEDICATION_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_69_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_151_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_26_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:TREATMENT_RELATED_AE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "TREATMENT_RELATED_AE_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_84_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_28_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_102_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_187_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_29_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_33_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_34_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_35_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_21_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_32_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_36_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_41_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_50_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_54_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_57_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_58_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_64_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_65_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_69_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_70_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_71_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_118_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_133_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_136_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_137_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_140_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_141_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_147_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_151_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_152_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_153_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_205_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_206_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_22_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_23_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_24_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_63_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_25_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:CONCOMITANT_MEDICATION",
+        "WRONG_TABLE_TYPE:CONCOMITANT_MEDICATION_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "CONCOMITANT_MEDICATION_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_69_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_151_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_26_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:TREATMENT_RELATED_AE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "TREATMENT_RELATED_AE_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_84_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_27_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_28_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_29_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_33_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_34_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_21_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_32_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_36_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_41_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_50_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_54_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_58_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_64_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_65_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_69_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_70_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_71_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_118_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_133_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_136_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_137_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_147_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_151_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_152_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_153_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_205_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_206_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_22_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_23_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_24_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_63_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_25_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:CONCOMITANT_MEDICATION",
+        "WRONG_TABLE_TYPE:CONCOMITANT_MEDICATION_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "CONCOMITANT_MEDICATION_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_69_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_151_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_84_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_27_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_28_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_29_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_33_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_34_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_21_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_32_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_36_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_41_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_50_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_54_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_58_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_64_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_65_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_69_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_70_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_71_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_118_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_133_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_136_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_137_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_147_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_151_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_152_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_153_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_205_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_206_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_22_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_23_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_56_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_139_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_24_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_63_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_25_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:CONCOMITANT_MEDICATION",
+        "WRONG_TABLE_TYPE:CONCOMITANT_MEDICATION_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "CONCOMITANT_MEDICATION_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_69_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_151_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_84_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_27_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_28_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_102_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_187_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_29_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_33_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_34_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_35_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_21_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_32_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_36_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_41_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_50_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_54_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_57_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_58_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_64_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_65_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_69_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_70_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_71_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_118_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_133_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_136_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_137_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_140_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_141_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_147_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_151_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_152_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_153_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_205_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_206_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_22_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_23_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_56_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_139_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_24_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_63_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_25_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:CONCOMITANT_MEDICATION",
+        "WRONG_TABLE_TYPE:CONCOMITANT_MEDICATION_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "CONCOMITANT_MEDICATION_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_69_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_151_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_26_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:TREATMENT_RELATED_AE_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "TREATMENT_RELATED_AE_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_84_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_27_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_28_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_102_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_187_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_29_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_33_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_34_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_35_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_21_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_32_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_36_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_41_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_50_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_54_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_57_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_58_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_64_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_65_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_69_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_70_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_71_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_118_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_133_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_136_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_137_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_140_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_141_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_147_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_151_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_152_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_153_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_205_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_206_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_22_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_23_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_56_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_139_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_24_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_63_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_25_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:CONCOMITANT_MEDICATION",
+        "WRONG_TABLE_TYPE:CONCOMITANT_MEDICATION_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "CONCOMITANT_MEDICATION_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_69_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_151_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_26_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:TREATMENT_RELATED_AE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "TREATMENT_RELATED_AE_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_84_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_27_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_28_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_102_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_187_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_29_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_33_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_34_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_35_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_21_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_32_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_36_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_41_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_50_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_54_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_57_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_58_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_64_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_65_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_69_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_70_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_71_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_118_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_133_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_136_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_137_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_140_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_141_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_147_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_151_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_152_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_153_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_205_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_206_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_22_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_23_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_56_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_139_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_24_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_63_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_25_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:CONCOMITANT_MEDICATION",
+        "WRONG_TABLE_TYPE:CONCOMITANT_MEDICATION_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "CONCOMITANT_MEDICATION_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_69_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_151_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_26_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:TREATMENT_RELATED_AE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "TREATMENT_RELATED_AE_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_84_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_27_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_28_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_102_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_187_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_29_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_33_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_34_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_35_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_21_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_32_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_36_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_41_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_50_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_54_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_57_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_58_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_64_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_65_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_69_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_70_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_71_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_118_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_133_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_136_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_137_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_140_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_141_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_INCIDENCE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_INCIDENCE_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_147_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_151_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_152_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_153_0",
+      "reasons": [
+        "FORBIDDEN_ROLE:ECG",
+        "WRONG_TABLE_TYPE:ECG_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "ECG_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_205_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_206_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+﻿==== tests_phase36_5_review.py ====
+PASS test_loaded_document_keeps_source_locations
+PASS test_safety_statements_stay_on_their_sections
+PASS test_gate_paths_do_not_populate
+PASS test_other_study_evidence_is_not_applied
+4 passed, 0 failed, 4 total
+
+==== tests_phase36_4_coverage.py ====
+PASS test_coverage_stages_are_distinct
+PASS test_foreign_study_is_not_assigned
+PASS test_source_association_isolates_studies_and_versions
+PASS test_review_fails_closed_and_does_not_populate
+PASS test_eligibility_does_not_authorize_population
+PASS test_location_unavailable_is_explicit
+PASS test_explicit_conflict_and_contract_gaps
+PASS test_summary_does_not_count_populated
+8 passed, 0 failed, 8 total
+
+==== tests_phase36_3_integrity.py ====
+PASS test_placeholder_zeros_are_not_verified_results
+PASS test_diagnostic_leak_detected_and_classified
+PASS test_populated_stays_zero_without_authenticated_review
+PASS test_ethics_boilerplate_is_not_a_verified_study_fact
+PASS test_regression_fixtures_remain_gated
+5 passed, 0 failed, 5 total
+
+==== tests_phase36_2_quality.py ====
+PASS test_title_page_report_date_is_unresolved_not_complete
+PASS test_synopsis_empty_result_is_not_verified
+PASS test_neurology_sponsor_not_invented
+PASS test_consistency_keeps_planned_n_conflict_and_foreign_out
+PASS test_section_quality_conflict_and_zero_event
+PASS test_percentage_and_sae_table_placement
+PASS test_sae_not_routed_to_ae_incidence
+PASS test_safety_conclusions_do_not_invent_measures
+PASS test_regression_fixtures_remain_explicit
+9 passed, 0 failed, 9 total
+
+==== tests_phase36_1_repair.py ====
+PASS test_map_evidence_adapter_and_cases
+PASS test_title_page_rejects_spreadsheet_headers_and_keeps_missing_fields
+PASS test_label_separators_and_unusable_values
+PASS test_idempotency_contract_is_semantic
+NOTE Word COM DOCX archives are not required to be byte-identical.
+4 passed, 0 failed, 4 total
+

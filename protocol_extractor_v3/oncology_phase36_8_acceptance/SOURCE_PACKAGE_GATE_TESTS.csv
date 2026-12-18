@@ -1,0 +1,11 @@
+case,expected,actual,eligible_for_elca_1016_csr,status,evidence
+ELCA-1016 protocol text identity,MATCH on study-id text,MATCH,false,PASS,"Page 1 text and the repeated header contain Study Protocol Number ELCA-1016, Spectranetics Corporation, Version 1.0. Filename was not the identity. Extraction status remains processing, so the file is not evidence-ready."
+Tables and figures.pdf,FOREIGN and quarantined,FOREIGN,false,PASS,tests_phase36_7_package.py test_real_mixed_package_is_invalid
+SAP_002(Common Warts).pdf,FOREIGN A-101-WART-303,FOREIGN,false,PASS,"Candidate A-101-WART-303. FOREIGN cannot be confirmed into the ELCA-1016 package."
+Mixed package can_generate,false INVALID,false INVALID,false,PASS,tests_phase36_7_package.py
+Protocol only can_generate,false INCOMPLETE,false INCOMPLETE,false,PASS,test_protocol_only_package_cannot_generate
+Unknown identity is not a match,UNKNOWN or FOREIGN stays non-MATCH,FOREIGN for the colon-form wart protocol id,false,PASS,test_protocol_colon_label_is_not_unknown
+Advisory default unchanged,foreign package proceeds past the gate to a later template error,StudyPackageBlocked not raised,false,PASS,test_fill_template_foreign_package_NOT_blocked_by_default
+Enforced hard block unchanged,CSR_ENFORCE_STUDY_PACKAGE=1 raises before a document write,StudyPackageBlocked INVALID,false,PASS,test_enforced_export_blocks_before_a_document_is_written
+Incomplete extract hidden from library,processing row omitted,filename absent from list_library,false,PASS,test_incomplete_cad_extract_is_not_library_ready
+POPULATED,0,0,false,PASS,No CSR composition was run. Review-gate tests keep accepted_for_population false.

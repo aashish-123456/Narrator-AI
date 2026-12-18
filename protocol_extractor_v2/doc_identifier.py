@@ -53,6 +53,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 
 # --------------------------------------------------------------------------- data model
@@ -160,8 +161,8 @@ def _read_pages(pdf_bytes: bytes, max_pages: int = 60,
         try:
             if page.rect.width > page.rect.height * 1.05:
                 land += 1
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "doc_identifier")
         if i in tbl_idxs:
             scanned += 1
             try:

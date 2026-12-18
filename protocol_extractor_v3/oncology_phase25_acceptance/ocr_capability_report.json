@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED",
+  "ocr_executed": false,
+  "fixture_present": true,
+  "tesseract_on_path": false,
+  "prerequisite": "A local tesseract binary on PATH, with English language data. pytesseract is not installed. No hosted OCR service was called."
+}

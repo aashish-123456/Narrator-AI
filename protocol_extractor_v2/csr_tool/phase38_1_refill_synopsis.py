@@ -19,6 +19,7 @@ import csr_builder
 import csr_export as ce
 import csr_synopsis
 import pip_bridge
+from csr_exc import swallow
 
 
 def main() -> int:
@@ -66,18 +67,18 @@ def main() -> int:
                 try:
                     t.Rows(1).HeadingFormat = False
                     t.Rows.AllowBreakAcrossPages = True
-                except Exception:
-                    pass
-        except Exception:
-            pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_tool/phase38_1_refill_synopsis")
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tool/phase38_1_refill_synopsis")
         doc.Save()
         doc.Close()
         print(f"§2 Synopsis refilled ({n} cells, {time.time() - t0:.1f}s total)")
     finally:
         try:
             word.Quit()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tool/phase38_1_refill_synopsis")
     return 0
 
 

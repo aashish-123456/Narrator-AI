@@ -1,0 +1,15 @@
+PASS test_authorization_is_absent_and_blocks_identity_changes
+PASS test_accepting_a_mapping_does_not_confirm_identity
+PASS test_unresolved_and_deferred_preserve_unassessed
+PASS test_ambiguous_candidates_cannot_be_accepted_by_row_order
+PASS test_duplicates_invalid_payloads_and_table_content_are_safe
+FAIL test_nineteen_candidates_stay_pending_and_prior_artifacts_remain
+5 passed, 1 failed, 6 total
+
+Traceback (most recent call last):
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase14_reviewer_adjudication.py", line 319, in <module>
+    globals()[name]()
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase14_reviewer_adjudication.py", line 227, in test_nineteen_candidates_stay_pending_and_prior_artifacts_remain
+    rows = [loaded[item] for item in ids]
+            ~~~~~~^^^^^^
+KeyError: 'EV-000789'

@@ -37,6 +37,7 @@ COMPOSITE_JSON = ROOT / "composite_out" / "composite_phase_a.json"
 
 sys.path.insert(0, str(ROOT))
 import study_package_gate as spg  # noqa: E402
+from csr_exc import swallow
 
 
 def sha256_file(path: Path) -> str:
@@ -61,8 +62,8 @@ def count_tables_on_page(pg) -> int:
             ]
             if len(populated) >= 2:
                 n += 1
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "scripts/run_phase36_12_tlf_acceptance")
     return n
 
 
@@ -196,7 +197,7 @@ def main() -> int:
     protected = {}
     pip = ROOT / "pip_bridge.py"
     tpl = Path(spg.__file__).parent / ".."  # noqa
-    tpl_path = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc")
+    tpl_path = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
     if not tpl_path.is_file():
         tpl_path = Path(getattr(__import__("csr_export", fromlist=["DEFAULT_TEMPLATE"]), "DEFAULT_TEMPLATE", ""))
     protected["pip_bridge_sha256"] = sha256_file(pip) if pip.is_file() else "MISSING"

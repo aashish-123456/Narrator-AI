@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED_NOT_CONFIGURED",
+  "browser_tested": false,
+  "oidc_operational": false,
+  "auth_secrets_configured": false,
+  "oidc_settings": {
+    "redirect_uri": "absent",
+    "cookie_secret": "absent",
+    "client_id": "absent",
+    "client_secret": "absent",
+    "server_metadata_url": "absent"
+  },
+  "redirect_uri": "absent",
+  "blocker": "OIDC submissions are disabled. Configuration is incomplete. Missing: redirect_uri, cookie_secret, client_id, client_secret, server_metadata_url. No provider registration is available, and a typed reviewer name is not accepted.",
+  "scope": "configuration inspection only; no browser session and no login"
+}

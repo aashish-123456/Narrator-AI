@@ -10,6 +10,7 @@ import os
 import re
 import urllib.error
 import urllib.request
+from csr_exc import swallow
 
 DEFAULT_LOCAL = "http://127.0.0.1:11434"
 MODEL = os.environ.get("CSR_ASSEMBLY_MODEL", "gemma4:latest")
@@ -235,8 +236,8 @@ def generate_table_summary(tid: str, title: str, rows: list[list[str]], footnote
             paras = [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
             if paras and len(paras[0].split()) >= 60:
                 return paras[0]
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_rulebook_llm")
     return _deterministic_table_summary(tid, title, rows, footnote)
 
 

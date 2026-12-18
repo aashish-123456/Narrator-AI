@@ -51,6 +51,7 @@ from pip_bridge import (
 )
 from table_render import table_html, table_json, table_pdf
 from csr_upload_service import process_upload, public_ingestion, upload_disposition
+from csr_exc import swallow
 
 STAGES = [
     ("classification", "Classify"), ("layout", "Layout"), ("text", "Text"),
@@ -1200,8 +1201,8 @@ def _strip_old_protocol_versions(data: bytes, name: str) -> bytes:
             _ca = run_phase_a(data, source_filename=name)
             st.session_state["composite_analysis"] = _ca.to_dict()
             st.session_state.pop("tlf_intelligence", None)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "pdf_extractor_ui")
         cleaned, rep = _spg.strip_superseded_protocol_versions(data)
     except Exception:
         return data
@@ -1219,8 +1220,8 @@ def _strip_old_protocol_versions(data: bytes, name: str) -> bytes:
             stmt = _spg.amendment_statement(rep)
             if stmt and not (st.session_state.get("csr_sec981") or "").strip():
                 st.session_state["csr_sec981"] = stmt
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "pdf_extractor_ui")
         return cleaned
     if len(st.session_state.get("csr_build_units") or []) >= 2:
         n_units = len(st.session_state["csr_build_units"])
@@ -1258,8 +1259,8 @@ def _register_version_amendment(result, rep) -> None:
         stmt = _spg.amendment_statement(rep)
         if stmt:
             st.session_state.setdefault("csr_sec981_by_doc", {})[getattr(result, "document_id", "")] = stmt
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pdf_extractor_ui")
 
 
 def _run(uploaded, *, kind: str = "protocol", force: bool = False) -> None:
@@ -1744,8 +1745,8 @@ def _csr(r: ExtractionResult) -> None:
         _stmt = _byd.get(getattr(by["protocol"], "document_id", "")) if by["protocol"] else ""
         if _stmt and not (st.session_state.get("csr_sec981") or "").strip():
             st.session_state["csr_sec981"] = _stmt
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pdf_extractor_ui")
 
     # COMBINED Protocol+SAP: when no separate SAP was uploaded but the protocol document embeds SAP
     # content, use that same document as the SAP source so every SAP-derived section (Synopsis
@@ -1762,8 +1763,8 @@ def _csr(r: ExtractionResult) -> None:
                 by["protocol"], getattr(by["protocol"], "document_id", "DOC"))
             if _tlf_view is not None:
                 by["tlf"].append(_tlf_view)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "pdf_extractor_ui")
 
     proto = by["protocol"]
     # Load .env + LLM bridge before any CSR build (Streamlit may import this module first).
@@ -1776,8 +1777,8 @@ def _csr(r: ExtractionResult) -> None:
         from phase37_performance_optimization import phase37_ui as _p37_ui
 
         _p37_ui.render_performance_panel()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pdf_extractor_ui")
 
     st.session_state.pop("_csr_live_console", None)
     _live_cjid = st.session_state.get("csr_content_job_id")
@@ -1814,8 +1815,8 @@ def _csr(r: ExtractionResult) -> None:
                 _981 = csr_builder.extract_sec981_protocol_text(proto, title_page=_tp)
                 if _981:
                     st.session_state["csr_sec981"] = _981
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "pdf_extractor_ui")
 
     def _build_tlf(progress=None, live_log=None):
         # Collect layout + vision tables (Table S*, protocol Table 1/II/14.1, …) from every source.
@@ -1866,8 +1867,8 @@ def _csr(r: ExtractionResult) -> None:
                     )
                     _tlf_st = _fp.identity_status
                     break
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "pdf_extractor_ui")
         n = len(items) or 1
         # Apply cached summaries immediately; the uncached ones are independent text calls, so
         # summarise them CONCURRENTLY instead of one-after-another (cache keeps rebuilds instant).
@@ -2032,8 +2033,8 @@ def _csr(r: ExtractionResult) -> None:
                              f.reasoning, f.word_target, f.layman)
         try:
             csr_figures.cross_validate(figs, st.session_state.get("csr_tlf_built", []))
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "pdf_extractor_ui")
 
     def _build_sap():
         # SAP §3.10 (Efficacy Endpoints) + §3.11 (Safety Analyses) -> CSR §9.5.1.
@@ -2056,8 +2057,8 @@ def _csr(r: ExtractionResult) -> None:
             if k.startswith("csr_") or (_pid and k.endswith(_pid)):
                 try:
                     snap[k] = st.session_state[k]
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "pdf_extractor_ui")
         return snap
 
     def _apply_csr_content_snapshot(snap: dict | None) -> None:
@@ -2135,8 +2136,8 @@ def _csr(r: ExtractionResult) -> None:
         timing_md = _timer.summary_md()
         try:
             _cbt.write_report(_timer)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "pdf_extractor_ui")
         _p37_dir = _p37.finish_session_recorder(
             _p37_rec, _timer, st.session_state, role="content")
         if _p37_dir is not None:
@@ -2733,8 +2734,8 @@ def _csr_figures_view() -> None:
             try:
                 if getattr(f, "png", None):
                     st.image(f.png, width=430)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "pdf_extractor_ui")
             # #11 structured figure-understanding — the checklist answers behind the prose (audit).
             rz = getattr(f, "reasoning", {}) or {}
             if rz:
@@ -3052,8 +3053,8 @@ def _csr_table_review_panel(tlf_items, page, proto):
             snap = csr_composition.finalize_snapshot(comp)
             try:
                 csr_composition.save_snapshot(snap)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "pdf_extractor_ui")
             st.session_state["csr_comp_saved_ver"] = comp.version
             st.success(f"Finalized composition {snap['composition_version']} "
                        f"({sel} table(s) selected) — the CSR build will use this selection.")
@@ -3257,8 +3258,8 @@ def _composite_document_workspace() -> None:
                 st.markdown("**Document relationships**")
                 for e in graph["edges"][:8]:
                     st.caption(f"{e['from']} —{e['type']}→ {e['to']}")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "pdf_extractor_ui")
         _blob = comp
         import json as _json
         st.download_button(
@@ -3602,10 +3603,6 @@ def _csr_export(page, tlf_items, sap_951=None, sap_doc=None, sap_url="", abbr_ro
     )
     _confs = st.session_state.get("pkg_confirmations", [])
     _can_build = can_export and _content_ready and _step1_done and _n_tlf_ready > 0
-    # Cloud/Linux hosts have no Microsoft Word → the in-app Word build (win32com) can't run there.
-    # Auto-detect (non-Windows ⇒ cloud) or force via CSR_CLOUD_MODE; route users to the export bundle.
-    _cloud_flag = _os.environ.get("CSR_CLOUD_MODE", "").strip().lower()
-    _cloud_mode = (_cloud_flag in ("1", "true", "yes", "on")) if _cloud_flag else (_os.name != "nt")
 
     import csr_composer_export as _cref
     import csr_ui_jobs as _cjobs_export
@@ -3704,15 +3701,11 @@ def _csr_export(page, tlf_items, sap_951=None, sap_doc=None, sap_url="", abbr_ro
     _export_running = bool(_ejid and _ejob and _ejob.status == "running")
     _have_export = bool((st.session_state.get("csr_export") or {}).get("docx"))
     _build_csr_label = "Rebuild CSR" if _have_export and not _export_running else "Build CSR"
-    if _cloud_mode:
-        st.info("☁️ Cloud mode — Microsoft Word isn't available on this host, so the in-app Word "
-                "build is disabled. Use **⬇ Export bundle** below, then run "
-                "`narrator_local_export.py <bundle.zip>` on a Windows machine with Word.")
     if _have_export and not _export_running:
         st.caption("A CSR export is already in this session — downloads are in **§4** below. "
                    "Use **Rebuild CSR** only when Step 1 content or TLF routing changed.")
     if st.button(_build_csr_label, type="primary",
-                 disabled=not _can_build or _export_running or _cloud_mode,
+                 disabled=not _can_build or _export_running,
                  help=(None if _can_build and not _export_running else (
                      "A CSR export is already running in the background."
                      if _export_running else (
@@ -3733,47 +3726,6 @@ def _csr_export(page, tlf_items, sap_951=None, sap_doc=None, sap_url="", abbr_ro
                     st.error(f"⛔ {e}", icon="⛔")
                 except Exception as e:
                     st.error(f"CSR build failed — {type(e).__name__}: {e}")
-
-    # ---- Hybrid cloud→local export: package everything the Word build needs into one .zip so
-    #      the .docx can be produced on a Windows machine with Word. Streamlit Cloud / Linux
-    #      cannot run Word COM, so there the heavy build runs in the cloud and Word runs locally
-    #      via narrator_local_export.py. Harmless on Windows (an alternative to in-app export). ----
-    with st.expander("⬇ Export bundle — build the .docx locally (for cloud / no-Word hosts)",
-                     expanded=_cloud_mode):
-        st.caption(
-            "Packages this CSR's inputs (extraction result, TLF, figures, sections, template) "
-            "into one .zip. Download it, then on a Windows machine with Microsoft Word run "
-            "`narrator_local_export.py <bundle.zip>` to produce the .docx. Lets the slow build "
-            "run in the cloud while Word runs on your machine.")
-        if st.button("Prepare export bundle", key="prepare_export_bundle_btn",
-                     disabled=not _can_build):
-            try:
-                import csr_export_bundle as _ceb
-                _pr = st.session_state.get("pip_result")
-                _bslug = _protocol_slug(_pr) if _pr is not None else "CSR"
-                _bundle_bytes = _ceb.make_bundle(
-                    st.session_state,
-                    slug=_bslug, page=page, pkg_docs=_pkg_docs, tlf_items=tlf_items,
-                    figures=figures, synopsis=synopsis, objectives=objectives, soa=soa,
-                    sap_doc=sap_doc, sap_951=sap_951, sap_url=sap_url, sec5=sec5, sec6=sec6,
-                    sec912=sec912, sec981=sec981, centres=centres, sec945=sec945,
-                    sec5_subs=sec5_subs, sec6_subs=sec6_subs, personnel=personnel,
-                    signatures=signatures, composition=composition, comp_version=comp_version,
-                    section95_model=section95_model, abbr_rows=abbr_rows, manual_fill=_manual_fill,
-                    package_confirmations=_confs,
-                    use_composition=bool(st.session_state.get("csr_use_composition", False)),
-                )
-                st.session_state["csr_export_bundle"] = _bundle_bytes
-                st.session_state["csr_export_bundle_name"] = f"{_bslug}_export_bundle.zip"
-                st.success(f"Bundle ready — {len(_bundle_bytes) / 1_048_576:.1f} MB", icon="✅")
-            except Exception as e:
-                st.error(f"Could not prepare bundle — {type(e).__name__}: {e}")
-        _bb = st.session_state.get("csr_export_bundle")
-        if _bb:
-            st.download_button(
-                "Download export bundle (.zip)", _bb,
-                file_name=st.session_state.get("csr_export_bundle_name", "CSR_export_bundle.zip"),
-                mime="application/zip", key="download_export_bundle_btn")
 
     # ---- Experimental: the Zuality rulebook engine (requires OIDC + a production LLM; without
     #      them it emits only its template fallbacks, so it is NOT the default build path). ----
@@ -4396,8 +4348,8 @@ def _sec6_personnel() -> dict:
             for k, v in (_s6.extract_section6_personnel_from_protocol(_proto) or {}).items():
                 if v and str(v).strip():
                     out.setdefault(k, str(v).strip())
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pdf_extractor_ui")
     # ensure the fixed table rows are present (even if blank) so their status is explicit
     counts: dict = {}
     for role in _SEC6_PERSONNEL:
@@ -4560,8 +4512,8 @@ def _csr_signatures_view() -> None:
             if up is not None:
                 try:
                     st.session_state[f"csr_sig_bytes_{sid}"] = up.getvalue()
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "pdf_extractor_ui")
             if st.session_state.get(f"csr_sig_bytes_{sid}"):
                 st.image(st.session_state[f"csr_sig_bytes_{sid}"], width=180,
                          caption="Affixed after “Signed:”")
@@ -4766,8 +4718,8 @@ def _build_contexts(page, proto, sap, tlf, *, use_llm: bool = False) -> dict:
         route = _s11.efficacy_tlf_routing(tlf, study_ctx=getattr(page, "study_context", None))
         for sec, items in route.items():
             tlf_by_section[sec] = [getattr(it, "name", "") for it in items]
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pdf_extractor_ui")
     try:
         import csr_subsection_tlf_coverage as _cov
 
@@ -4777,8 +4729,8 @@ def _build_contexts(page, proto, sap, tlf, *, use_llm: bool = False) -> dict:
         tlf_by_section = _cov.merge_tlf_by_section(
             _cov.tlf_names_by_section(cov), tlf_by_section
         )
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "pdf_extractor_ui")
     out: dict = {}
     for top in ("10", "11", "12"):
         out.update(_CS.build_section_contexts(top, proto, sap, tlf_by_section, use_llm=use_llm))
@@ -5529,8 +5481,8 @@ def _section12_results_panel(page) -> None:
                 st.caption(f"✅ Reconciliation PASS — {rec['arms_checked']} arm(s) checked "
                            "(n/N/% arithmetic + impossible-count + cross-section population + "
                            "cross-subsection death counts).")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "pdf_extractor_ui")
         # MACE reconstruction (#23): protocol MACE definition → components located across validated
         # §12 findings (distributed tables). Study-independent; counts only from the TLF.
         try:
@@ -5551,8 +5503,8 @@ def _section12_results_panel(page) -> None:
                         st.markdown(f"<div style='font-size:.82rem'>{mk} <b>{_esc(c['phrase'])}</b>"
                                     + (f" — {where}" if where else " — <i>no validated result</i>")
                                     + "</div>", unsafe_allow_html=True)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "pdf_extractor_ui")
         for sec, d in r["subsections"].items():
             icon = {"EXTRACTED": "✅", "PARTIAL": "🟨", "PROTOCOL_ONLY": "📘",
                     "SOURCE_CONFLICT": "⚠️", "NO_VALID_SOURCE_EVIDENCE": "⛔"}.get(d["status"], "")
@@ -6105,8 +6057,8 @@ def _csr_section11_view(r: ExtractionResult, page) -> None:
                     md = _m.render_efficacy_results(model, tlf)
                     if md.strip():
                         st.markdown(md)
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "pdf_extractor_ui")
             else:
                 st.caption("Build the §9.5.3 efficacy-variable model to generate the per-variable "
                            "efficacy-results narrative here.")

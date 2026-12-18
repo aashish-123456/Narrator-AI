@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 _STOP = {"the", "and", "for", "with", "from", "study", "patient", "patients", "subject",
          "subjects", "efficacy", "endpoint", "endpoints", "variable", "variables", "outcome",
@@ -331,8 +332,8 @@ def link_tlf(variables, tlf_items=None, figures=None, study_ctx=None) -> None:
         import study_context as _sc
         if study_ctx is not None and getattr(study_ctx, "known", False) and tlf_items:
             tlf_items, _rej = _sc.gate_items(tlf_items, study_ctx, section="9.5")
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section95_model")
     for v in variables:
         terms = _salient(v.name)
         rel = _rel(v.classification)
@@ -358,8 +359,8 @@ def link_tlf(variables, tlf_items=None, figures=None, study_ctx=None) -> None:
                                         if v.sap_population else ""))[:400]
                     if "9.5" not in f.section_assignments:
                         f.section_assignments.append("9.5")
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_section95_model")
         if not v.related_tables and not v.related_figures and v.status == "VALIDATED":
             v.status = "NO_RELATED_TLF_FOUND"    # don't overwrite a SOURCE_CONFLICT
 

@@ -132,6 +132,16 @@ _SEMANTIC_PROFILES = {
         "statuses": ["MIXED"], "domain": "safety", "artifacts": ["TABLE", "FIGURE", "LISTING"],
         "missing": "CHILD_SECTION_STATUS",
         "rules": ["each child safety subdomain requires independently relevant evidence"]},
+    "concomittant medication": {
+        "purpose": "Document concomitant medications reported during the study safety evaluation.",
+        "types": ["TEXT", "TABLE"], "sources": ["PROTOCOL", "SAP", "TLF"], "statuses": ["MIXED"],
+        "domain": "safety", "artifacts": ["TABLE"], "missing": "NOT_APPLICABLE",
+        "rules": ["prior and concomitant therapy rules live in Section 9.4.7"]},
+    "concomitant medication": {
+        "purpose": "Document concomitant medications reported during the study safety evaluation.",
+        "types": ["TEXT", "TABLE"], "sources": ["PROTOCOL", "SAP", "TLF"], "statuses": ["MIXED"],
+        "domain": "safety", "artifacts": ["TABLE"], "missing": "NOT_APPLICABLE",
+        "rules": ["prior and concomitant therapy rules live in Section 9.4.7"]},
     "safety conclusions": {
         "purpose": "Synthesize only validated safety findings already presented in Section 12.",
         "types": ["TEXT"], "sources": ["TLF", "SAP", "PROTOCOL"], "statuses": ["MIXED"],

@@ -14,6 +14,7 @@ This module lives outside `study_context.py` on purpose: the study library is le
 from __future__ import annotations
 
 import re
+from csr_exc import swallow
 
 # letter(s)-digits-WORD[-digits], e.g. A-101-WART-303 / ABC-12-EXT-1. Requires an alphabetic
 # segment BETWEEN two number groups (or after the first), which excludes ISO-14155, COVID-19 and
@@ -46,8 +47,8 @@ def accepted(text: str, study_ctx) -> bool:
         import study_context as _sc
         if not _sc.validate_source_identity(text or "", study_ctx).accepted:
             return False                                  # base gate already rejected it
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "study_gate")
     # local multi-segment foreign-code check
     try:
         cores = set(getattr(study_ctx, "id_cores", set()) or set())

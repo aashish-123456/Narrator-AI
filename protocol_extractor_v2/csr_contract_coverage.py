@@ -1,13 +1,13 @@
 """Coverage of the regulatory CSR template against expected-content contracts.
 
 The inventory is the heading set the Word exporter actually writes into
-Clinical_Study_Report_template_Version 2.0, plus the canonical ICH-E3 contract
+Clinical_Study_Report_template_03.12.2026, plus the canonical ICH-E3 contract
 headings. A heading is interpreted from its title and parent, not from its number.
 Custom titles that only match the generic family stay unresolved.
 """
 from __future__ import annotations
 
-# Headings read from Clinical_Study_Report_template_Version 2.0.doc (Heading styles).
+# Headings read from Clinical_Study_Report_template_03.12.2026.doc (Heading styles).
 # Numbers are the exporter's display numbers. The contract id is still the title path.
 EXPORTER_TEMPLATE_HEADINGS = [
     ("1", "Title Page", ""),

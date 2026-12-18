@@ -34,6 +34,7 @@ from typing import Optional
 # Two extra constants for single-source direct actions are also defined here;
 # they behave like USE_DIRECT_SOURCE restricted to the named source type.
 # ---------------------------------------------------------------------------
+from csr_exc import swallow
 from csr_population_map import (
     USE_DIRECT_SOURCE,
     USE_DIRECT_TLF,
@@ -306,8 +307,8 @@ def _provenance_of(item) -> dict:
     if callable(prov):
         try:
             return prov()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_section_builder")
     return {"source_document": getattr(item, "source_document", ""),
             "source_type": getattr(item, "source_type", ""),
             "source_origin": getattr(item, "source_origin", "SEPARATE_DOCUMENT"),

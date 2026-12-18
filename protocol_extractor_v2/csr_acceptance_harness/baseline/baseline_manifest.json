@@ -1,0 +1,16 @@
+{
+  "source": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_tool\\Deucrictibant_reference_build.docx",
+  "size_bytes": 1663077,
+  "binary_sha256": "bfeccea8b605df18bcdd66f9782490c8d286a6b78a8eeded3179e40ccfa6790e",
+  "structural": {
+    "combined": "b3b510c877a153e5c797ef1bcb0c099a0f1d9f5c81a43ad9919a11e4192ff7fb",
+    "text_len": 385452,
+    "para_count": 1,
+    "part_hashes": {
+      "word/document.xml": "89471798805ff1a0ea09f88b8fe4b8f03a68f2899905b990fe51c149f2bf2587",
+      "word/endnotes.xml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "word/footer1.xml": "718a24b1e1ce24f3b0ffa86b1b299479fd0c466475e0fbdaaceb37f1b3596fc9",
+      "word/footnotes.xml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

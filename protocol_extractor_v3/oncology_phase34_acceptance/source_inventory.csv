@@ -1,0 +1,7 @@
+study_id,document_id,document_type,title,version,format,extraction_status,page_count,record_count,eligible,source_hash,warning,heading_numbers
+SYN-P34-8801,protocol,PROTOCOL,Synthetic protocol,synthetic-1,pdf,PASS,1,,True,,extract_pdf recovered the study identifier and the primary objective from the text layer.,[]
+SYN-P34-8801,sap,SAP,Synthetic SAP,synthetic-1,pdf,PARSED,1,,True,,,[]
+SYN-P34-8801,results,TLF,Synthetic result tables,synthetic-1,structured-record,PARSED,,10,True,,,[]
+SYN-P34-8801,disposition,DATASET,Disposition,synthetic-1,csv,PARSED,,1,True,,,[]
+SYN-P34-8801,deviations,PROTOCOL,Deviations,synthetic-1,pdf,FAILED,1,,True,,Extraction failed. The file was not treated as empty.,"[""10.2""]"
+SYN-OTHER-9999,foreign,TLF,Foreign efficacy,,pdf,NOT_USED,,,False,,,[]

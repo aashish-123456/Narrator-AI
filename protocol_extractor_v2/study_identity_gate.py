@@ -20,6 +20,7 @@ CLI: python study_identity_gate.py --protocol p.pdf [--sap s.pdf] [--tlf t.pdf .
 """
 import argparse, json, math, re, subprocess
 from collections import Counter
+from csr_exc import swallow
 
 STOP = set("""a an the and or of to in on for with by at from as is are was were be been being this that these those
 it its into than then there their such any all each other more most less least per not no nor only also may might will shall
@@ -56,8 +57,8 @@ def text(path, pages=None):
         t = _text_from_bytes(raw, pages=pages)
         if t.strip():
             return t
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "study_identity_gate")
     try:
         args = ["pdftotext", "-layout"]
         if pages:
@@ -109,8 +110,8 @@ def products(t):
 try:
     from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS as _EN
     STOP |= set(_EN)
-except Exception:
-    pass
+except Exception as _csr_exc:
+    swallow(_csr_exc, "study_identity_gate")
 STOP |= set("""required assessment criteria information medical serious follow-up disease investigational prior have which
 reported performed recorded according described document documented considered condition conditions health participant
 participants participation period periods time times rate rates level levels value values test tests standard routine""".split())

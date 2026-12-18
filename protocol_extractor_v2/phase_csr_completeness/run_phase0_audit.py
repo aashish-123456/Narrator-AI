@@ -17,7 +17,7 @@ REF = Path(
     r"c:\Users\aashish\Downloads\A_Phase_3_Randomized_Double-blind_Placebo-controlled_Cross-o_CSR_20261113_133744.pdf"
 )
 CUR = ROOT / "csr_tool" / "Deucrictibant_openrouter_e2e.docx"
-TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc")
+TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
 PLACED_JSON = ROOT / "csr_tool" / "_gemma4_cloud_e2e_report.json"
 
 SECTIONS = [
@@ -204,7 +204,7 @@ flowchart LR
 - **TLF:** `csr_assembly` (layout + vision Table S*, protocol tables), `csr_tlf_render_v4`.
 - **Semantic routing:** `csr_section11.efficacy_tlf_routing`, `csr_assembly.ae_tlf_routing`, `section12_contracts`.
 - **Optional RAG:** `csr_rag_bridge` (UI path when enabled) → `section_bundles`.
-- **Export:** `csr_export.fill_template` (Word COM), template `Clinical_Study_Report_template_Version 2.0.doc`.
+- **Export:** `csr_export.fill_template` (Word COM), template `Clinical_Study_Report_template_03.12.2026.doc`.
 
 ## 3. Completeness and fallback behaviour (current)
 

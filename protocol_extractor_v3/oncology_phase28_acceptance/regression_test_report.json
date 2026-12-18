@@ -1,0 +1,153 @@
+{
+  "suites": [
+    {
+      "command": "python tests_phase9_gate.py",
+      "exit_code": 1,
+      "passed": 15,
+      "failed": 1,
+      "status": "FAIL",
+      "duration_seconds": 0.52,
+      "production_db_unchanged": true
+    },
+    {
+      "command": "python tests_phase10_table_integrity.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_phase11_provenance.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_phase12_provenance.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_phase13_identity_review.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_phase14_reviewer_adjudication.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_phase15_reviewer_authorization.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_phase16_oidc_validation.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_regression.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_export_bridge.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_csr_intelligence.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_master_prompt.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_csr_section_integrity.py",
+      "status": "NOT_RUN"
+    },
+    {
+      "command": "python tests_phase17_combined.py",
+      "status": "NOT_RUN",
+      "reason": "Would rewrite Phase 17 reports.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase18_compatibility.py",
+      "status": "NOT_RUN",
+      "reason": "Would rewrite Phase 18 reports.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase19_compatibility.py",
+      "status": "NOT_RUN",
+      "reason": "Exits on the historical sqlite mismatch.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase20_compatibility.py",
+      "status": "NOT_RUN",
+      "reason": "Would rewrite Phase 20 reports.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase21_acceptance.py",
+      "status": "NOT_RUN",
+      "reason": "Would rewrite Phase 21 reports.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase22_acceptance.py",
+      "status": "NOT_RUN",
+      "reason": "Would rewrite Phase 22 reports.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase23_acceptance.py",
+      "status": "NOT_RUN",
+      "reason": "Would rewrite Phase 23 reports.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase24_acceptance.py",
+      "status": "NOT_RUN",
+      "reason": "Would rewrite Phase 24 reports.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase25_acceptance.py",
+      "status": "NOT_RUN",
+      "reason": "Would rewrite Phase 25 reports.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase26_acceptance.py",
+      "status": "NOT_RUN",
+      "reason": "Would rewrite the Phase 26 acceptance report. The existing report status is PASS.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_phase27_acceptance.py",
+      "status": "NOT_RUN",
+      "reason": "Would rewrite the Phase 27 acceptance report. The existing report status is PARTIAL.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_frontmatter.py",
+      "status": "NOT_RUN",
+      "reason": "Not selected.",
+      "passed": 0,
+      "failed": 0
+    },
+    {
+      "command": "python tests_post_extraction.py",
+      "status": "NOT_RUN",
+      "reason": "It writes the oncology post-extraction pilot directory.",
+      "passed": 0,
+      "failed": 0
+    }
+  ],
+  "stopped": true
+}

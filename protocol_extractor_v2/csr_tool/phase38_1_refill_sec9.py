@@ -17,6 +17,7 @@ import csr_export as ce
 import csr_synopsis
 import pip_bridge
 import study_package_gate as spg
+from csr_exc import swallow
 
 
 def main() -> int:
@@ -71,8 +72,8 @@ def main() -> int:
     finally:
         try:
             word.Quit()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tool/phase38_1_refill_sec9")
     return 0
 
 

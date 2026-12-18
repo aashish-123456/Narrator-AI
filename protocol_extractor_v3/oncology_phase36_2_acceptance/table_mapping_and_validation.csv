@@ -1,0 +1,10 @@
+content_block_id,table_id,study_id,heading_number,target_section_id,table_heading,table_summary,table_caption,markdown,footnote,source_provenance,validation_status,accepted_for_population
+TB-SYN-P36-CARD-1001-1,T-SYN-P36-CARD-1001-1,SYN-P36-CARD-1001,12.2.2,12.2.2,Summary of Adverse Events,This table presents Summary of Adverse Events for the supplied study data: 8/20 (40.0%).,Table 12.2.2-1. Summary of Adverse Events,"| Group | Result |
+| --- | --- |
+| Study group | 8/20 (40.0%) |",Source: SYN-P36-CARD-1001 synthetic results.,"{""source_document"": ""results.xlsx"", ""source_version"": ""synthetic-1"", ""source_location"": ""Results!A1:C2""}",VALIDATED_FOR_DISPLAY,False
+TB-SYN-P36-NEURO-2001-1,T-SYN-P36-NEURO-2001-1,SYN-P36-NEURO-2001,11.5,11.5,Monthly Migraine Days,This table presents Monthly Migraine Days for the supplied study data: SYN-N: -3.0; placebo: -1.0.,Table 11.5-1. Monthly Migraine Days,"| Group | Result |
+| --- | --- |
+| Study groups | SYN-N: -3.0; placebo: -1.0 |",Source: SYN-P36-NEURO-2001 synthetic results.,"{""source_document"": ""results.xlsx"", ""source_version"": ""synthetic-1"", ""source_location"": ""Results!A1:C2""}",BLOCKED_MISSING_SOURCE,False
+TB-SYN-P36-ONC-3001-1,T-SYN-P36-ONC-3001-1,SYN-P36-ONC-3001,12.3,12.3,Serious Adverse Events,This table presents Serious Adverse Events for the supplied study data: 2/20 (10.0%).,Table 12.3-1. Serious Adverse Events,"| Group | Result |
+| --- | --- |
+| Study group | 2/20 (10.0%) |",Source: SYN-P36-ONC-3001 synthetic results.,"{""source_document"": ""results.xlsx"", ""source_version"": ""synthetic-1"", ""source_location"": ""Results!A1:C2""}",VALIDATED_FOR_DISPLAY,False

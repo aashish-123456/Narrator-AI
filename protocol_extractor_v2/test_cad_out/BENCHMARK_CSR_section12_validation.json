@@ -1,0 +1,16 @@
+{
+  "overall_status": "FAIL",
+  "checks": {
+    "study_identity": "PASS",
+    "section_membership": "PASS",
+    "evidence_grounding": "PASS",
+    "numeric_integrity": "PASS",
+    "table_integrity": "PASS",
+    "patient_listing_integrity": "PASS",
+    "protocol_result_separation": "PASS",
+    "source_conflict": "PASS",
+    "unsupported_claims": "PASS",
+    "cross_study_contamination": "FAIL"
+  },
+  "unsupported_claim_count": 0
+}

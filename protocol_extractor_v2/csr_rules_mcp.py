@@ -26,19 +26,20 @@ for _base in list(_sys.path):
                 _sys.path.append(_d)
         try:
             _os.add_dll_directory(_os.path.join(_base, "pywin32_system32"))
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_rules_mcp")
         break
 try:
     import pywin32_bootstrap  # noqa: F401
-except Exception:
-    pass
+except Exception as _csr_exc:
+    swallow(_csr_exc, "csr_rules_mcp")
 
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
 import csr_dynamic_rules as cdr
+from csr_exc import swallow
 
 mcp = FastMCP("csr-rules")
 

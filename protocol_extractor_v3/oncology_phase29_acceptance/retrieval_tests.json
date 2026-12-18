@@ -1,0 +1,29 @@
+{
+  "ae_selected": [
+    "EV-P29-AE"
+  ],
+  "sae_selected": [
+    "EV-P29-SAE"
+  ],
+  "death_selected": [
+    "EV-P29-DEATH"
+  ],
+  "lab_selected": [
+    "EV-P29-LAB"
+  ],
+  "vital_selected": [
+    "EV-P29-VITAL"
+  ],
+  "exposure_selected": [
+    "EV-P29-EXP"
+  ],
+  "efficacy_selected": [
+    "EV-P29-EFF"
+  ],
+  "baseline_conflict": true,
+  "duplicate_collapsed": true,
+  "not_applicable": "NOT_APPLICABLE",
+  "validated_candidate_accepted_for_population": false,
+  "reviewer_approved": false,
+  "gate_rule": "draft_section forces accepted_for_population false. Validation keeps human_review_required and does not approve the CSR."
+}

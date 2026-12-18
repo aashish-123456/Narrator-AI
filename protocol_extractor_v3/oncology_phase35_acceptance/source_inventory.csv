@@ -1,0 +1,8 @@
+study_id,document_id,document_type,title,version,format,extraction_status,page_count,record_count,eligible,source_hash,warning,heading_numbers
+SYN-P35-8801,protocol,PROTOCOL,Synthetic protocol,synthetic-1,pdf,PASS,1,,True,,extract_pdf recovered the study identifier and the primary objective from the text layer.,[]
+SYN-P35-8801,sap,SAP,Synthetic SAP,synthetic-1,pdf,PARSED,1,,True,,,[]
+SYN-P35-8801,results,TLF,Synthetic result tables,synthetic-1,structured-record,PARSED,,10,True,,,[]
+SYN-P35-8801,disposition,DATASET,Disposition,synthetic-1,csv,PARSED,,2,True,,,[]
+SYN-P35-8801,deviations,PROTOCOL,Deviations,synthetic-1,pdf,PASS,1,,True,,Phase 34 marked this slot FAILED without opening a PDF. This file was read with the text-layer fallback.,[]
+SYN-P35-8801,data-quality-gap,DATASET,Unreadable data-quality file,synthetic-1,pdf,FAILED,1,,True,,The text layer is empty. This is not evidence of zero events.,"[""9.6""]"
+SYN-OTHER-9999,foreign,TLF,Foreign efficacy,,pdf,NOT_USED,,,False,,,[]

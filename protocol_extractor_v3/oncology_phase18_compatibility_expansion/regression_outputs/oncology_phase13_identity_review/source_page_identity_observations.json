@@ -1,0 +1,560 @@
+{
+  "version": "CSR_PHASE13_IDENTITY_REVIEW_V1",
+  "pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+  "pdf_check": "HASH_MATCHED",
+  "text_source": "pdf_text_layer",
+  "llm_invoked": false,
+  "table_count": 19,
+  "observations": [
+    {
+      "evidence_id": "EV-000789",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 2,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_02.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 1: Characteristics of trial endoscopists (n=37)"
+        ],
+        "mapped_table_title": "Supplementary table 1: Characteristics of trial endoscopists (n=37)",
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-001060",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 13,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_13.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 10: Procedure characteristics by study arm"
+        ],
+        "mapped_table_title": null,
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": false,
+      "mapping_evidence": "The page has 2 stored candidates and 1 visible supplementary title(s). Stored row order was not used to assign them.",
+      "ambiguity_or_missing_evidence": "Multiple stored candidates share this page, and no separate visible table label identifies each evidence id. No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNRESOLVED_AMBIGUITY",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "UNRESOLVED_AMBIGUITY",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-000800",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 3,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_03.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 2: Adenoma detection rate by study centre"
+        ],
+        "mapped_table_title": "Supplementary table 2: Adenoma detection rate by study centre",
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-000815",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 4,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_04.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 3: Sessile serrated lesion detection rate by study centre"
+        ],
+        "mapped_table_title": "Supplementary table 3: Sessile serrated lesion detection rate by study centre",
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-000830",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 5,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_05.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 4: Adenoma detection rates by endoscopist"
+        ],
+        "mapped_table_title": "Supplementary table 4: Adenoma detection rates by endoscopist",
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-000867",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 6,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_06.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [],
+        "mapped_table_title": null,
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "This page has no supplementary-table title line. The visible header and row text were used only to confirm the single stored candidate. No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-000877",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 7,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_07.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 5: Sessile serrated lesion detection rates by endoscopist"
+        ],
+        "mapped_table_title": "Supplementary table 5: Sessile serrated lesion detection rates by endoscopist",
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-000913",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 8,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_08.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [],
+        "mapped_table_title": null,
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "This page has no supplementary-table title line. The visible header and row text were used only to confirm the single stored candidate. No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-001147",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 16,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_16.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [],
+        "mapped_table_title": null,
+        "identity_lines": [
+          "CADLY2 investigators",
+          "The CADLY2 investigators listed below contributed to the conduct of the trial but did not meet the criteria for"
+        ],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [
+        "CADLY2 investigators",
+        "The CADLY2 investigators listed below contributed to the conduct of the trial but did not meet the criteria for"
+      ],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "This page has no supplementary-table title line. The visible header and row text were used only to confirm the single stored candidate. Visible identifier text was quoted and was not accepted as a table-level match.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-001150",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 17,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_17.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [],
+        "mapped_table_title": null,
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "This page has no supplementary-table title line. The visible header and row text were used only to confirm the single stored candidate. No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-000924",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 9,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_09.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 6a: Exploratory sensitivity analysis restricted to the two largest recruiting centres (Centres A and G)",
+          "Supplementary table 6b: Exploratory sensitivity analysis restricted to the seven smaller recruiting centres"
+        ],
+        "mapped_table_title": "Supplementary table 6a: Exploratory sensitivity analysis restricted to the two largest recruiting centres (Centres A and G)",
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "A stored cell appears under one visible supplementary title and not under the other title on this page.",
+      "ambiguity_or_missing_evidence": "Other visible tables on this page are not this evidence record. No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-001080",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 14,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_14.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 11: Adenoma and sessile serrated lesion detection rates according to propofol use"
+        ],
+        "mapped_table_title": "Supplementary table 11: Adenoma and sessile serrated lesion detection rates according to propofol use",
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-001041",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 12,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_12.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 9: Characteristics of patients with colorectal cancer"
+        ],
+        "mapped_table_title": null,
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": false,
+      "mapping_evidence": "The page has 3 stored candidates and 1 visible supplementary title(s). Stored row order was not used to assign them.",
+      "ambiguity_or_missing_evidence": "Multiple stored candidates share this page, and no separate visible table label identifies each evidence id. No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNRESOLVED_AMBIGUITY",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "UNRESOLVED_AMBIGUITY",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-000975",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 10,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_10.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 7: Adenoma detection rates for Lynch syndrome patients with different genotypes"
+        ],
+        "mapped_table_title": "Supplementary table 7: Adenoma detection rates for Lynch syndrome patients with different genotypes",
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-001023",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 11,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_11.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 8: Sessile serrated lesions detection rates for Lynch syndrome patients with different genotypes"
+        ],
+        "mapped_table_title": "Supplementary table 8: Sessile serrated lesions detection rates for Lynch syndrome patients with different genotypes",
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-001047",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 12,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_12.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 9: Characteristics of patients with colorectal cancer"
+        ],
+        "mapped_table_title": null,
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": false,
+      "mapping_evidence": "The page has 3 stored candidates and 1 visible supplementary title(s). Stored row order was not used to assign them.",
+      "ambiguity_or_missing_evidence": "Multiple stored candidates share this page, and no separate visible table label identifies each evidence id. No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNRESOLVED_AMBIGUITY",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "UNRESOLVED_AMBIGUITY",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-001052",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 12,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_12.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 9: Characteristics of patients with colorectal cancer"
+        ],
+        "mapped_table_title": null,
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": false,
+      "mapping_evidence": "The page has 3 stored candidates and 1 visible supplementary title(s). Stored row order was not used to assign them.",
+      "ambiguity_or_missing_evidence": "Multiple stored candidates share this page, and no separate visible table label identifies each evidence id. No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNRESOLVED_AMBIGUITY",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "UNRESOLVED_AMBIGUITY",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-001074",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 13,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_13.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 10: Procedure characteristics by study arm"
+        ],
+        "mapped_table_title": null,
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": false,
+      "mapping_evidence": "The page has 2 stored candidates and 1 visible supplementary title(s). Stored row order was not used to assign them.",
+      "ambiguity_or_missing_evidence": "Multiple stored candidates share this page, and no separate visible table label identifies each evidence id. No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNRESOLVED_AMBIGUITY",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "UNRESOLVED_AMBIGUITY",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    },
+    {
+      "evidence_id": "EV-001135",
+      "source_pdf_sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+      "source_page": 15,
+      "source_page_image": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase12_provenance_repair\\source_pages\\page_15.png",
+      "source_page_image_reused": true,
+      "observed_text": {
+        "table_titles": [
+          "Supplementary table 12: Histological classification of evaluable detected lesions included in diagnostic performance analyses"
+        ],
+        "mapped_table_title": "Supplementary table 12: Histological classification of evaluable detected lesions included in diagnostic performance analyses",
+        "identity_lines": [],
+        "stored_cell_found_in_page_text": true
+      },
+      "visible_identity_text": [],
+      "unique_table_mapping": true,
+      "mapping_evidence": "This page has one stored candidate, and stored cell text appears in the page text.",
+      "ambiguity_or_missing_evidence": "No study, protocol, registry, or DOI token is visible on this source page.",
+      "mapping_result": "UNIQUE",
+      "identity_evidence_result": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "review_outcome": "INSUFFICIENT_SOURCE_EVIDENCE",
+      "reviewer_decision": "PENDING",
+      "reviewer_rationale": "No authorized reviewer decision is on record. Page text was not used to promote identity.",
+      "reviewer": null,
+      "authorized_reviewer_reference": null,
+      "review_timestamp": null,
+      "identity_status": "UNASSESSED",
+      "package_study_id_used": false
+    }
+  ]
+}

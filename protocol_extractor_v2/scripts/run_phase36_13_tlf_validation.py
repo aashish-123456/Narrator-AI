@@ -53,7 +53,7 @@ def main() -> int:
     pre = {}
     for label, path in (
         ("pip_bridge", ROOT / "pip_bridge.py"),
-        ("csr_template", Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc")),
+        ("csr_template", Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")),
         ("study_package_gate", ROOT / "study_package_gate.py"),
     ):
         pre[label] = sha256_file(path) if path.is_file() else "MISSING"
@@ -122,7 +122,7 @@ def main() -> int:
 
     post = {k: sha256_file(v) for k, v in {
         "pip_bridge": ROOT / "pip_bridge.py",
-        "csr_template": Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc"),
+        "csr_template": Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc"),
         "study_package_gate": ROOT / "study_package_gate.py",
     }.items() if v.is_file()}
 

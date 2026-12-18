@@ -1,0 +1,780 @@
+{
+  "SYN-P36-CARD-1001": {
+    "fields": {
+      "sponsor": {
+        "value": "Synthetic Cardiology Research Unit",
+        "evidence": [
+          {
+            "value": "Synthetic Cardiology Research Unit",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 3",
+            "source_hash": "c5e280d69d37c4f09e4277cb81a96e3e965a63167bb7b8870db808145ed33136"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "1"
+      },
+      "finished_product": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "1"
+      },
+      "active_ingredient": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.4.2"
+      },
+      "title": {
+        "value": "Randomized Study of the SYN-P36 Cardiac Device",
+        "evidence": [
+          {
+            "value": "Randomized Study of the SYN-P36 Cardiac Device",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 2",
+            "source_hash": "c5e280d69d37c4f09e4277cb81a96e3e965a63167bb7b8870db808145ed33136"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "1"
+      },
+      "investigators": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "6"
+      },
+      "study_centres": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.1.2"
+      },
+      "publication": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "15"
+      },
+      "study_period_from": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "9.1.1"
+      },
+      "study_period_to": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "9.1.1"
+      },
+      "phase": {
+        "value": "2",
+        "evidence": [
+          {
+            "value": "2",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 4",
+            "source_hash": "c5e280d69d37c4f09e4277cb81a96e3e965a63167bb7b8870db808145ed33136"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "1"
+      },
+      "objective_primary": {
+        "value": "To estimate device response at Week 24",
+        "evidence": [
+          {
+            "value": "To estimate device response at Week 24",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 9",
+            "source_hash": "c5e280d69d37c4f09e4277cb81a96e3e965a63167bb7b8870db808145ed33136"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "8"
+      },
+      "objective_secondary": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "8"
+      },
+      "methodology": {
+        "value": "Randomized open-label parallel-group device study",
+        "evidence": [
+          {
+            "value": "Randomized open-label parallel-group device study",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 7",
+            "source_hash": "c5e280d69d37c4f09e4277cb81a96e3e965a63167bb7b8870db808145ed33136"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.1"
+      },
+      "n_planned": {
+        "value": "20",
+        "evidence": [
+          {
+            "value": "20",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 11",
+            "source_hash": "c5e280d69d37c4f09e4277cb81a96e3e965a63167bb7b8870db808145ed33136"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.7.2"
+      },
+      "n_analysed": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "11.1"
+      },
+      "diagnosis_inclusion": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.3.1"
+      },
+      "test_product": {
+        "value": "SYN-P36 cardiac device",
+        "evidence": [
+          {
+            "value": "SYN-P36 cardiac device",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 12",
+            "source_hash": "c5e280d69d37c4f09e4277cb81a96e3e965a63167bb7b8870db808145ed33136"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.4.2"
+      },
+      "duration_treatment": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.4.1"
+      },
+      "eval_primary": {
+        "value": "Response at Week 24",
+        "evidence": [
+          {
+            "value": "Response at Week 24",
+            "source_id": "SYN-P36-CARD-1001-1",
+            "file_name": "cardiology_protocol_v1.pdf",
+            "location": "line 10",
+            "source_hash": "c5e280d69d37c4f09e4277cb81a96e3e965a63167bb7b8870db808145ed33136"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.5.3"
+      },
+      "eval_secondary": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.5.1"
+      },
+      "statistical_methods": {
+        "value": "Descriptive summaries only",
+        "evidence": [
+          {
+            "value": "Descriptive summaries only",
+            "source_id": "SYN-P36-CARD-1001-2",
+            "file_name": "SYN-P36-CARD-1001_analysis-plan.docx",
+            "location": "line 4",
+            "source_hash": "406fcb93d241c3b27d794302688be618fa47fc2f307897d970e0a3056295e866"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.7.1"
+      }
+    },
+    "findings": [
+      {
+        "field": "n_analysed",
+        "status": "REVIEW_REQUIRED"
+      }
+    ],
+    "complete": false,
+    "non_template_result_fields": {
+      "summary_efficacy": {
+        "value": "",
+        "evidence": [
+          "EV-SYN-P36-CARD-1001-RESULT"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "template_field": false,
+        "reason": "Not a Section 2 synopsis table field in the current template."
+      },
+      "summary_safety": {
+        "value": "8/20 (40.0%)",
+        "evidence": [
+          "EV-SYN-P36-CARD-1001-RESULT"
+        ],
+        "status": "VERIFIED",
+        "template_field": false,
+        "reason": "Not a Section 2 synopsis table field in the current template."
+      },
+      "conclusion": {
+        "value": "",
+        "evidence": [],
+        "status": "REVIEW_REQUIRED",
+        "template_field": false,
+        "reason": "Not a Section 2 synopsis table field in the current template."
+      }
+    }
+  },
+  "SYN-P36-NEURO-2001": {
+    "fields": {
+      "sponsor": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "1"
+      },
+      "finished_product": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "1"
+      },
+      "active_ingredient": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.4.2"
+      },
+      "title": {
+        "value": "Double-Blind Study of SYN-N in Migraine",
+        "evidence": [
+          {
+            "value": "Double-Blind Study of SYN-N in Migraine",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 2",
+            "source_hash": "ee4bddd8e66ef565df2432a515b2d74dbb3355d1d9934f319f29e1f67e75f1a4"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "1"
+      },
+      "investigators": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "6"
+      },
+      "study_centres": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.1.2"
+      },
+      "publication": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "15"
+      },
+      "study_period_from": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "9.1.1"
+      },
+      "study_period_to": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "9.1.1"
+      },
+      "phase": {
+        "value": "3",
+        "evidence": [
+          {
+            "value": "3",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 3",
+            "source_hash": "ee4bddd8e66ef565df2432a515b2d74dbb3355d1d9934f319f29e1f67e75f1a4"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "1"
+      },
+      "objective_primary": {
+        "value": "To compare monthly migraine days at Week 12",
+        "evidence": [
+          {
+            "value": "To compare monthly migraine days at Week 12",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 8",
+            "source_hash": "ee4bddd8e66ef565df2432a515b2d74dbb3355d1d9934f319f29e1f67e75f1a4"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "8"
+      },
+      "objective_secondary": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "8"
+      },
+      "methodology": {
+        "value": "Randomized double-blind placebo-controlled drug study",
+        "evidence": [
+          {
+            "value": "Randomized double-blind placebo-controlled drug study",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 6",
+            "source_hash": "ee4bddd8e66ef565df2432a515b2d74dbb3355d1d9934f319f29e1f67e75f1a4"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.1"
+      },
+      "n_planned": {
+        "value": "60",
+        "evidence": [
+          {
+            "value": "60",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 10",
+            "source_hash": "ee4bddd8e66ef565df2432a515b2d74dbb3355d1d9934f319f29e1f67e75f1a4"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.7.2"
+      },
+      "n_analysed": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "11.1"
+      },
+      "diagnosis_inclusion": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.3.1"
+      },
+      "test_product": {
+        "value": "SYN-N 50 mg orally",
+        "evidence": [
+          {
+            "value": "SYN-N 50 mg orally",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 11",
+            "source_hash": "ee4bddd8e66ef565df2432a515b2d74dbb3355d1d9934f319f29e1f67e75f1a4"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.4.2"
+      },
+      "duration_treatment": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.4.1"
+      },
+      "eval_primary": {
+        "value": "Change in monthly migraine days at Week 12",
+        "evidence": [
+          {
+            "value": "Change in monthly migraine days at Week 12",
+            "source_id": "SYN-P36-NEURO-2001-1",
+            "file_name": "neurology_protocol_v1.pdf",
+            "location": "line 9",
+            "source_hash": "ee4bddd8e66ef565df2432a515b2d74dbb3355d1d9934f319f29e1f67e75f1a4"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.5.3"
+      },
+      "eval_secondary": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.5.1"
+      },
+      "statistical_methods": {
+        "value": "Descriptive summaries only",
+        "evidence": [
+          {
+            "value": "Descriptive summaries only",
+            "source_id": "SYN-P36-NEURO-2001-2",
+            "file_name": "SYN-P36-NEURO-2001_analysis-plan.docx",
+            "location": "line 4",
+            "source_hash": "aad3c8e92b3dcf257600251905cd908d69f12b6f8f1ae3565b4b015341a6a17a"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.7.1"
+      }
+    },
+    "findings": [
+      {
+        "field": "n_analysed",
+        "status": "REVIEW_REQUIRED"
+      }
+    ],
+    "complete": false,
+    "non_template_result_fields": {
+      "summary_efficacy": {
+        "value": "",
+        "evidence": [
+          "EV-SYN-P36-NEURO-2001-RESULT"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "template_field": false,
+        "reason": "Not a Section 2 synopsis table field in the current template."
+      },
+      "summary_safety": {
+        "value": "",
+        "evidence": [
+          "EV-SYN-P36-NEURO-2001-RESULT"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "template_field": false,
+        "reason": "Not a Section 2 synopsis table field in the current template."
+      },
+      "conclusion": {
+        "value": "",
+        "evidence": [],
+        "status": "REVIEW_REQUIRED",
+        "template_field": false,
+        "reason": "Not a Section 2 synopsis table field in the current template."
+      }
+    }
+  },
+  "SYN-P36-ONC-3001": {
+    "fields": {
+      "sponsor": {
+        "value": "Synthetic Oncology Institute",
+        "evidence": [
+          {
+            "value": "Synthetic Oncology Institute",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 3",
+            "source_hash": "fd306210d5984d591d7f983b4538f93feb287cce2e629b548509ab6d9d469a41"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "1"
+      },
+      "finished_product": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "1"
+      },
+      "active_ingredient": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.4.2"
+      },
+      "title": {
+        "value": "Open-Label Study of SYN-O in Solid Tumours",
+        "evidence": [
+          {
+            "value": "Open-Label Study of SYN-O in Solid Tumours",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 2",
+            "source_hash": "fd306210d5984d591d7f983b4538f93feb287cce2e629b548509ab6d9d469a41"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "1"
+      },
+      "investigators": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "6"
+      },
+      "study_centres": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.1.2"
+      },
+      "publication": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "15"
+      },
+      "study_period_from": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "9.1.1"
+      },
+      "study_period_to": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "9.1.1"
+      },
+      "phase": {
+        "value": "1",
+        "evidence": [
+          {
+            "value": "1",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 4",
+            "source_hash": "fd306210d5984d591d7f983b4538f93feb287cce2e629b548509ab6d9d469a41"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "1"
+      },
+      "objective_primary": {
+        "value": "To characterize safety during Cycle 1",
+        "evidence": [
+          {
+            "value": "To characterize safety during Cycle 1",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 9",
+            "source_hash": "fd306210d5984d591d7f983b4538f93feb287cce2e629b548509ab6d9d469a41"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "8"
+      },
+      "objective_secondary": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "8"
+      },
+      "methodology": {
+        "value": "Open-label dose-escalation study",
+        "evidence": [
+          {
+            "value": "Open-label dose-escalation study",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 7",
+            "source_hash": "fd306210d5984d591d7f983b4538f93feb287cce2e629b548509ab6d9d469a41"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.1"
+      },
+      "n_planned": {
+        "value": "",
+        "evidence": [
+          {
+            "value": "30",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 11",
+            "source_hash": "fd306210d5984d591d7f983b4538f93feb287cce2e629b548509ab6d9d469a41"
+          },
+          {
+            "value": "36",
+            "source_id": "SYN-P36-ONC-3001-2",
+            "file_name": "SYN-P36-ONC-3001_analysis-plan.docx",
+            "location": "line 5",
+            "source_hash": "5bd90f62fab83c67c0a0dc84ed4736b910013bef5852b585cff7e7ebbea88bb0"
+          }
+        ],
+        "status": "CONFLICT",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.7.2"
+      },
+      "n_analysed": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "conduct/results",
+        "corresponding_csr_section": "11.1"
+      },
+      "diagnosis_inclusion": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.3.1"
+      },
+      "test_product": {
+        "value": "SYN-O intravenous infusion",
+        "evidence": [
+          {
+            "value": "SYN-O intravenous infusion",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 12",
+            "source_hash": "fd306210d5984d591d7f983b4538f93feb287cce2e629b548509ab6d9d469a41"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.4.2"
+      },
+      "duration_treatment": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.4.1"
+      },
+      "eval_primary": {
+        "value": "Dose-limiting toxicities during Cycle 1",
+        "evidence": [
+          {
+            "value": "Dose-limiting toxicities during Cycle 1",
+            "source_id": "SYN-P36-ONC-3001-1",
+            "file_name": "oncology_protocol_v1.pdf",
+            "location": "line 10",
+            "source_hash": "fd306210d5984d591d7f983b4538f93feb287cce2e629b548509ab6d9d469a41"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.5.3"
+      },
+      "eval_secondary": {
+        "value": "",
+        "evidence": [],
+        "status": "NOT_FOUND",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.5.1"
+      },
+      "statistical_methods": {
+        "value": "Descriptive summaries only",
+        "evidence": [
+          {
+            "value": "Descriptive summaries only",
+            "source_id": "SYN-P36-ONC-3001-2",
+            "file_name": "SYN-P36-ONC-3001_analysis-plan.docx",
+            "location": "line 4",
+            "source_hash": "5bd90f62fab83c67c0a0dc84ed4736b910013bef5852b585cff7e7ebbea88bb0"
+          }
+        ],
+        "status": "VERIFIED",
+        "expected_source": "protocol/SAP label",
+        "corresponding_csr_section": "9.7.1"
+      }
+    },
+    "findings": [
+      {
+        "field": "n_planned",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "field": "n_analysed",
+        "status": "REVIEW_REQUIRED"
+      },
+      {
+        "field": "n_planned",
+        "status": "REVIEW_REQUIRED"
+      }
+    ],
+    "complete": false,
+    "non_template_result_fields": {
+      "summary_efficacy": {
+        "value": "",
+        "evidence": [
+          "EV-SYN-P36-ONC-3001-RESULT"
+        ],
+        "status": "REVIEW_REQUIRED",
+        "template_field": false,
+        "reason": "Not a Section 2 synopsis table field in the current template."
+      },
+      "summary_safety": {
+        "value": "2/20 (10.0%)",
+        "evidence": [
+          "EV-SYN-P36-ONC-3001-RESULT"
+        ],
+        "status": "VERIFIED",
+        "template_field": false,
+        "reason": "Not a Section 2 synopsis table field in the current template."
+      },
+      "conclusion": {
+        "value": "",
+        "evidence": [],
+        "status": "REVIEW_REQUIRED",
+        "template_field": false,
+        "reason": "Not a Section 2 synopsis table field in the current template."
+      }
+    }
+  }
+}

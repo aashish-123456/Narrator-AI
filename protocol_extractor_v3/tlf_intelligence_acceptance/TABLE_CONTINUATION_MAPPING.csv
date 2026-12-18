@@ -1,0 +1,3 @@
+continuation_group_id,table_number,physical_pages,evidence
+CONT-0001,,"[140, 141]","['repeated_section_header', 'similar_column_count']"
+CONT-0002,,"[151, 152]","['repeated_section_header', 'similar_column_count']"

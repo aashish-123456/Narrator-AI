@@ -1,0 +1,76 @@
+{
+  "endpoint": "http://127.0.0.1:11434",
+  "endpoint_type": "local",
+  "client": "pip_api.adapters.llm.OllamaProvider.complete",
+  "settings_default_model": "llama3.2-vision:11b",
+  "configured_model": "gemma4:31b",
+  "application_uses_configured_identifier": true,
+  "hardcoded_default_differs_from_configuration": true,
+  "configured_model_installed": true,
+  "family_prefix_would_match_installed_gemma4": true,
+  "readiness_helper_matches_model_family_not_exact_tag": true,
+  "cloud_override_when_key_present_and_routing_unset": false,
+  "auto_provider_can_select_anthropic_or_openai": true,
+  "models": [
+    {
+      "identifier": "gemma3:27b",
+      "available": true,
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "support": "text_and_vision",
+      "family": "gemma3",
+      "parameter_size": "27.0B"
+    },
+    {
+      "identifier": "gemma3:12b",
+      "available": true,
+      "capabilities": [
+        "completion",
+        "vision"
+      ],
+      "support": "text_and_vision",
+      "family": "gemma3",
+      "parameter_size": "11.8B"
+    },
+    {
+      "identifier": "gemma4:e4b",
+      "available": true,
+      "capabilities": [
+        "completion",
+        "vision",
+        "audio",
+        "tools",
+        "thinking"
+      ],
+      "support": "text_and_vision",
+      "family": "gemma4",
+      "parameter_size": "7.5B"
+    },
+    {
+      "identifier": "gemma4:31b",
+      "available": true,
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "support": "text_and_vision",
+      "family": "gemma4",
+      "parameter_size": "30.7B"
+    },
+    {
+      "identifier": "nomic-embed-text:latest",
+      "available": true,
+      "capabilities": [
+        "embedding"
+      ],
+      "support": "embedding",
+      "family": "nomic-bert",
+      "parameter_size": "137M"
+    }
+  ],
+  "inference_executed": false
+}

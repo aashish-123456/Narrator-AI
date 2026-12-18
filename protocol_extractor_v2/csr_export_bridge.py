@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import re
+from csr_exc import swallow
 
 
 def llm_requested() -> bool:
@@ -78,7 +79,7 @@ def prepare(package_docs, *, assessment=None, tlf_items=None, figures=None) -> d
     try:
         cache_key = store.save_registry(
             registry, package_id=study_id or "package",
-            template_version="Clinical_Study_Report_template_Version 2.0",
+            template_version="Clinical_Study_Report_template_03.12.2026",
             prompt_version=PROMPT_VERSION,
             config_fingerprint=(
                 f"use_llm={use_llm};sections={','.join(sorted(enabled_sections()))}"))
@@ -281,8 +282,8 @@ def _section14_report(tlf_items, figures, assessment, package_docs):
                     confidence=1.0, source_text="study_package_gate canonical identity")
                 study_ctx = study_context.StudyContext(
                     study_id=field, protocol_number=field, source_file="study_package_gate")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export_bridge")
     collection = s14_collector.collect(tlf_items, figures, study_ctx=study_ctx)
     return {
         "enabled": True,

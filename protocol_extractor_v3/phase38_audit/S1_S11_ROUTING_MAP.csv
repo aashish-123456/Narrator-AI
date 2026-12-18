@@ -1,0 +1,12 @@
+source_table,title,analysis_population,count_unit,data_class,csr_destination,notes
+S1,Primary and secondary efficacy endpoints and definitions,n/a,n/a,DEFINITION,"§9.5 (variables) / §11 supporting","Endpoint DEFINITIONS, not results. Do not narrate as efficacy outcomes."
+S2,Participant location by country,ALL_RANDOMISED (N=134),PARTICIPANTS,ACTUAL,"§11.2 / §14 (NOT §10.1)","Country distribution of randomised participants. RECONCILED: the live export deliberately excludes country/location-distribution tables from §10.1 (not disposition); S2 therefore lands in §11.2 baseline context / §14, not §10.1."
+S3,Demographics and baseline characteristics,PEAS (N=88),PARTICIPANTS,ACTUAL,§11.2,"PEAS baseline; do NOT describe as all-randomised."
+S4,Important protocol deviations,ALL_RANDOMISED (N=134),PARTICIPANTS,ACTUAL,§10.2,"Eligibility violations 24 (17.9%); on-study 37 (27.6%)."
+S5,Characteristics of attacks treated with study drug,PEAS and ALL ≥1 TREATED ATTACK,TREATED_ATTACKS,ACTUAL,"§11.2 attack-baseline and/or §11.4","Unit is ATTACKS (A=88 PEAS / A=101-100 all-treated), not participants."
+S6,Attacks treated with one or two capsules + rescue,PEAS (N=88; A=88),TREATED_ATTACKS,ACTUAL,"§11.3 compliance and/or §11.4","Capsule/rescue counts are ATTACKS; never report as participants."
+S7,Secondary efficacy endpoints measured using AMRA,PEAS (N=88),EFFICACY_RESULTS,ACTUAL,§11.4 (AMRA secondary efficacy),"PEAS efficacy."
+S8,Sensitivity analyses primary and secondary endpoints,ALL ≥1 TREATED ATTACK = SEAS (N=101/100),EFFICACY_RESULTS,ACTUAL,§11.4 statistical/analytical issues,"SEAS (Supportive) sensitivity analyses."
+S9,Supplemental analyses for the primary endpoint,PEAS / SEAS / PPAS,EFFICACY_RESULTS,ACTUAL,§11.4 primary efficacy,"Primary result: Deu 1.28h (1.05-1.52) vs placebo >12h, p<0.0001."
+S10,Efficacy outcomes HAE with normal C1-INH subgroup,HAE-nC1INH subgroup (2 participants),EFFICACY_RESULTS,ACTUAL,§11.4 subgroup,"Tiny subgroup (2 participants); label clearly."
+S11,Adverse events within 3 days of study drug administration,SAFETY ANALYSIS SET,EVENTS,ACTUAL,§12.2 adverse events,"All mild; no SAEs, no deaths. Safety-set population."

@@ -126,3 +126,40 @@ def write_report(timer: BuildTimer, path: Path | None = None) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(timer.to_dict(), indent=2), encoding="utf-8")
     return path
+
+
+def merge_content_and_export_timing(
+    export_timer: BuildTimer,
+    *,
+    build_path: Path | None = None,
+    export_path: Path | None = None,
+) -> Path:
+    """Write e2e wall time into _last_build_timing.json for warm-build regression guards."""
+    build_path = build_path or Path(__file__).resolve().parent / "csr_tool" / "_last_build_timing.json"
+    export_path = export_path or Path(__file__).resolve().parent / "csr_tool" / "_last_export_timing.json"
+    content: dict[str, Any] = {}
+    if build_path.is_file():
+        try:
+            content = json.loads(build_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            content = {}
+    export_s = float(export_timer.total_s)
+    content_s = float(content.get("total_s") or 0)
+    stages = list(content.get("stages") or [])
+    stages.append({
+        "stage": "word_export",
+        "elapsed_s": round(content_s + export_s, 2),
+        "delta_s": round(export_s, 2),
+    })
+    merged = {
+        "label": "CLI e2e (content + Word)",
+        "total_s": round(content_s + export_s, 2),
+        "stages": stages,
+        "workers": content.get("workers") or export_timer.worker_env(),
+        "content_total_s": round(content_s, 2),
+        "export_total_s": round(export_s, 2),
+    }
+    build_path.parent.mkdir(parents=True, exist_ok=True)
+    build_path.write_text(json.dumps(merged, indent=2), encoding="utf-8")
+    write_report(export_timer, export_path)
+    return build_path

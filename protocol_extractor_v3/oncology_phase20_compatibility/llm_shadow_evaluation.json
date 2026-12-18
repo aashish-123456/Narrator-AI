@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "timeout_status": "MODEL_TIMEOUT",
+  "resume_calls": 1,
+  "production_csr_updated": false,
+  "model": "injected-shadow-client",
+  "scope": "synthetic shadow client, not Gemma and not a hosted model"
+}

@@ -1,0 +1,4 @@
+LLM ready=True ollama · gemma3:12b
+OLLAMA_BASE_URL=http://localhost:11434 ROUTE=LOCAL
+extract pages=267 in 11.0s
+after deterministic protocol='PHA022121-C306'

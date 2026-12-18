@@ -1,0 +1,127 @@
+{
+  "study_id": "SYN-P369-8801",
+  "statement": "A study of the synthetic device. Endpoint: synthetic response.",
+  "table_value": "1/10 (10.0%)",
+  "content_version": "3e9bbf3faedff687f3cd91f891f5ab7f280083e2d8978bd630fb5dce8f581a33",
+  "decision": {
+    "classification": "BLOCKED",
+    "content_complete": false,
+    "accepted_for_population": false,
+    "populated": false,
+    "blocking_stages": [
+      "EVIDENCE_NOT_FOUND",
+      "INSUFFICIENT_OR_CONTRADICTORY"
+    ],
+    "draft_awaiting_review": true,
+    "ready_for_authorized_review": false,
+    "content_version": "3e9bbf3faedff687f3cd91f891f5ab7f280083e2d8978bd630fb5dce8f581a33"
+  },
+  "foreign_excluded": [
+    "EV-FOREIGN"
+  ],
+  "sections": [
+    {
+      "heading": "8",
+      "stage": "AWAITING_REVIEWER",
+      "evidence_ids": [
+        "EV-PROTOCOL-ID",
+        "EV-PROTOCOL-STATEMENT"
+      ]
+    },
+    {
+      "heading": "11.2",
+      "stage": "INSUFFICIENT_OR_CONTRADICTORY",
+      "evidence_ids": [
+        "EV-AGE-64",
+        "EV-AGE-70"
+      ]
+    },
+    {
+      "heading": "11.5",
+      "stage": "AWAITING_REVIEWER",
+      "evidence_ids": [
+        "EV-TLF-TABLE",
+        "EV-TLF-TABLE"
+      ]
+    },
+    {
+      "heading": "12.1",
+      "stage": "EVIDENCE_NOT_FOUND",
+      "evidence_ids": []
+    }
+  ],
+  "renders": [
+    {
+      "name": "SYN-P3610_a",
+      "docx": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\phase36_10_acceptance\\synthetic_csr\\SYN-P3610_a.docx",
+      "pdf": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\phase36_10_acceptance\\synthetic_csr\\SYN-P3610_a.pdf",
+      "placed": [
+        "12.1 Extent of Exposure (no source evidence)",
+        "12.2.2 Incidence of Adverse Events (no source evidence)",
+        "12.2.3 Treatment Related Adverse Events (no source evidence)",
+        "12.2.4 Listing of Adverse Events by Patients (appendix pointer)",
+        "12.3 Serious Adverse Events (no source evidence)",
+        "12.4 Deaths (no source evidence)",
+        "12.7 Safety Conclusions (evidence-gated draft)",
+        "8 Study Objectives",
+        "11.5 routing = semantic (DRAFT)",
+        "11.5 Efficacy Results (+1 table(s))",
+        "14 Tables, Figures and Graphs (1 tables, v4.1 display set)"
+      ],
+      "missing": [
+        "9.7.1 SAP content (no readable text in the SAP)"
+      ]
+    },
+    {
+      "name": "SYN-P3610_b",
+      "docx": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\phase36_10_acceptance\\synthetic_csr\\SYN-P3610_b.docx",
+      "pdf": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\phase36_10_acceptance\\synthetic_csr\\SYN-P3610_b.pdf",
+      "placed": [
+        "12.1 Extent of Exposure (no source evidence)",
+        "12.2.2 Incidence of Adverse Events (no source evidence)",
+        "12.2.3 Treatment Related Adverse Events (no source evidence)",
+        "12.2.4 Listing of Adverse Events by Patients (appendix pointer)",
+        "12.3 Serious Adverse Events (no source evidence)",
+        "12.4 Deaths (no source evidence)",
+        "12.7 Safety Conclusions (evidence-gated draft)",
+        "8 Study Objectives",
+        "11.5 routing = semantic (DRAFT)",
+        "11.5 Efficacy Results (+1 table(s))",
+        "14 Tables, Figures and Graphs (1 tables, v4.1 display set)"
+      ],
+      "missing": [
+        "9.7.1 SAP content (no readable text in the SAP)"
+      ]
+    }
+  ],
+  "inspections": [
+    {
+      "pdf": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\phase36_10_acceptance\\synthetic_csr\\SYN-P3610_a.pdf",
+      "pages": null,
+      "study_id": 14983,
+      "statement": 14998,
+      "table_value": 2,
+      "draft": 14944,
+      "foreign": -1,
+      "elca": -1,
+      "conflict_age": -1,
+      "html": -1
+    },
+    {
+      "pdf": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\phase36_10_acceptance\\synthetic_csr\\SYN-P3610_b.pdf",
+      "pages": null,
+      "study_id": 14983,
+      "statement": 14998,
+      "table_value": 2,
+      "draft": 14944,
+      "foreign": -1,
+      "elca": -1,
+      "conflict_age": -1,
+      "html": -1
+    }
+  ],
+  "template_unchanged": true,
+  "template_sha256": "c2434c646ca4441b06bb0735ead8d1a00e85da8d3fc3bf782dc8f0747875dd77",
+  "accepted_for_population": false,
+  "populated": false
+}

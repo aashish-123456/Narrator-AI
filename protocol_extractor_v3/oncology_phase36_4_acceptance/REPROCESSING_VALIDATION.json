@@ -1,0 +1,11 @@
+{
+  "cross_study_rejected": "STUDY_MISMATCH",
+  "version_preserved": "VERSION_CONFLICT_PRESERVED",
+  "stale_on_change": {
+    "prior_event_id": "REV-000001",
+    "stale": true,
+    "accepted_for_population": false,
+    "required_action": "Review the new version."
+  },
+  "external_inference": false
+}

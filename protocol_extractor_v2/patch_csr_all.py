@@ -1,4 +1,5 @@
 import re
+from csr_exc import swallow
 
 with open('csr_builder.py', 'r', encoding='utf-8') as f:
     cb = f.read()
@@ -80,8 +81,8 @@ new_pdd_func = """def _protocol_design_discussion(result, cap: int = 12000) -> s
                 body = _intro_reflow("\\n".join(captured))
                 if len(body) >= 150:
                     return body[:cap]
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "patch_csr_all")
 
     try:
         import fitz
@@ -99,8 +100,8 @@ new_pdd_func = """def _protocol_design_discussion(result, cap: int = 12000) -> s
             body = _intro_reflow(body)
             if len(body) >= 150:
                 return body[:cap]
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "patch_csr_all")
     return ""
 
 

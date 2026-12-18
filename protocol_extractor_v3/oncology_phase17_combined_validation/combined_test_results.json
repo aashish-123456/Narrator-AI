@@ -1,0 +1,20 @@
+{
+  "phase_status": "FAILED",
+  "checks": {
+    "ingestion_passed": 6,
+    "ingestion_failed": 0,
+    "provenance_passed": 1,
+    "mapping_passed": 1,
+    "fidelity_passed": 1,
+    "review_passed": 1,
+    "suites_passed": 3,
+    "suites_failed": 6,
+    "blocked": 1,
+    "untested_matrix_rows": 9
+  },
+  "csr_status": "REVIEW_REQUIRED",
+  "oncology_identity_status": "UNASSESSED",
+  "production_submissions_enabled": false,
+  "browser_tested": false,
+  "llm_invoked": false
+}

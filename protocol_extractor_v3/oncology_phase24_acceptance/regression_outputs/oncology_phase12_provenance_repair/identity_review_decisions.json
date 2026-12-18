@@ -1,0 +1,216 @@
+{
+  "schema": "phase12-identity-review-decision-1",
+  "qualified_reviewer": null,
+  "decisions_recorded": 0,
+  "entries": [
+    {
+      "evidence_id": "EV-000789",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 2,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-001060",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 13,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-000800",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 3,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-000815",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 4,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-000830",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 5,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-000867",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 6,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-000877",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 7,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-000913",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 8,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-001147",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 16,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-001150",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 17,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-000924",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 9,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-001080",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 14,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-001041",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 12,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-000975",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 10,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-001023",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 11,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-001047",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 12,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-001052",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 12,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-001074",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 13,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    },
+    {
+      "evidence_id": "EV-001135",
+      "status": "PENDING",
+      "assessment_outcome": null,
+      "identity_status": "UNASSESSED",
+      "page_number": 15,
+      "document_name": "Oncology study tables..pdf",
+      "reviewer": null,
+      "decided_at": null,
+      "evidence_needed": "A table-level study or protocol identifier for this evidence id. Package id, filename, page number, and supplement DOI are not sufficient."
+    }
+  ]
+}

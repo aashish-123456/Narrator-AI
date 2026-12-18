@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "areas": {
+    "cardiology": {
+      "study_id": "SYN-CARD-1001",
+      "package_status": "VALID"
+    },
+    "copd": {
+      "study_id": "SYN-COPD-4401",
+      "package_status": "VALID"
+    },
+    "diabetes": {
+      "study_id": "SYN-DM-5502",
+      "package_status": "VALID"
+    },
+    "device": {
+      "study_id": "SYN-DEV-7707",
+      "package_status": "VALID"
+    }
+  },
+  "cross_study_status": "INVALID",
+  "cross_study_quarantine": [
+    "diabetes-sap.pdf"
+  ],
+  "missing_identifier_status": "UNKNOWN",
+  "missing_identifier_not_match": true,
+  "passed": true
+}

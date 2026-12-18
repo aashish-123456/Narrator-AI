@@ -43,7 +43,7 @@ os.environ.setdefault("CSR_EXPLAIN_FIGURES", "1")
 os.environ.setdefault("CSR_JSON_CACHE", "1")
 os.environ.pop("CSR_FAST_BUILD", None)
 
-if os.environ.get("CSR_ISOLATED_PIP_DB", "1").strip().lower() in ("1", "true", "yes", "on"):
+if os.environ.get("CSR_ISOLATED_PIP_DB", "0").strip().lower() in ("1", "true", "yes", "on"):
     _dbdir = ROOT / "var" / "cli_build_dbs"
     _dbdir.mkdir(parents=True, exist_ok=True)
     os.environ["DATABASE_URL"] = (
@@ -73,6 +73,7 @@ import csr_sections_56 as s56  # noqa: E402
 import evidence_router as er  # noqa: E402
 import study_package_gate as spg  # noqa: E402
 from csr_tool.csr_build_package import extract_package  # noqa: E402
+from csr_exc import swallow
 
 
 def _audit_docx(path: Path) -> dict:
@@ -124,8 +125,8 @@ def main() -> int:
     if objectives is None or not (getattr(objectives, "markdown", "") or "").strip():
         try:
             objectives = CA.objectives_content(proto_res)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tool/build_local27b_csr")
     sec5_subs = s56.extract_section5_subs(proto_res, page, use_llm=False)
     personnel = s56.extract_section6_personnel(page, proto_res)
     all_docs = [proto_res] + ([tlf_res] if tlf_res is not None else [])
@@ -143,19 +144,19 @@ def main() -> int:
             ("12", lambda: er.build_section12_bundles(items, figs, study_ctx=study_ctx)),
             ("11.5", lambda: {"11.5": er.build_section_11_5_bundle(items, figs, study_ctx=study_ctx)}),
         ])
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/build_local27b_csr")
     sec981 = ""
     try:
         sec981 = csr_builder.extract_sec981_protocol_text(proto_res, title_page=page) or ""
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/build_local27b_csr")
     rep = (pkg[0].get("protocol_version_report") or {}) if pkg else {}
     if not sec981.strip():
         try:
             sec981 = spg.amendment_statement(rep) or ""
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tool/build_local27b_csr")
 
     print("Word: fill_template…", flush=True)
     outdir = tempfile.mkdtemp(prefix="local27b_csr_")
@@ -174,7 +175,7 @@ def main() -> int:
     OUT_DOCX.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(docx, OUT_DOCX)
     _export_timer.mark("copy_docx")
-    cbt.write_report(_export_timer, ROOT / "csr_tool" / "_last_export_timing.json")
+    cbt.merge_content_and_export_timing(_export_timer)
 
     wall_s = round(time.time() - t0, 1)
     metrics = _audit_docx(OUT_DOCX)

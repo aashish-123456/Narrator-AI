@@ -24,7 +24,7 @@ SOURCE_PROTOCOL = Path(r"C:\Users\aashish\Downloads\Oncology Study Protocol and 
 SOURCE_TLF = Path(r"C:\Users\aashish\Downloads\Oncology Study Protocol and Tables\Oncology study tables..pdf")
 TEMPLATE = Path(os.environ.get(
     "CSR_TEMPLATE_DOC_PATH",
-    r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc"))
+    r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc"))
 REGISTRY = ROOT / "csr_evidence.sqlite"
 FLAG_NAMES = (
     "CSR_REASONING_MODEL", "CSR_REASONING_BASE_URL", "CSR_REASONING_ENABLED",

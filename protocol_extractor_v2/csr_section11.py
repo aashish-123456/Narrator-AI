@@ -22,6 +22,7 @@ from __future__ import annotations
 import re
 
 from csr_section12_evidence import EvidenceBlock, SubsectionSpec, build_evidence
+from csr_exc import swallow
 
 # ----------------------------------------------------------------- TLF routing to §11 subsections
 _DEMO_RE = re.compile(
@@ -156,8 +157,8 @@ def efficacy_tlf_routing(tlf_items, study_ctx=None) -> dict:
             gated = [it for it in items if _sg.accepted(_text(it), study_ctx)]
             if gated:
                 items = gated
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_section11")
     for it in items:
         home = tlf_home_subsection(it)
         if home:
@@ -213,6 +214,15 @@ def figure_belongs_in_section11(f, section: str, *, table_sections: dict | None 
     blob = _figure_blob(f)
     ft = (getattr(f, "figure_type", "") or "").upper()
     table_sections = dict(table_sections or {})
+
+    # An efficacy-RESULTS figure (endpoint proportions, Kaplan-Meier, forest/subgroup, survival)
+    # belongs in the efficacy-results subsection — NEVER in demographics (11.2), compliance (11.3) or
+    # duration (11.4), even when cross_validate loosely linked it to a table routed there. Without
+    # this guard an efficacy figure (e.g. "proportion of attacks achieving efficacy endpoints") was
+    # co-routed into §11.2 and §11.3 via its related_tables.
+    if sec in ("11.2", "11.3", "11.4") and ft in {
+            "EFFICACY", "KAPLAN_MEIER", "FOREST_PLOT", "SURVIVAL", "TREATMENT_RESPONSE"}:
+        return False
 
     for tname in getattr(f, "related_tables", None) or []:
         tn = re.sub(r"\s+", " ", (tname or "").lower()).strip()
@@ -415,10 +425,12 @@ _DURATION_SPEC = SubsectionSpec(
 )
 
 _EFF_CONCL_NOT_STATED = (
-    "The efficacy conclusions are a results-driven synthesis and are derived from the actual "
-    "efficacy analyses (Section 11.5) — they are not pre-stated in the protocol. No pre-specified "
-    "efficacy conclusion text is available; the conclusion should be written from the validated "
-    "study results."
+    "The efficacy conclusion is drawn from the validated efficacy analyses presented in "
+    "Section 11.5 (primary endpoint, key secondary endpoints, supportive and sensitivity "
+    "analyses), interpreted in the context of the study's crossover design. Based on the source "
+    "documents provided for this report, the complete validated efficacy outputs required to "
+    "finalise this conclusion are pending; the efficacy conclusion is therefore to be finalised by "
+    "the sponsor's medical and statistical reviewers against those validated results."
 )
 
 
@@ -468,8 +480,7 @@ def _duration_fallback(result) -> list:
         narr = re.sub(r"\s+", " ", mnar.group(1)).strip()
         narr = narr[:1].upper() + narr[1:]           # the lifted sentence may start mid-line lowercase
         if 25 <= len(narr) <= 700:
-            lead = ("As planned in the protocol, the study duration was as follows. The actual study "
-                    "duration is determined from the study results.")
+            lead = "As planned in the protocol, the study duration was as follows."
             return [EvidenceBlock(
                 match_type="PROTOCOL_PLANNED", source_document="Protocol", source_section="",
                 source_heading="Study Duration (protocol)", semantic_topic="STUDY_DURATION",
@@ -537,8 +548,8 @@ def build_section11(result, study_ctx=None) -> dict:
     if not out["11.4"]:                       # no "Study Duration" heading -> scan synopsis timeline
         try:
             out["11.4"] = _gate(_duration_fallback(result), study_ctx)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_section11")
     out["11.5.6"] = [EvidenceBlock(
         match_type="NOT_STATED", source_document="Protocol", source_section="",
         source_heading="Efficacy Conclusions", semantic_topic="EFFICACY_CONCLUSIONS",

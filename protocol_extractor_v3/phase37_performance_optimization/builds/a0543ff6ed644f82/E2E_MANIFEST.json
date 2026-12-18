@@ -1,0 +1,29 @@
+{
+  "build_id": "a0543ff6ed644f82",
+  "content": {
+    "total_s": 312.4,
+    "label": "CSR content",
+    "stages": [
+      {
+        "stage": "protocol_title_synopsis",
+        "elapsed_s": 172.98,
+        "delta_s": 172.98
+      },
+      {
+        "stage": "tlf_summaries",
+        "elapsed_s": 199.45,
+        "delta_s": 26.46
+      },
+      {
+        "stage": "figures_sap_95_abbr",
+        "elapsed_s": 302.21,
+        "delta_s": 102.76
+      },
+      {
+        "stage": "content_done",
+        "elapsed_s": 312.3,
+        "delta_s": 10.09
+      }
+    ]
+  }
+}

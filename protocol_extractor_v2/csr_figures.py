@@ -21,6 +21,7 @@ import json
 import os
 import re
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 
 def _figure_render_dpi() -> int:
@@ -107,8 +108,8 @@ def _trim_trailing_protocol_section(png: bytes) -> bytes:
                 out = BytesIO()
                 im.crop((0, 0, im.width, crop_h)).save(out, format="PNG", compress_level=3)
                 return out.getvalue()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_figures")
     return png
 
 
@@ -126,8 +127,8 @@ def _page_is_scanned_figure(pg, clip) -> bool:
             for rc in pg.get_image_rects(im[0]):
                 if rc.get_area() >= 0.88 * r.get_area():
                     return True
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_figures")
     return len((pg.get_text("text") or "").strip()) < 80
 
 
@@ -444,8 +445,8 @@ def _figure_page_vertical_bounds(pg, figure_num: str | None = None) -> tuple[flo
                 nb = min(below) - 0.008 * r.height
                 if top + 0.2 * r.height < nb < bottom:
                     bottom = nb
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_figures")
     return top, bottom, cap_y
 
 
@@ -494,8 +495,8 @@ def _tight_figure_content_rect(pg, top: float, bottom: float, cap_y: float | Non
                 max(r.x0, bx0 - pad), max(r.y0, by0 - pad),
                 min(r.x1, bx1 + pad), min(r.y1, by1 + pad),
             )
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_figures")
     return fitz.Rect(r.x0, top, r.x1, bottom)
 
 
@@ -560,13 +561,13 @@ def _finalize_figure_png(pg, clip, png: bytes) -> bytes:
             png_ar = _png_aspect(png)
             if png_ar is not None and page_ar > 0 and 0.80 <= (png_ar / page_ar) <= 1.25:
                 png = _crop_png_to_pdf_rect(png, pg, clip)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_figures")
     try:
         if _page_is_scanned_figure(pg, clip) and clip.get_area() >= 0.88 * pr.get_area():
             png = _trim_trailing_protocol_section(png)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_figures")
     return png
 
 
@@ -581,8 +582,8 @@ def _clip_to_png(
             raw = (img or {}).get("image") or b""
             if len(raw) > 500:
                 png = _normalize_figure_bytes(raw)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_figures")
     if png is None:
         try:
             import fitz
@@ -623,8 +624,8 @@ def _diagram_content_top_y(pg, cap_y, bottom_y):
                 if rc.width < 80 or rc.height < 60:
                     continue
                 tops.append(rc.y0)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_figures")
     return min(tops) if tops else bottom_y
 
 
@@ -784,8 +785,8 @@ def _rect_in_tables(r, tables, frac: float = 0.6) -> bool:
         try:
             if (r & t).get_area() >= frac * r.get_area():
                 return True
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_figures")
     return False
 
 
@@ -865,8 +866,8 @@ def _figures_from_pdf(pdf_bytes: bytes, source_label: str) -> list[FigureItem]:
                             and not _rect_in_tables(rc, tables)):
                         cand.append((rc.y0, rc))
                         img_xrefs[id(rc)] = xref
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_figures")
         # (b) vector-drawn chart regions: large, text-sparse, not a table
         for rc in _vector_clusters(pg):
             if (rc.width >= 140 and rc.height >= 110 and 0.06 * parea <= rc.get_area() < 0.92 * parea
@@ -992,8 +993,8 @@ def collect_figures(protocol_result=None, tlf_results=None, sap_result=None,
                 f.figure_class = _figure_class(f)
                 figs.append(f)
             _doc.close()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_figures")
         for f in _figures_from_pdf(res.pdf_bytes, label):
             key = (label, (f.number or "").lower())
             if f.number and key in seen_nums:
@@ -1017,6 +1018,30 @@ def collect_figures(protocol_result=None, tlf_results=None, sap_result=None,
         # Fallback: vector study-design schematic (Figure 1) when LoF caption path missed it.
         try:
             import csr_builder as _cb
+            # The protocol's FLAT full-page study-design schematic has a precise, verified crop
+            # (_SCHEMA_PAGE_CROP: no running header, no trailing "6.1.1 Schedule of Events" line).
+            # In a fresh tool build the extraction already collects that page as Protocol Figure 1
+            # with a LOOSE crop that keeps "6.1.1 Schedule of Events / … Table 4", and the fallback
+            # below was then skipped (Dec-18 regression). When the full-page schematic is detected,
+            # swap its precise PNG into that existing Study-Design Figure 1 (same id/caption/
+            # narrative -> no duplicate, nothing else touched).
+            try:
+                import fitz as _fz_sch
+                _d_sch = _fz_sch.open(stream=protocol_result.pdf_bytes, filetype="pdf")
+                try:
+                    _fp_sch = _cb._full_page_study_schema(_d_sch)
+                finally:
+                    _d_sch.close()
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_figures")
+                _fp_sch = None
+            if _fp_sch and _fp_sch[0]:
+                for _f1 in figs:
+                    _f1_txt = f"{getattr(_f1, 'title', '')} {getattr(_f1, 'caption', '')}".lower()
+                    if ((_f1.number or "") == "1" and (_f1.source_document or "") == "Protocol"
+                            and "study design" in _f1_txt):
+                        _f1.png = _fp_sch[0]
+                        break
             if not any((f.number or "") == "1" and (f.source_document or "") == "Protocol"
                        for f in figs):
                 sch = _cb._study_schema_figure(protocol_result)
@@ -1034,8 +1059,8 @@ def collect_figures(protocol_result=None, tlf_results=None, sap_result=None,
                         fi.figure_type = classify_figure(fi.caption, fi.surrounding)
                         fi.figure_class = _figure_class(fi)
                         figs.append(fi)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_figures")
     _renumber_figures_csr(figs)
     return figs
 
@@ -1069,8 +1094,8 @@ def _renumber_figures_csr(figs) -> None:
                 f.orig_number = (getattr(f, "number", "") or "").strip()
             if _seq:
                 f.number = str(i)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_figures")
     if isinstance(figs, list):
         figs[:] = ordered
 
@@ -1179,7 +1204,10 @@ def _downscale_png(png: bytes, max_side: int = 1100) -> bytes:
     from io import BytesIO
 def _vision_max_side() -> int:
     try:
-        return max(800, min(int(os.environ.get("CSR_FIGURE_VISION_MAX_SIDE", "1280")), 2048))
+        # 1800 (was 1280): figure plots carry small printed labels (forest-plot CIs, data-point
+        # values) that are unreadable once downscaled to 1280; 1800 keeps typical figures near native
+        # resolution so the model can transcribe them, still capped at 2048 to bound vision context.
+        return max(800, min(int(os.environ.get("CSR_FIGURE_VISION_MAX_SIDE", "1800")), 2048))
     except ValueError:
         return 1280
 
@@ -1335,17 +1363,30 @@ def explain_figure(
     inputs are unchanged."""
     data = None
     used_vision = False
+    # CSR_FIGURE_FORCE_FRESH=1: bypass the shared JSON response cache so each figure is RE-READ by
+    # vision instead of reusing a stale (possibly text-only/descriptive) cached explanation. Needed
+    # because a warm rebuild otherwise serves prior figure narratives that never read the plot and
+    # therefore omit the printed statistics (percentages, hazard ratios, CIs) the prompt requires.
+    if not force_fresh and os.environ.get("CSR_FIGURE_FORCE_FRESH", "").strip().lower() in (
+            "1", "true", "yes", "on"):
+        force_fresh = True
     nonce = ("\n<!-- regenerate:%s -->" % os.urandom(6).hex()) if force_fresh else ""
     try:
         import pip_bridge
         gw = pip_bridge.vision_json_gateway(repair=repair_vision)
         orig = getattr(pip_bridge, "_ORIG_JSON", None)
+        # The figure vision pass must use the GENUINE gateway.json (_REAL_JSON), NOT _ORIG_JSON.
+        # _ORIG_JSON routes through the marker-gated gateway, which only forwards an image to the
+        # model when the system prompt carries the table/OCR marker; a figure prompt has neither, so
+        # the gate silently DROPS the image and the model answers "without the image" (no statistics).
+        # _REAL_JSON (captured pre-patch) delivers the image, so the model actually reads the plot.
+        vision_call = getattr(pip_bridge, "_REAL_JSON", None) or orig
         # 1) vision pass: read the figure image directly when one is present
-        if use_vision and getattr(fig, "png", None) and orig is not None:
+        if use_vision and getattr(fig, "png", None) and vision_call is not None:
             try:
                 imgs = [_downscale_png(fig.png)]
                 resp = pip_bridge.run_sync(
-                    orig(gw, system=_FIG_SYSTEM_VISION,
+                    vision_call(gw, system=_FIG_SYSTEM_VISION,
                          prompt=_prompt(fig, section, vision=True) + nonce,
                          images=imgs, max_tokens=1200))
                 if resp is not None and isinstance(resp.data, dict) and \
@@ -1399,8 +1440,8 @@ def explain_figure(
                         _ps = re.split(r"\n\s*\n", _fixed, 1)
                         fig.para1 = _ps[0].strip()
                         fig.para2 = (_ps[1].strip() if len(_ps) > 1 else "")
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_figures")
             if not fig.short_explanation:                      # derive from the first sentence
                 fig.short_explanation = re.split(r"(?<=[.!?])\s+", fig.para1, 1)[0] if fig.para1 \
                     else ""
@@ -1473,8 +1514,8 @@ def explain_figures_missing(
         for f in need:
             try:
                 _one(f)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_figures")
             done += 1
             if on_done:
                 on_done(done, len(need))
@@ -1486,8 +1527,8 @@ def explain_figures_missing(
         for fut in as_completed(futs):
             try:
                 fut.result()
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_figures")
             done += 1
             if on_done:
                 on_done(done, len(need))
@@ -1512,8 +1553,8 @@ def explain_figures(figs, section: str = "14", *, max_workers: int = 4, on_done=
         for f in figs:
             try:
                 explain_figure(f, section)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_figures")
             done += 1
             if on_done:
                 on_done(done, total)
@@ -1523,8 +1564,8 @@ def explain_figures(figs, section: str = "14", *, max_workers: int = 4, on_done=
         for fut in as_completed(futs):
             try:
                 fut.result()
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_figures")
             done += 1
             if on_done:
                 on_done(done, total)

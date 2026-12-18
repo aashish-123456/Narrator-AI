@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
+from csr_exc import swallow
 
 _GATED = re.compile(
     r"\[(?:to be completed|to be entered|tbe|not available|data required|from study records|"
@@ -119,8 +120,8 @@ def validate_content_build(
         for key, label in B.FIELD_LABELS.items():
             _add(rows, "1", "Title Page", label, page.get(key),
                  manual=key in ("study_dates", "date_of_report"))
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section_validation")
 
     try:
         import csr_synopsis as syn
@@ -128,8 +129,8 @@ def validate_content_build(
         for key, label in syn.SYNOPSIS_FIELDS.items():
             _add(rows, "2", "Synopsis", label, syn.get(key),
                  manual=key in syn.MANUAL_FIELDS)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section_validation")
 
     _add(rows, "3", "—", "Table of contents", "", manual=True)
 
@@ -145,8 +146,8 @@ def validate_content_build(
         ]:
             k = ce.personnel_key(role, occ)
             _add(rows, "6", "Table II", role, (personnel or {}).get(k, ""))
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section_validation")
 
     _add(rows, "7", "7", "Introduction", page.get("introduction"))
     _add(rows, "7", "7.1", "Therapeutic area", page.get("therapeutic_area"))
@@ -182,8 +183,8 @@ def validate_content_build(
                 "10", "10.1", "Disposition TLF", "BLOCKED", "tlf",
                 "No disposition table identified in TLF set", "—",
             ))
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section_validation")
 
     s11 = getattr(page, "section11", None) or {}
     for k, blocks in s11.items():
@@ -208,8 +209,8 @@ def validate_content_build(
                 "11", "11.4", "Study duration", "FAILED_VALIDATION", "protocol",
                 "Planned protocol duration without study-duration TLF", _preview(_text(s11.get("11.4"))),
             ))
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section_validation")
 
     for k, ev in (getattr(page, "section12_evidence", None) or {}).items():
         _add(rows, "12", k, f"Safety evidence — {k}", ev, results=True)

@@ -1,0 +1,264 @@
+{
+  "model": "gemma4:latest",
+  "endpoint": "http://127.0.0.1:11434",
+  "model_call": "EXECUTED",
+  "returned_model": "gemma4:latest",
+  "calls": 1,
+  "used": 25,
+  "error": "",
+  "rows": [
+    {
+      "heading_number": "9.1.1",
+      "model": "gemma4:latest",
+      "model_call": "NOT_RUN",
+      "reason": "Conflict and not-applicable headings are not sent to the drafting model.",
+      "response_used": false
+    },
+    {
+      "heading_number": "11.2",
+      "model": "gemma4:latest",
+      "model_call": "NOT_RUN",
+      "reason": "Conflict and not-applicable headings are not sent to the drafting model.",
+      "response_used": false
+    },
+    {
+      "heading_number": "11.4",
+      "model": "gemma4:latest",
+      "model_call": "NOT_RUN",
+      "reason": "Conflict and not-applicable headings are not sent to the drafting model.",
+      "response_used": false
+    },
+    {
+      "heading_number": "11.5.4",
+      "model": "gemma4:latest",
+      "model_call": "NOT_RUN",
+      "reason": "Conflict and not-applicable headings are not sent to the drafting model.",
+      "response_used": false
+    },
+    {
+      "heading_number": "5.3",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "7.2",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "8",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "9.1",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "9.1.2",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "9.3.1",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "9.3.2",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "9.4.1",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "9.4.6",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "9.5.1",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "9.5.3",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "9.7.1",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "9.7.2",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "10.1",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "10.2",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "11.1",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "11.5",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "11.5.1",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "11.5.2.1",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "12.1",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "12.2.2",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "12.3",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "12.4",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "12.5",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    },
+    {
+      "heading_number": "12.6",
+      "model": "gemma4:latest",
+      "model_call": "EXECUTED",
+      "returned_model": "gemma4:latest",
+      "response_used": true,
+      "findings": [],
+      "error": ""
+    }
+  ]
+}

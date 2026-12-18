@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "engine": {
+    "available": false,
+    "binary": null,
+    "engine": null
+  },
+  "scanned_page_status": "REVIEW_REQUIRED",
+  "empty_page_substituted": false,
+  "dependency_installed_by_this_phase": false,
+  "prerequisite": "A local tesseract binary on PATH is required before OCR can run. This phase does not install one."
+}

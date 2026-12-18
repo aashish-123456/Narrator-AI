@@ -1,0 +1,20 @@
+{
+  "metrics_version": "CSR_SHADOW_METRICS_V2",
+  "total_cases": 16,
+  "confirmed_reference_cases": 6,
+  "confirmed_abstention_cases": 9,
+  "pending_reference_cases": 1,
+  "unresolvable_cases": 0,
+  "valid_model_outputs": 0,
+  "invalid_model_outputs": 0,
+  "missing_model_outputs": 16,
+  "independently_comparable_cases": 0,
+  "excluded_from_accuracy": 16,
+  "case_level_disagreements": [],
+  "precision": "NOT_CALCULABLE",
+  "recall": "NOT_CALCULABLE",
+  "accuracy": "NOT_CALCULABLE",
+  "confirmed_abstention_is_separate_from_pending": true,
+  "llm_invoked": false,
+  "decision": "REFERENCE_SET_PARTIALLY_READY"
+}

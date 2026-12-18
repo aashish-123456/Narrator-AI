@@ -1,0 +1,74 @@
+{
+  "document_id": "fccb3d2f525c4a2caf46279f12045359",
+  "database": "oncology_phase36_6_acceptance/pipeline_library/pip.sqlite",
+  "filename": "coronary artery disease.pdf",
+  "file_hash": "b0f35fe25a1b70d477d4e9c6c79eb99adc3f76d7976d2c5eccbfb3dd590a959e",
+  "status": "processing",
+  "completed_at": null,
+  "error": null,
+  "coverage_pct": 0.0,
+  "page_count": 60,
+  "page_status": "processing on all 60 pages",
+  "why_status_is_processing": "run_extraction sets status to processing and commits before the stages. COMPLETE or NEEDS_REVIEW is committed only after every stage returns. The process was stopped during a later vision call, so that terminal commit never happened.",
+  "why_coverage_is_zero": "coverage_pct defaults to 0.0. CoverageValidator is the writer and it has no agent_runs row. Region count was not used as coverage.",
+  "coverage_validator_ran": false,
+  "native_text": {
+    "agent": "TextExtractor",
+    "agent_status": "ok",
+    "duration_ms": 25959,
+    "regions_extracted": 1196,
+    "pages_with_text_regions": 59,
+    "missing_text_page": 3,
+    "stored_characters": 83099,
+    "committed": true,
+    "role": "intermediate regions from the text stage, not a finished protocol"
+  },
+  "repeated_text": {
+    "groups_longer_than_40_characters": 1,
+    "copies": 59,
+    "character_length": 103,
+    "pages": "1 and 2, then 4 through 60",
+    "sample_prefix": "Spectranetics Corporation / Study Protocol Number: ELCA-1016 / Version 1.0",
+    "interpretation": "The same running header was stored as a text region on each native-text page. This is header repetition in the intermediate extract. It was not promoted to a CSR."
+  },
+  "page3_ocr": {
+    "kind": "scanned",
+    "region_status": "failed",
+    "notes": "scanned page and no OCR engine or LLM key available",
+    "note_meaning": "Generic empty-result text in OCRConsensus. The server log shows the model was loaded and the call timed out. The note does not mean an API key was required.",
+    "llm_row": {
+      "agent": "OCRConsensus:llm",
+      "status": "failed",
+      "error": "unparseable or empty response",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "duration_ms": 0
+    },
+    "transcript_recovered": false
+  },
+  "still_pending": {
+    "TableIntelligence": 12,
+    "VisualExtractor": 7,
+    "DiagramInterpreter": 5,
+    "CaptionLinker": 3,
+    "IndexExtractor": 27
+  },
+  "stored_files": [
+    "objects/.../fccb3d2f-525c-4a2c-af46-279f12045359/source/original.pdf"
+  ],
+  "exports_written": false,
+  "atomic_completion": false,
+  "library_visibility": "list_library returns only complete and needs_review. The focused test confirmed this filename is absent from that listing.",
+  "manually_promoted": false,
+  "resume": {
+    "supported_by_extract_pdf": false,
+    "behavior": "A later extract_pdf of the same bytes deletes a row whose status is not complete or needs_review, then starts over. The 1,196 text regions are readable, and they are not a resumable checkpoint.",
+    "required_before_any_future_complete_mark": [
+      "per-page status",
+      "idempotent writes",
+      "content hashes",
+      "source page provenance",
+      "a completeness check after CoverageValidator"
+    ]
+  }
+}

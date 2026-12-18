@@ -1,0 +1,19 @@
+agent_or_fn,module,build_phase,csr_section,provider,model,calls_per_build,max_tokens,temperature,retry,cached,parallelisable_cloud,serial_on_local_31b,deterministic_alternative,downstream_used
+DocumentClassifier,agents/classify.py,extraction,intake,gateway,gemma4:31b,1_per_doc,300,default,yes,no,yes,yes,partial(heuristics),yes
+PageProfiler,agents/classify.py,extraction,intake,gateway,gemma4:31b,~1_per_page,300,default,yes,no,yes,yes,partial,yes
+TextExtractor,agents/textable.py,extraction,intake,none,n/a,0,0,n/a,n/a,n/a,n/a,n/a,yes(text layer),yes
+OCRConsensus,agents/textable.py,extraction,intake,gateway,gemma4:31b,scanned_pages,vision,default,yes,no,PARTIAL(left serial),yes,no(scanned),yes
+TableIntelligence,agents/textable.py,extraction,§14/§12,gateway,gemma4:31b,~53+,8000/4000/6000,default,yes,json_cache,YES(gather_regions),yes,ruled_tables=0_LLM,yes
+VisualExtractor,agents/visual.py,extraction,§14,gateway,gemma4:31b,n_figures,1200,default,yes,json_cache,YES(gather_regions),yes,no,yes
+DiagramInterpreter,agents/visual.py,extraction,§9.1,gateway,gemma4:31b,n_diagrams,4000,default,yes,json_cache,YES(gather_regions),yes,no,yes
+CaptionLinker,agents/visual.py,extraction,§14,none,n/a,0,0,n/a,n/a,n/a,n/a,n/a,yes(geometry),yes
+IndexExtractor,agents/structure.py,extraction,intake,gateway,gemma4:31b,1-2,900,default,yes,no,yes,yes,partial(TOC regex),yes
+MetadataExtractor,agents/structure.py,extraction,intake,gateway,gemma4:31b,1-2,900,default,yes,no,yes,yes,partial,yes
+CoverageValidator,agents/*,extraction,intake,none,n/a,0,0,n/a,n/a,n/a,n/a,n/a,yes(coverage math),yes
+section_drafters,csr_builder.py,content,§7-§12,gateway(run_sync),gemma4:31b,~10,2400-3200,default,gateway,session+json,PARTIAL(run_many),yes,verbatim_lift_for_most,yes
+synopsis_enrich,csr_synopsis.py,content,§2,gateway,gemma4:31b,1-5,2200-2400,default,gateway,session,no,yes,label_scan,yes
+summarize_table,csr_assembly.py,content,§14,gateway,gemma4:31b,n_tables,800-1000,default,gateway,session+json,YES(run_many),yes,no(summary),yes
+explain_figure,csr_figures.py,content,§14,gateway,gemma4:31b,n_figures,1100-1200,default,gateway,session+json,YES(run_many),yes,no,yes
+route_evidence,csr_reasoning.py,content_opt,§9/§11/§12,local Ollama,gpt-oss:20b,<=3,reasoning,default,module_cache,no,no,yes,deterministic_router,flag_gated
+rag_narratives,csr_rag_pipeline.py,content_opt,gap-fill,Ollama,gemma4:31b,optional,NOT_MEASURED,default,embed_cache,no,no,yes,skip,flag_gated
+claude_review,csr_claude_review.py,export_opt,sections,Anthropic,claude-sonnet,optional,review,default,review_cache,no,yes,no,skip,flag_gated

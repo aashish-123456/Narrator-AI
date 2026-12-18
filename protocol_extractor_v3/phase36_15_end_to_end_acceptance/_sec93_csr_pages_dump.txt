@@ -1,0 +1,1128 @@
+=== page 10 len 4937 ===
+Clinical Study Report   
+ 
+Page 10 of 152
+ 
+ 
+3 
+TABLE OF CONTENTS  
+ 
+1 TITLE PAGE .............................................................................................................................. 3 
+2 SYNOPSIS ................................................................................................................................. 4 
+3 TABLE OF CONTENTS ........................................................................................................... 10 
+4 LIST OF ABBREVIATIONS & DEFINITION OF TERMS ........................................................ 12 
+5 ETHICS AND REGULATORY APPROVAL ............................................................................ 16 
+5.1 
+INDEPENDENT ETHICS COMMITTEE APPROVAL .......................................................... 16 
+5.2 
+ETHICAL CONDUCT OF THE STUDY ................................................................................ 17 
+5.3 
+PATIENT INFORMATION AND CONSENT ......................................................................... 17 
+5.4 
+REGULATORY APPROVAL ................................................................................................ 18 
+6 INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE ....................................... 19 
+7 INTRODUCTION ...................................................................................................................... 20 
+7.1 
+THERAPEUTIC AREA ......................................................................................................... 22 
+7.2 
+RATIONALE FOR THE STUDY ........................................................................................... 23 
+8 STUDY OBJECTIVES .............................................................................................................. 24 
+9 INVESTIGATIONAL PLAN ...................................................................................................... 25 
+9.1 
+OVERALL STUDY DESIGN AND PLAN .............................................................................. 25 
+9.1.1 
+STUDY TIMING .............................................................................................................. 37 
+9.1.2 
+STUDY LOCATION ........................................................................................................ 40 
+9.2 
+DISCUSSION OF STUDY DESIGN ..................................................................................... 46 
+9.3 
+SELECTION OF STUDY POPULATION ............................................................................. 58 
+9.3.1 
+INCLUSION CRITERIA .................................................................................................. 58 
+9.3.2 
+EXCLUSION CRITERIA ................................................................................................. 60 
+9.3.3 
+WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT ........................ 61 
+9.4 
+TREATMENTS ..................................................................................................................... 61 
+9.4.1 
+TREATMENTS ADMINISTERED ................................................................................... 61 
+9.4.2 
+DESCRIPTION OF INVESTIGATIONAL PRODUCTS .................................................. 61 
+9.4.3 
+METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS ............................ 62 
+9.4.4 
+SELECTION OF DOSES IN THE STUDY ..................................................................... 62 
+9.4.5 
+SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS ........................... 62 
+9.4.6 
+BLINDING ...................................................................................................................... 62 
+9.4.7 
+PRIOR AND CONCOMITANT THERAPY ..................................................................... 62 
+9.4.8 
+TREATMENT COMPLIANCE ........................................................................................ 63 
+9.5 
+EFFICACY AND SAFETY VARIABLES ............................................................................... 63 
+9.5.1 
+EFFICACY AND SAFETY MEASUREMENTS ASSESSED .......................................... 63 
+9.5.2 
+APPROPRIATENESS OF MEASUREMENTS .............................................................. 71 
+9.5.3 
+EFFICACY VARIABLES ................................................................................................ 71 
+9.6 
+DATA QUALITY ASSURANCE ............................................................................................ 73 
+9.7 
+STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF 
+SAMPLE SIZE ................................................................................................................................ 74 
+9.7.1 
+STATISTICAL AND ANALYTICAL PLANS .................................................................... 74 
+9.7.2 
+DETERMINATION OF SAMPLE SIZE ........................................................................... 74 
+
+=== page 26 len 3474 ===
+Clinical Study Report   
+ 
+Page 26 of 152
+ 
+ 
+Investigator. Participants who withdraw consent for further participation will be asked to 
+attend the End-of-Study Visit as soon as possible for safety assessments. If the 
+Sponsor elects to terminate the study, then the End-of-Study Visit for all remaining 
+participants should be completed within 30 days from the date that decision was 
+communicated. (The study will officially close after all participants have completed the 
+End-of-Study Visit.) Qualitative interviews regarding experience with HAE standard-of-
+care medication (including double-blinded study drug), treatment preferences, and 
+non-localized symptoms the participant typically experiences with HAE attacks (such 
+as anxiety or fatigue), impairment of daily activities, as well as health-related quality of 
+life as measured by EQ-5D-5L, will be conducted ≥48 hours to ≤10 days following each 
+of the 2 attacks treated with study drug, if allowed by local regulations. Interviews will 
+be conducted by an external vendor via remote call. The qualitative interview following 
+the second treated attack must take place ≥48 hours to ≤10 days following the study 
+drug administration and before completion of the End-of-Study Visit. Participants who 
+complete the current study will have an opportunity for continued access to 
+The schedule of study visits and assessments is presented in Section 9.5.1 (Schedule 
+of Assessments). 
+9.1(b) Study Activities 
+All study procedures to be performed are described below by visit, with the Schedule of 
+Events provided in Table 4. 
+9.1(c) Screening Phase (Days -28 to -1) 
+The Screening Phase may take up to 4 weeks. After signing the informed 
+consent/assent, participants will be screened for eligibility according to the inclusion 
+and exclusion criteria. The following assessments will be performed at the site: 
+• Demographics and HAE characteristics 
+• Medical history 
+• Weight and height 
+• Physical examination 
+• Vital signs 
+• Digital triplicate 12-lead ECG 
+• C1-INH, C1q, and C4 testing (as applicable). Note: If a confirmatory C1-INH test is 
+required, the sample should be collected at least 5 half-lives after the last dose of C1- 
+INH or danazol therapy. This procedure will not be considered an interruption of stable 
+LTP treatment. For participants with HAE type 3 only: diagnostic testing results to 
+confirm C1-INH function ≥50% of normal and C4 level not below lower level of normal 
+range performed by the central laboratory. 
+• Clinical laboratory testing (hematology, biochemistry, coagulation, urinalysis) 
+• Urine pregnancy test (for women of childbearing potential) 
+• Follicle-stimulating hormone (FSH) testing (for women who have 12 consecutive 
+months of amenorrhea without an alternative medical cause and are considered post- 
+menopausal), using serum sampling 
+• Adverse events (reporting of AEs occurs from date of signed informed consent/assent 
+through the End-of-Study Visit, inclusive; see Section 11.11 for details) 
+• Prior and/or concomitant medications 
+• Training on electronic ePRO instruments (body map, AMRA-3/5, PGI-S, and PGI-C) 
+and the electronic HAE diary using an electronic device In addition, participants will 
+complete an ePRO competency assessment (attack simulation), with retraining and 
+repeat assessment, at study center personnel discretion, until successful, to ensure 
+their ability to complete required ePRO assessments and questionnaires during an 
+
+=== page 34 len 4605 ===
+Clinical Study Report   
+ 
+Page 34 of 152
+ 
+ 
+Screening 
+Phase a 
+Day 1 Visit 
+Treatment 
+Phase (First 
+and Second 
+Attack 
+Period) 
+Post Attack 
+Visit for 1st 
+Attack 
+End-of-
+Study Visit 
+ePRO: PGI-S v 
+ 
+ 
+X 
+ 
+ 
+ePRO: AMRA w 
+ 
+ 
+X 
+ 
+ 
+Qualitative interview 
+(remote) x 
+ 
+ 
+ 
+Xx 
+X 
+AMRA Interview (remote) y 
+ 
+X 
+ 
+ 
+ 
+Return of electronic device 
+ 
+ 
+ 
+ 
+X 
+Table footnotes: 
+Abbreviations: EQ-5D-5L = EuroQol 5 Dimension 5 Level; AE = adverse event; AMRA-3 = Angioedema 
+SyMptom Rating scAle; AMRA-5 = Angioedema SyMptom Rating scAle; ECG=electrocardiogram; 
+FSH=follicle 
+stimulating 
+hormone; 
+ePRO=electronic 
+participant 
+reported 
+outcome 
+(instrument); 
+HAE=hereditary angioedema; hCG = human chorionic gonadotropin; PGI-C=participant global impression 
+of change; PGI-S=participant global impression of severity, PK=pharmacokinetic. 
+a. Screening Phase may take up to 4 weeks from signing of informed consent until randomization. 
+b. For adult participants, the Day 1 visit may be performed remotely if study drug can be shipped to the 
+participant, as allowed by local regulations. 
+c. After the participant self-administers study drug for the second qualifying HAE attack, an on-site End-of-
+Study Visit is to occur at 10 (±5) days following attack resolution. For participants who discontinue from the 
+study prematurely, the End-of-Study Visit will be performed within 10 (±5) days after the decision to 
+discontinue the study is communicated to the Investigator. Participants who withdraw consent for further 
+participation will be asked to attend the End-of-Study Visit as soon as possible for safety assessments. If 
+the Sponsor elects to terminate the study, then the End-of-Study Visit for all remaining participants should 
+be completed within 30 days from the date that decision was communicated. (The study will officially close 
+after all participants have completed the End-of-Study Visit.) Data from the End-of-Study Visit may be used 
+to qualify the participant for an open-label extension study of 
+d. Informed consent/assent must be signed by the participant and, if applicable, informed consent must be 
+signed by the participant’s parent/legally designated representative/guardian, before any study-specific 
+procedures are performed. If an adolescent participant reaches the age of 18 years during study 
+participation, the participant will be required to provide written informed consent in order to continue study 
+participation, in accordance with local regulations. 
+e. After preliminary eligibility according to the inclusion and exclusion criteria has been established, the 
+study site will submit required documentation supporting eligibility to the Sponsor or designee for review 
+prior to enrollment. 
+f. Blood pressure, heart rate, and body temperature. 
+g. A digital 12-lead ECG (recorded in triplicate) will be performed and recorded, after the participant has 
+rested in the supine position for at least 5 minutes at the Screening Visit, and at the End-of-Study Visit. 
+Central reading of all recorded ECGs will be performed by the ECG vendor. ECGs will be evaluated by the 
+Investigator based on the central reading. If the reading is abnormal, the Investigator will assess whether it 
+is “Clinically significant” or “Not clinically significant”, and recorded in the eCRF. 
+h. Collection of a plasma sampling for central laboratory assessment of C1-INH functional level (for 
+participants not on long-term prophylaxis with C1-INH or danazol), and C1q level. Note: If a confirmatory 
+C1-INH test is required, the sample should be collected at least 5 half-lives after the last dose of C1-INH or 
+danazol. This procedure will not be considered an interruption of stable LTP treatment. For participants with 
+HAE type 3 only: diagnostic testing results to confirm C1-INH function ≥50% of normal and C4 level not 
+below lower level of normal range performed by the central laboratory. 
+i. Includes hematology, blood chemistry, coagulation testing, and macroscopic dipstick urinalysis. 
+Microscopic examination is to be performed only if macroscopic findings are abnormal. Unscheduled 
+clinical laboratory testing is permitted if deemed necessary for safety by the Investigator and/or Sponsor. 
+Additional safety sampling may be performed and processed by a local laboratory at the same time points 
+as the central laboratory, as per the Schedule of Events. Based on Investigator determination or local 
+requirement for participant safety, additional samples may be assessed during the study by a local 
+laboratory, in parallel with the central laboratory. 
+
+=== page 39 len 3903 ===
+Clinical Study Report   
+ 
+Page 39 of 152
+ 
+ 
+Screening 
+Phase a 
+Day 1 Visit 
+Treatment 
+Phase (First 
+and Second 
+Attack 
+Period) 
+Post Attack 
+Visit for 1st 
+Attack 
+End-of-
+Study Visit 
+Participant to confirm with 
+Investigator/designee that 
+attack qualifies, then self-
+administer study drug 
+ 
+ 
+Xq 
+ 
+ 
+Electronic daily HAE diary r 
+ 
+ 
+ 
+ 
+ 
+Recording of meal intake s 
+ 
+Xs 
+ 
+ 
+ 
+ePRO: Body map t 
+ 
+ 
+X 
+ 
+ 
+ePRO: PGI-C u 
+ 
+ 
+X 
+ 
+ 
+ePRO: PGI-S v 
+ 
+ 
+X 
+ 
+ 
+ePRO: AMRA w 
+ 
+ 
+X 
+ 
+ 
+Qualitative interview 
+(remote) x 
+ 
+ 
+ 
+Xx 
+X 
+AMRA Interview (remote) y 
+ 
+X 
+ 
+ 
+ 
+Return of electronic device 
+ 
+ 
+ 
+ 
+X 
+Table footnotes: 
+Abbreviations: EQ-5D-5L = EuroQol 5 Dimension 5 Level; AE = adverse event; AMRA-3 = Angioedema 
+SyMptom Rating scAle; AMRA-5 = Angioedema SyMptom Rating scAle; ECG=electrocardiogram; 
+FSH=follicle 
+stimulating 
+hormone; 
+ePRO=electronic 
+participant 
+reported 
+outcome 
+(instrument); 
+HAE=hereditary angioedema; hCG = human chorionic gonadotropin; PGI-C=participant global impression 
+of change; PGI-S=participant global impression of severity, PK=pharmacokinetic. 
+a. Screening Phase may take up to 4 weeks from signing of informed consent until randomization. 
+b. For adult participants, the Day 1 visit may be performed remotely if study drug can be shipped to the 
+participant, as allowed by local regulations. 
+c. After the participant self-administers study drug for the second qualifying HAE attack, an on-site End-of-
+Study Visit is to occur at 10 (±5) days following attack resolution. For participants who discontinue from the 
+study prematurely, the End-of-Study Visit will be performed within 10 (±5) days after the decision to 
+discontinue the study is communicated to the Investigator. Participants who withdraw consent for further 
+participation will be asked to attend the End-of-Study Visit as soon as possible for safety assessments. If 
+the Sponsor elects to terminate the study, then the End-of-Study Visit for all remaining participants should 
+be completed within 30 days from the date that decision was communicated. (The study will officially close 
+after all participants have completed the End-of-Study Visit.) Data from the End-of-Study Visit may be used 
+to qualify the participant for an open-label extension study of 
+d. Informed consent/assent must be signed by the participant and, if applicable, informed consent must be 
+signed by the participant’s parent/legally designated representative/guardian, before any study-specific 
+procedures are performed. If an adolescent participant reaches the age of 18 years during study 
+participation, the participant will be required to provide written informed consent in order to continue study 
+participation, in accordance with local regulations. 
+e. After preliminary eligibility according to the inclusion and exclusion criteria has been established, the 
+study site will submit required documentation supporting eligibility to the Sponsor or designee for review 
+prior to enrollment. 
+f. Blood pressure, heart rate, and body temperature. 
+g. A digital 12-lead ECG (recorded in triplicate) will be performed and recorded, after the participant has 
+rested in the supine position for at least 5 minutes at the Screening Visit, and at the End-of-Study Visit. 
+Central reading of all recorded ECGs will be performed by the ECG vendor. ECGs will be evaluated by the 
+Investigator based on the central reading. If the reading is abnormal, the Investigator will assess whether it 
+is “Clinically significant” or “Not clinically significant”, and recorded in the eCRF. 
+h. Collection of a plasma sampling for central laboratory assessment of C1-INH functional level (for 
+participants not on long-term prophylaxis with C1-INH or danazol), and C1q level. Note: If a confirmatory 
+C1-INH test is required, the sample should be collected at least 5 half-lives after the last dose of C1-INH or 
+
+=== page 47 len 3825 ===
+Clinical Study Report   
+ 
+Page 47 of 152
+ 
+ 
+non-laryngeal attack or non-severe laryngeal attack not associated with breathing 
+difficulties or stridor, during the Treatment Phase. Randomization will be stratified 
+according to participant age (≥12 to <18 years, ≥18 years) and use of long-term 
+prophylactic HAE therapy (Yes/No). Refer to Section 6.1.2.3.1 for details regarding 
+attack qualification by the investigator (or designee) and treatment, based on attack 
+type. After the participant self-administers study drug for the first qualifying HAE attack, 
+they will have either an on-site or remote Post Attack Visit ≥48 hours to ≤10 days after 
+study drug administration for evaluation and recording of AEs and concomitant 
+medication use. For study drug treated non-laryngeal attacks, a second dose of study 
+drug is permitted ≥4 hours post first dose in case symptoms are persisting or 
+progressing after the first study drug dose. If at ≥1 hour after the second dose, 
+symptoms still persist or progress, then HAE on-demand rescue medication may be 
+administered. Note that, if needed for participant safety, participants may self-
+administer HAE rescue medication at any time. The time of administration of study 
+drug as well as HAE rescue medication must be recorded in the electronic device. For 
+study drug-treated non-severe laryngeal attacks (in adults only), the participant may 
+self- administer rescue medication at any time, if needed. A second dose of study drug 
+should not be administered for non-severe laryngeal attacks. After the participant self-
+administers study drug for the second qualifying HAE attack, an on-site End-of-Study 
+Visit is to occur at 10 (±5) days following attack resolution. For participants who 
+discontinue from the study prematurely, the End-of-Study Visit will be performed within 
+10 (±5) days after the decision to discontinue the study is communicated to the 
+Investigator. Participants who withdraw consent for further participation will be asked to 
+attend the End-of-Study Visit as soon as possible for safety assessments. If the 
+Sponsor elects to terminate the study, then the End-of-Study Visit for all remaining 
+participants should be completed within 30 days from the date that decision was 
+communicated. (The study will officially close after all participants have completed the 
+End-of-Study Visit.) Qualitative interviews regarding experience with HAE standard-of-
+care medication (including double-blinded study drug), treatment preferences, and 
+non-localized symptoms the participant typically experiences with HAE attacks (such 
+as anxiety or fatigue), impairment of daily activities, as well as health-related quality of 
+life as measured by EQ-5D-5L, will be conducted ≥48 hours to ≤10 days following each 
+of the 2 attacks treated with study drug, if allowed by local regulations. Interviews will 
+be conducted by an external vendor via remote call. The qualitative interview following 
+the second treated attack must take place ≥48 hours to ≤10 days following the study 
+drug administration and before completion of the End-of-Study Visit. Participants who 
+complete the current study will have an opportunity for continued access to 
+The schedule of study visits and assessments is presented in Section 9.5.1 (Schedule 
+of Assessments). 
+9.2(b) Study Activities 
+All study procedures to be performed are described below by visit, with the Schedule of 
+Events provided in Table 4. 
+9.2(c) Screening Phase (Days -28 to -1) 
+The Screening Phase may take up to 4 weeks. After signing the informed 
+consent/assent, participants will be screened for eligibility according to the inclusion 
+and exclusion criteria. The following assessments will be performed at the site: 
+• Demographics and HAE characteristics 
+• Medical history 
+• Weight and height 
+
+=== page 56 len 5680 ===
+Clinical Study Report   
+ 
+Page 56 of 152
+ 
+ 
+e. After preliminary eligibility according to the inclusion and exclusion criteria has been established, the 
+study site will submit required documentation supporting eligibility to the Sponsor or designee for review 
+prior to enrollment. 
+f. Blood pressure, heart rate, and body temperature. 
+g. A digital 12-lead ECG (recorded in triplicate) will be performed and recorded, after the participant has 
+rested in the supine position for at least 5 minutes at the Screening Visit, and at the End-of-Study Visit. 
+Central reading of all recorded ECGs will be performed by the ECG vendor. ECGs will be evaluated by the 
+Investigator based on the central reading. If the reading is abnormal, the Investigator will assess whether it 
+is “Clinically significant” or “Not clinically significant”, and recorded in the eCRF. 
+h. Collection of a plasma sampling for central laboratory assessment of C1-INH functional level (for 
+participants not on long-term prophylaxis with C1-INH or danazol), and C1q level. Note: If a confirmatory 
+C1-INH test is required, the sample should be collected at least 5 half-lives after the last dose of C1-INH or 
+danazol. This procedure will not be considered an interruption of stable LTP treatment. For participants with 
+HAE type 3 only: diagnostic testing results to confirm C1-INH function ≥50% of normal and C4 level not 
+below lower level of normal range performed by the central laboratory. 
+i. Includes hematology, blood chemistry, coagulation testing, and macroscopic dipstick urinalysis. 
+Microscopic examination is to be performed only if macroscopic findings are abnormal. Unscheduled 
+clinical laboratory testing is permitted if deemed necessary for safety by the Investigator and/or Sponsor. 
+Additional safety sampling may be performed and processed by a local laboratory at the same time points 
+as the central laboratory, as per the Schedule of Events. Based on Investigator determination or local 
+requirement for participant safety, additional samples may be assessed during the study by a local 
+laboratory, in parallel with the central laboratory. 
+j. For female participants who are post-menopausal (defined as 12 consecutive months of amenorrhea 
+without an alternative cause), a serum sampling to test for FSH levels should be performed at Screening to 
+confirm post-menopausal status. 
+k. For female participants of childbearing potential, a urine hCG test must be performed. Serum pregnancy 
+testing and/or more frequent pregnancy testing will 
+l. All AEs with onset after signing informed consent/assent to the last follow-up at End-of Study Visit are to 
+be recorded. 
+m. After each attack, study center personnel may retrain participants on use of the electronic device, at 
+their discretion. 
+n. Following randomization, participants will be dispensed 2 doses of study drug for on-demand treatment 
+of the first qualifying attack. If necessary due to logistical challenges, randomization may take place one 
+day before the Day 1 visit; however, no study drug will be dispensed to the participant until Day 1. 
+o. If a remote visit is conducted for the Post Attack Visit, 2 additional doses of study drug may be shipped 
+via courier from the study site to the participant after the Post Attack Visit has been completed and all study 
+drug dispensed for the first attack has been returned (eg, via courier) to the site. and post-dose at 15 
+minutes (±5), 30 minutes (±5), 1 hour (±10 minutes), 2 hours (±10 minutes), 4 hours (±15 minutes), and 8 
+hours (±15 minutes). 
+q. Refer to Section 6.1.2.3.1 for attack qualification and treatment procedures. 
+r. Participants will complete an HAE diary via an electronic device to record daily whether they experience 
+an attack and, if yes, record the start and stop date of any HAE attack. HAE attacks not meeting all the 
+criteria in Section 6.1.2.3.1 should be treated with usual standard-of-care HAE medication. Participants 
+should seek immediate medical attention for HAE attacks with breathing difficulties or stridor. 
+s. Each time study drug is administered, meal intake before and after study drug administration will be 
+documented in the electronic device for all participants. 
+t. The body map is completed pre-treatment only. 
+u. PGI-C: at same time points as AMRA (except pre-treatment; see footnote w), including just before taking 
+a second dose of study drug and/or rescue medication. 
+v. PGI-S: at same time points as AMRA (see footnote w), including just before taking a second dose of 
+study drug and/or rescue medication. 
+w. AMRA score (AMRA-3 for non-laryngeal attacks/AMRA-5 for non-severe laryngeal attacks without 
+breathing difficulties or stridor): pre-treatment at the time the Investigator is consulted to confirm 
+qualification of the attack, at 15 and 30 minutes after self-administration of study drug, then every 30 
+minutes drug or rescue medication, the AMRA should be recorded on the electronic device just before 
+taking the second dose and/or rescue medication. 
+x. Qualitative interviews regarding experience with HAE standard-of-care medication (including double-
+blinded study drug), treatment preferences, and non- localized symptoms the participant typically 
+experiences with HAE attacks (such as anxiety or fatigue), impairment of daily activities, as well as health- 
+related quality of life as measured by EQ-5D-5L, will be conducted ≥48 hours to ≤10 days following each of 
+the 2 attacks treated with study drug, if allowed by local regulations. Interviews will be conducted by an 
+external vendor via remote call. The qualitative interview following the second treated attack must take 
+
+=== page 58 len 674 ===
+Clinical Study Report   
+ 
+Page 58 of 152
+ 
+ 
+ 
+Study Design 
+9.3 
+SELECTION OF STUDY POPULATION 
+The study population comprised patients meeting the protocol's eligibility criteria who 
+satisfied all of the inclusion criteria and none of the exclusion criteria. The full eligibility 
+criteria are given in Sections 9.3.1 and 9.3.2. 
+9.3.1 
+INCLUSION CRITERIA 
+1. Provision of written informed consent. If the participant is a minor (i.e., <18 years of 
+age or as determined by local law), consent will be obtained from the participant’s 
+parent/legally designated representative/guardian and written assent will be obtained 
+from the participant, per country regulations. 
+
+=== page 60 len 3089 ===
+Clinical Study Report   
+ 
+Page 60 of 152
+ 
+ 
+OR 
+• Is receiving only on-demand treatment, and has not used long-term prophylactic 
+treatment within the following durations before the Screening Visit, as specified below: 
+− Plasma-derived C1-INH, berotralstat, anti-fibrinolytics, or attenuated androgens for at 
+least 2 weeks 
+− Lanadelumab for at least 10 weeks 
+7. Capable of recording, without assistance, electronic HAE diary and ePRO data 
+using an electronic device, as evidenced by the competency assessment conducted 
+during the Screening Phase. 
+8. For adolescent participants aged ≥12 to <18 years: body weight ≥40 kg. 
+9. Female participants of childbearing potential (or who become of childbearing 
+potential during the study) must agree to the protocol specified pregnancy testing and 
+to be abstinent from heterosexual intercourse or to use an acceptable contraception 
+method, as defined in the protocol and as available locally, from enrollment until 30 
+days after the last study drug administration. There are no contraceptive requirements 
+for male participants. 
+10. In the opinion of the Investigator, the participant (and parent/caregiver for 
+adolescent participants) is willing and able to comply with the protocol. 
+ 
+9.3.2 
+EXCLUSION CRITERIA 
+1. Any female who is pregnant, plans to become pregnant, or is breastfeeding. 
+2. Any diagnosis of angioedema other than HAE. 
+3. Any clinically significant comorbidity or systemic dysfunction (e.g., cardiovascular, 
+gastrointestinal, renal, neurological, respiratory) that, in the opinion of the Investigator, 
+would interfere with the participant’s safety or ability to participate in the study. 
+4. Use of attenuated androgens for short-term prophylaxis within 2 weeks before 
+screening. 
+5. Abnormal hepatic function (aspartate aminotransferase [AST] >2×upper limit of 
+normal [ULN], alanine aminotransferase [ALT] >2×ULN, or total bilirubin >1.5×ULN, or 
+Child- Pugh class B or C). Participants with Gilbert’s syndrome, being defined as an 
+isolated increase in total bilirubin ≤3×ULN, with AST and ALT in the normal range, will 
+not be excluded. 
+6. Abnormal renal function (estimated glomerular filtration rate <60 mL/min/1.73 m2). 
+7. History of alcohol or drug abuse within the previous year, or current evidence of 
+substance dependence or abuse. 
+8. Has received prior on-demand HAE treatment with deucrictibant. 
+9. Currently participating in any other investigational drug study or receiving other 
+investigational treatment within the last 30 days, or within 5 half-lives (whichever is 
+longer) of the time of randomization. 
+10. Prior gene therapy for any indication at any time. 
+11. Use of concomitant medications with systemic absorption that are strong inhibitors 
+of CYP3A4 (such as clarithromycin, itraconazole, ketoconazole, and ritonavir) or strong 
+inducers of CYP3A4 (such as carbamazepine and phenytoin) within the last 30 days or 
+within 5 half-lives (whichever is longer) of the time of randomization. 
+12. Known hypersensitivity to deucrictibant or any of the excipients of study drug. 
+ 
+
+=== page 61 len 2348 ===
+Clinical Study Report   
+ 
+Page 61 of 152
+ 
+ 
+9.3.3 
+WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT 
+Participants are free to withdraw from participation in the study at any time upon their 
+request. 
+The investigator and/or sponsor may withdraw a participant from the study for any of 
+the following reasons: 
+• Pregnancy 
+• A protocol or eligibility violation occurs 
+• A serious or intolerable adverse event occurs 
+• A clinically significant change in a laboratory parameter occurs 
+• Other medical condition or situation occurs that negatively impacts that benefit-risk 
+such that continued participation in the study would not be in the best interest of the 
+• Sponsor termination of the study 
+• Investigator considers it is in the participant’s best interest to withdraw 
+• Participant request A participant will be considered lost to follow-up if he or she fails 
+to return for a scheduled visit and is unable to be contacted by the study site staff. 
+The reason for participant discontinuation or withdrawal from the study will be recorded 
+in the eCRF and documented in the participant record. 
+Participants who are discontinued from study drug prematurely will be requested to 
+complete an End-of-Study Visit at 10 (±5) days after the last treatment administration 
+or decision to discontinue study, whichever is later. 
+Replacement Policy 
+Participants will not be replaced in this study. 
+9.4 
+TREATMENTS 
+9.4.1 
+TREATMENTS ADMINISTERED 
+Day 1 Visit Treatment Phase according to their randomized crossover treatment 
+sequence for on-demand treatment of 2 qualifying HAE attacks. Participants with 
+qualifying non-laryngeal attacks may administer a second study drug dose in case 
+symptoms are persisting or progressing, as described in Section 6.1.2.3.1.1. 
+9.4.2 
+DESCRIPTION OF INVESTIGATIONAL PRODUCTS 
+Table 5: Investigational Product Name: Dosage Form: White, oval, soft capsule Unit 
+Dose Route of Administration Oral Physical Description White opaque, oval soft 
+capsule 
+Table 
+The following table presents 4 row(s) of data across the columns: Product Name:, 
+Deucrictibant soft capsule. 
+Product Name: 
+Deucrictibant soft capsule 
+Dosage Form: 
+White, oval, soft capsule 
+Unit Dose 
+Each soft capsule contains 20 mg of deucrictibant 
+Route of Administration 
+Oral 
+Physical Description 
+White opaque, oval soft capsule 
+ 
+
+=== page 68 len 3903 ===
+Clinical Study Report   
+ 
+Page 68 of 152
+ 
+ 
+Screening 
+Phase a 
+Day 1 Visit 
+Treatment 
+Phase (First 
+and Second 
+Attack 
+Period) 
+Post Attack 
+Visit for 1st 
+Attack 
+End-of-
+Study Visit 
+Participant to confirm with 
+Investigator/designee that 
+attack qualifies, then self-
+administer study drug 
+ 
+ 
+Xq 
+ 
+ 
+Electronic daily HAE diary r 
+ 
+ 
+ 
+ 
+ 
+Recording of meal intake s 
+ 
+Xs 
+ 
+ 
+ 
+ePRO: Body map t 
+ 
+ 
+X 
+ 
+ 
+ePRO: PGI-C u 
+ 
+ 
+X 
+ 
+ 
+ePRO: PGI-S v 
+ 
+ 
+X 
+ 
+ 
+ePRO: AMRA w 
+ 
+ 
+X 
+ 
+ 
+Qualitative interview 
+(remote) x 
+ 
+ 
+ 
+Xx 
+X 
+AMRA Interview (remote) y 
+ 
+X 
+ 
+ 
+ 
+Return of electronic device 
+ 
+ 
+ 
+ 
+X 
+Table footnotes: 
+Abbreviations: EQ-5D-5L = EuroQol 5 Dimension 5 Level; AE = adverse event; AMRA-3 = Angioedema 
+SyMptom Rating scAle; AMRA-5 = Angioedema SyMptom Rating scAle; ECG=electrocardiogram; 
+FSH=follicle 
+stimulating 
+hormone; 
+ePRO=electronic 
+participant 
+reported 
+outcome 
+(instrument); 
+HAE=hereditary angioedema; hCG = human chorionic gonadotropin; PGI-C=participant global impression 
+of change; PGI-S=participant global impression of severity, PK=pharmacokinetic. 
+a. Screening Phase may take up to 4 weeks from signing of informed consent until randomization. 
+b. For adult participants, the Day 1 visit may be performed remotely if study drug can be shipped to the 
+participant, as allowed by local regulations. 
+c. After the participant self-administers study drug for the second qualifying HAE attack, an on-site End-of-
+Study Visit is to occur at 10 (±5) days following attack resolution. For participants who discontinue from the 
+study prematurely, the End-of-Study Visit will be performed within 10 (±5) days after the decision to 
+discontinue the study is communicated to the Investigator. Participants who withdraw consent for further 
+participation will be asked to attend the End-of-Study Visit as soon as possible for safety assessments. If 
+the Sponsor elects to terminate the study, then the End-of-Study Visit for all remaining participants should 
+be completed within 30 days from the date that decision was communicated. (The study will officially close 
+after all participants have completed the End-of-Study Visit.) Data from the End-of-Study Visit may be used 
+to qualify the participant for an open-label extension study of 
+d. Informed consent/assent must be signed by the participant and, if applicable, informed consent must be 
+signed by the participant’s parent/legally designated representative/guardian, before any study-specific 
+procedures are performed. If an adolescent participant reaches the age of 18 years during study 
+participation, the participant will be required to provide written informed consent in order to continue study 
+participation, in accordance with local regulations. 
+e. After preliminary eligibility according to the inclusion and exclusion criteria has been established, the 
+study site will submit required documentation supporting eligibility to the Sponsor or designee for review 
+prior to enrollment. 
+f. Blood pressure, heart rate, and body temperature. 
+g. A digital 12-lead ECG (recorded in triplicate) will be performed and recorded, after the participant has 
+rested in the supine position for at least 5 minutes at the Screening Visit, and at the End-of-Study Visit. 
+Central reading of all recorded ECGs will be performed by the ECG vendor. ECGs will be evaluated by the 
+Investigator based on the central reading. If the reading is abnormal, the Investigator will assess whether it 
+is “Clinically significant” or “Not clinically significant”, and recorded in the eCRF. 
+h. Collection of a plasma sampling for central laboratory assessment of C1-INH functional level (for 
+participants not on long-term prophylaxis with C1-INH or danazol), and C1q level. Note: If a confirmatory 
+C1-INH test is required, the sample should be collected at least 5 half-lives after the last dose of C1-INH or 
+
+=== page 72 len 3795 ===
+Clinical Study Report   
+ 
+Page 72 of 152
+ 
+ 
+with study drug. The Safety Analysis Set includes all enrolled participants who received 
+any dose of study drug. The Pharmacokinetic Analysis Set is defined as all adolescent 
+participants (12 to <18 years at the time of screening) who receive the Day 1 non-
+attack dose of study drug and have at least 
+9.5.3(d) Efficacy Estimands and Analyses 
+9.5.3(e) Primary Efficacy Estimand and Analysis 
+in treating HAE attacks is for the patient population as defined through the study 
+inclusion and exclusion criteria and currently having an HAE attack, with the primary 
+endpoint as time to onset of symptom relief, defined as PGI-C rating of at least “a little 
+better” for 2 consecutive timepoints within 12 hours post-treatment. The Kaplan-Meier 
+(KM) estimated median and percentiles of time to onset of symptom relief by PGI-C will 
+be provided along with a KM plot for each treatment group. The intercurrent event 
+(ICE) is the intake of rescue medication or prohibited medication after the attack is 
+treated with study drug. Composite variable strategy will be used to address the ICE in 
+the primary estimand. The occurrence of ICE will be regarded as a treatment failure. 
+Namely, if rescue medication or prohibited medication was taken within 12 hours post-
+treatment, the time to onset of symptom relief will be censored at the maximum time of 
+consideration (i.e., 13 hours, which is the upper end of the 12-hour time window in the 
+electronic device for participant to record data at that nominal timepoint), regardless 
+whether PGI-C reached the rating of at least "a little better". For the primary endpoint of 
+time to onset of symptom relief by PGI-C (defined as PGI-C rating of at least “a little 
+better” for 2 consecutive timepoints within 12 hours post-treatment), the Gehan’s 
+generalized Wilcoxon test will be used to test the null hypotheses that there is no and 
+with placebo. Supportive analysis will be performed using a marginal Cox proportional 
+hazards model (CPHM) with a robust variance-covariance estimator to account for the 
+within- provided with 95% confidence interval (CI) and p-value. As supplementary 
+analyses, the above analyses will be performed using a treatment policy strategy, in 
+which the data from all efficacy assessments through 12 hours post-treatment, 
+including those collected after intake of rescue medication or prohibited medication, will 
+be used for analysis on the primary endpoint. When appropriate, supportive analyses 
+may be performed on the primary endpoint and other selected efficacy endpoints using 
+the Supportive Efficacy Analysis Set based on subgroups by pre-treatment attack 
+characteristics such as attack location, severity, and timing of study drug 
+administration. 
+9.5.3(f) Secondary Efficacy Estimands and Analyses 
+The secondary endpoints in fixed order of testing are presented in Section 
+5. For all secondary efficacy endpoints including time-to-event endpoints and binary 
+endpoints, estimands will be defined in a similar way as the primary endpoint, 
+composite variable strategy will be consistently used to handle ICEs for all secondary 
+efficacy endpoints. For binary secondary endpoints, i.e., secondary efficacy endpoints 
+related to proportions, composite variable strategy will also be used to address ICEs as 
+follows: 
+• For the secondary endpoint of proportion of study drug-treated attacks achieving a 
+PGI-C rating of at least “a little better” at 4 hours post-treatment, the ICE is again the 
+intake of rescue medication or prohibited medication. Following the composite variable 
+strategy, the ICE is regarded as an unfavorable outcome, that is, the attacks with 
+rescue medication use or prohibited medication use within 4 hours will be regarded as 
+
+=== page 76 len 3248 ===
+Clinical Study Report   
+ 
+Page 76 of 152
+ 
+ 
+10 STUDY POPULATION 
+This section describes the study population, including the disposition of participants 
+and important protocol deviations, as detailed in the subsections below. 
+10.1 DISPOSITION OF PATIENTS 
+The protocol defines a Screening Phase where participants sign the informed consent 
+form (or assent form for adolescents) and undergo screening procedures and ePRO 
+training to confirm eligibility. Participants who are discontinued early during screening 
+are categorized as screen failures, and the reason for screen failure will be listed. 
+Following confirmation of eligibility, participants will be randomized on Day 1 to a 
+crossover sequence (receiving either deucrictibant for the first attack and placebo for 
+the second, or the reverse order) to treat two qualifying HAE attacks during the 
+Treatment Phase. Randomization is stratified by participant age (≥12 to <18 years, 
+≥18 years) and use of long-term prophylactic HAE therapy. 
+Study completion is defined as the point when the last participant completes the End-
+of-Study Visit. The protocol allows for early study discontinuation, and the reasons for 
+early discontinuation will be summarized and listed. For participants who discontinue 
+prematurely, final assessments (End-of-Study Visit) will be performed 10 (±5) days 
+after the last administration of study drug or as soon as possible after the decision to 
+discontinue is communicated to the Investigator/designee. Participants who withdraw 
+consent will be asked to attend a visit for final safety assessments as soon as 
+possible. Participants who discontinue prematurely are not eligible for the open label 
+extension study. 
+Disposition of patients: Not Applicable in the supplied sources. This summary is 
+taken 
+from 
+the 
+disposition 
+TLF 
+(numbers 
+screened, 
+screen 
+failures, 
+randomised/enrolled, treated, completed follow-up and discontinued with reasons, by 
+treatment arm). 
+ 
+10.2 PROTOCOL DEVIATIONS 
+Table S4: Important protocol deviations (all randomised participants) 
+This table presents important protocol deviations to support the operational integrity 
+and safety evaluation of the study, including all 134 randomised participants. In 
+relation to the study's quality oversight, the analysis tracks deviations across two 
+groups: Placebo – Deucrictibant (N = 68) and Deucrictibant – Placebo (N = 66). The 
+most frequent deviations were on-study protocol deviations, occurring in 27.6% of the 
+total population. Principal observations show that eligibility violations were the second 
+most common issue, affecting 17.9% of participants. Specifically, the table reports 
+occurrences of eligibility violations, informed consent form deviations, inclusion criteria 
+violations, exclusion criteria violations, on-study protocol deviations, study procedures 
+deviations, study drug deviations, and restricted concomitant medication change. 
+Notably, the highest individual category count was observed for on-study protocol 
+deviations (n = 37). Monitoring these deviations is critical to ensuring that the study 
+objectives were met and that the results remain valid despite operational variances. 
+These findings are detailed in the table below. 
+
+=== page 77 len 675 ===
+Clinical Study Report   
+ 
+Page 77 of 152
+ 
+ 
+Category Deviation 
+Category 
+Placebo – Deucrictibant (N 
+= 68) n (%) 
+Deucrictibant – Placebo (N 
+= 66) n (%) 
+Total (N = 
+134) n (%) 
+Eligibility violations 
+10 (14·7) 
+14 (21·2) 
+24 (17·9) 
+Informed consent form 
+6 (8·8) 
+8 (12·1) 
+14 (10·4) 
+Inclusion criteria 
+4 (5·9) 
+5 (7·6) 
+9 (6·7) 
+Exclusion criteria 
+0 
+1 (1·5) 
+1 (0·7) 
+On-study protocol deviations 
+20 (29·4) 
+17 (25·8) 
+37 (27·6) 
+Study procedures 
+13 (19·1) 
+8 (12·1) 
+21 (15·7) 
+Study drug 
+10 (14·7) 
+10 (15·2) 
+20 (14·9) 
+Restricted concomitant 
+medication change 
+2 (2·9) 
+0 
+2 (1·5) 
+Table S4: Important protocol deviations (all randomised participants) 
+ 
+
+=== page 118 len 2633 ===
+Clinical Study Report   
+ 
+Page 118 of 152
+ 
+ 
+Characteristic 
+Primary efficacy analysis set* 
+(N=88) 
+2–5 
+60 (68) 
+6–10 
+18 (21) 
+11–15 
+6 (7) 
+16–20 
+2 (2) 
+Other 
+2 (2) 
+Unknown 
+0 
+Table S3: Demographics and characteristics of participants at baseline (primary efficacy analysis set) 
+Table 3: 
+Table 3 presents the primary and secondary objectives and their associated endpoints 
+to define the efficacy evaluation framework for deucrictibant as an on-demand 
+treatment for hereditary angioedema attacks compared with placebo. This mapping is 
+essential for the clinical study report to align the operational study goals with the 
+specific measurements used to determine therapeutic success. The primary objective 
+focuses on the onset of symptom relief, which is operationally defined by the time to 
+achieve a Patient Global Impression of Change (PGI-C) rating of at least “a little 
+better” for two consecutive timepoints within 12 hours following treatment. Additionally, 
+the table identifies the secondary objectives specifically related to efficacy. By 
+detailing these endpoints, the table establishes the basis for the safety and efficacy 
+evaluation of the investigational medicinal product in managing acute attacks. These 
+predefined metrics ensure that the analysis of symptom resolution is standardized and 
+reproducible across the study population. 
+Objectives 
+Endpoints 
+Primary 
+ 
+• To evaluate the efficacy of deucrictibant as on-demand 
+treatment compared with placebo on the onset of symptom 
+relief during HAE attacks 
+• Time to onset of symptom relief, defined 
+as Patient Global Impression of Change 
+(PGI- 
+C) rating of at least “a little better” for 2 
+consecutive timepoints within 12 hours 
+post-treatment 
+Secondary (Efficacy) 
+ 
+Table 3: 
+Table S4: Important protocol deviations (all randomised participants) 
+This table presents important protocol deviations to support the operational integrity 
+and safety evaluation of the study, including all 134 randomised participants. In 
+relation to the study's quality oversight, the analysis tracks deviations across two 
+groups: Placebo – Deucrictibant (N = 68) and Deucrictibant – Placebo (N = 66). The 
+most frequent deviations were on-study protocol deviations, occurring in 27.6% of the 
+total population. Principal observations show that eligibility violations were the second 
+most common issue, affecting 17.9% of participants. Specifically, the table reports 
+occurrences of eligibility violations, informed consent form deviations, inclusion criteria 
+violations, exclusion criteria violations, on-study protocol deviations, study procedures 
+
+=== page 119 len 2495 ===
+Clinical Study Report   
+ 
+Page 119 of 152
+ 
+ 
+deviations, study drug deviations, and restricted concomitant medication change. 
+Notably, the highest individual category count was observed for on-study protocol 
+deviations (n = 37). Monitoring these deviations is critical to ensuring that the study 
+objectives were met and that the results remain valid despite operational variances. 
+These findings are detailed in the table below. 
+Category Deviation 
+Category 
+Placebo – Deucrictibant (N 
+= 68) n (%) 
+Deucrictibant – Placebo (N 
+= 66) n (%) 
+Total (N = 
+134) n (%) 
+Eligibility violations 
+10 (14·7) 
+14 (21·2) 
+24 (17·9) 
+Informed consent form 
+6 (8·8) 
+8 (12·1) 
+14 (10·4) 
+Inclusion criteria 
+4 (5·9) 
+5 (7·6) 
+9 (6·7) 
+Exclusion criteria 
+0 
+1 (1·5) 
+1 (0·7) 
+On-study protocol deviations 
+20 (29·4) 
+17 (25·8) 
+37 (27·6) 
+Study procedures 
+13 (19·1) 
+8 (12·1) 
+21 (15·7) 
+Study drug 
+10 (14·7) 
+10 (15·2) 
+20 (14·9) 
+Restricted concomitant 
+medication change 
+2 (2·9) 
+0 
+2 (1·5) 
+Table S4: Important protocol deviations (all randomised participants) 
+Table 4: 
+This table presents the operational schedule of events for the study to ensure 
+adherence to the protocol throughout the different clinical phases. It is included in the 
+CSR to detail the timing and location of study activities required for the patient 
+population across four key visit milestones. The schedule encompasses the Screening 
+Phase from Day -28 to -1, the Day 1 Visit, the Treatment Phase covering the first and 
+second attack period for approximately 36 weeks, and the Post Attack Visit for the 1st 
+attack occurring between 48 hours and 10 days after the first study drug dose. Site 
+requirements vary by phase, with the Screening Phase conducted on-site, the Day 1 
+Visit and Post Attack Visit conducted either on-site or remote, and the Treatment 
+Phase conducted remotely. This operational framework is critical for the safety 
+evaluation and efficacy monitoring of the investigational medicinal product by defining 
+the temporal windows for patient assessments. The detailed timing and modality of 
+these visits support the study's objectives regarding data integrity and patient 
+monitoring, as shown in 
+Screening 
+Phase ª 
+Day 1 Visit 
+Treatment Phase (First and 
+Second Attack Period) 
+Post Attack Visit for 1ˢᵗ Attack 
+Day -28 to -1 
+Day 1 
+Approx 36 weeks 
+≥48 hours to ≤10 days after 1st 
+study drug taken 
+On-site 
+On-
+site/Remote ᵇ 
+Remote 
+On-site/Remote 
+X 
+ 
+ 
+ 
+X 
+ 
+ 
+ 
+X 
+ 
+ 
+ 
+X 
+ 
+ 
+ 
+
+=== page 152 len 1234 ===
+Clinical Study Report   
+ 
+Page 152 of 152
+ 
+ 
+16 APPENDICES 
+The appendices comprise the study's source and supporting documents — the study 
+protocol and any amendments, the statistical analysis plan, the sample case report 
+form, the ethics-committee and regulatory documentation, the list and credentials of 
+investigators and study personnel, and the patient data listings. Each appendix is 
+provided as a separate attachment to this report; the reference list is given in Section 
+15. The index below identifies the documents that make up the appendices. 
+ 
+16.1 
+STUDY INFORMATION 
+16.1.1 
+Protocol and Protocol Amendments 
+16.1.2 
+Case Report Form 
+16.1.3 
+Ethics Committees and Subject Information 
+16.1.4 
+Regulatory Approval 
+16.1.5 
+Investigators and Study Personnel 
+16.1.6 
+Sponsor and Investigator Signatures 
+16.1.7 
+Randomisation Code 
+16.1.8 
+Study Drugs 
+16.1.9 
+Audit Certificate 
+16.1.10 
+Statistical Analysis Plan 
+16.1.11 
+Laboratory quality assurance 
+16.1.12 
+Publications based on the study 
+16.1.13 
+Publications referenced in the report 
+ 
+16.2 
+PATIENT DATA LISTINGS 
+ 
+16.3 
+CASE REPORT FORMS 
+16.3.1 
+CRFs for deaths, other serious adverse events and withdrawals for AE 
+16.3.2 
+Other CRFs submitted 
+ 

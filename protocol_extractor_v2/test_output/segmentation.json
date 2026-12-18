@@ -1,0 +1,844 @@
+{
+  "PROTOCOL": [
+    {
+      "num": "0",
+      "title": "front matter",
+      "page": 1,
+      "words": 8538
+    },
+    {
+      "num": "1",
+      "title": "SYNOPSIS",
+      "page": 41,
+      "words": 363
+    },
+    {
+      "num": "TREATMENT",
+      "title": "treatment",
+      "page": 42,
+      "words": 900
+    },
+    {
+      "num": "STUDY_POPULA",
+      "title": "Study Population:",
+      "page": 45,
+      "words": 1104
+    },
+    {
+      "num": "EFFICACY_",
+      "title": "Efficacy:",
+      "page": 47,
+      "words": 827
+    },
+    {
+      "num": "3",
+      "title": "LIST OF ABBREVIATIONS AND DEFINITIONS OF TERMS",
+      "page": 56,
+      "words": 269
+    },
+    {
+      "num": "4",
+      "title": "INTRODUCTION",
+      "page": 59,
+      "words": 0
+    },
+    {
+      "num": "4.1",
+      "title": "Hereditary Angioedema",
+      "page": 59,
+      "words": 333
+    },
+    {
+      "num": "4.2",
+      "title": "Current Treatment Options for Hereditary Angioedema",
+      "page": 59,
+      "words": 229
+    },
+    {
+      "num": "4.2.1",
+      "title": "On-demand Treatments",
+      "page": 60,
+      "words": 60
+    },
+    {
+      "num": "4.2.2",
+      "title": "Prophylactic Treatments",
+      "page": 60,
+      "words": 119
+    },
+    {
+      "num": "4.3",
+      "title": "Unmet Medical Needs in Managing Bradykinin-Mediated",
+      "page": 60,
+      "words": 128
+    },
+    {
+      "num": "4.4",
+      "title": "Deucrictibant",
+      "page": 60,
+      "words": 633
+    },
+    {
+      "num": "4.4.1",
+      "title": "Risk-Benefit with Deucrictibant",
+      "page": 62,
+      "words": 106
+    },
+    {
+      "num": "5",
+      "title": "STUDY OBJECTIVES AND PURPOSE",
+      "page": 63,
+      "words": 494
+    },
+    {
+      "num": "6",
+      "title": "INVESTIGATIONAL PLAN",
+      "page": 66,
+      "words": 0
+    },
+    {
+      "num": "6.1",
+      "title": "Overall Study Design",
+      "page": 66,
+      "words": 4763
+    },
+    {
+      "num": "6.2",
+      "title": "Rationale for Study Design and Control Group",
+      "page": 79,
+      "words": 427
+    },
+    {
+      "num": "6.3",
+      "title": "Appropriateness of the Measurements",
+      "page": 79,
+      "words": 27
+    },
+    {
+      "num": "6.4",
+      "title": "Study Duration and Dates",
+      "page": 80,
+      "words": 53
+    },
+    {
+      "num": "6.5",
+      "title": "Number of Participants",
+      "page": 80,
+      "words": 9
+    },
+    {
+      "num": "6.6",
+      "title": "Treatment Assignment",
+      "page": 80,
+      "words": 3
+    },
+    {
+      "num": "6.7",
+      "title": "Dose Adjustment Criteria",
+      "page": 80,
+      "words": 7
+    },
+    {
+      "num": "6.8",
+      "title": "Criteria for Study Termination",
+      "page": 80,
+      "words": 250
+    },
+    {
+      "num": "6.9",
+      "title": "Study Completion",
+      "page": 80,
+      "words": 24
+    },
+    {
+      "num": "7",
+      "title": "SELECTION AND WITHDRAWAL OF PARTICIPANTS",
+      "page": 81,
+      "words": 57
+    },
+    {
+      "num": "7.1",
+      "title": "Participant Inclusion Criteria",
+      "page": 81,
+      "words": 416
+    },
+    {
+      "num": "7.2",
+      "title": "Participant Exclusion Criteria",
+      "page": 82,
+      "words": 264
+    },
+    {
+      "num": "7.3",
+      "title": "Participant Withdrawal Criteria",
+      "page": 83,
+      "words": 202
+    },
+    {
+      "num": "8",
+      "title": "TREATMENT OF PARTICIPANTS",
+      "page": 84,
+      "words": 0
+    },
+    {
+      "num": "8.1",
+      "title": "Description of Study Drug",
+      "page": 84,
+      "words": 47
+    },
+    {
+      "num": "8.2",
+      "title": "Concomitant Medications",
+      "page": 84,
+      "words": 88
+    },
+    {
+      "num": "8.2.1",
+      "title": "Rescue Medication",
+      "page": 84,
+      "words": 196
+    },
+    {
+      "num": "8.2.2",
+      "title": "Allowed HAE Medication",
+      "page": 85,
+      "words": 197
+    },
+    {
+      "num": "8.2.3",
+      "title": "Contraception",
+      "page": 85,
+      "words": 202
+    },
+    {
+      "num": "8.2.4",
+      "title": "Prohibited Concomitant Medications",
+      "page": 86,
+      "words": 0
+    },
+    {
+      "num": "8.2.4.1",
+      "title": "Prohibited Therapy",
+      "page": 86,
+      "words": 106
+    },
+    {
+      "num": "8.2.5",
+      "title": "Restrictions",
+      "page": 86,
+      "words": 0
+    },
+    {
+      "num": "8.2.5.1",
+      "title": "Fluid and Food Intake",
+      "page": 86,
+      "words": 30
+    },
+    {
+      "num": "8.2.5.2",
+      "title": "Participant Activity Restrictions",
+      "page": 86,
+      "words": 9
+    },
+    {
+      "num": "8.3",
+      "title": "Treatment Compliance",
+      "page": 86,
+      "words": 76
+    },
+    {
+      "num": "8.4",
+      "title": "Randomization and Blinding",
+      "page": 86,
+      "words": 208
+    },
+    {
+      "num": "9",
+      "title": "STUDY DRUG MATERIALS AND MANAGEMENT",
+      "page": 88,
+      "words": 0
+    },
+    {
+      "num": "9.1",
+      "title": "Study Drug",
+      "page": 88,
+      "words": 17
+    },
+    {
+      "num": "9.1.1",
+      "title": "Active Study Drug",
+      "page": 88,
+      "words": 14
+    },
+    {
+      "num": "9.1.2",
+      "title": "Placebo",
+      "page": 88,
+      "words": 18
+    },
+    {
+      "num": "9.1.3",
+      "title": "Rescue Medication",
+      "page": 88,
+      "words": 68
+    },
+    {
+      "num": "9.2",
+      "title": "Study Drug Packaging and Labeling",
+      "page": 88,
+      "words": 98
+    },
+    {
+      "num": "9.3",
+      "title": "Study Drug Storage",
+      "page": 88,
+      "words": 81
+    },
+    {
+      "num": "9.4",
+      "title": "Administration",
+      "page": 89,
+      "words": 83
+    },
+    {
+      "num": "9.4.1",
+      "title": "Selection and Timing of Dose for Each Participant",
+      "page": 89,
+      "words": 168
+    },
+    {
+      "num": "9.5",
+      "title": "Study Drug Accountability",
+      "page": 89,
+      "words": 125
+    },
+    {
+      "num": "9.6",
+      "title": "Study Drug Handling and Disposal",
+      "page": 90,
+      "words": 60
+    },
+    {
+      "num": "10",
+      "title": "ASSESSMENT OF EFFICACY",
+      "page": 91,
+      "words": 209
+    },
+    {
+      "num": "10.1",
+      "title": "Patient Global Impression of Change",
+      "page": 91,
+      "words": 122
+    },
+    {
+      "num": "10.2",
+      "title": "Patient Global Impression of Severity",
+      "page": 91,
+      "words": 100
+    },
+    {
+      "num": "10.3",
+      "title": "Angioedema syMptom Rating scale",
+      "page": 92,
+      "words": 130
+    },
+    {
+      "num": "10.4",
+      "title": "Qualitative Interviews (Exploratory)",
+      "page": 92,
+      "words": 103
+    },
+    {
+      "num": "10.5",
+      "title": "AMRA Interview",
+      "page": 92,
+      "words": 50
+    },
+    {
+      "num": "11",
+      "title": "ASSESSMENT OF SAFETY AND PHARMACOKINETICS",
+      "page": 93,
+      "words": 0
+    },
+    {
+      "num": "11.1",
+      "title": "Informed Consent",
+      "page": 93,
+      "words": 90
+    },
+    {
+      "num": "11.2",
+      "title": "Demographics and HAE Characteristics",
+      "page": 93,
+      "words": 114
+    },
+    {
+      "num": "11.3",
+      "title": "Medical History",
+      "page": 93,
+      "words": 38
+    },
+    {
+      "num": "11.4",
+      "title": "Physical Examination",
+      "page": 93,
+      "words": 60
+    },
+    {
+      "num": "11.5",
+      "title": "Vital Signs",
+      "page": 93,
+      "words": 96
+    },
+    {
+      "num": "11.6",
+      "title": "Electrocardiograms",
+      "page": 94,
+      "words": 64
+    },
+    {
+      "num": "11.7",
+      "title": "Clinical Laboratory Tests",
+      "page": 94,
+      "words": 0
+    },
+    {
+      "num": "11.7.1",
+      "title": "Safety Laboratory Parameters",
+      "page": 94,
+      "words": 299
+    },
+    {
+      "num": "11.8",
+      "title": "Pharmacokinetic Sample Collection, Storage, and Shipping",
+      "page": 95,
+      "words": 131
+    },
+    {
+      "num": "11.9",
+      "title": "Dispensing and Accountability of Study Drug",
+      "page": 96,
+      "words": 3
+    },
+    {
+      "num": "11.10",
+      "title": "Electronic HAE Diary",
+      "page": 96,
+      "words": 125
+    },
+    {
+      "num": "11.11",
+      "title": "Adverse and Serious Adverse Events",
+      "page": 96,
+      "words": 0
+    },
+    {
+      "num": "11.11.1",
+      "title": "Definition of Adverse Events",
+      "page": 96,
+      "words": 0
+    },
+    {
+      "num": "11.11.1.1",
+      "title": "Adverse Event",
+      "page": 96,
+      "words": 185
+    },
+    {
+      "num": "11.11.1.2",
+      "title": "Serious Adverse Event",
+      "page": 97,
+      "words": 286
+    },
+    {
+      "num": "11.11.1.3",
+      "title": "Expectedness",
+      "page": 97,
+      "words": 24
+    },
+    {
+      "num": "11.11.1.4",
+      "title": "Clinical Laboratory Adverse Events",
+      "page": 97,
+      "words": 34
+    },
+    {
+      "num": "11.11.2",
+      "title": "Relationship to Study Drug",
+      "page": 97,
+      "words": 190
+    },
+    {
+      "num": "11.11.3",
+      "title": "Recording Adverse Events",
+      "page": 98,
+      "words": 451
+    },
+    {
+      "num": "11.11.3.1",
+      "title": "Timing",
+      "page": 99,
+      "words": 90
+    },
+    {
+      "num": "11.11.3.2",
+      "title": "Severity",
+      "page": 99,
+      "words": 308
+    },
+    {
+      "num": "11.11.4",
+      "title": "Reporting Adverse Events",
+      "page": 100,
+      "words": 548
+    },
+    {
+      "num": "11.11.5",
+      "title": "Reporting of Pregnancy",
+      "page": 101,
+      "words": 230
+    },
+    {
+      "num": "11.12",
+      "title": "Reporting of Study Treatment Errors, including Misuse/Abuse",
+      "page": 102,
+      "words": 236
+    },
+    {
+      "num": "12",
+      "title": "STATISTICS",
+      "page": 103,
+      "words": 0
+    },
+    {
+      "num": "12.1",
+      "title": "General Considerations",
+      "page": 103,
+      "words": 181
+    },
+    {
+      "num": "12.2",
+      "title": "Determination of Sample Size",
+      "page": 103,
+      "words": 173
+    },
+    {
+      "num": "12.3",
+      "title": "Analysis Sets",
+      "page": 103,
+      "words": 123
+    },
+    {
+      "num": "12.4",
+      "title": "Efficacy Estimands and Analyses",
+      "page": 104,
+      "words": 0
+    },
+    {
+      "num": "12.4.1",
+      "title": "Primary Efficacy Estimand and Analysis",
+      "page": 104,
+      "words": 442
+    },
+    {
+      "num": "12.4.2",
+      "title": "Secondary Efficacy Estimands and Analyses",
+      "page": 104,
+      "words": 381
+    },
+    {
+      "num": "12.5",
+      "title": "Analysis of Safety",
+      "page": 105,
+      "words": 71
+    },
+    {
+      "num": "12.6",
+      "title": "Pharmacokinetic Analyses",
+      "page": 106,
+      "words": 65
+    },
+    {
+      "num": "12.7",
+      "title": "Interim Analysis",
+      "page": 106,
+      "words": 9
+    },
+    {
+      "num": "13",
+      "title": "DIRECT ACCESS TO SOURCE DATA/DOCUMENTS",
+      "page": 107,
+      "words": 0
+    },
+    {
+      "num": "13.1",
+      "title": "Study Monitoring",
+      "page": 107,
+      "words": 490
+    },
+    {
+      "num": "13.2",
+      "title": "Audits and Inspections",
+      "page": 108,
+      "words": 92
+    },
+    {
+      "num": "13.3",
+      "title": "Independent Ethics Committee/Institutional Review Board",
+      "page": 108,
+      "words": 89
+    },
+    {
+      "num": "13.4",
+      "title": "Data Monitoring Committee",
+      "page": 108,
+      "words": 154
+    },
+    {
+      "num": "14",
+      "title": "QUALITY CONTROL AND QUALITY ASSURANCE",
+      "page": 109,
+      "words": 700
+    },
+    {
+      "num": "16",
+      "title": "DATA HANDLING AND RECORDKEEPING",
+      "page": 113,
+      "words": 0
+    },
+    {
+      "num": "16.1",
+      "title": "Inspection of Records",
+      "page": 113,
+      "words": 127
+    },
+    {
+      "num": "16.2",
+      "title": "Retention of Records",
+      "page": 113,
+      "words": 154
+    },
+    {
+      "num": "16.3",
+      "title": "Protocol Deviations",
+      "page": 113,
+      "words": 78
+    },
+    {
+      "num": "16.4",
+      "title": "Data Generation and Analysis",
+      "page": 113,
+      "words": 531
+    },
+    {
+      "num": "16.5",
+      "title": "Financial Disclosure",
+      "page": 114,
+      "words": 124
+    },
+    {
+      "num": "17",
+      "title": "PUBLICATION POLICY",
+      "page": 115,
+      "words": 158
+    },
+    {
+      "num": "18",
+      "title": "LIST OF REFERENCES",
+      "page": 116,
+      "words": 247
+    },
+    {
+      "num": "19",
+      "title": "APPENDICES",
+      "page": 117,
+      "words": 483
+    },
+    {
+      "num": "OBJECTIVES_",
+      "title": "Objectives:",
+      "page": 122,
+      "words": 392
+    },
+    {
+      "num": "TREATMENT",
+      "title": "treatment",
+      "page": 123,
+      "words": 1955
+    },
+    {
+      "num": "EFFICACY_",
+      "title": "Efficacy:",
+      "page": 130,
+      "words": 25182
+    },
+    {
+      "num": "LIS",
+      "title": "LIST OF ABBREVIATIONS",
+      "page": 215,
+      "words": 12327
+    }
+  ],
+  "SAP": [],
+  "TLF": [
+    {
+      "id": "Figure s1",
+      "title": "RAPIDe-3 trial design",
+      "page": 18,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Figure s2",
+      "title": "Proportion of study drug-treated attacks achieving efficacy endpoints within the pre-defined",
+      "page": 19,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Figure shows",
+      "title": "forest plot for time to onset of symptom relief (primary endpoint) across clinically relevant subgroups. Analysis included all participants with at least one study",
+      "page": 21,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Figure s3",
+      "title": "AMRA-based secondary endpoints",
+      "page": 20,
+      "category": "EFFICACY_SECONDARY"
+    },
+    {
+      "id": "Figure s4",
+      "title": "Subgroup analyses for primary endpoint",
+      "page": 21,
+      "category": "EFFICACY_SUBGROUP"
+    },
+    {
+      "id": "Table s1",
+      "title": "Primary and secondary efficacy endpoints and definitions",
+      "page": 22,
+      "category": "EFFICACY_SECONDARY"
+    },
+    {
+      "id": "Table s2",
+      "title": "Participant location by country (all randomised participants)",
+      "page": 23,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s3",
+      "title": "Demographics and characteristics of participants at baseline (primary efficacy analysis set)",
+      "page": 24,
+      "category": "ANALYSIS_SETS"
+    },
+    {
+      "id": "Table s4",
+      "title": "Important protocol deviations (all randomised participants)",
+      "page": 25,
+      "category": "PROTOCOL_DEVIATIONS"
+    },
+    {
+      "id": "Table s5",
+      "title": "Characteristics of attacks treated with study drug (primary efficacy analysis set and all participants with at least one treated attack)",
+      "page": 26,
+      "category": "ANALYSIS_SETS"
+    },
+    {
+      "id": "Table s6",
+      "title": "Attacks treated with one or two capsules of study drug and with or without conventional on-demand treatment as rescue medication (primary efficacy analysis set)*",
+      "page": 27,
+      "category": "ANALYSIS_SETS"
+    },
+    {
+      "id": "Table s7",
+      "title": "Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis set)*",
+      "page": 28,
+      "category": "ANALYSIS_SETS"
+    },
+    {
+      "id": "Table s8",
+      "title": "Sensitivity analyses for the primary and secondary endpoints in the set of all participants with at least one treated attack",
+      "page": 29,
+      "category": "EFFICACY_SENSITIVITY"
+    },
+    {
+      "id": "Table s9",
+      "title": "Supplemental analyses for the primary endpoint*",
+      "page": 33,
+      "category": "EFFICACY_PRIMARY"
+    },
+    {
+      "id": "Table s10",
+      "title": "Efficacy outcomes for participants with hereditary angioedema with normal C1 inhibitor who treated one attack with deucrictibant*",
+      "page": 34,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table s11",
+      "title": "Adverse events within 3 days of study drug administration (safety analysis set)*",
+      "page": 35,
+      "category": "AE_INCIDENCE"
+    },
+    {
+      "id": "Table 1",
+      "title": "Objectives and Endpoints",
+      "page": 218,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Figure 1",
+      "title": "Study Design ...............................................................................................................32",
+      "page": 55,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table 2",
+      "title": "Abbreviations and Specialist Terms",
+      "page": 139,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table 3",
+      "title": "ICEs and Corresponding Strategies",
+      "page": 240,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table 4",
+      "title": "Schedule of Events",
+      "page": 151,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table 5",
+      "title": "Investigational Product",
+      "page": 168,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table 6",
+      "title": "List of Safety Laboratory Tests",
+      "page": 179,
+      "category": "LABORATORY"
+    },
+    {
+      "id": "Table 7",
+      "title": "Guidance for Capturing the Study Treatment Errors Including",
+      "page": 187,
+      "category": "UNCLASSIFIED"
+    },
+    {
+      "id": "Table 3table",
+      "title": "3 below summaries the ICEs and corresponding strategies for the primary and",
+      "page": 240,
+      "category": "UNCLASSIFIED"
+    }
+  ],
+  "protocol_synopsis_fields": {
+    "Deucrictibant soft capsule": "Name of Sponsor/Company:\nPharvaris Netherlands B.V. (Leiden, The Netherlands)\nName of Investigational Product:\nName of Active Ingredient:",
+    "Deucrictibant": "",
+    "Protocol Number:": "Phase: Country:",
+    "PHA022121-C306": "3 International\nTitle of Study:\nA Phase 3, Randomized, Double-blind, Placebo-controlled, Cross-over Study of Oral Deucrictibant Soft Capsule for On-Demand Treatment of Attacks in Adolescents and Adults with Hereditary",
+    "Angioedema": "EU Trial Number:\n2023-507268-37\nObjectives:\nPrimary:\n• To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on the onset of symptom relief during hereditary angioedema (HAE) attacks\nSecondary:\n• To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on symptom relief and resolution of HAE attacks\n• To evaluate the safety and tolerability of deucrictibant compared with placebo for ondemand treatment of HAE attacks\n• To assess the pharmacokinetics (PK) of deucrictibant in adolescent participants (≥12 to <18 years) in a non-attack state\nExploratory:\n• To evaluate participants’ quality of life (QoL)\nStudy Endpoints:",
+    "Primary Efficacy Endpoint": "• Time to onset of symptom relief, defined as Patient Global Impression of Change (PGI-C) rating of at least “a little better” for 2 consecutive timepoints within 12 hours post-treatment",
+    "Secondary Efficacy Endpoints": "1. Proportion of study drug-treated attacks achieving PGI-C rating of at least “a little better” at 4 hours post-treatment Protocol, Version 1.0, 03 November 2023 PHA022121-C306 2. Time to substantial symptom relief, defined as achieving PGI-C rating of at least “better” for 2 consecutive timepoints within 12 hours post-treatment 3. Time to substantial symptom relief by Patient Global Impression of Severity (PGI-S), defined as achieving ≥1 point reduction in PGI-S from pre-treatment for 2 consecutive timepoints within 12 hours post-treatment 4. Time to substantial symptom relief by Angioedema SyMptom Rating scAle (AMRA), defined as a ≥50% reduction in AMRA composite score from pre-treatment for 2 consecutive timepoints within 12 hours post-treatment 5. Time to almost complete or complete symptom relief by AMRA, defined as all item scores in AMRA having a value ≤10 for 2 consecutive timepoints within 24 hours post-treatment 6. Proportion of study drug-treated attacks reaching almost complete or complete symptom relief by AMRA, defined as all item scores in AMRA having a value ≤10 at 24 hours post-"
+  }
+}

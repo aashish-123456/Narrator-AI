@@ -1,0 +1,717 @@
+[
+  {
+    "abbrev": "ABC",
+    "definition": "FMABC",
+    "source": "doc"
+  },
+  {
+    "abbrev": "ADaM",
+    "definition": "Analysis Data Model",
+    "source": "doc"
+  },
+  {
+    "abbrev": "ADL",
+    "definition": "activities of daily living",
+    "source": "doc"
+  },
+  {
+    "abbrev": "AE",
+    "definition": "adverse event",
+    "source": "doc"
+  },
+  {
+    "abbrev": "AEs",
+    "definition": "adverse events",
+    "source": "doc"
+  },
+  {
+    "abbrev": "ALT",
+    "definition": "alanine aminotransferase",
+    "source": "ai"
+  },
+  {
+    "abbrev": "AMRA",
+    "definition": "Angioedema Medication Response Assessment",
+    "source": "ai"
+  },
+  {
+    "abbrev": "AMRA-3",
+    "definition": "Angioedema Medication Response Assessment 3-point scale",
+    "source": "ai"
+  },
+  {
+    "abbrev": "AMRA-5",
+    "definition": "Angioedema Medication Response Assessment 5-point scale",
+    "source": "ai"
+  },
+  {
+    "abbrev": "ANGPT1",
+    "definition": "Angiopoietin-1 Gene",
+    "source": "doc"
+  },
+  {
+    "abbrev": "AP-HP",
+    "definition": "Assistance Publique - Hôpitaux de Paris",
+    "source": "ai"
+  },
+  {
+    "abbrev": "AST",
+    "definition": "aspartate aminotransferase",
+    "source": "ai"
+  },
+  {
+    "abbrev": "ATC",
+    "definition": "anatomical therapeutic chemical",
+    "source": "doc"
+  },
+  {
+    "abbrev": "BK",
+    "definition": "bradykinin",
+    "source": "doc"
+  },
+  {
+    "abbrev": "BMI",
+    "definition": "Body mass index",
+    "source": "doc"
+  },
+  {
+    "abbrev": "C1-INH",
+    "definition": "C1-inhibitor",
+    "source": "ai"
+  },
+  {
+    "abbrev": "C1INH",
+    "definition": "C1-inhibitor",
+    "source": "ai"
+  },
+  {
+    "abbrev": "CDER",
+    "definition": "Center for Drug Evaluation and Research",
+    "source": "ai"
+  },
+  {
+    "abbrev": "CFR",
+    "definition": "Code of Federal Regulations",
+    "source": "doc"
+  },
+  {
+    "abbrev": "CHU",
+    "definition": "Centre Hospitalier Universitaire",
+    "source": "ai"
+  },
+  {
+    "abbrev": "CI",
+    "definition": "confidence interval",
+    "source": "doc"
+  },
+  {
+    "abbrev": "CPHM",
+    "definition": "Cox proportional hazards model",
+    "source": "doc"
+  },
+  {
+    "abbrev": "CRF",
+    "definition": "case report form",
+    "source": "ai"
+  },
+  {
+    "abbrev": "CRO",
+    "definition": "contract research organization",
+    "source": "doc"
+  },
+  {
+    "abbrev": "CSR",
+    "definition": "Clinical Study Report",
+    "source": "doc"
+  },
+  {
+    "abbrev": "CTCAE",
+    "definition": "Common Terminology Criteria for Adverse Events",
+    "source": "doc"
+  },
+  {
+    "abbrev": "CTIS",
+    "definition": "Clinical Trials Information System",
+    "source": "ai"
+  },
+  {
+    "abbrev": "CTR",
+    "definition": "Clinical Trials Register",
+    "source": "ai"
+  },
+  {
+    "abbrev": "CYP3A4",
+    "definition": "cytochrome P450 3A4",
+    "source": "ai"
+  },
+  {
+    "abbrev": "DSRB",
+    "definition": "Domain Specific Review Board",
+    "source": "doc"
+  },
+  {
+    "abbrev": "EAACI",
+    "definition": "European Academy of Allergy and Clinical Immunology",
+    "source": "doc"
+  },
+  {
+    "abbrev": "ECG",
+    "definition": "electrocardiogram",
+    "source": "doc"
+  },
+  {
+    "abbrev": "EDC",
+    "definition": "electronic data capture",
+    "source": "doc"
+  },
+  {
+    "abbrev": "EEACI",
+    "definition": "European Academy of Allergy and Clinical Immunology",
+    "source": "ai"
+  },
+  {
+    "abbrev": "EFD",
+    "definition": "embryofetal development",
+    "source": "doc"
+  },
+  {
+    "abbrev": "EMA",
+    "definition": "European Medicines Agency",
+    "source": "doc"
+  },
+  {
+    "abbrev": "EoP",
+    "definition": "end of progression",
+    "source": "doc"
+  },
+  {
+    "abbrev": "EPRO",
+    "definition": "electronic Patient Reported Outcome",
+    "source": "ai"
+  },
+  {
+    "abbrev": "EQ-5D",
+    "definition": "EuroQol 5-Dimension",
+    "source": "ai"
+  },
+  {
+    "abbrev": "EQ-5D-5L",
+    "definition": "EuroQol 5 Dimension 5 Level",
+    "source": "doc"
+  },
+  {
+    "abbrev": "EQ-VAS",
+    "definition": "EuroQol-Visual Analogue Scale",
+    "source": "doc"
+  },
+  {
+    "abbrev": "EU",
+    "definition": "European Union",
+    "source": "ai"
+  },
+  {
+    "abbrev": "FDA",
+    "definition": "Food and Drug Administration",
+    "source": "doc"
+  },
+  {
+    "abbrev": "FMUSP",
+    "definition": "Faculdade de Medicina da Universidade de São Paulo",
+    "source": "ai"
+  },
+  {
+    "abbrev": "FSH",
+    "definition": "Follicle-stimulating hormone",
+    "source": "doc"
+  },
+  {
+    "abbrev": "FXII",
+    "definition": "factor XII",
+    "source": "ai"
+  },
+  {
+    "abbrev": "GCP",
+    "definition": "Good Clinical Practice",
+    "source": "doc"
+  },
+  {
+    "abbrev": "GDPR",
+    "definition": "General Data Protection Regulation",
+    "source": "doc"
+  },
+  {
+    "abbrev": "GEE",
+    "definition": "generalized estimating equation",
+    "source": "doc"
+  },
+  {
+    "abbrev": "HAE",
+    "definition": "hereditary angioedema",
+    "source": "doc"
+  },
+  {
+    "abbrev": "HAE-1",
+    "definition": "hereditary angioedema type 1",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-1/2",
+    "definition": "hereditary angioedema type 1 or 2",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-ANGPT1",
+    "definition": "hereditary angioedema associated with angiopoietin-1",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-C1INH",
+    "definition": "hereditary angioedema with C1-inhibitor deficiency",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-FXII",
+    "definition": "hereditary angioedema associated with factor XII",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-HS3ST6",
+    "definition": "hereditary angioedema associated with HS3ST6",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-MYOF",
+    "definition": "hereditary angioedema associated with myofibrillar",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-nC1INH",
+    "definition": "hereditary angioedema with normal C1-inhibitor",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-nL",
+    "definition": "hereditary angioedema with normal C1-INH and low C4",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-PLG",
+    "definition": "hereditary angioedema associated with plasminogen",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-U",
+    "definition": "hereditary angioedema unknown type",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE-UNK",
+    "definition": "hereditary angioedema unknown type",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAE/non-HAE",
+    "definition": "hereditary angioedema/non-hereditary angioedema",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HAEA",
+    "definition": "Hereditary Angioedema Association",
+    "source": "doc"
+  },
+  {
+    "abbrev": "HCFMUSP",
+    "definition": "Hospital das Clínicas da Faculdade de Medicina da Universidade de São Paulo",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HKU",
+    "definition": "University of Hong Kong",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HMA",
+    "definition": "Heads of Medicines Agencies",
+    "source": "ai"
+  },
+  {
+    "abbrev": "HS3ST6",
+    "definition": "heparan sulfate 3-O-sulfotransferase 6",
+    "source": "ai"
+  },
+  {
+    "abbrev": "IB",
+    "definition": "Investigator's Brochure",
+    "source": "ai"
+  },
+  {
+    "abbrev": "ICE",
+    "definition": "intercurrent event",
+    "source": "doc"
+  },
+  {
+    "abbrev": "ICE-1",
+    "definition": "intercurrent event 1",
+    "source": "ai"
+  },
+  {
+    "abbrev": "ICE-2",
+    "definition": "intercurrent event 2",
+    "source": "ai"
+  },
+  {
+    "abbrev": "ICEs",
+    "definition": "intercurrent events",
+    "source": "doc"
+  },
+  {
+    "abbrev": "ICF",
+    "definition": "informed consent form",
+    "source": "doc"
+  },
+  {
+    "abbrev": "ICH",
+    "definition": "International Council for Harmonisation",
+    "source": "doc"
+  },
+  {
+    "abbrev": "ICH-GCP",
+    "definition": "International Council for Harmonisation Good Clinical Practice",
+    "source": "ai"
+  },
+  {
+    "abbrev": "IDMC",
+    "definition": "Independent Data Monitoring Committee",
+    "source": "doc"
+  },
+  {
+    "abbrev": "IEC",
+    "definition": "Independent Ethics Committee",
+    "source": "ai"
+  },
+  {
+    "abbrev": "IECs",
+    "definition": "Independent Ethics Committees",
+    "source": "doc"
+  },
+  {
+    "abbrev": "IMP",
+    "definition": "investigational medicinal product",
+    "source": "doc"
+  },
+  {
+    "abbrev": "INH",
+    "definition": "inhibitor",
+    "source": "ai"
+  },
+  {
+    "abbrev": "INR",
+    "definition": "international normalized ratio",
+    "source": "ai"
+  },
+  {
+    "abbrev": "Instrumental ADL",
+    "definition": "Preparing meals, shopping for groceries or clothes, using",
+    "source": "term"
+  },
+  {
+    "abbrev": "IQR",
+    "definition": "interquartile range",
+    "source": "ai"
+  },
+  {
+    "abbrev": "IRB",
+    "definition": "Institutional Review Board",
+    "source": "ai"
+  },
+  {
+    "abbrev": "IRBs",
+    "definition": "Institutional Review Boards",
+    "source": "doc"
+  },
+  {
+    "abbrev": "IRT",
+    "definition": "interactive response technology",
+    "source": "doc"
+  },
+  {
+    "abbrev": "KFSHRC",
+    "definition": "King Faisal Specialist Hospital and Research Centre",
+    "source": "ai"
+  },
+  {
+    "abbrev": "KM",
+    "definition": "Kaplan-Meier",
+    "source": "doc"
+  },
+  {
+    "abbrev": "KNG1",
+    "definition": "kininogen-1",
+    "source": "ai"
+  },
+  {
+    "abbrev": "LMM",
+    "definition": "linear mixed model",
+    "source": "ai"
+  },
+  {
+    "abbrev": "MedDRA",
+    "definition": "Medical Dictionary for Regulatory Activities",
+    "source": "doc"
+  },
+  {
+    "abbrev": "Misuse",
+    "definition": "Situations where the medicinal product is intentionally and inappropriately used",
+    "source": "term"
+  },
+  {
+    "abbrev": "MYOF",
+    "definition": "myofibrillar",
+    "source": "ai"
+  },
+  {
+    "abbrev": "NCI",
+    "definition": "National Cancer Institute",
+    "source": "doc"
+  },
+  {
+    "abbrev": "NHS",
+    "definition": "National Health Service",
+    "source": "ai"
+  },
+  {
+    "abbrev": "PCSA",
+    "definition": "Potentially Clinically Significant Abnormalities",
+    "source": "doc"
+  },
+  {
+    "abbrev": "PEAS",
+    "definition": "Primary Efficacy Analysis Set",
+    "source": "doc"
+  },
+  {
+    "abbrev": "PGI",
+    "definition": "Patient Global Impression",
+    "source": "ai"
+  },
+  {
+    "abbrev": "PGI-C",
+    "definition": "Patient Global Impression of Change",
+    "source": "doc"
+  },
+  {
+    "abbrev": "PGI-S",
+    "definition": "Patient Global Impression of Severity",
+    "source": "doc"
+  },
+  {
+    "abbrev": "PHA-022121",
+    "definition": "PHVS416",
+    "source": "doc"
+  },
+  {
+    "abbrev": "PK",
+    "definition": "pharmacokinetics",
+    "source": "doc"
+  },
+  {
+    "abbrev": "PLG",
+    "definition": "plasminogen",
+    "source": "ai"
+  },
+  {
+    "abbrev": "Post-treatment result for each treated attack",
+    "definition": "The result for any assessment performed",
+    "source": "term"
+  },
+  {
+    "abbrev": "PPAS",
+    "definition": "Per-protocol Analysis Set",
+    "source": "doc"
+  },
+  {
+    "abbrev": "PROs",
+    "definition": "Patient Reported Outcomes",
+    "source": "doc"
+  },
+  {
+    "abbrev": "PT",
+    "definition": "preferred term",
+    "source": "doc"
+  },
+  {
+    "abbrev": "QA",
+    "definition": "quality assurance",
+    "source": "doc"
+  },
+  {
+    "abbrev": "QoL",
+    "definition": "quality of life",
+    "source": "doc"
+  },
+  {
+    "abbrev": "QRS",
+    "definition": "QR segment",
+    "source": "ai"
+  },
+  {
+    "abbrev": "QT",
+    "definition": "QT interval",
+    "source": "ai"
+  },
+  {
+    "abbrev": "RR",
+    "definition": "RR interval",
+    "source": "ai"
+  },
+  {
+    "abbrev": "SAE",
+    "definition": "see Table 7",
+    "source": "doc"
+  },
+  {
+    "abbrev": "SAEs",
+    "definition": "serious AEs",
+    "source": "doc"
+  },
+  {
+    "abbrev": "SAP",
+    "definition": "Statistical Analysis Plan",
+    "source": "doc"
+  },
+  {
+    "abbrev": "SAS",
+    "definition": "Statistical Analysis System",
+    "source": "ai"
+  },
+  {
+    "abbrev": "SD",
+    "definition": "standard deviation",
+    "source": "ai"
+  },
+  {
+    "abbrev": "SEAS",
+    "definition": "Sensitivity Efficacy Analysis Set",
+    "source": "doc"
+  },
+  {
+    "abbrev": "SOC",
+    "definition": "System Organ Class",
+    "source": "doc"
+  },
+  {
+    "abbrev": "SOP",
+    "definition": "standard operating procedure",
+    "source": "ai"
+  },
+  {
+    "abbrev": "SOPs",
+    "definition": "standard operating procedures",
+    "source": "doc"
+  },
+  {
+    "abbrev": "Study baseline result",
+    "definition": "The last assessment result prior to the first dose of study",
+    "source": "term"
+  },
+  {
+    "abbrev": "SUSAR",
+    "definition": "Suspected Unexpected Serious Adverse Reaction",
+    "source": "doc"
+  },
+  {
+    "abbrev": "SWSLHD",
+    "definition": "South Western Sydney Local Health District",
+    "source": "doc"
+  },
+  {
+    "abbrev": "TEAE",
+    "definition": "treatment-emergent adverse event",
+    "source": "ai"
+  },
+  {
+    "abbrev": "TEAEs",
+    "definition": "treatment-emergent adverse events",
+    "source": "doc"
+  },
+  {
+    "abbrev": "TESAE",
+    "definition": "treatment-emergent serious adverse event",
+    "source": "ai"
+  },
+  {
+    "abbrev": "TESAEs",
+    "definition": "Treatment-emergent serious AEs",
+    "source": "doc"
+  },
+  {
+    "abbrev": "Treatment emergent adverse events (TEAEs)",
+    "definition": "AEs that occur during the time",
+    "source": "term"
+  },
+  {
+    "abbrev": "UCSD",
+    "definition": "University of California San Diego",
+    "source": "ai"
+  },
+  {
+    "abbrev": "UFPR",
+    "definition": "Universidade Federal do Paraná",
+    "source": "ai"
+  },
+  {
+    "abbrev": "UK",
+    "definition": "United Kingdom",
+    "source": "ai"
+  },
+  {
+    "abbrev": "ULN",
+    "definition": "upper limit of normal",
+    "source": "ai"
+  },
+  {
+    "abbrev": "USP",
+    "definition": "Universidade de São Paulo",
+    "source": "ai"
+  },
+  {
+    "abbrev": "VAS",
+    "definition": "visual analogue scale",
+    "source": "ai"
+  },
+  {
+    "abbrev": "VAS-3",
+    "definition": "visual analogue scale",
+    "source": "doc"
+  },
+  {
+    "abbrev": "VAS-5",
+    "definition": "visual analogue scale",
+    "source": "doc"
+  },
+  {
+    "abbrev": "WAO",
+    "definition": "World Allergy Organization",
+    "source": "doc"
+  },
+  {
+    "abbrev": "WCG",
+    "definition": "WIRB/Copernicus Group",
+    "source": "doc"
+  },
+  {
+    "abbrev": "WHO",
+    "definition": "World Health Organization",
+    "source": "doc"
+  },
+  {
+    "abbrev": "WIRB",
+    "definition": "Western Institutional Review Board",
+    "source": "ai"
+  },
+  {
+    "abbrev": "XII",
+    "definition": "factor XII",
+    "source": "ai"
+  }
+]

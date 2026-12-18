@@ -1,0 +1,76 @@
+{
+  "passed": 15,
+  "failed": 1,
+  "total": 16,
+  "status": "PACKAGE_EVALUATED",
+  "tests": [
+    {
+      "name": "test_protocol_and_sap_without_sae_table_are_blocked",
+      "result": "PASS"
+    },
+    {
+      "name": "test_confirmed_sae_table_can_be_pilot_eligible_without_production_promotion",
+      "result": "PASS"
+    },
+    {
+      "name": "test_unassessed_sae_table_remains_review",
+      "result": "PASS"
+    },
+    {
+      "name": "test_wrong_study_sae_table_is_blocked",
+      "result": "PASS"
+    },
+    {
+      "name": "test_planned_evidence_does_not_replace_a_missing_observed_result",
+      "result": "PASS"
+    },
+    {
+      "name": "test_missing_required_narrative_is_blocked",
+      "result": "PASS"
+    },
+    {
+      "name": "test_conflicting_protocol_and_sap_definitions_require_review",
+      "result": "PASS"
+    },
+    {
+      "name": "test_original_grid_caption_and_footnote_match_the_candidate",
+      "result": "PASS"
+    },
+    {
+      "name": "test_missing_required_footnote_requires_review",
+      "result": "PASS"
+    },
+    {
+      "name": "test_duplicate_tables_with_the_same_provenance_require_review",
+      "result": "PASS"
+    },
+    {
+      "name": "test_unrelated_study_content_in_the_packet_is_blocked",
+      "result": "PASS"
+    },
+    {
+      "name": "test_optional_table_heading_without_a_table_can_be_pilot_eligible",
+      "result": "PASS"
+    },
+    {
+      "name": "test_unresolved_contract_requires_contract_review",
+      "result": "PASS"
+    },
+    {
+      "name": "test_empty_and_malformed_records_are_not_eligible",
+      "result": "PASS"
+    },
+    {
+      "name": "test_non_eligible_candidate_cannot_be_promoted_and_production_files_stay_put",
+      "result": "PASS"
+    },
+    {
+      "name": "test_oncology_package_ledger_covers_every_heading_without_production_writes",
+      "result": "FAIL",
+      "error": ""
+    }
+  ],
+  "llm_invoked": false,
+  "jev_sdk": "NOT_INSTALLED",
+  "network_calls": 0
+}

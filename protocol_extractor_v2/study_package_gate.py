@@ -22,6 +22,7 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 MATCH = "MATCH"
 FOREIGN = "FOREIGN"
@@ -180,8 +181,8 @@ def cover_text(result, max_chars: int = 2500) -> str:
             text = doc[0].get_text("text") if doc.page_count else ""
             doc.close()
             return (text or "")[:max_chars]
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "study_package_gate")
     return (_result_text(result, max_chars) or "")[:max_chars]
 
 
@@ -279,8 +280,8 @@ def _result_text(result, max_chars: int = 20000) -> str:
                 break
         if parts:
             return "\n".join(parts)[:max_chars]
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "study_package_gate")
     try:
         import fitz
         doc = fitz.open(stream=result.pdf_bytes, filetype="pdf")
@@ -296,8 +297,8 @@ def _content_hash(result) -> str:
         pb = getattr(result, "pdf_bytes", None)
         if pb:
             return hashlib.md5(pb).hexdigest()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "study_package_gate")
     return hashlib.md5(_result_text(result, 4000).encode("utf-8", "ignore")).hexdigest()
 
 
@@ -357,8 +358,8 @@ def classify_document(canonical: dict, doc_result, *, source_type: str, document
         for v in (doc_ctx.study_id.normalized, doc_ctx.protocol_number.normalized):
             if v and v not in fp.study_id_candidates:
                 fp.study_id_candidates.append(v)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "study_package_gate")
 
     canon_cores = set(canonical.get("id_cores") or [])
     if not canon_cores:
@@ -598,8 +599,8 @@ def _protocol_version_blocks(doc, pdf_bytes, sap_start: int | None = None) -> li
                 txt = doc[candidate_lo].get_text("text").lower()
                 if "study title" in txt or "clinical study protocol" in txt:
                     lo = candidate_lo
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "study_package_gate")
         if hi - lo + 1 < 3:
             continue
         out.append({**s, "lo": lo, "hi": hi})
@@ -744,8 +745,8 @@ def _page_has_detected_table(pg) -> bool:
             ]
             if len(populated) >= 2:
                 return True
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "study_package_gate")
     return False
 
 
@@ -1512,8 +1513,8 @@ def detect_embedded_sources(result, document_id: str = "DOC") -> list[LogicalSou
                                        signals=["TABLES_LISTINGS_FIGURES"] + tsig)]
     try:
         doc.close()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "study_package_gate")
     return views
 
 
@@ -1590,8 +1591,8 @@ def embedded_tlf_view(result, document_id: str = "DOC"):
     if view.pages or view.pdf_bytes:
         try:
             view.embedded_same_file = True   # it's the protocol's OWN pages -> same study, trusted
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "study_package_gate")
         return view
     return None
 

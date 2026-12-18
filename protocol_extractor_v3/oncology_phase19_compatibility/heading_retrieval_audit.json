@@ -1,0 +1,195 @@
+{
+  "status": "PASS",
+  "headings": [
+    {
+      "heading_number": "2",
+      "heading_id": "synopsis",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED"
+      },
+      "eligibility_status": "REVIEW_REQUIRED",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "8",
+      "heading_id": "study-objectives",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED"
+      },
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "9.1.1",
+      "heading_id": "study-timing",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED"
+      },
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "9.7.1",
+      "heading_id": "statistical-and-analytical-plans",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED"
+      },
+      "eligibility_status": "ELIGIBLE_FOR_PILOT_POPULATION",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "11.5",
+      "heading_id": "efficacy-results",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED",
+        "EV-TABLE": "OBSERVED",
+        "EV-FIGURE": "OBSERVED"
+      },
+      "eligibility_status": "BLOCKED_WRONG_STUDY",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "12.1",
+      "heading_id": "extent-of-exposure",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [
+        "TLF_TABLE"
+      ],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED",
+        "EV-TABLE": "OBSERVED"
+      },
+      "eligibility_status": "BLOCKED_WRONG_STUDY",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "12.2",
+      "heading_id": "adverse-events",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED",
+        "EV-TABLE": "OBSERVED"
+      },
+      "eligibility_status": "BLOCKED_WRONG_STUDY",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "12.3",
+      "heading_id": "serious-adverse-events",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED",
+        "EV-TABLE": "OBSERVED",
+        "EV-FIGURE": "OBSERVED"
+      },
+      "eligibility_status": "BLOCKED_WRONG_STUDY",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "12.4",
+      "heading_id": "deaths",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED",
+        "EV-TABLE": "OBSERVED",
+        "EV-FIGURE": "OBSERVED"
+      },
+      "eligibility_status": "BLOCKED_WRONG_STUDY",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "12.5",
+      "heading_id": "clinical-laboratory-evaluation",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED",
+        "EV-TABLE": "OBSERVED",
+        "EV-FIGURE": "OBSERVED"
+      },
+      "eligibility_status": "BLOCKED_WRONG_STUDY",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "12.6",
+      "heading_id": "vital-signs-and-physical-findings",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED",
+        "EV-TABLE": "OBSERVED",
+        "EV-FIGURE": "OBSERVED"
+      },
+      "eligibility_status": "BLOCKED_WRONG_STUDY",
+      "production_eligible": false,
+      "status": "PASS"
+    },
+    {
+      "heading_number": "13",
+      "heading_id": "discussion-and-overall-conclusions",
+      "contract_state": "ESTABLISHED",
+      "observed_requirements": [],
+      "selected": {
+        "EV-PROTOCOL": "PLANNED",
+        "EV-SAP": "PLANNED"
+      },
+      "eligibility_status": "REVIEW_REQUIRED",
+      "production_eligible": false,
+      "status": "PASS"
+    }
+  ],
+  "missing_deaths": {
+    "eligibility_status": "BLOCKED_MISSING_EVIDENCE",
+    "production_eligible": false,
+    "zero_event_language": false
+  }
+}

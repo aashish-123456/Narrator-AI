@@ -2,6 +2,10 @@
 
 Runs heavy work in a module-level thread pool so switching sidebar tabs does not
 cancel an in-flight OpenRouter vision pass or Word export.
+
+`_POOL` stays **max_workers=1** so only one Word COM apartment runs at a time.
+Multi-document PDF extraction parallelism lives in `pdf_extractor_ui` (CSR_TABLE_WORKERS).
+Pre-Word HTML/TLF prefetch runs in `csr_export.warm_export_caches_before_word` before COM opens.
 """
 from __future__ import annotations
 
@@ -12,6 +16,7 @@ import uuid
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any, Callable
+from csr_exc import swallow
 
 try:
     from streamlit.runtime.scriptrunner import add_script_run_ctx, get_script_run_ctx
@@ -69,8 +74,8 @@ def start_job(
         if ctx is not None and add_script_run_ctx is not None:
             try:
                 add_script_run_ctx(threading.current_thread(), ctx)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_ui_jobs")
         try:
             job.set_progress(0.01, f"{label} — started")
             job.result = fn(_log, _progress)

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 # ---- generic CSR-structure semantic profiles (retrieval CUES, not study terms) -----------------
 # topic + the clinical/statistical CONCEPTS whose presence in the Protocol/SAP is relevant to this
@@ -89,11 +90,14 @@ _PROFILES: dict = {
                 "causality", "relationship", "investigator assessment", "related adverse event"],
                ["treatment-related AE"]),
     "12.2.4": ("Patient-Level Adverse Events",
-               ["listing", "patient-level", "subject", "narrative", "individual"],
+               ["adverse event", "treatment-emergent", "serious adverse event", "patient-level",
+                "adverse event narrative", "individual participant adverse", "listing of adverse"],
                ["patient listing"]),
     "12.3":   ("Serious and Other Significant Adverse Events",
                ["serious adverse event", "sae", "serious device", "procedure-related", "aesi",
-                "special interest", "mace", "major adverse cardiac", "composite", "significant"],
+                "adverse event of special interest", "mace", "major adverse cardiac",
+                "clinically significant", "medically significant", "hospitalis", "hospitaliz",
+                "life-threatening"],
                ["serious adverse events", "MACE"]),
     "12.4":   ("Deaths",
                ["death", "mortality", "fatal", "cause of death", "time to death", "survival",
@@ -111,7 +115,12 @@ _PROFILES: dict = {
                ["vital sign", "blood pressure", "heart rate", "pulse", "temperature",
                 "respiratory rate", "physical examination", "ecg", "electrocardiogram", "weight"],
                ["vital signs", "ECG"]),
-    "12.7":   ("Safety Conclusions",
+    "12.7":   ("Concomitant Medication",
+               ["concomitant medication", "concomitant therapy", "prior medication",
+                "rescue medication", "prophylaxis", "medication class", "therapeutic class",
+                "permitted medication", "prohibited medication"],
+               ["concomitant medication"]),
+    "12.8":   ("Safety Conclusions",
                ["safety", "overall safety", "tolerability", "benefit-risk", "safety profile"],
                ["safety summary"]),
 }
@@ -208,26 +217,156 @@ def _clean_passage(s: str) -> str:
     return s
 
 
+# PROVENANCE (Dec-17 §12 routing audit): planned-context for §10/§11/§12 must come from the
+# protocol's METHODS chapters. The Introduction/Background summarises PRIOR studies ("No
+# treatment-related severe TEAEs or SAEs were reported" -- the Phase 2 study), and keyword retrieval
+# ranked those dense safety sentences HIGHEST, so the LLM re-voiced a prior study's results as this
+# study's "planned" safety framework in §12.2.1/12.2.3/12.3/12.5.1. Whole chapters (top-level,
+# ALL-CAPS numbered headings) with these titles are excluded; any other sentence that reports an
+# OBSERVED outcome is also dropped -- a protocol's only observed results are prior-study data.
+_EXCLUDED_CHAPTER_RE = re.compile(
+    r"^(?:INTRODUCTION|BACKGROUND(?:\s+INFORMATION)?|TABLE\s+OF\s+CONTENTS\b.*|"
+    r"LIST\s+OF\s+(?:TABLES|FIGURES|ABBREVIATIONS)\b.*|(?:LIST\s+OF\s+)?REFERENCES|BIBLIOGRAPHY|"
+    r"APPENDI(?:X|CES)\b.*|PUBLICATION\s+POLICY|SUMMARY\s+OF\s+CHANGES)$", re.I)
+_OBSERVED_RESULT_RE = re.compile(
+    r"\b(?:was|were)\s+(?:reported|observed|identified|noted)\b|\bwell[-\s]tolerated\b|"
+    r"\bin\s+\d+\s+(?:participants?|patients?|subjects?)\s+each\b|"
+    r"\b(?:have|has)\s+been\s+(?:reported|observed|identified)\b|"
+    r"\bthere\s+(?:were|was)\s+(?:also\s+)?no\b|\bidentified\s+to\s+date\b",
+    re.I)
+
+
+def _methods_lines(lines: list[str]) -> list[str]:
+    """Drop every line that sits inside an excluded (background / non-methods) top-level chapter."""
+    try:
+        from csr_section12_evidence import _title_of
+    except Exception:
+        return lines
+    out, skip = [], False
+    for ln in lines:
+        try:
+            num, title, shaped = _title_of(ln)
+        except Exception:
+            num, title, shaped = "", "", False
+        t = (title or "").strip()
+        if (num and re.fullmatch(r"\d{1,2}\.?", num.strip()) and shaped and t
+                and t.isupper() and len(t) < 90):
+            skip = bool(_EXCLUDED_CHAPTER_RE.match(t))      # a new top-level chapter starts
+            if skip:
+                continue
+        if not skip:
+            out.append(ln)
+    return out
+
+
 def _sentences(result) -> list[str]:
     try:
         from csr_section12_evidence import _heading_lines, _reflow_wrapped
         lines, _r = _heading_lines(result)
-        text = _reflow_wrapped("\n".join(lines))
+        text = _reflow_wrapped("\n".join(_methods_lines(lines)))
     except Exception:
         return []
-    # split on sentence boundaries AND hard line breaks (so a heading isn't glued to its body)
-    raw = re.split(r"(?<=[.;:])\s+|\n+", text)
+    # split on sentence boundaries, hard line breaks AND list bullets -- a bulleted objectives list
+    # otherwise merged into one "sentence" ("...on-demand treatment of HAE attacks • To assess the PK
+    # ... in a non-attack state"), which made §12.8 claim safety was assessed only in <18-year-olds.
+    raw = re.split(r"(?<=[.;:])\s+|\n+|\s+[•●▪]\s+", text)
     out, seen = [], set()
     for r in raw:
         s = _clean_passage(r)
         if not (30 <= len(s) <= 400):
             continue
+        if _OBSERVED_RESULT_RE.search(s):                   # observed outcome = prior-study data
+            continue
+        if s.count(")") > s.count("("):                     # orphan ")" = spliced/truncated passage
+            continue                                        # (e.g. two objectives fused: "... <18 years) in a non-attack state")
         key = s.lower()[:80]
         if key in seen:
             continue
         seen.add(key)
         out.append(s)
     return out
+
+
+# Efficacy-instrument / endpoint prose that must NOT bleed into a §12 SAFETY narrative
+# (blueprint Rule 10: efficacy results must not be placed in a safety subsection). These are
+# efficacy-specific signals that generic safety concepts (e.g. "significant", "composite") would
+# otherwise pull in — e.g. the AMRA-3/AMRA-5 composite-score sentences that leaked into §12.3.
+_EFFICACY_PROSE_RE = re.compile(
+    r"\bAMRA(?:-?\d)?\b|\bPGI-?[CS]\b|patient\s+global\s+impression|"
+    r"composite\s+score|composite\s+(?:variable\s+)?strateg|symptom\s+relief|"
+    r"time\s+to\s+onset|primary\s+endpoint|secondary\s+endpoint|efficacy\s+endpoint|"
+    r"efficacy\s+result|supplemental\s+(?:listing|analys)|"
+    # estimand / intercurrent-event (ICE) framework language — efficacy analysis constructs that
+    # must never populate a §12 SAFETY subsection (e.g. §12.7 Concomitant Medication pulled these
+    # in via the shared "rescue medication" keyword). Dec-16 §12 QA.
+    r"estimand|intercurrent\s+event|\bICE\b|right[-\s]?censor|time[-\s]?to[-\s]?event|"
+    r"treatment\s+policy\s+strateg|treatment\s+failure|hypothetical\s+strateg|"
+    r"while[-\s]?on[-\s]?treatment|censor\w*\s+at\s+time",
+    re.I,
+)
+
+
+def _drop_efficacy_prose(passages: list[dict]) -> list[dict]:
+    """Remove efficacy-instrument/endpoint sentences from retrieved passages (used for §12)."""
+    return [p for p in passages if not _EFFICACY_PROSE_RE.search(p.get("evidence", ""))]
+
+
+# Eligibility-criterion prose (age/body-weight bounds, childbearing potential, inclusion/
+# exclusion criteria) that must NOT leak into a §12 safety narrative — it belongs in §9/§10.
+# Deliberately NARROW (eligibility BOUNDS only), so legitimate §12.5 lab terms like
+# "pregnancy test" / "urinalysis" are untouched. (csr-verify checklist item 10: §12.6 leak.)
+_CRITERION_PROSE_RE = re.compile(
+    r"\binclusion\s+criteri|\bexclusion\s+criteri|eligibility\s+criteri|"
+    r"body\s+weight\s*[≥>=]\s*\d+\s*kg|[≥>=]\s*\d+\s*kg\s+body\s+weight|"
+    r"\d+\s*to\s*[≤<=]?\s*\d+\s*years",
+    re.I,
+)
+
+
+def _drop_criterion_prose(passages: list[dict]) -> list[dict]:
+    """Remove eligibility-criterion sentences from retrieved passages (used for §12)."""
+    return [p for p in passages if not _CRITERION_PROSE_RE.search(p.get("evidence", ""))]
+
+
+# Prose that must NOT enter a §12 LAB / VITAL-SIGNS narrative: enrollment-geography / targets,
+# study-drug accountability / destruction, and NONCLINICAL / animal-toxicology statements.
+# (Dec-15 review: §12.5.1 showed US-enrollment / long-term-prophylaxis / unused-drug-destruction
+# text, and §12.6 carried a rat-reproductive-tract / organ-weight nonclinical statement.)
+# Narrow, so real lab analytes / vital-sign measurements are untouched.
+_NONSAFETY_PROSE_RE = re.compile(
+    r"enroll?\s+approximately|%\s+of\s+participants?\s+in\s+the\s+(?:united|us\b)|"
+    r"\bunited\s+states\b|\bpuerto\s+rico\b|enrol\w*\s+target|"
+    r"unused\s+study\s+drug|study\s+drug\s+(?:destruction|accountability)|\bdestruction\b|"
+    r"\bnon[-\s]?clinical\b|\btoxicolog|\banimal\b|\brat\b|\brats\b|reproductive\s+tract|"
+    r"histopatholog|organ\s+weight|"
+    # study-population mix / enrolment rationale (Dec-17: "The target proportion of participants
+    # using long-term prophylactic medication is intended to increase ..." leaked into §12.5.1)
+    r"target\s+proportion\s+of\s+participants|prophylactic\s+medication\s+is\s+intended",
+    re.I,
+)
+
+
+def _drop_nonsafety_prose(passages: list[dict]) -> list[dict]:
+    """Remove enrollment-geography / drug-accountability / nonclinical-tox sentences (§12.5/12.6)."""
+    return [p for p in passages if not _NONSAFETY_PROSE_RE.search(p.get("evidence", ""))]
+
+
+# Adverse-event anchor: a §12.2.x subsection is strictly about adverse events, so every passage
+# that opens it must carry an AE signal. Without this, generic concepts ("individual", "listing",
+# "narrative", "subject") let efficacy-subgroup and administrative sentences fill §12.2.4. (Dec-16
+# §12 QA: §12.2.4 Patient-Level Adverse Events had pulled "individual efficacy results in
+# supplemental listings" and "protocol approved by the sponsor".)
+_AE_ANCHOR_RE = re.compile(
+    r"adverse\s+event|adverse\s+reaction|treatment[-\s]?emergent|\bTEAE\b|\bSAE\b|\bAE\b|"
+    r"serious\s+adverse|side\s+effect|tolerabilit|safety\s+(?:event|finding)|"
+    r"system\s+organ\s+class|preferred\s+term",
+    re.I,
+)
+
+
+def _require_ae_anchor(passages: list[dict]) -> list[dict]:
+    """Keep only passages carrying an adverse-event signal (used for §12.2.x AE subsections)."""
+    return [p for p in passages if _AE_ANCHOR_RE.search(p.get("evidence", ""))]
 
 
 def _score(sent: str, concepts: list[str]) -> int:
@@ -341,10 +480,58 @@ _META_OPEN = re.compile(
 )
 
 
+_STANDALONE_NA = re.compile(r"(?:(?<=[.!?])|^)\s*not\s+applicable\.(?=\s|$)", re.I)
+
+
 def _scrub_context_meta(text: str) -> str:
     if not text:
         return text
-    return _META_OPEN.sub("", text.strip(), count=1).strip()
+    text = _META_OPEN.sub("", text.strip(), count=1).strip()
+    # drop a stray standalone "Not applicable." sentence the model sometimes inserts (the user
+    # explicitly does not want "Not Applicable" filler in §12). Only removes it as a whole sentence,
+    # never inside a clause like "...was not applicable to...". Dec-16 §12 QA.
+    text = _STANDALONE_NA.sub(" ", text)
+    return re.sub(r"\s{2,}", " ", text).strip()
+
+
+_AUX = r"(?:\s+(?:was|were|is|are|be|been|has|have|had))?"
+
+
+def _loose_transition_pattern(transition: str) -> "re.Pattern | None":
+    """A fuzzy matcher for a transition sentence that tolerates a dropped/added auxiliary verb and
+    flexible whitespace, so a model PARAPHRASE ("no validated TLF table identified…" vs "…table was
+    identified…") is still recognised as the transition and de-duplicated."""
+    words = [w for w in (transition or "").strip().rstrip(".").split()
+             if w.lower() not in ("was", "were", "is", "are", "be", "been", "has", "have", "had")]
+    if len(words) < 3:
+        return None
+    body = (_AUX + r"\s+").join(re.escape(w) for w in words)
+    lead = r"\s*(?:[,;:.]\s*)?(?:\b(?:and|while|with|but)\s+)?"
+    return re.compile(lead + body + r"\s*\.?", re.I)
+
+
+def _dedupe_transition(text: str, transition: str) -> str:
+    """Ensure the transition appears EXACTLY ONCE, as the final sentence. The LLM is asked to end
+    with the transition verbatim, but it also tends to weave the same clause into the body (e.g.
+    "..., and no validated TLF table was identified...") and then append it again — producing a
+    doubled sentence. Strip every occurrence (with any leading connector/punctuation) and re-append
+    one clean copy. Also guarantees presence if the model dropped it. (Dec-16 §12 QA.)"""
+    t = (transition or "").strip().rstrip(".")
+    if not t:
+        return (text or "").strip()
+    body = text or ""
+    # exact-match strip first, then a loosened pass that also catches model paraphrases of the
+    # transition (e.g. a dropped auxiliary verb: "...table identified..." vs "...table was identified...").
+    pat = re.compile(r"\s*(?:[,;:.]\s*)?(?:\b(?:and|while|with|but)\s+)?" + re.escape(t) + r"\s*\.?",
+                     re.I)
+    body = pat.sub(" ", body)
+    loose = _loose_transition_pattern(t)
+    if loose is not None:
+        body = loose.sub(" ", body)
+    body = re.sub(r"\s{2,}", " ", body)
+    body = re.sub(r"\s+([.,;:])", r"\1", body).strip()
+    body = body.rstrip(" ,;:.").strip()
+    return (body + ". " + t + "." ) if body else (t + ".")
 
 
 _PARENTS = {"10", "11", "12", "12.2"}
@@ -359,8 +546,8 @@ def _sap_for_context(protocol_result, sap_result):
 
         if csr_synopsis._sap_matches_protocol(protocol_result, sap_result):
             return sap_result
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_context_synth")
     return None
 
 
@@ -376,6 +563,23 @@ def build_subsection_context(section: str, protocol_result=None, sap_result=None
     sap_result = _sap_for_context(protocol_result, sap_result)
     proto = retrieve(protocol_result, prof["concepts"], "PROTOCOL")
     sap = retrieve(sap_result, prof["concepts"], "SAP")
+    # §12 is a SAFETY section: strip any efficacy-instrument/endpoint sentences a generic concept
+    # pulled in, so efficacy prose (AMRA/PGI/composite-score/endpoints) never enters a §12 narrative
+    # (blueprint Rule 10). §11 efficacy subsections are left untouched.
+    if str(section).startswith("12"):
+        proto = _drop_criterion_prose(_drop_efficacy_prose(proto))
+        sap = _drop_criterion_prose(_drop_efficacy_prose(sap))
+        # §12.5/§12.5.1 (labs) and §12.6 (vitals/ECG): also strip enrollment-geography,
+        # study-drug accountability/destruction and nonclinical/animal-toxicology sentences.
+        if str(section) in ("12.5", "12.5.1", "12.6"):
+            proto = _drop_nonsafety_prose(proto)
+            sap = _drop_nonsafety_prose(sap)
+        # §12.2.x (Adverse Events family): every opening passage must carry an AE signal, so generic
+        # concepts ("individual", "listing", "narrative") cannot pull in efficacy-subgroup or
+        # administrative sentences. (Dec-16 §12 QA: §12.2.4.)
+        if str(section).startswith("12.2"):
+            proto = _require_ae_anchor(proto)
+            sap = _require_ae_anchor(sap)
     # the same sentence can be retrieved from both documents — keep it under the Protocol only, so
     # the SAP passages are genuinely the analysis-methodology content (no duplicate lines).
     _pkeys = {p["evidence"].lower()[:80] for p in proto}
@@ -391,8 +595,9 @@ def build_subsection_context(section: str, protocol_result=None, sap_result=None
 
     if not proto and not sap:
         cp.status = "NO_SOURCE_CONTEXT"
-        cp.text = (f"This subsection addresses {prof['topic'].lower()}. The supplied Protocol and "
-                   f"SAP did not provide specific planned content for this topic. {transition}")
+        cp.text = _dedupe_transition(
+            f"This subsection addresses {prof['topic'].lower()}. The supplied Protocol and "
+            f"SAP did not provide specific planned content for this topic.", transition)
         return cp
 
     data = None
@@ -404,9 +609,9 @@ def build_subsection_context(section: str, protocol_result=None, sap_result=None
     else:
         cp.text = _scrub_context_meta(_fallback(prof, proto, sap, transition))
         cp.status = "FALLBACK"
-    # ensure the transition is the final sentence (guard against a model that dropped it)
-    if transition.rstrip(".") not in cp.text:
-        cp.text = cp.text.rstrip() + " " + transition
+    # collapse any duplicated transition the model wove into the body + appended, and guarantee the
+    # transition is the single final sentence (guards against a model that dropped it). Dec-16 §12 QA.
+    cp.text = _dedupe_transition(cp.text, transition)
     # progressive specificity: record this subsection's concepts as covered for children
     newly = [c for c in prof["concepts"] if c not in covered]
     covered.update(prof["concepts"])
@@ -434,7 +639,7 @@ def _llm_synthesise(profile, proto, sap, transition, covered):
 # child subsections in render order per top-level section, so `covered` flows parent → child
 _ORDER = {
     "12": ["12", "12.1", "12.2", "12.2.1", "12.2.2", "12.2.3", "12.2.4", "12.3", "12.4",
-           "12.5", "12.5.1", "12.6", "12.7"],
+           "12.5", "12.5.1", "12.6", "12.7", "12.8"],
     "11": ["11", "11.1", "11.2", "11.4", "11.5"],
     "10": ["10", "10.1", "10.2"],
 }

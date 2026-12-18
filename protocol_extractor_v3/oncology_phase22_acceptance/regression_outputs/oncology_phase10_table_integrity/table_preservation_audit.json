@@ -1,0 +1,1150 @@
+{
+  "version": "CSR_PHASE10_TABLE_INTEGRITY_V1",
+  "counts": {
+    "PASS": 19,
+    "FAIL": 0,
+    "UNVERIFIED": 0
+  },
+  "checks": [
+    {
+      "evidence_id": "EV-000789",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-001060",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-000800",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-000815",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-000830",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-000867",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-000877",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-000913",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-001147",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-001150",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-000924",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-001080",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-001041",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-000975",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-001023",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-001047",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-001052",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-001074",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    },
+    {
+      "evidence_id": "EV-001135",
+      "result": "PASS",
+      "reason": "STORED_TABLE_OBJECT_RETAINED",
+      "fields": {
+        "original_table": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_content": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_title": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "structured_caption": {
+          "present": true,
+          "comparison": "EQUAL"
+        },
+        "table_number": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "footnotes": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "abbreviations": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "invented": false
+        },
+        "grid": {
+          "present": false,
+          "comparison": "SOURCE_FIELD_ABSENT",
+          "note": "The stored cell order is structured_content.table.headers and structured_content.table.rows."
+        },
+        "provenance": {
+          "present": true,
+          "comparison": "EQUAL"
+        }
+      },
+      "differing_fields": [],
+      "section_eligible": false,
+      "identity_verified": false,
+      "preservation_grants_eligibility": false,
+      "round_trip_table_equal": true
+    }
+  ]
+}

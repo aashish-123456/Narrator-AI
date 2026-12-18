@@ -1,0 +1,23 @@
+{
+  "client": "OllamaProvider.complete",
+  "configured_model": "gemma4:31b",
+  "endpoint_type": "local",
+  "base_url": "http://127.0.0.1:11434",
+  "api_key_sent": false,
+  "attempted": true,
+  "completed": false,
+  "validated_output": false,
+  "hosted_contacted": false,
+  "status": "FAILED",
+  "elapsed_seconds": 20.779,
+  "error_type": "ReadTimeout",
+  "error": "timed out",
+  "malformed_response_status": "FAILED",
+  "inference_success": false,
+  "unavailable_endpoint": {
+    "status": "FAILED_CLOSED",
+    "elapsed_seconds": 2.879,
+    "fallback": null,
+    "hosted_contacted": false
+  }
+}

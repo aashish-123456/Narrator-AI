@@ -1,0 +1,6 @@
+test_objectives_table_to_list (tests_csr_section_integrity.TestScrubAndSec5.test_objectives_table_to_list) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

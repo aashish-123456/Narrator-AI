@@ -1,0 +1,25 @@
+{
+  "units_attempted": 1,
+  "units_completed": 0,
+  "timeouts": 0,
+  "timeout_rate": "NOT_CALCULABLE",
+  "time_to_first_token_s": null,
+  "failures": 0,
+  "median_latency_s": 241.61,
+  "maximum_latency_s": 241.61,
+  "output_validity_rate": "NOT_CALCULABLE",
+  "retries": 0,
+  "completed_units_per_hour": "NOT_CALCULABLE",
+  "validation_failures": 0,
+  "unsupported_claims": "NOT_CALCULABLE",
+  "human_review_claims": "NOT_CALCULABLE",
+  "full_csr_estimate": "NOT_CALCULABLE",
+  "comparison_with_single_request_baseline": {
+    "phase8_nonclinical_timeout_s": 91.52,
+    "phase8_assembly_timeout_s": 180.15,
+    "phase8b_smoke_timeout_budget_s": 600,
+    "phase8b_elapsed_s": 241.61,
+    "batching_benefit_measured": false
+  },
+  "decision": "PILOT_INCONCLUSIVE"
+}

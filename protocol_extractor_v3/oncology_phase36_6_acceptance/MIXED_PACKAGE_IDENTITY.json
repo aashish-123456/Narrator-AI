@@ -1,0 +1,70 @@
+{
+  "method": "text_layer_only_not_extract_pdf",
+  "canonical": {
+    "study_id": "ELCA-1016",
+    "protocol_number": "ELCA-1016",
+    "sponsor": "CONTRACT RESEARCH ORGANIZATION",
+    "indication": "",
+    "phase": "",
+    "id_cores": [
+      "ELCA1016"
+    ]
+  },
+  "documents": [
+    {
+      "kind": "protocol",
+      "filename": "coronary artery disease.pdf",
+      "pages": 60,
+      "identity_status": "MATCH",
+      "identity_reasons": [
+        "STUDY_ID_MATCH"
+      ],
+      "mismatched_fields": [],
+      "study_id_candidates": [
+        "ELCA-1016",
+        "ELCA - 1016",
+        "ELCA-1016",
+        "ELCA-1016",
+        "ELCA-1016",
+        "ELCA-1016",
+        "ELCA-1016",
+        "ELCA-1016"
+      ],
+      "indication": "",
+      "product": "",
+      "sponsor": "CONTRACT RESEARCH ORGANIZATION"
+    },
+    {
+      "kind": "tlf",
+      "filename": "Tables and figures.pdf",
+      "pages": 28,
+      "identity_status": "FOREIGN",
+      "identity_reasons": [
+        "STUDY_ID_MISMATCH",
+        "FOREIGN_STUDY_CONTEXT",
+        "STUDY_ID_MISMATCH"
+      ],
+      "mismatched_fields": [
+        "study_id"
+      ],
+      "study_id_candidates": [],
+      "indication": "",
+      "product": "",
+      "sponsor": ""
+    },
+    {
+      "kind": "sap",
+      "filename": "SAP_002(Common Warts).pdf",
+      "pages": 16,
+      "identity_status": "UNKNOWN",
+      "identity_reasons": [
+        "NO_IDENTITY_SIGNAL"
+      ],
+      "mismatched_fields": [],
+      "study_id_candidates": [],
+      "indication": "",
+      "product": "",
+      "sponsor": ""
+    }
+  ]
+}

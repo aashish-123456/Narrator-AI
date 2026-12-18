@@ -1,0 +1,41 @@
+{
+  "study_id": "SYN-P35-8801",
+  "synthetic": true,
+  "headings": 75,
+  "drafts": 29,
+  "narrative_inserted": 29,
+  "tables_discovered": 10,
+  "tables_mapped": 10,
+  "tables_inserted_by_template_fill": 10,
+  "figures_discovered": 2,
+  "figures_inserted": 2,
+  "source_derived_tables": 9,
+  "generated_tables": 1,
+  "primary_counts": {
+    "SOURCE_NOT_PROVIDED": 20,
+    "MAPPING_REQUIRES_REVIEW": 22,
+    "DRAFT_READY_FOR_REVIEW": 25,
+    "CONFLICT_REQUIRES_REVIEW": 3,
+    "EXTRACTION_INCOMPLETE": 1,
+    "EXPLICITLY_NOT_APPLICABLE": 1,
+    "DEPENDENCY_NOT_READY": 3
+  },
+  "populated": 0,
+  "final_csr_authorized": false,
+  "model_calls": {
+    "drafting_gemma4_latest": "EXECUTED",
+    "drafting_calls": 1,
+    "drafting_responses_used": 25,
+    "extraction_gemma4_31b": "EXECUTED",
+    "embeddings_nomic_embed_text": "NOT_RUN"
+  },
+  "phase34_reconciliation": {
+    "primary_sum": 75,
+    "mutually_exclusive": true,
+    "content_ready_for_draft": 23,
+    "apparent_undrafted_if_content_ready_is_the_only_draft_class": 52,
+    "conflict_and_not_applicable_drafts": 4,
+    "headings_without_a_candidate": 48,
+    "explanation": "75 primary diagnostics sum to the heading inventory. Excluding only CONTENT_READY_FOR_DRAFT (23) leaves 52. 4 of those are conflict or not-applicable drafts. Headings without a candidate are 48."
+  }
+}

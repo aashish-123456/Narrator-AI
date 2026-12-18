@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "assembly_flag": "0",
+  "local_inference_invoked": false,
+  "injected_client_used": false,
+  "local_daemon_reachable": true,
+  "reason": "CSR assembly does not call a model while CSR_POST_EXTRACTION_USE_LLM is unset. An installed local model was not treated as a live run."
+}

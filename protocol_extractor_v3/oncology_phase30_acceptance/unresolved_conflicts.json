@@ -1,0 +1,217 @@
+{
+  "baseline_ages": [
+    64,
+    70
+  ],
+  "sections": [
+    {
+      "section_id": "3",
+      "heading_number": "3",
+      "heading_text": "TABLE OF CONTENTS",
+      "matching_key": "Table of Contents",
+      "match_confidence": "UNCHANGED",
+      "match_rationale": "The heading text already matches the template heading.",
+      "match_ambiguous": false,
+      "evidence_study_ids": [
+        "SYN-P30-8801",
+        "SYN-P30-8801",
+        "SYN-P30-8801"
+      ],
+      "reviewer_approved": false,
+      "level": 1,
+      "parent_section_id": "",
+      "parent_number": "",
+      "order": 3,
+      "required_source_roles": [],
+      "expected_source_types": [],
+      "table_policy": "OPTIONAL",
+      "packet_status": "REVIEW_REQUIRED",
+      "selected_evidence_ids": [
+        "EV-P30-SAE",
+        "EV-P30-EFF",
+        "EV-P30-BASE"
+      ],
+      "rejected_evidence_ids": [
+        "EV-P30-FOREIGN",
+        "EV-P30-NA"
+      ],
+      "missing_evidence": [],
+      "conflicts": [
+        "EV-P30-SAE",
+        "EV-P30-EFF",
+        "EV-P30-BASE"
+      ],
+      "population_status": "REVIEW_REQUIRED",
+      "status_reason": "Selected tables disagree on observed numbers. The model was not called.",
+      "validation_findings": [],
+      "model_invoked": false,
+      "model_completed": false,
+      "model_identifier": null,
+      "candidate_text": "No additional supported statements are available for this heading.",
+      "candidate_kind": "deterministic_wording",
+      "claims": [],
+      "accepted_for_population": false,
+      "eligible_for_population": false,
+      "output_placement": ""
+    },
+    {
+      "section_id": "9.1.1",
+      "heading_number": "9.1.1",
+      "heading_text": "STUDY TIMING",
+      "matching_key": "Study Timing",
+      "match_confidence": "UNCHANGED",
+      "match_rationale": "The heading text already matches the template heading.",
+      "match_ambiguous": false,
+      "evidence_study_ids": [
+        "SYN-P30-8801",
+        "SYN-P30-8801",
+        "SYN-P30-8801"
+      ],
+      "reviewer_approved": false,
+      "level": 3,
+      "parent_section_id": "9.1",
+      "parent_number": "9.1",
+      "order": 17,
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "packet_status": "REVIEW_REQUIRED",
+      "selected_evidence_ids": [
+        "EV-P30-END",
+        "EV-P30-BASE",
+        "EV-P30-BASE2"
+      ],
+      "rejected_evidence_ids": [
+        "EV-P30-FOREIGN",
+        "EV-P30-NA"
+      ],
+      "missing_evidence": [],
+      "conflicts": [
+        "EV-P30-BASE",
+        "EV-P30-BASE2"
+      ],
+      "population_status": "REVIEW_REQUIRED",
+      "status_reason": "Selected tables disagree on observed numbers. The model was not called.",
+      "validation_findings": [],
+      "model_invoked": false,
+      "model_completed": false,
+      "model_identifier": null,
+      "candidate_text": "Protocol page 1: Primary endpoint: response rate at Week 24. This endpoint is planned.\nNo additional supported statements are available for this heading.",
+      "candidate_kind": "deterministic_wording",
+      "claims": [],
+      "accepted_for_population": false,
+      "eligible_for_population": false,
+      "output_placement": ""
+    },
+    {
+      "section_id": "11.2",
+      "heading_number": "11.2",
+      "heading_text": "DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS",
+      "matching_key": "Demographic and Other Baseline Characteristics",
+      "match_confidence": "UNCHANGED",
+      "match_rationale": "The heading text already matches the template heading.",
+      "match_ambiguous": false,
+      "evidence_study_ids": [
+        "SYN-P30-8801",
+        "SYN-P30-8801"
+      ],
+      "reviewer_approved": false,
+      "level": 2,
+      "parent_section_id": "11",
+      "parent_number": "11",
+      "order": 48,
+      "required_source_roles": [
+        "TLF"
+      ],
+      "expected_source_types": [
+        "TLF"
+      ],
+      "table_policy": "REQUIRED",
+      "packet_status": "REVIEW_REQUIRED",
+      "selected_evidence_ids": [
+        "EV-P30-BASE",
+        "EV-P30-BASE2"
+      ],
+      "rejected_evidence_ids": [
+        "EV-P30-FOREIGN",
+        "EV-P30-NA"
+      ],
+      "missing_evidence": [],
+      "conflicts": [
+        "EV-P30-BASE",
+        "EV-P30-BASE2"
+      ],
+      "population_status": "FAILED_VALIDATION",
+      "status_reason": "Validation rejected the draft: NUMBER_NOT_IN_SELECTED_EVIDENCE",
+      "validation_findings": [
+        "NUMBER_NOT_IN_SELECTED_EVIDENCE"
+      ],
+      "model_invoked": false,
+      "model_completed": false,
+      "model_identifier": null,
+      "candidate_text": "No additional supported statements are available for this heading.",
+      "candidate_kind": "deterministic_wording",
+      "claims": [],
+      "accepted_for_population": false,
+      "eligible_for_population": false,
+      "output_placement": ""
+    },
+    {
+      "section_id": "11.4",
+      "heading_number": "11.4",
+      "heading_text": "STUDY DURATION",
+      "matching_key": "Study Duration",
+      "match_confidence": "UNCHANGED",
+      "match_rationale": "The heading text already matches the template heading.",
+      "match_ambiguous": false,
+      "evidence_study_ids": [
+        "SYN-P30-8801",
+        "SYN-P30-8801",
+        "SYN-P30-8801"
+      ],
+      "reviewer_approved": false,
+      "level": 2,
+      "parent_section_id": "11",
+      "parent_number": "11",
+      "order": 50,
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "expected_source_types": [
+        "PROTOCOL"
+      ],
+      "table_policy": "REQUIRED",
+      "packet_status": "REVIEW_REQUIRED",
+      "selected_evidence_ids": [
+        "EV-P30-END",
+        "EV-P30-BASE",
+        "EV-P30-BASE2"
+      ],
+      "rejected_evidence_ids": [
+        "EV-P30-FOREIGN",
+        "EV-P30-NA"
+      ],
+      "missing_evidence": [],
+      "conflicts": [
+        "EV-P30-BASE",
+        "EV-P30-BASE2"
+      ],
+      "population_status": "REVIEW_REQUIRED",
+      "status_reason": "Selected tables disagree on observed numbers. The model was not called.",
+      "validation_findings": [],
+      "model_invoked": false,
+      "model_completed": false,
+      "model_identifier": null,
+      "candidate_text": "Protocol page 1: Primary endpoint: response rate at Week 24. This endpoint is planned.\nNo additional supported statements are available for this heading.",
+      "candidate_kind": "deterministic_wording",
+      "claims": [],
+      "accepted_for_population": false,
+      "eligible_for_population": false,
+      "output_placement": ""
+    }
+  ]
+}

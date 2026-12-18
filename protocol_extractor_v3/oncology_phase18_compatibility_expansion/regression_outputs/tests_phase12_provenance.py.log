@@ -1,0 +1,20 @@
+PASS test_original_table_object_is_preserved_without_mutating_the_source
+PASS test_provenance_fields_survive_normalization
+PASS test_absent_metadata_is_not_fabricated
+PASS test_repeated_normalization_does_not_drop_or_mutate_the_source
+PASS test_existing_grid_shapes_still_normalize_and_incomplete_tables_are_not_repaired
+PASS test_json_round_trip_keeps_the_table_and_provenance
+PASS test_identity_status_stays_unassessed
+PASS test_multiple_tables_on_one_page_stay_ambiguous
+PASS test_missing_pdf_is_reported_and_a_single_table_page_is_not_called_shared
+PASS test_pending_review_does_not_promote_identity
+FAIL test_nineteen_tables_and_registered_pdf_pages_leave_prior_artifacts_unchanged
+10 passed, 1 failed, 11 total
+
+Traceback (most recent call last):
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase12_provenance.py", line 221, in <module>
+    globals()[name]()
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase12_provenance.py", line 165, in test_nineteen_tables_and_registered_pdf_pages_leave_prior_artifacts_unchanged
+    rows = [loaded[item] for item in ids]
+            ~~~~~~^^^^^^
+KeyError: 'EV-000789'

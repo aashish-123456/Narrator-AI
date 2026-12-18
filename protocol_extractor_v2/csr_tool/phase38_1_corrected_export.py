@@ -13,7 +13,7 @@ REPO = ROOT.parent
 OUT_DIR = REPO / "phase38_1"
 OUT_DOCX = OUT_DIR / "RAPIDE3_CORRECTED_CSR.docx"
 OUT_PDF = OUT_DIR / "RAPIDE3_CORRECTED_CSR.pdf"
-TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc")
+TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
 PROTO = Path(
     os.environ.get(
         "PHASE38_COMPOSITE",
@@ -54,6 +54,7 @@ import csr_sections_56 as s56
 import csr_synopsis
 import pip_bridge
 import study_package_gate as spg
+from csr_exc import swallow
 
 
 def _profile(msg: str, t0: float) -> float:
@@ -128,14 +129,14 @@ def main() -> int:
     glossary = ""
     try:
         glossary = CA.abbreviation_glossary([proto_result, sap_result] + tlf_views)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/phase38_1_corrected_export")
     if soa is not None:
         try:
             soa.summary = CA.populate_soa_summary(
                 soa, glossary=glossary, protocol_result=proto_result)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tool/phase38_1_corrected_export")
     import csr_speed as cs
 
     cs.apply_build_env()

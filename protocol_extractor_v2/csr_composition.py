@@ -32,6 +32,7 @@ import re
 import time
 from dataclasses import dataclass, field, asdict
 from typing import Any, Optional
+from csr_exc import swallow
 
 # ----------------------------------------------------------------- section catalogue
 # The CSR table-bearing target sections, in document order. Titles are the canonical CSR
@@ -440,7 +441,7 @@ def load_snapshots(study_key: str) -> list[dict]:
             if fn.startswith(pre) and fn.endswith(".json"):
                 with open(os.path.join(_store_dir(), fn), encoding="utf-8") as f:
                     out.append(json.load(f))
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_composition")
     out.sort(key=lambda s: s.get("created_at", ""), reverse=True)
     return out

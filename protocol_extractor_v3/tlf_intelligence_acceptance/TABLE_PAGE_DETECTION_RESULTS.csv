@@ -1,0 +1,48 @@
+physical_page,table_index,detection_methods,structural_confidence,selected_structural_inventory
+3,0,['fitz_find_tables'],0.85,True
+4,0,['fitz_find_tables'],0.85,True
+5,0,['fitz_find_tables'],0.85,True
+6,0,['fitz_find_tables'],0.85,True
+7,0,['fitz_find_tables'],0.85,True
+8,0,['fitz_find_tables'],0.85,True
+9,0,['fitz_find_tables'],0.85,True
+10,0,['fitz_find_tables'],0.85,True
+11,0,['fitz_find_tables'],0.85,True
+22,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+23,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+24,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+25,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+26,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+27,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+28,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+29,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+30,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+31,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+32,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+33,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+34,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+35,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+56,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+57,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+58,0,['fitz_find_tables'],0.85,True
+63,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+64,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+65,0,['fitz_find_tables'],0.85,True
+69,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+70,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+84,0,"['fitz_find_tables', 'caption_regex']",0.85,True
+102,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+139,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+140,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+141,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+146,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+147,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+151,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+152,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+168,0,"['fitz_find_tables', 'caption_regex']",0.85,True
+187,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+205,0,['fitz_find_tables'],0.85,True
+212,0,['fitz_find_tables'],0.85,True
+218,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True
+219,0,"['fitz_find_tables', 'clinical_terminology']",0.85,True
+240,0,"['fitz_find_tables', 'caption_regex', 'clinical_terminology']",0.85,True

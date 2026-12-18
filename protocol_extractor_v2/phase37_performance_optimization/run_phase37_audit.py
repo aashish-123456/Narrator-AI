@@ -24,7 +24,7 @@ def main() -> int:
     protected = {
         "pip_bridge.py": "249979d2d585537ee4837b5cf46062a79b83b7000e9c388df91f3a3bcf560cec",
     }
-    tmpl = ROOT / "Clinical_Study_Report_template_Version 2.0.doc"
+    tmpl = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
     rows = []
     for name, expected in protected.items():
         p = ROOT / name

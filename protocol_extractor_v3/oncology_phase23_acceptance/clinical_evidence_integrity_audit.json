@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "synthetic package gate and heading gate; the oncology package was not used",
+  "cardiology": "VALID",
+  "cross_study": "INVALID",
+  "diabetes": "VALID",
+  "device": "VALID",
+  "amendment": "REVIEW_REQUIRED",
+  "missing_sae": "BLOCKED_MISSING_EVIDENCE",
+  "missing_deaths": "BLOCKED_MISSING_EVIDENCE",
+  "planned_not_eligible": true,
+  "footnote_absent_state": "ABSENT",
+  "abbreviation_conflict": true,
+  "zero_event_language": false
+}

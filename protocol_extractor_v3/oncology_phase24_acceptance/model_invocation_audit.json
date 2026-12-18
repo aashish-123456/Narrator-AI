@@ -1,0 +1,33 @@
+{
+  "configured_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "text_pdf": {
+    "status": "RETURNED",
+    "configured_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "model_invocation_attempted": false,
+    "model_invocation_completed": false,
+    "validated_model_output": false,
+    "text_recovered_without_model": true,
+    "route": "NVIDIA",
+    "base_url": "https://integrate.api.nvidia.com",
+    "acceptance": "PASS"
+  },
+  "vision": {
+    "status": "PASS",
+    "configured_model": "gemma4:31b",
+    "installed_models": null,
+    "model_invocation_attempted": true,
+    "model_invocation_completed": true,
+    "validated_model_output": false,
+    "reason": null,
+    "route": "NVIDIA",
+    "base_url": "https://integrate.api.nvidia.com"
+  },
+  "assembly": {
+    "status": "BLOCKED",
+    "assembly_flag": "0",
+    "local_client_implemented": false,
+    "live_invocation_count": 0,
+    "injected_client_used": false,
+    "reason": "CSR_POST_EXTRACTION_USE_LLM is unset, and draft_section calls only an injected client. No local assembly endpoint was invoked."
+  }
+}

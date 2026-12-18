@@ -1,0 +1,64 @@
+{
+  "status": "NOT_COMPLETED",
+  "model": "gemma4:31b",
+  "base_url": "http://127.0.0.1:11434",
+  "protected_file": "protocol_extractor_v2/pip_bridge.py",
+  "protected_sha256": "249979d2d585537ee4837b5cf46062a79b83b7000e9c388df91f3a3bcf560cec",
+  "protected_hash_changed": false,
+  "extract_pdf_semantics_changed": false,
+  "seven_page_synthetic_protocol": {
+    "source": "oncology_phase36_5_acceptance/sources/synthetic_protocol.pdf",
+    "status": "NOT_RERUN",
+    "prior_status": "TIMED_OUT",
+    "reason": "A new uncached extract_pdf would re-enter the 18-agent pipeline. The 7-page file has several pages under 60 characters, which PageProfiler classifies as scanned. OCRConsensus then calls gemma4:31b."
+  },
+  "cad_protocol": {
+    "source": "oncology_phase36_6_acceptance/sources/coronary artery disease.pdf",
+    "filename": "coronary artery disease.pdf",
+    "pages": 60,
+    "bytes": 1095430,
+    "sha256": "b0f35fe25a1b70d477d4e9c6c79eb99adc3f76d7976d2c5eccbfb3dd590a959e",
+    "isolated_document_id": "fccb3d2f525c4a2caf46279f12045359",
+    "status_when_stopped": "processing",
+    "elapsed_ms_until_stop": 803832,
+    "page_kinds": {"native": 54, "hybrid": 5, "scanned": 1},
+    "regions_when_stopped": {
+      "TextExtractor_extracted": 1196,
+      "OCRConsensus_pending": 1,
+      "TableIntelligence_pending": 12,
+      "VisualExtractor_pending": 7,
+      "DiagramInterpreter_pending": 5,
+      "CaptionLinker_pending": 3,
+      "IndexExtractor_pending": 27
+    },
+    "coverage_when_stopped": 0.0,
+    "llm_error": "LLM call failed (ollama): timed out",
+    "ollama_timeout_seconds": 600,
+    "ollama_ps": {
+      "model": "gemma4:31b",
+      "size_bytes": 16981447145,
+      "size_vram": 0,
+      "context_length": 8192,
+      "runner": "llamacpp"
+    },
+    "interpretation": "File load, PDF parse, classification, and native text extraction completed. The run then blocked on local gemma4:31b for the one scanned page. The model was resident with size_vram 0. The existing 600-second Ollama timeout fired. Table, figure, and index agents had not finished. TLF and SAP were not started because they were queued behind this document."
+  },
+  "tlf": {
+    "source": "oncology_phase36_6_acceptance/sources/Tables and figures.pdf",
+    "pages": 28,
+    "extract_pdf": "NOT_RUN",
+    "reason": "Queued behind the CAD extract. The CAD run was stopped after the 31b timeout so another long vision call was not started."
+  },
+  "sap": {
+    "source": "oncology_phase36_6_acceptance/sources/SAP_002(Common Warts).pdf",
+    "pages": 16,
+    "extract_pdf": "NOT_RUN",
+    "first_page_text_chars": 0,
+    "reason": "Queued behind the CAD extract. Page 1 has no text layer and would likely classify as scanned."
+  },
+  "proposed_protected_change_not_implemented": {
+    "change": "Do not send native or short-text pages through OCRConsensus gemma4:31b when a text layer already exists, and surface per-stage timeouts in extract_pdf progress.",
+    "impact": "Would change protected extraction routing. Not implemented.",
+    "authorization": "required"
+  }
+}

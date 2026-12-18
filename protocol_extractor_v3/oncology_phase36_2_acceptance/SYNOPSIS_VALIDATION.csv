@@ -1,0 +1,64 @@
+field,expected_source,retrieved_value,evidence_id,corresponding_csr_section,consistency_status,review_status,study_id
+sponsor,protocol/SAP label,Synthetic Cardiology Research Unit,SYN-P36-CARD-1001-1,1,VERIFIED,UNREVIEWED,SYN-P36-CARD-1001
+finished_product,conduct/results,,,1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+active_ingredient,protocol/SAP label,,,9.4.2,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+title,protocol/SAP label,Randomized Study of the SYN-P36 Cardiac Device,SYN-P36-CARD-1001-1,1,VERIFIED,UNREVIEWED,SYN-P36-CARD-1001
+investigators,conduct/results,,,6,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+study_centres,protocol/SAP label,,,9.1.2,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+publication,conduct/results,,,15,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+study_period_from,conduct/results,,,9.1.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+study_period_to,conduct/results,,,9.1.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+phase,protocol/SAP label,2,SYN-P36-CARD-1001-1,1,VERIFIED,UNREVIEWED,SYN-P36-CARD-1001
+objective_primary,protocol/SAP label,To estimate device response at Week 24,SYN-P36-CARD-1001-1,8,VERIFIED,UNREVIEWED,SYN-P36-CARD-1001
+objective_secondary,protocol/SAP label,,,8,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+methodology,protocol/SAP label,Randomized open-label parallel-group device study,SYN-P36-CARD-1001-1,9.1,VERIFIED,UNREVIEWED,SYN-P36-CARD-1001
+n_planned,protocol/SAP label,20,SYN-P36-CARD-1001-1,9.7.2,VERIFIED,UNREVIEWED,SYN-P36-CARD-1001
+n_analysed,conduct/results,,,11.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+diagnosis_inclusion,protocol/SAP label,,,9.3.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+test_product,protocol/SAP label,SYN-P36 cardiac device,SYN-P36-CARD-1001-1,9.4.2,VERIFIED,UNREVIEWED,SYN-P36-CARD-1001
+duration_treatment,protocol/SAP label,,,9.4.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+eval_primary,protocol/SAP label,Response at Week 24,SYN-P36-CARD-1001-1,9.5.3,VERIFIED,UNREVIEWED,SYN-P36-CARD-1001
+eval_secondary,protocol/SAP label,,,9.5.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-CARD-1001
+statistical_methods,protocol/SAP label,Descriptive summaries only,SYN-P36-CARD-1001-2,9.7.1,VERIFIED,UNREVIEWED,SYN-P36-CARD-1001
+sponsor,protocol/SAP label,,,1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+finished_product,conduct/results,,,1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+active_ingredient,protocol/SAP label,,,9.4.2,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+title,protocol/SAP label,Double-Blind Study of SYN-N in Migraine,SYN-P36-NEURO-2001-1,1,VERIFIED,UNREVIEWED,SYN-P36-NEURO-2001
+investigators,conduct/results,,,6,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+study_centres,protocol/SAP label,,,9.1.2,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+publication,conduct/results,,,15,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+study_period_from,conduct/results,,,9.1.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+study_period_to,conduct/results,,,9.1.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+phase,protocol/SAP label,3,SYN-P36-NEURO-2001-1,1,VERIFIED,UNREVIEWED,SYN-P36-NEURO-2001
+objective_primary,protocol/SAP label,To compare monthly migraine days at Week 12,SYN-P36-NEURO-2001-1,8,VERIFIED,UNREVIEWED,SYN-P36-NEURO-2001
+objective_secondary,protocol/SAP label,,,8,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+methodology,protocol/SAP label,Randomized double-blind placebo-controlled drug study,SYN-P36-NEURO-2001-1,9.1,VERIFIED,UNREVIEWED,SYN-P36-NEURO-2001
+n_planned,protocol/SAP label,60,SYN-P36-NEURO-2001-1,9.7.2,VERIFIED,UNREVIEWED,SYN-P36-NEURO-2001
+n_analysed,conduct/results,,,11.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+diagnosis_inclusion,protocol/SAP label,,,9.3.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+test_product,protocol/SAP label,SYN-N 50 mg orally,SYN-P36-NEURO-2001-1,9.4.2,VERIFIED,UNREVIEWED,SYN-P36-NEURO-2001
+duration_treatment,protocol/SAP label,,,9.4.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+eval_primary,protocol/SAP label,Change in monthly migraine days at Week 12,SYN-P36-NEURO-2001-1,9.5.3,VERIFIED,UNREVIEWED,SYN-P36-NEURO-2001
+eval_secondary,protocol/SAP label,,,9.5.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-NEURO-2001
+statistical_methods,protocol/SAP label,Descriptive summaries only,SYN-P36-NEURO-2001-2,9.7.1,VERIFIED,UNREVIEWED,SYN-P36-NEURO-2001
+sponsor,protocol/SAP label,Synthetic Oncology Institute,SYN-P36-ONC-3001-1,1,VERIFIED,UNREVIEWED,SYN-P36-ONC-3001
+finished_product,conduct/results,,,1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+active_ingredient,protocol/SAP label,,,9.4.2,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+title,protocol/SAP label,Open-Label Study of SYN-O in Solid Tumours,SYN-P36-ONC-3001-1,1,VERIFIED,UNREVIEWED,SYN-P36-ONC-3001
+investigators,conduct/results,,,6,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+study_centres,protocol/SAP label,,,9.1.2,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+publication,conduct/results,,,15,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+study_period_from,conduct/results,,,9.1.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+study_period_to,conduct/results,,,9.1.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+phase,protocol/SAP label,1,SYN-P36-ONC-3001-1,1,VERIFIED,UNREVIEWED,SYN-P36-ONC-3001
+objective_primary,protocol/SAP label,To characterize safety during Cycle 1,SYN-P36-ONC-3001-1,8,VERIFIED,UNREVIEWED,SYN-P36-ONC-3001
+objective_secondary,protocol/SAP label,,,8,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+methodology,protocol/SAP label,Open-label dose-escalation study,SYN-P36-ONC-3001-1,9.1,VERIFIED,UNREVIEWED,SYN-P36-ONC-3001
+n_planned,protocol/SAP label,,SYN-P36-ONC-3001-1;SYN-P36-ONC-3001-2,9.7.2,CONFLICT,REVIEW_REQUIRED,SYN-P36-ONC-3001
+n_analysed,conduct/results,,,11.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+diagnosis_inclusion,protocol/SAP label,,,9.3.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+test_product,protocol/SAP label,SYN-O intravenous infusion,SYN-P36-ONC-3001-1,9.4.2,VERIFIED,UNREVIEWED,SYN-P36-ONC-3001
+duration_treatment,protocol/SAP label,,,9.4.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+eval_primary,protocol/SAP label,Dose-limiting toxicities during Cycle 1,SYN-P36-ONC-3001-1,9.5.3,VERIFIED,UNREVIEWED,SYN-P36-ONC-3001
+eval_secondary,protocol/SAP label,,,9.5.1,NOT_FOUND,REVIEW_REQUIRED,SYN-P36-ONC-3001
+statistical_methods,protocol/SAP label,Descriptive summaries only,SYN-P36-ONC-3001-2,9.7.1,VERIFIED,UNREVIEWED,SYN-P36-ONC-3001

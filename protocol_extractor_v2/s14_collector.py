@@ -32,6 +32,7 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 # Identity (VALIDATED / FOREIGN / UNKNOWN)
 VALIDATED = "VALIDATED"
@@ -108,8 +109,8 @@ def classify_artifact(obj) -> str:
         import csr_assembly
         if csr_assembly.is_patient_level_listing(obj):
             return LISTING
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "s14_collector")
     if _LISTING_TITLE_RE.search(name) or _LISTING_TITLE_RE.search(md[:200]):
         # a listing title with no aggregate grid signature
         return LISTING

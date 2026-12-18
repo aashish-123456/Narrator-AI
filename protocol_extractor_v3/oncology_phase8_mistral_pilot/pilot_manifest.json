@@ -1,0 +1,80 @@
+{
+  "run_id": "phase8-20261016T110653Z",
+  "started_utc": "2026-10-16T11:06:53Z",
+  "pilot_version": "CSR_MISTRAL_PILOT_V1",
+  "selection_schema": "CSR_MISTRAL_SELECT_V1",
+  "draft_schema": "CSR_MISTRAL_DRAFT_V1",
+  "template_contract_version": "expected-contract-1",
+  "model_tag": "mistral-small3.2:latest",
+  "model_digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+  "parameters": "24.0B",
+  "quantization": "Q4_K_M",
+  "model_context_length": 131072,
+  "generation_settings": {
+    "temperature": 0,
+    "num_predict": 40,
+    "num_ctx": 1024
+  },
+  "ollama_version": "0.35.1",
+  "endpoint": "http://127.0.0.1:11434",
+  "endpoint_type": "local_ollama",
+  "runtime": {
+    "ram_gb": 15.7,
+    "nvidia_smi": "unavailable",
+    "size_vram": 0,
+    "placement": "cpu",
+    "loaded_context_length": 4096
+  },
+  "gpt_oss_enabled_for_pilot": false,
+  "qwen_enabled": false,
+  "production_population_enabled": false,
+  "csr_status": "REVIEW_REQUIRED",
+  "clinical_prompts_sent": 0,
+  "block_reason": "SMOKE_TEST_FAILED",
+  "source_document_hashes": {
+    "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology Study protocol..pdf": "4e25d093ca277e29f06574024b8fb6677931a39cd2e3e3a79758a1dea32b6806",
+    "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8"
+  },
+  "evidence_registry_sha256": "0d5113239bfec2a03d6565e0dd4e33be9b8955c7893d520c14f82dea6bc436f2",
+  "baseline_hashes": {
+    "phase6": {
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase6_deterministic\\PHASE6_REPORT.md": "6ff51d28301270409871044d39ab88915827754da4616f68b46b4d907b8a04a9",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase6_deterministic\\claim_audit.json": "70a8e7049a35a6d8f80ca6e6a574d945eb30c6b5fa06474396ca2edaa96cc450",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase6_deterministic\\population_map.json": "0e952845355e1daa3684302a6c4233d97ab4c3a2dba33185bff2b85d817e55df",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase6_deterministic\\phase3_report.json": "4ccc76e90ec19dd58f6debdbf6f2dd610dc63d374c251c29fe685113a79a7c9a",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase6_deterministic\\safety_evidence_gap_register.json": "bcae9c6ac3e8710d05c999b687fb1e4a1518f342c129ad8ffb5bcaff4c9b45d9",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase6_deterministic\\sponsor_identity_review.json": "e360c777d029d467208d14d65aad2ace9f39fa972da70da60853154bb0bfb8ea",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase6_deterministic\\abbreviation_conflict_register.json": "ce937cd7831d8ad1ad539d47183d02e34f913099e9a46291056aa4f403d2c7e8",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase6_deterministic\\artifact_identity_register.json": "de23ab95bd974d2f94d453f4983abc91751f358627ef67cdad54612d597fbd5b",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase6_deterministic\\ONCOLOGY_PHASE3_DETERMINISTIC.docx": "74177ec6a98b413c4384372d02bf2a5f70df8d11d4ebb9a465737946171de0e6",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase6_deterministic\\ONCOLOGY_PHASE3_DETERMINISTIC.pdf": "9265a141306924d3b73903fd90b995bfcc753ff22b5de2d72346a3c557acb839"
+    },
+    "phase7": {
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7_shadow\\PHASE7_REPORT.md": "7b36f391e874c8d6a15db26c64c40896ac052536f622b580a38553b8a959a33f",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7_shadow\\evaluation_manifest.json": "03e291c1b41c505f52b599d2adf3df090bacf65a4298aabad2e0b9411abd3d4d",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7_shadow\\evaluation_cases.jsonl": "efa6f8f4fecf9068cb649a906d4bb3b7f35f8ce4d1ea6dc2b1b10fa81c065367",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7_shadow\\evaluation_metrics.json": "61c94f4ba7795c5a175bb8295f2ef520cc1e48ad7cd86be7fdaae1cb5e2a503c",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7_shadow\\reference_labels.jsonl": "847e2cae9a2892bbc84e466c36a3b2066036a9a31583b8e046092bfbf6dde5b8",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7_shadow\\reproducibility_integrity.json": "3e438fefa21f33e87bbbbc01d2ba518f59fd91229bccac746f5ed9f42a5cdc58"
+    },
+    "phase7a": {
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7a_validation\\PHASE7A_REPORT.md": "9f1ea14cd8031e95690274f98bbd1be3cb6e4620a72caf086faa0238fa2229b0",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7a_validation\\phase7a_manifest.json": "3d38bb5b11904ffd4ae45f6ca799d978f963b7ddec734d42ecec46a81253cfba",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7a_validation\\reference_adjudication_ledger.json": "7874a5999ce95b919a0be71d8d11305bbd6f603aae30417d317a9f2b1937206c",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7a_validation\\reference_labels.jsonl": "5165d0f411ca422a8c0068e440cf3a09d175ba01f0714f7f5e584c1f4a73736c",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7a_validation\\evaluation_metrics_recalculated.json": "84bd523330c0bf449ba0962701aa164ac8578072283a786c813698b6c2a26ce7",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7a_validation\\harness_validation_report.json": "f5710f36b493a2b8d1bbcbd4ecb6d7d80958bb21b354caeb4c8d690e8e57546c",
+      "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase7a_validation\\run_integrity_report.json": "101e8e843779da27343e000d7c6d90cafd7a9f06c2845c46c247c61360c87af7"
+    }
+  },
+  "evaluation_case_ids": [
+    "P8-A",
+    "P8-B",
+    "P8-C",
+    "P8-D",
+    "P8-E"
+  ],
+  "test_command": "C:\\Users\\aashish\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\tests_phase8_pilot.py",
+  "test_exit_code": 0,
+  "decision": "PILOT_BLOCKED"
+}

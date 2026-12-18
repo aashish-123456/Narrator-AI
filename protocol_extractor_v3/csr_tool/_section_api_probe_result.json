@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "CSR_LLM_ROUTE_STATUS": "NVIDIA",
+    "OLLAMA_BASE_URL": "https://integrate.api.nvidia.com",
+    "OLLAMA_MODEL": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "NVIDIA_MODEL": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "population_llm_ok": true,
+    "population_llm_detail": "ollama \u00b7 nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "provider": {
+      "provider": "ollama",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "vision_available": true,
+      "population_ready": true
+    },
+    "probe_mode": "fast",
+    "protocol": "c:\\Users\\aashish\\.cursor\\projects\\c-Users-aashish-Downloads-AI-Tool-Stack\\attachments\\ceaceebc-c80b-46cf-8d57-47b138c08176\\A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf",
+    "tlf": "c:\\Users\\aashish\\.cursor\\projects\\c-Users-aashish-Downloads-AI-Tool-Stack\\attachments\\ceaceebc-c80b-46cf-8d57-47b138c08176\\Tables_and_figures.pdf"
+  },
+  "results": [
+    {
+      "section": "API NVIDIA gateway JSON",
+      "ok": true,
+      "api_call": true,
+      "seconds": 1.1,
+      "detail": "{'section_probe': True, 'route': 'nvidia'}",
+      "preview": ""
+    },
+    {
+      "section": "Intake extract_pdf",
+      "ok": true,
+      "api_call": false,
+      "seconds": 2.66,
+      "detail": "pages=267",
+      "preview": ""
+    },
+    {
+      "section": "API build_csr_title_page (\u00a71+\u00a77\u2013\u00a712)",
+      "ok": true,
+      "api_call": true,
+      "seconds": 33.86,
+      "detail": "mode=fast filled=4 llm_used=False err=",
+      "preview": "A Phase 3, Randomized, Double-blind, Placebo-controlled, Cross-over Study of Oral Deucrictibant Soft Capsule for On-Demand Treatment of Attacks in Adolescents \u2026"
+    },
+    {
+      "section": "\u00a71 study_title",
+      "ok": true,
+      "api_call": true,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "A Phase 3, Randomized, Double-blind, Placebo-controlled, Cross-over Study of Oral Deucrictibant Soft Capsule for On-Demand Treatment of Attacks in Adolescents \u2026"
+    },
+    {
+      "section": "\u00a71 sponsors",
+      "ok": true,
+      "api_call": true,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "Pharvaris Netherlands"
+    },
+    {
+      "section": "\u00a71 protocol",
+      "ok": true,
+      "api_call": true,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "PHA022121-C306"
+    },
+    {
+      "section": "\u00a77 introduction",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.01,
+      "detail": "POPULATED",
+      "preview": "7.1 INTRODUCTION Hereditary Angioedema Hereditary angioedema (HAE) is a rare disease that manifests as unpredictable and recurrent edema attacks of subcutaneou\u2026"
+    },
+    {
+      "section": "\u00a77 introduction_source",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "4 INTRODUCTION\n\n4.1 Hereditary Angioedema\n\nHereditary angioedema (HAE) is a rare disease that manifests as unpredictable and recurrent edema attacks of subcutan"
+    },
+    {
+      "section": "\u00a77.1 therapeutic_area",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": ""
+    },
+    {
+      "section": "\u00a79.1 study_design",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "This is a Phase 3, multicenter, randomized, double-blind, placebo-controlled, 2-period, 2-treatment cross-over study to evaluate the efficacy and safety of ora\u2026"
+    },
+    {
+      "section": "\u00a79.1.1 study_timing",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "The duration of an individual\u2019s participation will depend on the time needed for the participant to experience 2 qualifying attacks treated with study drug. Ba\u2026"
+    },
+    {
+      "section": "\u00a79.3 inclusion",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "1. Provision of written informed consent. If the participant is a minor (i.e., <18 years of age or as determined by local law), consent will be obtained from t\u2026"
+    },
+    {
+      "section": "\u00a79.3 exclusion",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "1. Any female who is pregnant, plans to become pregnant, or is breastfeeding. 2. Any diagnosis of angioedema other than HAE-1/2. 3. Any clinically significant \u2026"
+    },
+    {
+      "section": "\u00a79.4 treatments",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "{\"treatments_administered\": \"CSRValue(value='', source='todo', note='No treatment-administration content found \\u2014 see \\u00a72 / \\u00a79.1')\", \"investigation"
+    },
+    {
+      "section": "\u00a710 study_population_10",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "{\"disposition\": \"CSRValue(value='', source='todo', note='No participant-disposition content found \\u2014 see \\u00a72 Synopsis / study design')\", \"protocol_devia"
+    },
+    {
+      "section": "\u00a711 section11",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "{\"11.1\": [\"EvidenceBlock(match_type='DIRECT_HEADING_MATCH', source_document='Protocol', source_section='12.3', source_heading='Analysis Sets', semantic_topic='A"
+    },
+    {
+      "section": "\u00a712 section12_evidence",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "{\"exposure\": [\"EvidenceBlock(match_type='DIRECT_HEADING_MATCH', source_document='Protocol', source_section='4.6.1', source_heading='Study Drug Exposure', semant"
+    },
+    {
+      "section": "\u00a712.5 section12_labs",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "{\"12.5\": [], \"12.5.1\": [\"EvidenceBlock(match_type='DIRECT_HEADING_MATCH', source_document='Protocol', source_section='11.7', source_heading='Clinical Laboratory"
+    },
+    {
+      "section": "\u00a79.5 section95",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.0,
+      "detail": "POPULATED",
+      "preview": "{\"9.5.1\": [\"EvidenceBlock(match_type='DIRECT_HEADING_MATCH', source_document='Protocol', source_section='10', source_heading='ASSESSMENT OF EFFICACY', semantic_"
+    },
+    {
+      "section": "\u00a72 Synopsis export HTML",
+      "ok": true,
+      "api_call": false,
+      "seconds": 5.95,
+      "detail": "rows=15 region=22454",
+      "preview": ""
+    },
+    {
+      "section": "\u00a78 Objectives",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.29,
+      "detail": "chars=684",
+      "preview": "### 8.1 Primary Objectives - To evaluate the efficacy of deucrictibant as on-demand treatment compared with placebo on the onset of symptom relief during hered\u2026"
+    },
+    {
+      "section": "\u00a79.1 SoA",
+      "ok": true,
+      "api_call": false,
+      "seconds": 45.12,
+      "detail": "chars=4268",
+      "preview": "**Schedule of Events** | | Screening Phase a | Day 1 Visit | Treatment Phase (First and Second Attack Period) | Post Attack Visit for 1st Attack | End-of-Study\u2026"
+    },
+    {
+      "section": "\u00a74 Abbreviations",
+      "ok": true,
+      "api_call": false,
+      "seconds": 3.26,
+      "detail": "count=88 teae_col_ok=True bad_keys=0",
+      "preview": "TEAE | treatment-emergent adverse event"
+    },
+    {
+      "section": "\u00a75 Ethics subs",
+      "ok": true,
+      "api_call": false,
+      "seconds": 43.49,
+      "detail": "subs=4",
+      "preview": ""
+    },
+    {
+      "section": "\u00a76 Personnel",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0,
+      "detail": "roles=1",
+      "preview": "{\"sponsor#1\": \"Pharvaris Netherlands\"}"
+    },
+    {
+      "section": "\u00a710\u2013\u00a714 TLF collect",
+      "ok": true,
+      "api_call": false,
+      "seconds": 23.66,
+      "detail": "tables=56 dropped=[{'name': 'Table 3:', 'key': 'tlf_146_0', 'duplicate_of': 'Table 3:'}, {'name': 'Table 5:', 'key': 'tlf_168_0', 'duplicate_of': 'Table 5:'}]",
+      "preview": ""
+    },
+    {
+      "section": "API summarize_table (TLF)",
+      "ok": true,
+      "api_call": true,
+      "seconds": 0.04,
+      "detail": "words=178",
+      "preview": "Table S-1 presents baseline demographics for the safety analysis set and supports the CSR by describing the composition and comparability of the randomized treatment groups before efficacy and safety assessments are interpreted. The grid lists two groups, deucrictibant and placebo, each contributing 20 patients, for a total safety population of 40, with each group representing 50% of the set. Enrollment was therefore evenly balanced between the active agent and placebo, ensuring that neither arm was under-represented and that demographic or other baseline comparisons can be made without numeri"
+    },
+    {
+      "section": "Section validation register",
+      "ok": true,
+      "api_call": false,
+      "seconds": 0.08,
+      "detail": "{\"POPULATED\": 19, \"EMPTY\": 22, \"MANUAL_REQUIRED\": 3, \"REVIEW_REQUIRED\": 1, \"BLOCKED\": 1, \"FAILED_VALIDATION\": 3}",
+      "preview": "# CSR section validation \u2014 PHA022121-C306\n\n## Summary\n\n- **POPULATED**: 19\n- **EMPTY**: 22\n- **MANUAL_REQUIRED**: 3\n- **REVIEW_REQUIRED**: 1\n- **BLOCKED**: 1\n- **FAILED_VALIDATION**: 3\n\n## Section register\n\n| Section | Subsection | Title | Status | Detail | Preview |\n|---|---|---|---|---|---|\n| 1 | Title Page | Study title | POPULATED | Content present from sources | A Phase 3, Randomized, Double-"
+    }
+  ],
+  "api_calls": 6,
+  "passed": 28,
+  "failed": 0,
+  "total_s": 159.73
+}

@@ -1,0 +1,302 @@
+[
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "TITLE PAGE"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "SYNOPSIS"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "TABLE OF CONTENTS"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "LIST OF ABBREVIATIONS & DEFINITION OF TERMS"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "ETHICS AND REGULATORY APPROVAL"
+ },
+ {
+  "style": "Heading 2",
+  "text": "INDEPENDENT ETHICS COMMITTEE APPROVAL"
+ },
+ {
+  "style": "Heading 2",
+  "text": "ETHICAL CONDUCT OF THE STUDY"
+ },
+ {
+  "style": "Heading 2",
+  "text": "PATIENT INFORMATION AND CONSENT"
+ },
+ {
+  "style": "Heading 2",
+  "text": "REGULATORY APPROVAL"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "INTRODUCTION"
+ },
+ {
+  "style": "Heading 2",
+  "text": "[THERAPEUTIC AREA]"
+ },
+ {
+  "style": "Heading 2",
+  "text": "RATIONALE FOR THE STUDY"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "STUDY OBJECTIVES"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "INVESTIGATIONAL PLAN"
+ },
+ {
+  "style": "Heading 2",
+  "text": "OVERALL STUDY DESIGN AND PLAN"
+ },
+ {
+  "style": "Heading 3",
+  "text": "STUDY TIMING"
+ },
+ {
+  "style": "Heading 3",
+  "text": "STUDY LOCATION"
+ },
+ {
+  "style": "Heading 2",
+  "text": "DISCUSSION OF STUDY DESIGN"
+ },
+ {
+  "style": "Heading 2",
+  "text": "SELECTION OF STUDY POPULATION"
+ },
+ {
+  "style": "Heading 3",
+  "text": "INCLUSION CRITERIA"
+ },
+ {
+  "style": "Heading 3",
+  "text": "EXCLUSION CRITERIA"
+ },
+ {
+  "style": "Heading 3",
+  "text": "WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT"
+ },
+ {
+  "style": "Heading 2",
+  "text": "TREATMENTS"
+ },
+ {
+  "style": "Heading 3",
+  "text": "TREATMENTS ADMINISTERED"
+ },
+ {
+  "style": "Heading 3",
+  "text": "DESCRIPTION OF INVESTIGATIONAL PRODUCTS"
+ },
+ {
+  "style": "Heading 3",
+  "text": "METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS"
+ },
+ {
+  "style": "Heading 3",
+  "text": "SELECTION OF DOSES IN THE STUDY"
+ },
+ {
+  "style": "Heading 3",
+  "text": "SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS"
+ },
+ {
+  "style": "Heading 3",
+  "text": "BLINDING"
+ },
+ {
+  "style": "Heading 3",
+  "text": "PRIOR AND CONCOMITANT THERAPY"
+ },
+ {
+  "style": "Heading 3",
+  "text": "TREATMENT COMPLIANCE"
+ },
+ {
+  "style": "Heading 2",
+  "text": "EFFICACY AND SAFETY VARIABLES"
+ },
+ {
+  "style": "Heading 3",
+  "text": "EFFICACY AND SAFETY MEASUREMENTS ASSESSED"
+ },
+ {
+  "style": "Heading 3",
+  "text": "APPROPRIATENESS OF MEASUREMENTS"
+ },
+ {
+  "style": "Heading 3",
+  "text": "EFFICACY VARIABLES"
+ },
+ {
+  "style": "Heading 2",
+  "text": "DATA QUALITY ASSURANCE"
+ },
+ {
+  "style": "Heading 2",
+  "text": "STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE"
+ },
+ {
+  "style": "Heading 3",
+  "text": "STATISTICAL AND ANALYTICAL PLANS"
+ },
+ {
+  "style": "Heading 3",
+  "text": "DETERMINATION OF SAMPLE SIZE"
+ },
+ {
+  "style": "Heading 2",
+  "text": "CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES"
+ },
+ {
+  "style": "Heading 3",
+  "text": "PROTOCOL AMENDMENTS"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "STUDY POPULATION"
+ },
+ {
+  "style": "Heading 2",
+  "text": "DISPOSITION OF PATIENTS"
+ },
+ {
+  "style": "Heading 2",
+  "text": "PROTOCOL DEVIATIONS"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "EFFICACY EVALUATIONS"
+ },
+ {
+  "style": "Heading 2",
+  "text": "DATA SETS ANALYSED"
+ },
+ {
+  "style": "Heading 2",
+  "text": "DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS"
+ },
+ {
+  "style": "Heading 2",
+  "text": "MEASUREMENTS OF TREATMENT COMPLIANCE"
+ },
+ {
+  "style": "Heading 2",
+  "text": "STUDY DURATION"
+ },
+ {
+  "style": "Heading 2",
+  "text": "EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA"
+ },
+ {
+  "style": "Heading 3",
+  "text": "ANALYSIS OF EFFICACY"
+ },
+ {
+  "style": "Heading 3",
+  "text": "STATISTICAL/ANALYTICAL ISSUES"
+ },
+ {
+  "style": "Heading 4",
+  "text": "HANDLING OF DROPOUTS OR MISSING DATA"
+ },
+ {
+  "style": "Heading 3",
+  "text": "TABULATION OF INDIVIDUAL RESPONSE DATA"
+ },
+ {
+  "style": "Heading 3",
+  "text": "DRUGDOSE AND RELATIONSHIP TO RESPONSE"
+ },
+ {
+  "style": "Heading 3",
+  "text": "BY-PATIENT DISPLAYS"
+ },
+ {
+  "style": "Heading 3",
+  "text": "EFFICACY CONCLUSIONS"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "SAFETY EVALUATION"
+ },
+ {
+  "style": "Heading 2",
+  "text": "EXTENT OF EXPOSURE"
+ },
+ {
+  "style": "Heading 2",
+  "text": "ADVERSE EVENTS (AE\u2019s)"
+ },
+ {
+  "style": "Heading 3",
+  "text": "BRIEF SUMMARY OF ADVERSE EVENTS"
+ },
+ {
+  "style": "Heading 3",
+  "text": "INCIDENCE OFADVERSE EVENTS"
+ },
+ {
+  "style": "Heading 3",
+  "text": "TREATMENT RELATED ADVERSE EVENTS"
+ },
+ {
+  "style": "Heading 3",
+  "text": "LISTING OF ADVERSE EVENTS BY PATIENTS"
+ },
+ {
+  "style": "Heading 2",
+  "text": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS"
+ },
+ {
+  "style": "Heading 2",
+  "text": "DEATHS"
+ },
+ {
+  "style": "Heading 2",
+  "text": "CLINICAL LABORATORY EVALUATION"
+ },
+ {
+  "style": "Heading 3",
+  "text": "EVALUATION OF EACH LABORATORY PARAMETER"
+ },
+ {
+  "style": "Heading 2",
+  "text": "VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY"
+ },
+ {
+  "style": "Heading 2",
+  "text": "SAFETY CONCLUSIONS"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "DISCUSSION AND OVERALL CONCLUSIONS"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "TABLES, FIGURES AND GRAPHS"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "REFERENCES"
+ },
+ {
+  "style": "Heading 1,Heading 1 Char",
+  "text": "APPENDICES"
+ }
+]

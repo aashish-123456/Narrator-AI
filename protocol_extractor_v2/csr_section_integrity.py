@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from typing import Any
+from csr_exc import swallow
 
 # --- shared scrub patterns (no study-specific terms) ---
 _RE_SHREDDED = re.compile(
@@ -90,8 +91,8 @@ def anchor_from_page(page, *, pkg_assessment=None, sap_doc=None) -> StudyAnchor:
             text = getattr(sap_doc, "pdf_bytes", b"")[:8000].decode("utf-8", "ignore")
             if not sg.accepted(text, ctx):
                 sap_trusted = False
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_section_integrity")
     return StudyAnchor(study_ctx=ctx, sap_trusted=sap_trusted, tlf_trusted=tlf_trusted)
 
 
@@ -135,8 +136,8 @@ def scrub_text(text: str, anchor: StudyAnchor | None = None, *, gate_paragraphs:
                     paras.append(p)
             if paras:
                 out = "\n\n".join(paras)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_section_integrity")
     return out
 
 
@@ -807,8 +808,8 @@ def repair_safety_conclusions(study_ctx=None, s12_result: dict | None = None) ->
         v = getattr(getattr(study_ctx, "investigational_product", None), "value", "")
         if v:
             ip = v
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section_integrity")
     subs = (s12_result or {}).get("subsections", {}) or {}
     have = any(
         (subs.get(k) or {}).get("status") == "EXTRACTED" and (subs.get(k) or {}).get("results")
@@ -825,17 +826,19 @@ def repair_safety_conclusions(study_ctx=None, s12_result: dict | None = None) ->
         "framework."
     )
     if not have:
+        # Do NOT embed a bracketed "[not available …]" placeholder here: a downstream scrub strips
+        # "[…]" spans, which previously left a dangling "… these outputs were , so …". State it inline.
         tail = (
             "Quantitative safety results are derived from the validated tables, listings and "
-            f"figures; based on the source documents provided for this report these outputs were {_NOT_AVAILABLE_TLF}, "
-            "so the overall safety conclusion is to be finalised from the complete "
-            "validated results of Sections 12.1–12.6."
+            "figures; based on the source documents provided for this report these validated "
+            "outputs are pending, so the overall safety conclusion is to be finalised from the "
+            "complete validated results of Sections 12.1–12.6."
         )
         return f"{overview}\n\n{tail}"
     tail = (
-        "Validated results for the available safety domains are presented in Sections 12.1–12.6; "
-        f"the remaining domains {_NOT_AVAILABLE_TLF}. The overall safety conclusion is to be "
-        "finalised by the sponsor's medical reviewer on the basis of these results."
+        "Validated results for the available safety domains are summarised in Sections 12.1–12.6. "
+        "The overall safety conclusion is to be finalised by the sponsor's medical reviewer on the "
+        "basis of these results."
     )
     return f"{overview}\n\n{tail}"
 
@@ -862,6 +865,17 @@ def apply_page_integrity(page, result=None, anchor: StudyAnchor | None = None,
                          raw_intro: str | None = None) -> None:
     if page is None:
         return
+    # Run the per-page integrity repairs ONCE per page. This is invoked both at BUILD
+    # (csr_builder.build_csr_title_page) and again at EXPORT (normalize_export_payload). Re-running
+    # the SAME repairs on §3 inclusion/exclusion, §7 therapeutic-area/rationale/introduction and §9.6
+    # data-quality double-corrects them and has been seen to WIPE the §7 lead (the special-case
+    # _already_full guard below was the symptom-level patch for exactly that). One idempotency marker
+    # collapses the two passes into one: whichever call reaches the page first does the repairs, any
+    # later call is a no-op -- so each section is corrected exactly once regardless of build/export
+    # path. Set CSR_FORCE_PAGE_INTEGRITY=1 to force a re-run (debugging only).
+    import os as _os
+    if getattr(page, "_integrity_applied", False) and not _os.environ.get("CSR_FORCE_PAGE_INTEGRITY"):
+        return
     if anchor is None:
         anchor = anchor_from_page(page)
     if (raw_intro or "").strip():
@@ -872,8 +886,8 @@ def apply_page_integrity(page, result=None, anchor: StudyAnchor | None = None,
             _already_full = len(_intro_v) > 600
             if not _already_full:
                 purify_introduction_fields(page, raw_intro)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_section_integrity")
     page.inclusion = repair_csr_value(page.inclusion, anchor, gate_paragraphs=False)
     page.exclusion = repair_csr_value(page.exclusion, anchor, gate_paragraphs=False)
     if getattr(page, "data_quality", None) is not None and page.data_quality.filled:
@@ -886,6 +900,10 @@ def apply_page_integrity(page, result=None, anchor: StudyAnchor | None = None,
             cleaned = repair_intro_value(cv.value)
             setattr(page, attr, repair_csr_value(
                 type(cv)(cleaned, cv.source, cv.note), anchor))
+    try:            # mark done so the export-time pass is a no-op (see idempotency note above)
+        page._integrity_applied = True
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section_integrity")
 
 
 def normalize_export_payload(
@@ -924,8 +942,8 @@ def normalize_export_payload(
         try:
             from csr_builder import extract_sec981_protocol_text
             sec981 = extract_sec981_protocol_text(result, title_page=page)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_section_integrity")
     if sec981:
         out["sec981"] = scrub_text(sec981, anchor)
     if sec912:
@@ -937,8 +955,8 @@ def normalize_export_payload(
             import csr_hierarchical_mapper as _hm
             objectives.markdown = _hm.merge_synopsis_objectives_markdown(
                 objectives.markdown, synopsis)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_section_integrity")
 
     if page is not None:
         _raw = getattr(page, "introduction_source", "") or ""

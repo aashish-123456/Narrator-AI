@@ -1,0 +1,27 @@
+change_id,section,item,owning_module,status,evidence,notes
+C-05-01,§5.4,Placeholder fills (SPONSOR/EudraCT) via positional Execute,csr_export.py,IMPLEMENTED_AND_VERIFIED,regression suite,User-approved.
+C-05-02,§5.1,Ethics Table I 2-col + per-country committee table (HTML import),csr_export.py/csr_sections_56.py,IMPLEMENTED_AND_VERIFIED,user-approved,Do not change unless asked.
+C-08-01,§8,Objectives verbatim from protocol synopsis (Primary/Secondary/Exploratory),csr_assembly.py/csr_hierarchical_mapper.py,IMPLEMENTED_AND_VERIFIED,changes-log,Fixed missing secondary objectives.
+C-091-01,§9.1/§9.1.1,SoA as real table in 9.1 and 9.1.1; SoE text-wall stripped,csr_export.py/csr_builder.py,IMPLEMENTED_AND_VERIFIED,changes-log,De-indent double-insert bug fixed.
+C-093-01,§9.3,Inclusion/Exclusion verbatim + hierarchical indent + continuation join,csr_builder.py/csr_export.py,IMPLEMENTED_AND_VERIFIED,changes-log,
+C-09-02,§9(general),Bullets render one per line,csr_export.py,IMPLEMENTED_AND_VERIFIED,changes-log,
+C-0951-01,§9.5.1,SoA footnotes under table (a.–y. + abbrev legend),csr_assembly.py/csr_export.py,IMPLEMENTED_AND_VERIFIED,changes-log,
+C-TERM-01,doc-wide,"Not available -> Not Applicable (exact forms)",csr_export.py,IMPLEMENTED_AND_VERIFIED,changes-log,
+C-APP-01,app,Startup/library speed + 2GB upload cap,pip_bridge.py/pdf_extractor_ui.py/run_v2.cmd,IMPLEMENTED_AND_VERIFIED,changes-log,
+C-PERF-01,build,Parallel vision extraction (PIP_VISION_CONCURRENCY),pip_api backend,IMPLEMENTED_NOT_VERIFIED,backend outside app dir,Verify wall-clock on a fresh build.
+C-TBL-01,TLF,Degenerate grid -> no summary + review-flag placeholder (not col2 X col3 garbage),csr_assembly.py/csr_tlf_render_v4.py,IMPLEMENTED_NOT_VERIFIED,165 tests pass,MUST verify on fresh 26 Nov build; Document A predates this.
+C-TBL-02,TLF,is_valid_table_caption rejects TOC/LoT dotted-leader captions,csr_assembly.py,IMPLEMENTED_AND_VERIFIED,tests,
+C-02-01,§2,Synopsis verbatim-as-whole (Table 1) + searched summary (Table 2),csr_export.py/csr_synopsis.py,IMPLEMENTED_AND_VERIFIED,"live-tested vs protocol this session (15 rows; eff/saf extracted)",
+C-04-01,§4,Abbreviations AI full-form grounded,csr_assembly.py,IMPLEMENTED_AND_VERIFIED,changes-log,
+C-FIG-01,figures,Figures embedded (SavePictureWithDocument+BreakLink); caption de-dup,csr_export.py/csr_figures.py,IMPLEMENTED_NOT_VERIFIED,changes-log,Verify figures render in fresh PDF.
+C-ALIGN-01,doc-wide,_align_left_edge single left edge,csr_export.py,IMPLEMENTED_AND_VERIFIED,changes-log,
+C-SUMM-01,TLF,Summaries describe purpose + numbers (SUMMARY_VERSION 9/10),csr_assembly.py,IMPLEMENTED_NOT_VERIFIED,prompt strengthened,Quality verify on fresh build.
+C-BOLD-01,doc-wide,Doc-wide **bold** -> real Word bold run,csr_export.py (_docwide_text_fixup),IMPLEMENTED_AND_VERIFIED,165 tests + scan,
+C-WARN-01,app,Blank-summary warning counts only genuine failures + retry backoff,pdf_extractor_ui.py,IMPLEMENTED_AND_VERIFIED,this session,
+C-PROV-01,provider,NVIDIA for all builds (launcher),run_v2.cmd/.env,IMPLEMENTED_AND_VERIFIED,live probe,enable_thinking=False + 6144 tokens verified.
+C-TP-01,§1,Title page no blank rows (date_of_report=today; study_dates=planned),csr_builder.py,IMPLEMENTED_NOT_VERIFIED,compiles+165 tests,Verify rendered rows on fresh build.
+P38-TIC,Phase38 §5.2,Table Intelligence Contract (structured table object + families),NEW (not present),NOT_IMPLEMENTED,—,"Core Phase 38 ask; table_id/source_component_id association keys do not yet exist as a formal contract."
+P38-ASSOC,Phase38 §5.4,Table->summary association by table_id (not page proximity),partial in csr_tlf_render_v4/csr_assembly,PARTIALLY_IMPLEMENTED,placement_id exists,"placement_id/_grid_is_degenerate exist, but no verified source_component_id association gate before summary."
+P38-SRCREG,Phase38 §2/§6,Source component registry (protocol/amendment/SAP/TLF boundaries + precedence),partial (study_package_gate/doc_identifier),PARTIALLY_IMPLEMENTED,gates exist,No unified component registry with page ranges + precedence matrix yet.
+P38-REVIEW,Phase38 §10,NL section-correction -> structured change request workflow,NEW,NOT_IMPLEMENTED,—,Section-by-section review workflow not yet built.
+P38-TESTS,Phase38 §9,TEST-TBL-001..012 regression tests,NEW,NOT_IMPLEMENTED,—,Mandatory table-defect regression tests to add.

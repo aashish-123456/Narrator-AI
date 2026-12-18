@@ -1,0 +1,825 @@
+{
+  "accepted": 0,
+  "rejected": 91,
+  "rejections": [
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_9_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_12_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_12_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_12_2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_13_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_13_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_15_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "tlf_16_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_9_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_12_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_12_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_12_2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_13_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_13_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_15_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "tlf_16_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_9_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_12_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_12_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_12_2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_13_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_13_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_15_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "tlf_16_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_9_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_12_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_12_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_12_2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_13_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_13_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_15_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "tlf_16_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_9_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_12_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_12_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_12_2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_13_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_13_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_15_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "tlf_16_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_9_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_12_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_12_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_12_2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_13_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_13_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_15_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "tlf_16_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_2_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_3_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_9_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_10_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_11_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_12_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_12_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_12_2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_13_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_13_1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_14_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_15_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "tlf_16_0",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    }
+  ]
+}

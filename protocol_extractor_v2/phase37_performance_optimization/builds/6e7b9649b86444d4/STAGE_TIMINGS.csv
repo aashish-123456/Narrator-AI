@@ -1,0 +1,12 @@
+build_id,stage,status,duration_ms,elapsed_ms,memory_mb
+6e7b9649b86444d4,content/protocol_title_synopsis,COMPLETED,243950.0,243998.2,287.0
+6e7b9649b86444d4,content/tlf_summaries,COMPLETED,34540.0,278539.0,484.6
+6e7b9649b86444d4,content/figures_sap_95_abbr,COMPLETED,145130.0,423671.6,563.6
+6e7b9649b86444d4,content/content_done,COMPLETED,10460.0,434135.4,575.2
+6e7b9649b86444d4,export/env_parallel,COMPLETED,180.0,182.5,572.2
+6e7b9649b86444d4,export/rag_optional,COMPLETED,200.0,386.6,572.4
+6e7b9649b86444d4,export/prep_bundles,COMPLETED,32750.0,33139.1,559.2
+6e7b9649b86444d4,export/word_fill_template,COMPLETED,5970.0,1607009.6,587.9
+6e7b9649b86444d4,export/copy_downloads,COMPLETED,20.0,1607026.3,588.9
+6e7b9649b86444d4,export/validation,COMPLETED,60.0,1607089.2,588.9
+6e7b9649b86444d4,export/multi_protocol_optional,COMPLETED,0.0,1607089.3,588.9

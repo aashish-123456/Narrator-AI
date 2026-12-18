@@ -1,0 +1,33 @@
+{
+  "scanned": {
+    "status": "PASSED",
+    "support": "partially_supported",
+    "fixture": "fixtures/scanned.pdf",
+    "expected": "image-only page reported and SYN-SCAN-1001 not read from the image",
+    "page_kinds": [
+      "IMAGE_ONLY"
+    ],
+    "text_characters": 0,
+    "actions": [
+      "IMAGE_ONLY_TEXT_LAYER_ABSENT"
+    ],
+    "package_status": "REVIEW_REQUIRED",
+    "ocr_invoked": false,
+    "limitation": "The image text was not extracted. OCR was not run.",
+    "passed": true
+  },
+  "mixed": {
+    "status": "PASSED",
+    "support": "partially_supported",
+    "fixture": "fixtures/mixed.pdf",
+    "expected": "page 1 text retained, page 2 reported as image-only",
+    "study_id": "SYN-DERM-2204",
+    "actions": [
+      "MIXED_TEXT_AND_SCANNED_PAGES"
+    ],
+    "package_status": "VALID",
+    "page1_text_contains_study_id": true,
+    "ocr_invoked": false,
+    "passed": true
+  }
+}

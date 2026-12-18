@@ -1,0 +1,13 @@
+{
+  "status": "PASSED",
+  "support": "partially_supported",
+  "fixture": "fixtures/encrypted.pdf",
+  "expected": "missing and wrong passwords are refused; the test password reveals the synthetic study id",
+  "missing_password": true,
+  "wrong_password": "PASSWORD_REJECTED",
+  "valid_password_authenticated": true,
+  "valid_password_text_contains_study_id": true,
+  "production_package_status_without_password": "INCOMPLETE",
+  "limitation": "assess_package has no password argument, so a valid password is not a production ingestion path.",
+  "passed": true
+}

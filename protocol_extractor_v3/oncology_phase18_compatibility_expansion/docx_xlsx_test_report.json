@@ -1,0 +1,16 @@
+{
+  "status": "PASSED",
+  "support": "unsupported",
+  "fixtures": [
+    "fixtures/protocol.docx",
+    "fixtures/listing.xlsx"
+  ],
+  "expected": "DOCX and XLSX are refused by ensure_pdf",
+  "docx_refused": true,
+  "xlsx_refused": true,
+  "docx_error": "protocol.docx: not a PDF and not a supported image type",
+  "xlsx_error": "listing.xlsx: not a PDF and not a supported image type",
+  "xlsx_cell_a2": "SYN-001",
+  "limitation": "Refusal was tested. Neither format is ingested into a study package.",
+  "passed": true
+}

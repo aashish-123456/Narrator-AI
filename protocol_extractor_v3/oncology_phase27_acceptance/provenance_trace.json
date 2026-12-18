@@ -1,0 +1,17 @@
+{
+  "source_document_id": "0a13fddd-6ce5-48b1-95a7-71a595d00650",
+  "study_id": "SYN-P27-8801",
+  "llm_calls_during_extract_pdf": 1,
+  "model_calls": [],
+  "foreign_selected": false,
+  "population_gate": null,
+  "export": {
+    "docx_reopened": null,
+    "pdf_reopened": null,
+    "pdf_pages": null,
+    "efficacy_draft_found": null,
+    "inclusion_draft_found": null,
+    "objectives_draft_found": null,
+    "footnote_found": null
+  }
+}

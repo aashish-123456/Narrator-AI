@@ -1,0 +1,92 @@
+{
+  "phase_status": "PARTIAL",
+  "workflow": {
+    "load_synthetic_study": {
+      "status": "PASS",
+      "study_id": "SYN-P32-8801",
+      "sections": 75
+    },
+    "extraction": {
+      "status": "PASS",
+      "model": "gemma4:31b",
+      "model_call": "NOT_RUN",
+      "base_url": "http://127.0.0.1:11434",
+      "llm_calls": 0,
+      "study_present": true,
+      "rate_present": true,
+      "error": ""
+    },
+    "evidence_retrieval": {
+      "status": "PASS"
+    },
+    "quality_engine": {
+      "status": "PASS",
+      "overall": "REVIEW_REQUIRED",
+      "critical_count": 3
+    },
+    "review_queue": {
+      "status": "PASS",
+      "fixture_events": 3,
+      "authenticated_events": 0
+    },
+    "population_gate": {
+      "status": "PASS"
+    },
+    "docx_pdf": {
+      "status": "PASS",
+      "pdf_pages": 31,
+      "table_count": 29,
+      "docx_heading_count": 75
+    },
+    "reopen_exports": {
+      "status": "PASS"
+    },
+    "final_authorization": {
+      "status": "BLOCKED",
+      "reason": "Critical age conflict remains open, authentication is not configured, and no authorized reviewer decision exists."
+    },
+    "browser": {
+      "status": "NOT_RUN",
+      "reason": "This session has no browser automation tool. Playwright was not installed. Code inspection was not counted as a browser test."
+    },
+    "authentication": {
+      "status": "BLOCKED_NOT_CONFIGURED",
+      "operational": false,
+      "missing": "OIDC submissions are disabled. Configuration is incomplete. Missing: redirect_uri, cookie_secret, client_id, client_secret, server_metadata_url. No provider registration is available, and a typed reviewer name is not accepted."
+    },
+    "backup": {
+      "status": "NOT_VERIFIED",
+      "reason": "No separate production-database byte backup was found. A hash comparison is not a backup. No backup was created.",
+      "other_sqlite_copies": [
+        "oncology_phase17_combined_validation\\_baseline_backup\\csr_evidence.sqlite"
+      ]
+    }
+  },
+  "negative": {
+    "conflict_approval_persisted": false,
+    "conflict_approval_reason": "UNRESOLVED_VALIDATION",
+    "foreign_reason": "STUDY_MISMATCH",
+    "stale_persisted": false,
+    "stale_reason": "STALE_DECISION",
+    "prior_event_remains": true,
+    "typed_name_persisted": false,
+    "typed_name_reason": "BLOCKED_NOT_CONFIGURED",
+    "tamper_detected": true,
+    "deletion_detected": true,
+    "forced_population_blocked": true,
+    "zero_event_critical": true,
+    "fixture_authenticated": false
+  },
+  "status_counts": {
+    "REVIEW_REQUIRED": 74,
+    "NOT_APPLICABLE": 1
+  },
+  "model_calls": {
+    "drafting_gemma4_latest": "NOT_RUN",
+    "extraction_gemma4_31b": "NOT_RUN",
+    "embeddings_nomic_embed_text": "NOT_RUN"
+  },
+  "ae_rejected_sae": true,
+  "na_heading": "NOT_APPLICABLE",
+  "audit_intact": true
+}

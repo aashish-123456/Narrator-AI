@@ -1,0 +1,14 @@
+FAIL test_nineteen_traces_stay_unassessed_and_do_not_treat_package_id_as_proof
+PASS test_benchmark_guard_rejects_remote_endpoints_and_oncology_ids
+1 passed, 1 failed, 2 total
+
+Traceback (most recent call last):
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase11_provenance.py", line 117, in <module>
+    globals()[name]()
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase11_provenance.py", line 46, in test_nineteen_traces_stay_unassessed_and_do_not_treat_package_id_as_proof
+    ids, rows = _rows()
+                ^^^^^^^
+  File "C:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2\tests_phase11_provenance.py", line 41, in _rows
+    return ids, [loaded[item] for item in ids]
+                 ~~~~~~^^^^^^
+KeyError: 'EV-000789'

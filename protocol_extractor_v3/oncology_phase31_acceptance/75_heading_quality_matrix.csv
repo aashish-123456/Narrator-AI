@@ -1,0 +1,76 @@
+heading_id,heading,population_status,evidence_ids,candidate_kind,accepted_for_population,reviewer_approved,approves_csr
+1,TITLE PAGE,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+2,SYNOPSIS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+3,TABLE OF CONTENTS,REVIEW_REQUIRED,"['EV-P31-SAE', 'EV-P31-EFF', 'EV-P31-BASE']",deterministic_wording,False,False,False
+4,LIST OF ABBREVIATIONS & DEFINITION OF TERMS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+5,ETHICS AND REGULATORY APPROVAL,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+5.1,INDEPENDENT ETHICS COMMITTEE APPROVAL,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+5.2,ETHICAL CONDUCT OF THE STUDY,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+5.3,PATIENT INFORMATION AND CONSENT,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+5.4,REGULATORY APPROVAL,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+6,INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+7,INTRODUCTION,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+7.1,[THERAPEUTIC AREA],REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+7.2,RATIONALE FOR THE STUDY,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+8,STUDY OBJECTIVES,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9,INVESTIGATIONAL PLAN,REVIEW_REQUIRED,['EV-P31-END'],deterministic_wording,False,False,False
+9.1,OVERALL STUDY DESIGN AND PLAN,REVIEW_REQUIRED,['EV-P31-END'],deterministic_wording,False,False,False
+9.1.1,STUDY TIMING,REVIEW_REQUIRED,"['EV-P31-END', 'EV-P31-BASE', 'EV-P31-BASE2']",deterministic_wording,False,False,False
+9.1.2,STUDY LOCATION,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.2,DISCUSSION OF STUDY DESIGN,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.3,SELECTION OF STUDY POPULATION,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.3.1,INCLUSION CRITERIA,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.3.2,EXCLUSION CRITERIA,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.3.3,WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.4,TREATMENTS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.4.1,TREATMENTS ADMINISTERED,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.4.2,DESCRIPTION OF INVESTIGATIONAL PRODUCTS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.4.3,METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.4.4,SELECTION OF DOSES IN THE STUDY,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.4.5,SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.4.6,BLINDING,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.4.7,PRIOR AND CONCOMITANT THERAPY,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.4.8,TREATMENT COMPLIANCE,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.5,EFFICACY AND SAFETY VARIABLES,REVIEW_REQUIRED,"['EV-P31-END', 'EV-P31-EFF']",deterministic_wording,False,False,False
+9.5.1,EFFICACY AND SAFETY MEASUREMENTS ASSESSED,REVIEW_REQUIRED,['EV-P31-EFF'],deterministic_wording,False,False,False
+9.5.2,APPROPRIATENESS OF MEASUREMENTS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.5.3,EFFICACY VARIABLES,REVIEW_REQUIRED,"['EV-P31-END', 'EV-P31-EFF']",deterministic_wording,False,False,False
+9.6,DATA QUALITY ASSURANCE,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.7,STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE,REVIEW_REQUIRED,['EV-P31-END'],deterministic_wording,False,False,False
+9.7.1,STATISTICAL AND ANALYTICAL PLANS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.7.2,DETERMINATION OF SAMPLE SIZE,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+9.8,CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES,REVIEW_REQUIRED,['EV-P31-END'],deterministic_wording,False,False,False
+9.8.1,PROTOCOL AMENDMENTS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+10,STUDY POPULATION,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+10.1,DISPOSITION OF PATIENTS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+10.2,PROTOCOL DEVIATIONS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+11,EFFICACY EVALUATIONS,REVIEW_REQUIRED,"['EV-P31-END', 'EV-P31-EFF']",deterministic_wording,False,False,False
+11.1,DATA SETS ANALYSED,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+11.2,DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS,FAILED_VALIDATION,"['EV-P31-BASE', 'EV-P31-BASE2']",deterministic_wording,False,False,False
+11.3,MEASUREMENTS OF TREATMENT COMPLIANCE,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+11.4,STUDY DURATION,REVIEW_REQUIRED,"['EV-P31-END', 'EV-P31-BASE', 'EV-P31-BASE2']",deterministic_wording,False,False,False
+11.5,EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA,REVIEW_REQUIRED,"['EV-P31-END', 'EV-P31-EFF']",deterministic_wording,False,False,False
+11.5.1,ANALYSIS OF EFFICACY,REVIEW_REQUIRED,"['EV-P31-END', 'EV-P31-EFF']",deterministic_wording,False,False,False
+11.5.2,STATISTICAL/ANALYTICAL ISSUES,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+11.5.2.1,HANDLING OF DROPOUTS OR MISSING DATA,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+11.5.3,TABULATION OF INDIVIDUAL RESPONSE DATA,REVIEW_REQUIRED,"['EV-P31-END', 'EV-P31-EFF']",deterministic_wording,False,False,False
+11.5.4,DRUGDOSE AND RELATIONSHIP TO RESPONSE,NOT_APPLICABLE,['EV-P31-NA'],,False,False,False
+11.5.5,BY-PATIENT DISPLAYS,REVIEW_REQUIRED,['EV-P31-EFF'],deterministic_wording,False,False,False
+11.5.6,EFFICACY CONCLUSIONS,REVIEW_REQUIRED,"['EV-P31-END', 'EV-P31-EFF']",deterministic_wording,False,False,False
+12,SAFETY EVALUATION,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+12.1,EXTENT OF EXPOSURE,REVIEW_REQUIRED,['EV-P31-EXP'],deterministic_wording,False,False,False
+12.2,ADVERSE EVENTS (AE’s),REVIEW_REQUIRED,['EV-P31-AE'],deterministic_wording,False,False,False
+12.2.1,BRIEF SUMMARY OF ADVERSE EVENTS,REVIEW_REQUIRED,['EV-P31-AE'],deterministic_wording,False,False,False
+12.2.2,INCIDENCE OFADVERSE EVENTS,REVIEW_REQUIRED,['EV-P31-AE'],deterministic_wording,False,False,False
+12.2.3,TREATMENT RELATED ADVERSE EVENTS,REVIEW_REQUIRED,['EV-P31-AE'],deterministic_wording,False,False,False
+12.2.4,LISTING OF ADVERSE EVENTS BY PATIENTS,REVIEW_REQUIRED,['EV-P31-AE'],deterministic_wording,False,False,False
+12.3,SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS,REVIEW_REQUIRED,['EV-P31-SAE'],deterministic_wording,False,False,False
+12.4,DEATHS,REVIEW_REQUIRED,['EV-P31-DEATH'],deterministic_wording,False,False,False
+12.5,CLINICAL LABORATORY EVALUATION,REVIEW_REQUIRED,['EV-P31-LAB'],deterministic_wording,False,False,False
+12.5.1,EVALUATION OF EACH LABORATORY PARAMETER,REVIEW_REQUIRED,['EV-P31-LAB'],deterministic_wording,False,False,False
+12.6,"VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY",REVIEW_REQUIRED,['EV-P31-VITAL'],deterministic_wording,False,False,False
+12.7,SAFETY CONCLUSIONS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+13,DISCUSSION AND OVERALL CONCLUSIONS,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+14,"TABLES, FIGURES AND GRAPHS",REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+15,REFERENCES,REVIEW_REQUIRED,[],deterministic_wording,False,False,False
+16,APPENDICES,REVIEW_REQUIRED,[],deterministic_wording,False,False,False

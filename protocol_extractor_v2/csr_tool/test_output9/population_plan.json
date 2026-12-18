@@ -1,0 +1,1676 @@
+{
+  "cover": {
+    "heading": "Cover page",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §19 'APPENDICES' (p.117)",
+        "num": "19",
+        "title": "APPENDICES",
+        "score": 83,
+        "extract": "exact_value",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "report_date from study metadata"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "signatures": {
+    "heading": "Signature pages",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §13.3 'Independent Ethics Committee/Institutional Review Board' (p.108)",
+        "num": "13.3",
+        "title": "Independent Ethics Committee/Institutional Review Board",
+        "score": 84,
+        "extract": "entity_list",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "entity_list",
+        "note": "signatory list if supplied"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "1": {
+    "heading": "TITLE PAGE",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §1 'SYNOPSIS' (p.41)",
+        "num": "1",
+        "title": "SYNOPSIS",
+        "score": 107,
+        "extract": "exact_value",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "study dates (FPFV/LPLV), report date, sponsor signatory"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "2": {
+    "heading": "SYNOPSIS",
+    "class": "SYNTHESIS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §1 'SYNOPSIS' (p.41)",
+        "num": "1",
+        "title": "SYNOPSIS",
+        "score": 117,
+        "extract": "condense",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "3": {
+    "heading": "TABLE OF CONTENTS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "4": {
+    "heading": "LIST OF ABBREVIATIONS & DEFINITION OF TERMS",
+    "class": "INDEX",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §3 'LIST OF ABBREVIATIONS AND DEFINITIONS OF TERMS' (p.56)",
+        "num": "3",
+        "title": "LIST OF ABBREVIATIONS AND DEFINITIONS OF TERMS",
+        "score": 117,
+        "extract": "glossary_table",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "5": {
+    "heading": "ETHICS AND REGULATORY APPROVAL",
+    "class": "CONDUCT",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "5.1": {
+    "heading": "INDEPENDENT ETHICS COMMITTEE APPROVAL",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "ethics_approvals[]: site, investigator, committee, chair, approval dates per protocol version"
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109)",
+        "num": "14",
+        "title": "QUALITY CONTROL AND QUALITY ASSURANCE",
+        "score": 71,
+        "extract": "tense_shift",
+        "max_words": 120
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "5.2": {
+    "heading": "ETHICAL CONDUCT OF THE STUDY",
+    "class": "BOILERPLATE",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.3 'Treatment Compliance' (p.86)",
+        "num": "8.3",
+        "title": "Treatment Compliance",
+        "score": 74,
+        "extract": "tense_shift",
+        "max_words": 120
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "5.3": {
+    "heading": "PATIENT INFORMATION AND CONSENT",
+    "class": "BOILERPLATE",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.1 'Informed Consent' (p.93)",
+        "num": "11.1",
+        "title": "Informed Consent",
+        "score": 96,
+        "extract": "tense_shift",
+        "max_words": 250
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "5.4": {
+    "heading": "REGULATORY APPROVAL",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "regulatory_approvals[]: authority, date, reference; registry IDs"
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §13.2 'Audits and Inspections' (p.108)",
+        "num": "13.2",
+        "title": "Audits and Inspections",
+        "score": 96,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "6": {
+    "heading": "INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100)",
+        "num": "11.11.4",
+        "title": "Reporting Adverse Events",
+        "score": 89,
+        "extract": "entity_list",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109)",
+        "num": "14",
+        "title": "QUALITY CONTROL AND QUALITY ASSURANCE",
+        "score": 83,
+        "extract": "entity_list",
+        "max_words": null
+      },
+      {
+        "pull": 3,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "entity_list",
+        "note": null
+      }
+    ],
+    "missing_tlf_categories": [
+      "INVESTIGATOR_LIST"
+    ]
+  },
+  "7": {
+    "heading": "INTRODUCTION",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "7.1": {
+    "heading": "[THERAPEUTIC AREA]",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §4 'INTRODUCTION' (p.59)",
+        "num": "4",
+        "title": "INTRODUCTION",
+        "score": 97,
+        "extract": "intro_full",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "7.2": {
+    "heading": "RATIONALE FOR THE STUDY",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §4 'INTRODUCTION' (p.59)",
+        "num": "4",
+        "title": "INTRODUCTION",
+        "score": 97,
+        "extract": "intro_full",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "8": {
+    "heading": "STUDY OBJECTIVES",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5 'STUDY OBJECTIVES AND PURPOSE' (p.63)",
+        "num": "5",
+        "title": "STUDY OBJECTIVES AND PURPOSE",
+        "score": 119,
+        "extract": "list",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §1 'SYNOPSIS' (p.41)",
+        "num": "1",
+        "title": "SYNOPSIS",
+        "score": 97,
+        "extract": "list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9": {
+    "heading": "INVESTIGATIONAL PLAN",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.1": {
+    "heading": "OVERALL STUDY DESIGN AND PLAN",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §6.1 'Overall Study Design' (p.66)",
+        "num": "6.1",
+        "title": "Overall Study Design",
+        "score": 118,
+        "extract": "tense_shift",
+        "max_words": 250
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.1.1": {
+    "heading": "STUDY TIMING",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §6.4 'Study Duration and Dates' (p.80)",
+        "num": "6.4",
+        "title": "Study Duration and Dates",
+        "score": 106,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "actual FPFV/LPLV supersede planned dates"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.1.2": {
+    "heading": "STUDY LOCATION",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "sites[] with enrolment counts"
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §STUDY_POPULA 'Study Population:' (p.45)",
+        "num": "STUDY_POPULA",
+        "title": "Study Population:",
+        "score": 61,
+        "extract": "entity_list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": [
+      "SITE_INVESTIGATOR_CHARACTERISTICS"
+    ]
+  },
+  "9.2": {
+    "heading": "DISCUSSION OF STUDY DESIGN",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §6.2 'Rationale for Study Design and Control Group' (p.79)",
+        "num": "6.2",
+        "title": "Rationale for Study Design and Control Group",
+        "score": 114,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.4 'Randomization and Blinding' (p.86)",
+        "num": "8.4",
+        "title": "Randomization and Blinding",
+        "score": 116,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §6.1 'Overall Study Design' (p.66)",
+        "num": "6.1",
+        "title": "Overall Study Design",
+        "score": 96,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §6.2 'Rationale for Study Design and Control Group' (p.79)",
+        "num": "6.2",
+        "title": "Rationale for Study Design and Control Group",
+        "score": 96,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §12.2 'Determination of Sample Size' (p.103)",
+        "num": "12.2",
+        "title": "Determination of Sample Size",
+        "score": 94,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §12.4.1 'Primary Efficacy Estimand and Analysis' (p.104)",
+        "num": "12.4.1",
+        "title": "Primary Efficacy Estimand and Analysis",
+        "score": 91,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.3": {
+    "heading": "SELECTION OF STUDY POPULATION",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §STUDY_POPULA 'Study Population:' (p.45)",
+        "num": "STUDY_POPULA",
+        "title": "Study Population:",
+        "score": 123,
+        "extract": "tense_shift",
+        "max_words": 100
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.3.1": {
+    "heading": "INCLUSION CRITERIA",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §7.1 'Participant Inclusion Criteria' (p.81)",
+        "num": "7.1",
+        "title": "Participant Inclusion Criteria",
+        "score": 114,
+        "extract": "verbatim_list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.3.2": {
+    "heading": "EXCLUSION CRITERIA",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §7.2 'Participant Exclusion Criteria' (p.82)",
+        "num": "7.2",
+        "title": "Participant Exclusion Criteria",
+        "score": 114,
+        "extract": "verbatim_list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.3.3": {
+    "heading": "WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §7.3 'Participant Withdrawal Criteria' (p.83)",
+        "num": "7.3",
+        "title": "Participant Withdrawal Criteria",
+        "score": 112,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4": {
+    "heading": "TREATMENTS",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.4.1": {
+    "heading": "TREATMENTS ADMINISTERED",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.12 'Reporting of Study Treatment Errors, including Misuse/Abuse' (p.102)",
+        "num": "11.12",
+        "title": "Reporting of Study Treatment Errors, including Misuse/Abuse",
+        "score": 108,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9.4 'Administration' (p.89)",
+        "num": "9.4",
+        "title": "Administration",
+        "score": 104,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §TREATMENT 'treatment' (p.42)",
+        "num": "TREATMENT",
+        "title": "treatment",
+        "score": 97,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §STUDY_POPULA 'Study Population:' (p.45)",
+        "num": "STUDY_POPULA",
+        "title": "Study Population:",
+        "score": 97,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.2": {
+    "heading": "DESCRIPTION OF INVESTIGATIONAL PRODUCTS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §1 'SYNOPSIS' (p.41)",
+        "num": "1",
+        "title": "SYNOPSIS",
+        "score": 103,
+        "extract": "table_fill",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "batch/lot numbers, software versions actually used"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.3": {
+    "heading": "METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.4 'Randomization and Blinding' (p.86)",
+        "num": "8.4",
+        "title": "Randomization and Blinding",
+        "score": 118,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.4": {
+    "heading": "SELECTION OF DOSES IN THE STUDY",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.4.5": {
+    "heading": "SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9.4.1 'Selection and Timing of Dose for Each Participant' (p.89)",
+        "num": "9.4.1",
+        "title": "Selection and Timing of Dose for Each Participant",
+        "score": 103,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109)",
+        "num": "14",
+        "title": "QUALITY CONTROL AND QUALITY ASSURANCE",
+        "score": 71,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §13.4 'Data Monitoring Committee' (p.108)",
+        "num": "13.4",
+        "title": "Data Monitoring Committee",
+        "score": 64,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.6": {
+    "heading": "BLINDING",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.4 'Randomization and Blinding' (p.86)",
+        "num": "8.4",
+        "title": "Randomization and Blinding",
+        "score": 118,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.7": {
+    "heading": "PRIOR AND CONCOMITANT THERAPY",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.2 'Concomitant Medications' (p.84)",
+        "num": "8.2",
+        "title": "Concomitant Medications",
+        "score": 106,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §14 'QUALITY CONTROL AND QUALITY ASSURANCE' (p.109)",
+        "num": "14",
+        "title": "QUALITY CONTROL AND QUALITY ASSURANCE",
+        "score": 87,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §13.4 'Data Monitoring Committee' (p.108)",
+        "num": "13.4",
+        "title": "Data Monitoring Committee",
+        "score": 84,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.11.1.1 'Adverse Event' (p.96)",
+        "num": "11.11.1.1",
+        "title": "Adverse Event",
+        "score": 78,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.8": {
+    "heading": "TREATMENT COMPLIANCE",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.3 'Treatment Compliance' (p.86)",
+        "num": "8.3",
+        "title": "Treatment Compliance",
+        "score": 114,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5": {
+    "heading": "EFFICACY AND SAFETY VARIABLES",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.5.1": {
+    "heading": "EFFICACY AND SAFETY MEASUREMENTS ASSESSED",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §10 'ASSESSMENT OF EFFICACY' (p.91)",
+        "num": "10",
+        "title": "ASSESSMENT OF EFFICACY",
+        "score": 67,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.11.3 'Recording Adverse Events' (p.98)",
+        "num": "11.11.3",
+        "title": "Recording Adverse Events",
+        "score": 111,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.11.4 'Reporting Adverse Events' (p.100)",
+        "num": "11.11.4",
+        "title": "Reporting Adverse Events",
+        "score": 111,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.11.1.1 'Adverse Event' (p.96)",
+        "num": "11.11.1.1",
+        "title": "Adverse Event",
+        "score": 108,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.7.1 'Safety Laboratory Parameters' (p.94)",
+        "num": "11.7.1",
+        "title": "Safety Laboratory Parameters",
+        "score": 91,
+        "extract": "soa_table",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.2": {
+    "heading": "APPROPRIATENESS OF MEASUREMENTS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §6.2 'Rationale for Study Design and Control Group' (p.79)",
+        "num": "6.2",
+        "title": "Rationale for Study Design and Control Group",
+        "score": 94,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §12.2 'Determination of Sample Size' (p.103)",
+        "num": "12.2",
+        "title": "Determination of Sample Size",
+        "score": 94,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §12.4.1 'Primary Efficacy Estimand and Analysis' (p.104)",
+        "num": "12.4.1",
+        "title": "Primary Efficacy Estimand and Analysis",
+        "score": 91,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.3": {
+    "heading": "EFFICACY VARIABLES",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §1 'SYNOPSIS' (p.41)",
+        "num": "1",
+        "title": "SYNOPSIS",
+        "score": 97,
+        "extract": "list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.3.1": {
+    "heading": "Primary Analysis Variables",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §12.2 'Determination of Sample Size' (p.103)",
+        "num": "12.2",
+        "title": "Determination of Sample Size",
+        "score": 94,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.3.2": {
+    "heading": "Secondary Analysis Variables",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §12.1 'General Considerations' (p.103)",
+        "num": "12.1",
+        "title": "General Considerations",
+        "score": 94,
+        "extract": "list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.6": {
+    "heading": "DATA QUALITY ASSURANCE",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §13.1 'Study Monitoring' (p.107)",
+        "num": "13.1",
+        "title": "Study Monitoring",
+        "score": 124,
+        "extract": "summarize",
+        "max_words": 250
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §13.4 'Data Monitoring Committee' (p.108)",
+        "num": "13.4",
+        "title": "Data Monitoring Committee",
+        "score": 116,
+        "extract": "summarize",
+        "max_words": 250
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §16.1 'Inspection of Records' (p.113)",
+        "num": "16.1",
+        "title": "Inspection of Records",
+        "score": 98,
+        "extract": "summarize",
+        "max_words": 250
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "audits performed → Appendix 16.1.9"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.7": {
+    "heading": "STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.7.1": {
+    "heading": "STATISTICAL AND ANALYTICAL PLANS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 7,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §12.7 'Interim Analysis' (p.106)",
+        "num": "12.7",
+        "title": "Interim Analysis",
+        "score": 114,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.7.2": {
+    "heading": "DETERMINATION OF SAMPLE SIZE",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §12.2 'Determination of Sample Size' (p.103)",
+        "num": "12.2",
+        "title": "Determination of Sample Size",
+        "score": 116,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.8": {
+    "heading": "CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "summarize",
+        "note": "conduct changes (site closures, procedural changes)"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.8.1": {
+    "heading": "PROTOCOL AMENDMENTS",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "amendments[] version, date, summary"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "10": {
+    "heading": "STUDY POPULATION",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DISPOSITION"
+    ]
+  },
+  "10.1": {
+    "heading": "DISPOSITION OF PATIENTS",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Table s5",
+        "title": "Characteristics of attacks treated with study drug (primary efficacy analysis set and all participants with at least one treated attack)",
+        "category": "ANALYSIS_SETS",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s7",
+        "title": "Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis set)*",
+        "category": "ANALYSIS_SETS",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "DISPOSITION"
+    ]
+  },
+  "10.2": {
+    "heading": "PROTOCOL DEVIATIONS",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "deviation log"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s4",
+        "title": "Important protocol deviations (all randomised participants)",
+        "category": "PROTOCOL_DEVIATIONS",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "11": {
+    "heading": "EFFICACY EVALUATIONS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "11.1": {
+    "heading": "DATA SETS ANALYSED",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Figure shows",
+        "title": "forest plot for time to onset of symptom relief (primary endpoint) across clinically relevant subgroups. Analysis included all participants with at least one study",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Figure s4",
+        "title": "Subgroup analyses for primary endpoint",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s5",
+        "title": "Characteristics of attacks treated with study drug (primary efficacy analysis set and all participants with at least one treated attack)",
+        "category": "ANALYSIS_SETS",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s7",
+        "title": "Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis set)*",
+        "category": "ANALYSIS_SETS",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s9",
+        "title": "Supplemental analyses for the primary endpoint*",
+        "category": "EFFICACY_PRIMARY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s10",
+        "title": "Efficacy outcomes for participants with hereditary angioedema with normal C1 inhibitor who treated one attack with deucrictibant*",
+        "category": "EFFICACY_PRIMARY",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "DISPOSITION"
+    ]
+  },
+  "11.2": {
+    "heading": "DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Table s3",
+        "title": "Demographics and characteristics of participants at baseline (primary efficacy analysis set)",
+        "category": "DEMOGRAPHICS_BASELINE",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "SITE_INVESTIGATOR_CHARACTERISTICS",
+      "PRIOR_CONMED"
+    ]
+  },
+  "11.3": {
+    "heading": "MEASUREMENTS OF TREATMENT COMPLIANCE",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.3 'Treatment Compliance' (p.86)",
+        "num": "8.3",
+        "title": "Treatment Compliance",
+        "score": 114,
+        "extract": "one_line_pointer",
+        "max_words": null
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s6",
+        "title": "Attacks treated with one or two capsules of study drug and with or without conventional on-demand treatment as rescue medication (primary efficacy analysis set)*",
+        "category": "EXPOSURE_COMPLIANCE",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "11.4": {
+    "heading": "STUDY DURATION",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "FPFV/LPLV"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s6",
+        "title": "Attacks treated with one or two capsules of study drug and with or without conventional on-demand treatment as rescue medication (primary efficacy analysis set)*",
+        "category": "EXPOSURE_COMPLIANCE",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "DISPOSITION"
+    ]
+  },
+  "11.5": {
+    "heading": "EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "11.5.1": {
+    "heading": "ANALYSIS OF EFFICACY",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Figure shows",
+        "title": "forest plot for time to onset of symptom relief (primary endpoint) across clinically relevant subgroups. Analysis included all participants with at least one study",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Figure s3",
+        "title": "AMRA-based secondary endpoints",
+        "category": "EFFICACY_SECONDARY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Figure s4",
+        "title": "Subgroup analyses for primary endpoint",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s1",
+        "title": "Primary and secondary efficacy endpoints and definitions",
+        "category": "EFFICACY_SECONDARY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s9",
+        "title": "Supplemental analyses for the primary endpoint*",
+        "category": "EFFICACY_PRIMARY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s10",
+        "title": "Efficacy outcomes for participants with hereditary angioedema with normal C1 inhibitor who treated one attack with deucrictibant*",
+        "category": "EFFICACY_PRIMARY",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "11.5.2": {
+    "heading": "STATISTICAL/ANALYTICAL ISSUES",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Figure shows",
+        "title": "forest plot for time to onset of symptom relief (primary endpoint) across clinically relevant subgroups. Analysis included all participants with at least one study",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Figure s4",
+        "title": "Subgroup analyses for primary endpoint",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s8",
+        "title": "Sensitivity analyses for the primary and secondary endpoints in the set of all participants with at least one treated attack",
+        "category": "EFFICACY_SENSITIVITY",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "11.5.2.1": {
+    "heading": "HANDLING OF DROPOUTS OR MISSING DATA",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Table s8",
+        "title": "Sensitivity analyses for the primary and secondary endpoints in the set of all participants with at least one treated attack",
+        "category": "EFFICACY_SENSITIVITY",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "DISPOSITION"
+    ]
+  },
+  "11.5.3": {
+    "heading": "TABULATION OF INDIVIDUAL RESPONSE DATA",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": [
+      "BY_PATIENT_LISTING"
+    ]
+  },
+  "11.5.4": {
+    "heading": "DRUGDOSE AND RELATIONSHIP TO RESPONSE",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DOSE_RESPONSE_PKPD"
+    ]
+  },
+  "11.5.5": {
+    "heading": "BY-PATIENT DISPLAYS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": [
+      "BY_PATIENT_LISTING"
+    ]
+  },
+  "11.5.6": {
+    "heading": "EFFICACY CONCLUSIONS",
+    "class": "SYNTHESIS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "12": {
+    "heading": "SAFETY EVALUATION",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "12.1": {
+    "heading": "EXTENT OF EXPOSURE",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Table s6",
+        "title": "Attacks treated with one or two capsules of study drug and with or without conventional on-demand treatment as rescue medication (primary efficacy analysis set)*",
+        "category": "EXPOSURE_COMPLIANCE",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "12.2": {
+    "heading": "ADVERSE EVENTS (AE’s)",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "12.2.1": {
+    "heading": "BRIEF SUMMARY OF ADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Table s11",
+        "title": "Adverse events within 3 days of study drug administration (safety analysis set)*",
+        "category": "AE_OVERVIEW",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "12.2.2": {
+    "heading": "INCIDENCE OFADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_INCIDENCE"
+    ],
+    "validation_warnings": [
+      "MISSING REQUIRED TLF CATEGORY: AE_INCIDENCE for 12.2.2 - no TLF data available"
+    ]
+  },
+  "12.2.3": {
+    "heading": "TREATMENT RELATED ADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_RELATED"
+    ],
+    "validation_warnings": [
+      "MISSING REQUIRED TLF CATEGORY: AE_RELATED for 12.2.3 - no TLF data available"
+    ]
+  },
+  "12.2.4": {
+    "heading": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_LISTING"
+    ],
+    "validation_warnings": [
+      "MISSING REQUIRED TLF CATEGORY: AE_LISTING for 12.2.4 - no TLF data available"
+    ]
+  },
+  "12.3": {
+    "heading": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "SAE_SIGNIFICANT"
+    ],
+    "validation_warnings": [
+      "MISSING REQUIRED TLF CATEGORY: SAE_SIGNIFICANT for 12.3 - no TLF data available"
+    ]
+  },
+  "12.4": {
+    "heading": "DEATHS",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Table s11",
+        "title": "Adverse events within 3 days of study drug administration (safety analysis set)*",
+        "category": "AE_OVERVIEW",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": [
+      "DEATHS"
+    ],
+    "validation_warnings": [
+      "MISSING REQUIRED TLF CATEGORY: DEATHS for 12.4 - no TLF data available"
+    ]
+  },
+  "12.5": {
+    "heading": "CLINICAL LABORATORY EVALUATION",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.7.1 'Safety Laboratory Parameters' (p.94)",
+        "num": "11.7.1",
+        "title": "Safety Laboratory Parameters",
+        "score": 111,
+        "extract": "one_line_pointer",
+        "max_words": null
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table 6",
+        "title": "List of Safety Laboratory Tests",
+        "category": "LABORATORY",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "12.5.1": {
+    "heading": "EVALUATION OF EACH LABORATORY PARAMETER",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Table 6",
+        "title": "List of Safety Laboratory Tests",
+        "category": "LABORATORY",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "12.6": {
+    "heading": "VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "VITALS_PE_ECG_OTHER"
+    ],
+    "validation_warnings": [
+      "MISSING REQUIRED TLF CATEGORY: VITALS_PE_ECG_OTHER for 12.6 - no TLF data available"
+    ]
+  },
+  "12.7": {
+    "heading": "CONCOMITANT MEDICATION",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "CONCOMITANT_MEDICATION"
+    ],
+    "validation_warnings": [
+      "MISSING REQUIRED TLF CATEGORY: CONCOMITANT_MEDICATION for 12.7 - no TLF data available"
+    ]
+  },
+  "12.8": {
+    "heading": "SAFETY CONCLUSIONS",
+    "class": "SYNTHESIS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "13": {
+    "heading": "DISCUSSION AND OVERALL CONCLUSIONS",
+    "class": "SYNTHESIS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "14": {
+    "heading": "TABLES, FIGURES AND GRAPHS",
+    "class": "INDEX",
+    "hits": [
+      {
+        "doc": "TLF",
+        "ref": "Figure s1",
+        "title": "RAPIDe-3 trial design",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Figure s2",
+        "title": "Proportion of study drug-treated attacks achieving efficacy endpoints within the pre-defined",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Figure shows",
+        "title": "forest plot for time to onset of symptom relief (primary endpoint) across clinically relevant subgroups. Analysis included all participants with at least one study",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Figure s3",
+        "title": "AMRA-based secondary endpoints",
+        "category": "EFFICACY_SECONDARY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Figure s4",
+        "title": "Subgroup analyses for primary endpoint",
+        "category": "EFFICACY_SUBGROUP",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s1",
+        "title": "Primary and secondary efficacy endpoints and definitions",
+        "category": "EFFICACY_SECONDARY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s2",
+        "title": "Participant location by country (all randomised participants)",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s3",
+        "title": "Demographics and characteristics of participants at baseline (primary efficacy analysis set)",
+        "category": "DEMOGRAPHICS_BASELINE",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s4",
+        "title": "Important protocol deviations (all randomised participants)",
+        "category": "PROTOCOL_DEVIATIONS",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s5",
+        "title": "Characteristics of attacks treated with study drug (primary efficacy analysis set and all participants with at least one treated attack)",
+        "category": "ANALYSIS_SETS",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s6",
+        "title": "Attacks treated with one or two capsules of study drug and with or without conventional on-demand treatment as rescue medication (primary efficacy analysis set)*",
+        "category": "EXPOSURE_COMPLIANCE",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s7",
+        "title": "Secondary efficacy endpoints as measured using AMRA (primary efficacy analysis set)*",
+        "category": "ANALYSIS_SETS",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s8",
+        "title": "Sensitivity analyses for the primary and secondary endpoints in the set of all participants with at least one treated attack",
+        "category": "EFFICACY_SENSITIVITY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s9",
+        "title": "Supplemental analyses for the primary endpoint*",
+        "category": "EFFICACY_PRIMARY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s10",
+        "title": "Efficacy outcomes for participants with hereditary angioedema with normal C1 inhibitor who treated one attack with deucrictibant*",
+        "category": "EFFICACY_PRIMARY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table s11",
+        "title": "Adverse events within 3 days of study drug administration (safety analysis set)*",
+        "category": "AE_OVERVIEW",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table 1",
+        "title": "Objectives and Endpoints",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Figure 1",
+        "title": "Study Design ...............................................................................................................32",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table 2",
+        "title": "Abbreviations and Specialist Terms",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table 3",
+        "title": "ICEs and Corresponding Strategies",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table 4",
+        "title": "Schedule of Events",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table 5",
+        "title": "Investigational Product",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table 6",
+        "title": "List of Safety Laboratory Tests",
+        "category": "LABORATORY",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table 7",
+        "title": "Guidance for Capturing the Study Treatment Errors Including",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      },
+      {
+        "doc": "TLF",
+        "ref": "Table 3table",
+        "title": "3 below summaries the ICEs and corresponding strategies for the primary and",
+        "category": "UNCLASSIFIED",
+        "extract": "table_rebuild"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "15": {
+    "heading": "REFERENCES",
+    "class": "INDEX",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §18 'LIST OF REFERENCES' (p.116)",
+        "num": "18",
+        "title": "LIST OF REFERENCES",
+        "score": 117,
+        "extract": "citation_list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "16": {
+    "heading": "APPENDICES",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": []
+  }
+}

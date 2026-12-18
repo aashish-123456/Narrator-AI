@@ -1,0 +1,29 @@
+{
+  "SYN-P36-CARD-1001": {
+    "pdf_pages": 30,
+    "study_id_present": true,
+    "foreign_absent": true,
+    "diagnostic_leak_absent": true,
+    "placeholder_notice_present": true,
+    "report_date_placeholder": true,
+    "invented_52_weeks": false
+  },
+  "SYN-P36-NEURO-2001": {
+    "pdf_pages": 28,
+    "study_id_present": true,
+    "foreign_absent": true,
+    "diagnostic_leak_absent": true,
+    "placeholder_notice_present": true,
+    "report_date_placeholder": true,
+    "invented_52_weeks": false
+  },
+  "SYN-P36-ONC-3001": {
+    "pdf_pages": 28,
+    "study_id_present": true,
+    "foreign_absent": true,
+    "diagnostic_leak_absent": true,
+    "placeholder_notice_present": true,
+    "report_date_placeholder": true,
+    "invented_52_weeks": false
+  }
+}

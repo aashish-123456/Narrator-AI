@@ -1,0 +1,75 @@
+{
+  "build_id": "2f567356060c4057",
+  "content": {
+    "total_s": 305.42,
+    "label": "CSR content",
+    "stages": [
+      {
+        "stage": "protocol_title_synopsis",
+        "elapsed_s": 169.37,
+        "delta_s": 169.37
+      },
+      {
+        "stage": "tlf_summaries",
+        "elapsed_s": 196.84,
+        "delta_s": 27.47
+      },
+      {
+        "stage": "figures_sap_95_abbr",
+        "elapsed_s": 295.15,
+        "delta_s": 98.31
+      },
+      {
+        "stage": "content_done",
+        "elapsed_s": 305.32,
+        "delta_s": 10.17
+      }
+    ]
+  },
+  "export": {
+    "total_s": 5979.82,
+    "label": "CSR Word export",
+    "stages": [
+      {
+        "stage": "env_parallel",
+        "elapsed_s": 0.15,
+        "delta_s": 0.15,
+        "workers": 24
+      },
+      {
+        "stage": "rag_optional",
+        "elapsed_s": 0.23,
+        "delta_s": 0.09
+      },
+      {
+        "stage": "prep_bundles",
+        "elapsed_s": 44.97,
+        "delta_s": 44.74
+      },
+      {
+        "stage": "word_fill_template",
+        "elapsed_s": 5975.34,
+        "delta_s": 5930.37,
+        "placed": 78,
+        "tlf_insert_count": 51,
+        "tlf_items_in": 34
+      },
+      {
+        "stage": "copy_downloads",
+        "elapsed_s": 5975.35,
+        "delta_s": 0.0
+      },
+      {
+        "stage": "validation",
+        "elapsed_s": 5975.38,
+        "delta_s": 0.04
+      },
+      {
+        "stage": "multi_protocol_optional",
+        "elapsed_s": 5979.75,
+        "delta_s": 4.37
+      }
+    ]
+  },
+  "e2e_total_s": 6285.24
+}

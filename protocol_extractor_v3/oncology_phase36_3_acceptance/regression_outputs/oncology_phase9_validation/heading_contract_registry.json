@@ -1,0 +1,2117 @@
+{
+  "contract_version": "expected-contract-1",
+  "gate_version": "CSR_PHASE9_GATE_V1",
+  "contracts": [
+    {
+      "heading_id": "synopsis",
+      "heading_number": "2",
+      "heading_title": "Synopsis",
+      "parent_heading_id": "",
+      "section_purpose": "Summarize planned design, methods and supported actual results using source ownership.",
+      "required_source_roles": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "planned and analysed populations remain distinct",
+        "objectives and endpoints remain distinct"
+      ],
+      "missing_evidence_policy": "FIELD_LEVEL_NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "synopsis",
+      "preferred_fact_statuses": [
+        "MIXED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "synopsis"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "ethics-and-regulatory-approval",
+      "heading_number": "5",
+      "heading_title": "Ethics and Regulatory Approval",
+      "parent_heading_id": "",
+      "section_purpose": "Ethical/regulatory conduct; use ACTUAL approval evidence only if present, else Not available.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "ethics",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "\\b(ethic|\\birb\\b|\\biec\\b|institutional\\s+review|independent\\s+ethics|chairman|approval\\s+date|committee)\\b",
+      "reject_pattern": "\\b(adverse\\s+event|effect\\s+estimate|h?emoglob|randomi[sz]|preferred\\s+term)\\b",
+      "retrieval_concepts": [
+        "ethics",
+        "regulatory",
+        "approval"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "investigators-and-study-administrative-structure",
+      "heading_number": "6",
+      "heading_title": "Investigators and Study Administrative Structure",
+      "parent_heading_id": "",
+      "section_purpose": "Who conducted/administered the study; preserve a real investigator/centre table if present.",
+      "required_source_roles": [
+        "PROTOCOL",
+        "TLF"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "administrative",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "\\b(sponsor|investigator|principal\\s+investigator|\\bcra\\b|monitor|statistician|data\\s+manager|project\\s+(manager|leader)|medical\\s+(adviser|monitor)|\\bcro\\b|personnel|signator|role)\\b",
+      "reject_pattern": "\\b(adverse\\s+event|effect\\s+estimate|h?emoglob|age|sex|randomi[sz]ed\\s+n\\b|preferred\\s+term)\\b",
+      "retrieval_concepts": [
+        "investigators",
+        "administrative",
+        "structure"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "introduction",
+      "heading_number": "7",
+      "heading_title": "Introduction",
+      "parent_heading_id": "",
+      "section_purpose": "Disease/clinical background and study rationale from the Protocol.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "FIGURE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "OPTIONAL",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "introduction",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "introduction"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "study-objectives",
+      "heading_number": "8",
+      "heading_title": "Study Objectives",
+      "parent_heading_id": "",
+      "section_purpose": "Planned study objectives (Protocol statements are authoritative; not inferred from endpoints).",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED",
+        "do not infer an objective from an endpoint or a result table"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "objectives",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "objectives"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "overall-study-design-and-plan",
+      "heading_number": "9.1",
+      "heading_title": "Overall Study Design and Plan",
+      "parent_heading_id": "",
+      "section_purpose": "Planned study design; use a real design schema figure if present.",
+      "required_source_roles": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "design",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "design",
+        "plan"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "overall-study-design-and-plan/study-timing",
+      "heading_number": "9.1.1",
+      "heading_title": "Study Timing",
+      "parent_heading_id": "overall-study-design-and-plan",
+      "section_purpose": "Study timing / schedule of assessments.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "timing",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "\\b(visit|screening|baseline|follow-?up|week|\\bday\\b|cycle|assessment|schedule|time\\s*point|window|period|procedure)\\b",
+      "reject_pattern": "\\b(effect\\s+estimate|adverse\\s+event|h?emoglob|preferred\\s+term|odds\\s+ratio)\\b",
+      "retrieval_concepts": [
+        "timing"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "overall-study-design-and-plan/study-location",
+      "heading_number": "9.1.2",
+      "heading_title": "Study Location",
+      "parent_heading_id": "overall-study-design-and-plan",
+      "section_purpose": "Study countries/centres/sites.",
+      "required_source_roles": [
+        "PROTOCOL",
+        "TLF"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "location",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "\\b(centre|center|site|countr|region|institution|hospital|enrol(ling|ment)?\\s+(centre|center|site)|investigational\\s+site)\\b",
+      "reject_pattern": "\\b(adverse\\s+event|effect\\s+estimate|h?emoglob|preferred\\s+term|\\bage\\b|\\bsex\\b)\\b",
+      "retrieval_concepts": [
+        "location"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "discussion-of-study-design",
+      "heading_number": "9.2",
+      "heading_title": "Discussion of Study Design",
+      "parent_heading_id": "",
+      "section_purpose": "Distinct design rationale; Not available if no separate rationale exists.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "design_discussion",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "discussion",
+        "design"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "inclusion-criteria",
+      "heading_number": "9.3.1",
+      "heading_title": "Inclusion Criteria",
+      "parent_heading_id": "",
+      "section_purpose": "Eligibility criteria; preserve detailed criteria, do not over-summarize.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "eligibility",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "inclusion",
+        "criteria"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "exclusion-criteria",
+      "heading_number": "9.3.2",
+      "heading_title": "Exclusion Criteria",
+      "parent_heading_id": "",
+      "section_purpose": "Eligibility criteria; preserve detailed criteria, do not over-summarize.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "eligibility",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "exclusion",
+        "criteria"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "treatments-administered",
+      "heading_number": "9.4.1",
+      "heading_title": "Treatments Administered",
+      "parent_heading_id": "",
+      "section_purpose": "Planned treatments/dosing/assignment/blinding.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "treatment",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "treatments",
+        "administered"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "blinding",
+      "heading_number": "9.4.6",
+      "heading_title": "Blinding",
+      "parent_heading_id": "",
+      "section_purpose": "Planned treatments/dosing/assignment/blinding.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "blinding",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "blinding"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "prior-and-concomitant-therapy",
+      "heading_number": "9.4.7",
+      "heading_title": "Prior and Concomitant Therapy",
+      "parent_heading_id": "",
+      "section_purpose": "Planned treatments/dosing/assignment/blinding.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "concomitant",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "prior",
+        "concomitant",
+        "therapy"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "efficacy-and-safety-variables",
+      "heading_number": "9.5.3",
+      "heading_title": "Efficacy and Safety Variables",
+      "parent_heading_id": "",
+      "section_purpose": "Endpoint/variable definitions (Protocol) + analysis method (SAP) + actual parameter (TLF).",
+      "required_source_roles": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status MIXED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [
+        "CONTRACT_FLAGS_HUMAN_REVIEW"
+      ],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "efficacy",
+      "preferred_fact_statuses": [
+        "MIXED"
+      ],
+      "accept_pattern": "\\b(endpoint|respon(se|der)|detection\\s+rate|\\badr\\b|remission|effect\\s+estimate|mean\\s+difference|ls\\s*mean|hazard\\s+ratio|odds\\s+ratio|\\bor\\b|\\bhr\\b|\\brr\\b|confidence\\s+interval|95\\s*%?\\s*ci|p\\s*[=<]\\s*0|change\\s+from\\s+baseline|survival|time[- ]to[- ]event)\\b",
+      "reject_pattern": "\\b(serious\\s+adverse|\\bsae\\b|haemoglob|neutrophil|creatinine|blood\\s+pressure|physical\\s+exam)\\b",
+      "retrieval_concepts": [
+        "efficacy",
+        "safety",
+        "variables"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "data-quality-assurance",
+      "heading_number": "9.6",
+      "heading_title": "Data Quality Assurance",
+      "parent_heading_id": "",
+      "section_purpose": "Data-quality procedures actually described; do not fabricate.",
+      "required_source_roles": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "required_evidence_types": [
+        "TEXT"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "data_quality",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "data",
+        "quality",
+        "assurance"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "statistical-and-analytical-plans",
+      "heading_number": "9.7.1",
+      "heading_title": "Statistical and Analytical Plans",
+      "parent_heading_id": "",
+      "section_purpose": "SAP statistical methodology ONLY; SAP sub-labels stay bold labels (not CSR headings); no results.",
+      "required_source_roles": [
+        "SAP"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "planned_evidence_requirements": [
+        "SAP"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED_METHOD",
+        "actual TLF results are not statistical methodology"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "statistics",
+      "preferred_fact_statuses": [
+        "PLANNED_METHOD"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "statistical",
+        "analytical",
+        "plans"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "determination-of-sample-size",
+      "heading_number": "9.7.2",
+      "heading_title": "Determination of Sample Size",
+      "parent_heading_id": "",
+      "section_purpose": "Describe the planned sample-size assumptions, method and resulting target.",
+      "required_source_roles": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "required_evidence_types": [
+        "TEXT"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "actual enrolment must not replace planned sample size"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "statistics",
+      "preferred_fact_statuses": [
+        "PLANNED",
+        "PLANNED_METHOD"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "determination",
+        "sample",
+        "size"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "protocol-amendments",
+      "heading_number": "9.8",
+      "heading_title": "Protocol Amendments",
+      "parent_heading_id": "",
+      "section_purpose": "Protocol amendments actually documented.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "amendments",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "\\b(amendment|version|change|rationale|reason|impact|substantial|date\\s+of\\s+amendment)\\b",
+      "reject_pattern": "\\b(adverse\\s+event|effect\\s+estimate|h?emoglob|preferred\\s+term|detection\\s+rate)\\b",
+      "retrieval_concepts": [
+        "protocol",
+        "amendments"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "disposition-of-patients",
+      "heading_number": "10.1",
+      "heading_title": "Disposition of Patients",
+      "parent_heading_id": "",
+      "section_purpose": "Actual disposition/population/deviations from the TLF (planned context from Protocol).",
+      "required_source_roles": [
+        "TLF",
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "REQUIRED_FOR_OBSERVED_TLF",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "disposition",
+      "preferred_fact_statuses": [
+        "ACTUAL"
+      ],
+      "accept_pattern": "\\b(disposition|screen(ed|ing)?|enrol|randomi[sz]ed|treated|received\\s+treatment|completed|discontinu|withdraw|lost\\s+to\\s+follow|ongoing|analysis\\s+(set|population))\\b",
+      "reject_pattern": "\\b(effect\\s+estimate|hazard\\s+ratio|odds\\s+ratio|adverse\\s+event|serious\\s+adverse|haemoglob|neutrophil|creatinine|blood\\s+pressure)\\b",
+      "retrieval_concepts": [
+        "disposition",
+        "patients"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "protocol-deviations",
+      "heading_number": "10.2",
+      "heading_title": "Protocol Deviations",
+      "parent_heading_id": "",
+      "section_purpose": "Actual disposition/population/deviations from the TLF (planned context from Protocol).",
+      "required_source_roles": [
+        "TLF",
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "REQUIRED_FOR_OBSERVED_TLF",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "deviation",
+      "preferred_fact_statuses": [
+        "ACTUAL"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "protocol",
+        "deviations"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "demographic-and-baseline-characteristics",
+      "heading_number": "11.2",
+      "heading_title": "Demographic and Baseline Characteristics",
+      "parent_heading_id": "",
+      "section_purpose": "Actual demographic/baseline results.",
+      "required_source_roles": [
+        "TLF"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "planned_evidence_requirements": [],
+      "observed_evidence_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "REQUIRED_FOR_OBSERVED_TLF",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "demographics",
+      "preferred_fact_statuses": [
+        "ACTUAL"
+      ],
+      "accept_pattern": "\\b(age|sex|gender|male|female|race|ethnic|ethnicity|baseline\\s+characteristic|demograph|body\\s*mass|\\bbmi\\b|\\bweight\\b|\\bheight\\b|median\\s*\\(iqr\\)|years)\\b",
+      "reject_pattern": "\\b(adverse\\s+event|serious\\s+adverse|\\bteae\\b|effect\\s+estimate|p\\s*[=<]\\s*0|hazard\\s+ratio|odds\\s+ratio|post-?baseline\\s+shift)\\b",
+      "retrieval_concepts": [
+        "demographic",
+        "baseline",
+        "characteristics"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "measurements-of-treatment-compliance",
+      "heading_number": "11.3",
+      "heading_title": "Measurements of Treatment Compliance",
+      "parent_heading_id": "",
+      "section_purpose": "Planned treatments/dosing/assignment/blinding.",
+      "required_source_roles": [
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status PLANNED"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "measurements",
+      "preferred_fact_statuses": [
+        "PLANNED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "measurements",
+        "treatment",
+        "compliance"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "efficacy-results",
+      "heading_number": "11.5",
+      "heading_title": "Efficacy Results",
+      "parent_heading_id": "",
+      "section_purpose": "Actual efficacy results (endpoint definition + method + observed result + artifact).",
+      "required_source_roles": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "REQUIRED_FOR_OBSERVED_TLF",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "efficacy",
+      "preferred_fact_statuses": [
+        "ACTUAL"
+      ],
+      "accept_pattern": "\\b(endpoint|respon(se|der)|detection\\s+rate|\\badr\\b|remission|effect\\s+estimate|mean\\s+difference|ls\\s*mean|hazard\\s+ratio|odds\\s+ratio|\\bor\\b|\\bhr\\b|\\brr\\b|confidence\\s+interval|95\\s*%?\\s*ci|p\\s*[=<]\\s*0|change\\s+from\\s+baseline|survival|time[- ]to[- ]event)\\b",
+      "reject_pattern": "\\b(serious\\s+adverse|\\bsae\\b|haemoglob|neutrophil|creatinine|blood\\s+pressure|physical\\s+exam)\\b",
+      "retrieval_concepts": [
+        "efficacy"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "extent-of-exposure",
+      "heading_number": "12.1",
+      "heading_title": "Extent of Exposure",
+      "parent_heading_id": "",
+      "section_purpose": "Actual treatment exposure/compliance.",
+      "required_source_roles": [
+        "TLF"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "LISTING"
+      ],
+      "planned_evidence_requirements": [],
+      "observed_evidence_requirements": [
+        "TLF_TABLE"
+      ],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "REQUIRED_FOR_OBSERVED_TLF",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "exposure",
+      "preferred_fact_statuses": [
+        "ACTUAL"
+      ],
+      "accept_pattern": "\\b(exposure|duration\\s+of\\s+exposure|treatment\\s+duration|cumulative\\s+dose|doses?\\s+(administered|received)|number\\s+exposed|person-?(time|years)|interrupt)\\b",
+      "reject_pattern": "\\b(effect\\s+estimate|adverse\\s+event|serious\\s+adverse|haemoglob|neutrophil|inclusion|exclusion)\\b",
+      "retrieval_concepts": [
+        "extent",
+        "exposure"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "adverse-events",
+      "heading_number": "12.2",
+      "heading_title": "Adverse Events",
+      "parent_heading_id": "",
+      "section_purpose": "Introduce the adverse-event framework and direct detailed results to the adverse-event subsections.",
+      "required_source_roles": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "required_evidence_types": [
+        "TEXT"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "do not place incidence, serious-event, death, or listing tables in the parent heading"
+      ],
+      "missing_evidence_policy": "CHILD_SECTION_STATUS",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [
+        "CHILD_SECTION_STATUS"
+      ],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "ae",
+      "preferred_fact_statuses": [
+        "MIXED"
+      ],
+      "accept_pattern": "\\b(adverse\\s+event|\\bae\\b|\\bteae\\b|treatment[- ]emergent|system\\s+organ\\s+class|\\bsoc\\b|preferred\\s+term|\\bpt\\b|incidence|severity|relatedness|causalit)\\b",
+      "reject_pattern": "\\b(effect\\s+estimate|detection\\s+rate|hazard\\s+ratio|demograph|inclusion\\s+criteria)\\b",
+      "retrieval_concepts": [
+        "adverse"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "serious-adverse-events",
+      "heading_number": "12.3",
+      "heading_title": "Serious Adverse Events",
+      "parent_heading_id": "",
+      "section_purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "required_source_roles": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "REQUIRED_FOR_OBSERVED_TLF",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "sae",
+      "preferred_fact_statuses": [
+        "ACTUAL"
+      ],
+      "accept_pattern": "\\b(serious\\s+adverse|\\bsae\\b|life[- ]threatening|hospitali[sz]|disability|fatal|significant\\s+adverse)\\b",
+      "reject_pattern": "\\b(effect\\s+estimate|detection\\s+rate|demograph)\\b",
+      "retrieval_concepts": [
+        "serious",
+        "adverse",
+        "serious adverse",
+        "sae"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "deaths",
+      "heading_number": "12.4",
+      "heading_title": "Deaths",
+      "parent_heading_id": "",
+      "section_purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "required_source_roles": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "REQUIRED_FOR_OBSERVED_TLF",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "death",
+      "preferred_fact_statuses": [
+        "ACTUAL"
+      ],
+      "accept_pattern": "\\b(death|deaths|fatal|mortalit|cause\\s+of\\s+death|case\\s+fatalit)\\b",
+      "reject_pattern": "\\b(detection\\s+rate|inclusion\\s+criteria|demograph)\\b",
+      "retrieval_concepts": [
+        "deaths"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "clinical-laboratory-evaluation",
+      "heading_number": "12.5",
+      "heading_title": "Clinical Laboratory Evaluation",
+      "parent_heading_id": "",
+      "section_purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "required_source_roles": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "REQUIRED_FOR_OBSERVED_TLF",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "labs",
+      "preferred_fact_statuses": [
+        "ACTUAL"
+      ],
+      "accept_pattern": "\\b(h?emoglob|h?ematolog|neutrophil|platelet|\\bwbc\\b|\\balt\\b|\\bast\\b|creatinine|bilirubin|glucose|chemistr|urinalys|laborator|reference\\s+range|shift|abnormal)\\b",
+      "reject_pattern": "\\b(effect\\s+estimate|detection\\s+rate|adverse\\s+event|blood\\s+pressure|physical\\s+exam)\\b",
+      "retrieval_concepts": [
+        "clinical",
+        "laboratory"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "vital-signs-and-physical-findings",
+      "heading_number": "12.6",
+      "heading_title": "Vital Signs and Physical Findings",
+      "parent_heading_id": "",
+      "section_purpose": "Actual safety results by domain (framework from Protocol/SAP, numbers from TLF).",
+      "required_source_roles": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT",
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "REQUIRED_FOR_OBSERVED_TLF",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the registry",
+        "do not fabricate missing facts",
+        "preferred fact status ACTUAL"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "vitals",
+      "preferred_fact_statuses": [
+        "ACTUAL"
+      ],
+      "accept_pattern": "\\b(blood\\s+pressure|systolic|diastolic|pulse|heart\\s+rate|respiratory\\s+rate|temperature|\\becg\\b|electrocardiogram|physical\\s+exam)\\b",
+      "reject_pattern": "\\b(effect\\s+estimate|haemoglob|neutrophil|adverse\\s+event)\\b",
+      "retrieval_concepts": [
+        "vital",
+        "signs",
+        "physical"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "safety-conclusions",
+      "heading_number": "12.7",
+      "heading_title": "Safety Conclusions",
+      "parent_heading_id": "",
+      "section_purpose": "Synthesize only validated safety findings already presented in Section 12.",
+      "required_source_roles": [
+        "TLF",
+        "SAP",
+        "PROTOCOL"
+      ],
+      "required_evidence_types": [
+        "TEXT"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "introduce no new result",
+        "do not claim well tolerated without direct support"
+      ],
+      "missing_evidence_policy": "NOT_AVAILABLE",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "safety",
+      "preferred_fact_statuses": [
+        "MIXED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "safety",
+        "conclusions"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "discussion-and-overall-conclusions",
+      "heading_number": "13",
+      "heading_title": "Discussion and Overall Conclusions",
+      "parent_heading_id": "",
+      "section_purpose": "Interpret validated efficacy and safety findings against objectives, with limitations.",
+      "required_source_roles": [
+        "PROTOCOL",
+        "SAP",
+        "TLF"
+      ],
+      "required_evidence_types": [
+        "TEXT"
+      ],
+      "planned_evidence_requirements": [
+        "PROTOCOL",
+        "SAP"
+      ],
+      "observed_evidence_requirements": [],
+      "table_figure_policy": {
+        "table": "OPTIONAL",
+        "figure": "OPTIONAL"
+      },
+      "study_identity_policy": "PACKAGE_MEMBERSHIP_ONLY",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "introduce no new numerical result",
+        "preserve uncertainty",
+        "do not infer study success"
+      ],
+      "missing_evidence_policy": "REVIEW_REQUIRED",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [
+        "CONTRACT_FLAGS_HUMAN_REVIEW",
+        "MISSING_BEHAVIOR_REVIEW_REQUIRED"
+      ],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "discussion",
+      "preferred_fact_statuses": [
+        "MIXED"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "discussion",
+        "conclusions"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    },
+    {
+      "heading_id": "tables-figures-and-graphs",
+      "heading_number": "14",
+      "heading_title": "Tables, Figures and Graphs",
+      "parent_heading_id": "",
+      "section_purpose": "Provide the complete validated study-specific artifact registry required by the template.",
+      "required_source_roles": [
+        "TLF"
+      ],
+      "required_evidence_types": [
+        "TABLE",
+        "FIGURE",
+        "LISTING"
+      ],
+      "planned_evidence_requirements": [],
+      "observed_evidence_requirements": [
+        "TLF_TABLE",
+        "TLF_FIGURE"
+      ],
+      "table_figure_policy": {
+        "table": "REQUIRED",
+        "figure": "REQUIRED"
+      },
+      "study_identity_policy": "REQUIRED_FOR_OBSERVED_TLF",
+      "required_metadata": [
+        "evidence_id",
+        "source_role",
+        "page_number"
+      ],
+      "validation_rules": [
+        "selected evidence ids must exist in the current package",
+        "foreign-study evidence is prohibited",
+        "include all validated artifacts, including those used in body sections",
+        "deduplicate by source artifact identity"
+      ],
+      "missing_evidence_policy": "EMPTY_VALIDATED_REGISTRY",
+      "conflict_policy": "RETAIN_AND_REVIEW",
+      "population_eligibility_requirements": [
+        "contract state ESTABLISHED",
+        "required planned passages present",
+        "required observed TLF artifacts present",
+        "observed artifacts have CONFIRMED_MATCH identity",
+        "no unresolved conflict"
+      ],
+      "human_review_requirements": [],
+      "contract_state": "ESTABLISHED",
+      "contract_version": "expected-contract-1",
+      "domain": "artifact_registry",
+      "preferred_fact_statuses": [
+        "ACTUAL"
+      ],
+      "accept_pattern": "",
+      "reject_pattern": "",
+      "retrieval_concepts": [
+        "tables",
+        "figures",
+        "graphs"
+      ],
+      "expected_narrative_depth": "subsection",
+      "prohibited_inferences": [
+        "Do not treat a missing result table as a zero-event finding.",
+        "Do not treat UNASSESSED identity as a match.",
+        "Do not treat a title match as study verification."
+      ]
+    }
+  ]
+}

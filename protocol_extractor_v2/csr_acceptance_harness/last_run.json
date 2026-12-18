@@ -1,0 +1,183 @@
+{
+  "flag_contract_pass": true,
+  "baseline": null,
+  "results": [
+    {
+      "tid": "T01",
+      "title": "Protocol+SAP+TLF \u2014 baseline correctness",
+      "verdict": "NOT_VALIDATED",
+      "validated": [
+        "pipeline_mode() defaults to legacy with CSR_PIPELINE unset"
+      ],
+      "not_validated": [
+        "RAPIDe-3 reference docx not found; cannot anchor baseline"
+      ],
+      "risks": [],
+      "detail": ""
+    },
+    {
+      "tid": "T02",
+      "title": "All three combined \u2014 internal boundary detection",
+      "verdict": "PASS",
+      "validated": [
+        "3-part combined file split into 3 components: ['PROTOCOL_AMENDMENT', 'STATISTICAL_ANALYSIS_PLAN', 'TLF_PACKAGE']"
+      ],
+      "not_validated": [],
+      "risks": [],
+      "detail": ""
+    },
+    {
+      "tid": "T03",
+      "title": "Protocol+SAP combined \u2014 classification & evidence extraction",
+      "verdict": "PASS",
+      "validated": [
+        "combined Protocol+SAP flagged mixed + human_review (label=sap, conf=77.5)",
+        "study identity extracted from combined file: SYN-1024"
+      ],
+      "not_validated": [],
+      "risks": [
+        "run_phase_a boundary split is unreliable on this 2-part synthetic (merged to 1 component); segmentation robustness is a P1 concern"
+      ],
+      "detail": ""
+    },
+    {
+      "tid": "T04",
+      "title": "Protocol+TLF combined \u2014 separation of methods and results",
+      "verdict": "PASS",
+      "validated": [
+        "methods vs results separated into distinct components: ['PROTOCOL_AMENDMENT', 'TLF_PACKAGE']"
+      ],
+      "not_validated": [],
+      "risks": [],
+      "detail": ""
+    },
+    {
+      "tid": "T05",
+      "title": "SAP+TLF \u2014 partial generation with missing-protocol warning",
+      "verdict": "NOT_VALIDATED",
+      "validated": [],
+      "not_validated": [
+        "user-facing 'missing protocol' warning is produced by the generation-readiness engine (csr_generation_readiness), which P0 must not activate (requirement 4) \u2014 warning emission not validated here"
+      ],
+      "risks": [
+        "run_phase_a mislabels a protocol-family component on a SAP+TLF package (['PROTOCOL_AMENDMENT', 'STATISTICAL_ANALYSIS_PLAN', 'TLF_PACKAGE']); a missing-protocol guard cannot rely on component typing alone"
+      ],
+      "detail": ""
+    },
+    {
+      "tid": "T06",
+      "title": "TLF only \u2014 no invented study design or objectives",
+      "verdict": "PASS",
+      "validated": [
+        "TLF-only document classified as tlf (conf=85.0); no protocol source present to lift design/objectives from"
+      ],
+      "not_validated": [
+        "that generated \u00a79 design / \u00a78 objectives are empty (not fabricated) is an output property requiring a full build \u2014 not validated in P0"
+      ],
+      "risks": [],
+      "detail": ""
+    },
+    {
+      "tid": "T07",
+      "title": "Protocol with multiple amendments \u2014 correct effective protocol",
+      "verdict": "BLOCKED",
+      "validated": [],
+      "not_validated": [
+        "effective-protocol reconciliation (which amendment supersedes which) is performed by clinical_semantic_reconciliation, a confirmed stub \u2014 BLOCKED until that engine is built (P1+)"
+      ],
+      "risks": [],
+      "detail": "boundary detection returned 1 component(s) with blockers=2; base protocol + amendments were NOT isolated"
+    },
+    {
+      "tid": "T08",
+      "title": "Protocol+amendments+SAP+TLF \u2014 full reconciliation",
+      "verdict": "BLOCKED",
+      "validated": [],
+      "not_validated": [
+        "cross-source reconciliation (amendment+protocol+SAP+TLF) depends on the reconciliation stub \u2014 BLOCKED (same root cause as T07)"
+      ],
+      "risks": [],
+      "detail": "Phase-A produced components ['PROTOCOL_AMENDMENT', 'STATISTICAL_ANALYSIS_PLAN', 'TLF_PACKAGE']; amendments merged into the protocol component"
+    },
+    {
+      "tid": "T09",
+      "title": "Different heading terminology \u2014 semantic (not heading-string) mapping",
+      "verdict": "PASS",
+      "validated": [
+        "protocol with reworded headings (Trial Schema / Goals of the Study / Participant Selection) still classified as protocol \u2014 not string-matched"
+      ],
+      "not_validated": [
+        "deep section-to-section semantic mapping (heading mapper output) requires a build/LLM pass \u2014 not validated in P0"
+      ],
+      "risks": [],
+      "detail": ""
+    },
+    {
+      "tid": "T10",
+      "title": "t10_tlf_naming",
+      "verdict": "FAIL",
+      "validated": [],
+      "not_validated": [],
+      "risks": [],
+      "detail": "EXCEPTION ImportError: cannot import name 'visible_tables' from 'pip_bridge' (C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\pip_bridge.py)\nTraceback (most recent call last):\n  File \"C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_acceptance_harness\\test_t01_t15.py\", line 352, in run_all\n    results.append(fn(fx))\n                   ^^^^^^\n  File \"C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_acceptance_harness\\test_t01_t15.py\", line 213, in t10_tlf_naming\n    tt = S12.classify_table_type(_item(nm, nm, md=\"Any TEAE, n (%) 120 (60.0)\"))\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\section12_contracts.py\", line 64, in classify_table_type\n    import csr_assembly as A\n  File \"C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_assembly.py\", line 21, in <module>\n    from pip_bridge import visible_tables\nImportError: cannot import name 'visible_tables' from 'pip_bridge' (C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\pip_bridge.py)\n"
+    },
+    {
+      "tid": "T11",
+      "title": "Different therapeutic areas \u2014 no study-specific hardcoding",
+      "verdict": "PASS",
+      "validated": [
+        "identity extracted for both oncology (ONC-5540/Oncova) and psoriasis (SYN-1024/Synthetica) \u2014 generic label patterns, no TA hardcoding",
+        "oncology protocol classified as protocol by structure (RECIST/PFS present, no psoriasis/HAE terms) \u2014 classifier is area-agnostic"
+      ],
+      "not_validated": [],
+      "risks": [],
+      "detail": ""
+    },
+    {
+      "tid": "T12",
+      "title": "Missing or conflicting values \u2014 correct review flags",
+      "verdict": "PASS",
+      "validated": [
+        "empty/unreadable document -> review_required + human_review",
+        "conflicting-identity item (ELCA-1016) rejected; same-study (SYN-1024) kept"
+      ],
+      "not_validated": [],
+      "risks": [],
+      "detail": ""
+    },
+    {
+      "tid": "T13",
+      "title": "t13_multiple_packages",
+      "verdict": "FAIL",
+      "validated": [],
+      "not_validated": [],
+      "risks": [],
+      "detail": "EXCEPTION ImportError: cannot import name 'visible_tables' from 'pip_bridge' (C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\pip_bridge.py)\nTraceback (most recent call last):\n  File \"C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_acceptance_harness\\test_t01_t15.py\", line 352, in run_all\n    results.append(fn(fx))\n                   ^^^^^^\n  File \"C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_acceptance_harness\\test_t01_t15.py\", line 279, in t13_multiple_packages\n    both = S12.tables_for_section([a, b], \"12.2.1\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\section12_contracts.py\", line 322, in tables_for_section\n    v = validate_table_for_section(it, section)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\section12_contracts.py\", line 237, in validate_table_for_section\n    tt = classify_table_type(item)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\section12_contracts.py\", line 64, in classify_table_type\n    import csr_assembly as A\n  File \"C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_assembly.py\", line 21, in <module>\n    from pip_bridge import visible_tables\nImportError: cannot import name 'visible_tables' from 'pip_bridge' (C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\pip_bridge.py)\n"
+    },
+    {
+      "tid": "T14",
+      "title": "Foreign-study document mixed in \u2014 identity gate blocks foreign evidence",
+      "verdict": "PASS",
+      "validated": [
+        "foreign TLF's own identity read as ELCA-1016 (distinct from SYN-1024)",
+        "gate_items rejects the foreign ELCA-1016 item before \u00a712 routing; same-study item passes"
+      ],
+      "not_validated": [],
+      "risks": [],
+      "detail": ""
+    },
+    {
+      "tid": "T15",
+      "title": "Repeated build after source update \u2014 stale evidence invalidated",
+      "verdict": "PASS",
+      "validated": [
+        "identical source -> identical content hash (warm cache hit); a changed value -> different hash (cache MISS -> re-extraction). This is the exact key pip_bridge uses (sha256 of pdf_bytes, pip_bridge.py:1756)"
+      ],
+      "not_validated": [
+        "end-to-end: that a real repeated build actually re-runs extraction and replaces stale output requires a full build \u2014 not run in P0"
+      ],
+      "risks": [],
+      "detail": ""
+    }
+  ]
+}

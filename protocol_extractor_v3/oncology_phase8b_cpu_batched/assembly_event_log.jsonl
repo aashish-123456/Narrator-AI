@@ -1,0 +1,6 @@
+{"run_id": "phase8b-20261016T112925Z", "event": "SMOKE_TEST_FAILED", "elapsed_s": 45.05, "error": "TimeoutError", "gpt_oss_server_stopped": true}
+{"run_id": "phase8b-20261016T112925Z", "event": "CLINICAL_QUEUE_NOT_STARTED", "reason": "SMOKE_TEST_FAILED"}
+{"run_id": "phase8b-20261016T150257Z", "event": "SMOKE_TEST_FAILED", "elapsed_s": 45.05, "error": "TimeoutError", "gpt_oss_server_stopped": true}
+{"run_id": "phase8b-20261016T150257Z", "event": "CLINICAL_QUEUE_NOT_STARTED", "reason": "SMOKE_TEST_FAILED"}
+{"run_id": "phase8b-20261016T150618Z", "event": "SMOKE_TEST_PASSED", "elapsed_s": 241.61, "error": null, "gpt_oss_server_stopped": true}
+{"run_id": "phase8b-20261016T150618Z", "event": "CLINICAL_QUEUE_NOT_STARTED", "reason": "SMOKE_PASSED_CLINICAL_UNITS_STILL_REQUIRE_A_SEPARATE_BOUNDED_RUN"}

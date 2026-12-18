@@ -1,0 +1,7 @@
+module,action,priority,risk
+csr_ui_jobs,extend: job types / queue,P2,low
+phase37_incremental,wire planner UI preview,P1,medium
+pip_bridge,instrument only,P1,high protected
+csr_export,TLF placement tests not rewrite,P0,high protected
+csr_reasoning,merge into gateway policy,P2,medium
+csr_rag_bridge,default off until parity,P2,low

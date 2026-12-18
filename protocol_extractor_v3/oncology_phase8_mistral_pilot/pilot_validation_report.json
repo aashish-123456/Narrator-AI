@@ -1,0 +1,12 @@
+{
+  "run_id": "phase8-20261016T110653Z",
+  "stages_executed": [],
+  "invalid_outputs": 0,
+  "policy_violations": [],
+  "critical_checks_unresolved": [
+    "model_output_absent",
+    "claim_provenance_absent",
+    "numerical_fidelity_not_calculable"
+  ],
+  "eligible_for_population": false
+}

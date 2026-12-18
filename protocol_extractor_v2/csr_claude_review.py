@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import os
 import re
+from csr_exc import swallow
 
 # [(section, kind, issue)] -- one entry per correction Claude made, for the review report.
 _ISSUES: list = []
@@ -39,8 +40,8 @@ def ollama_drafts_csr() -> bool:
         import pip_bridge
         if getattr(pip_bridge, "_HYBRID", False):
             return True
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_claude_review")
     route = (os.getenv("CSR_LLM_ROUTE_STATUS") or "").strip().upper()
     if route in {"LOCAL", "HYBRID"}:
         return True
@@ -123,8 +124,8 @@ def review_against(kind: str, section: str, drafted: str, source: str, max_token
         data = pip_bridge.claude_json_sync(
             _SYSTEM, prompt, max_tokens=max_tokens, model=_review_model(), review_qc=True)
         return _apply_verified_text(drafted, data, section, kind)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_claude_review")
     return drafted
 
 
@@ -163,8 +164,8 @@ def review_cleanup(section: str, text: str, max_tokens: int = 1400) -> str:
             fixed = (data.get("text") or "").strip()
             if fixed and len(fixed) >= 0.75 * len(t):
                 return _apply_verified_text(text, data, section, "cleanup")
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_claude_review")
     return text
 
 

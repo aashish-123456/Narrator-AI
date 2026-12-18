@@ -1,0 +1,79 @@
+criterion_type,source_criterion_number,source_text,source_physical_page,source_printed_page,csr_subsection,csr_rendered_completeness,build_payload_completeness,extraction_status,validation_status
+inclusion,1,"Provision of written informed consent. If the participant is a minor (i.e., <18 years of age 
+or as determined by local law), consent will be obtained from the participant’s 
+parent/legal guardian and written assent will be obtained from the participant, per country 
+regulations.",81,,9.3.1,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+inclusion,2,"Male or female, aged ≥12 to ≤75 years at the time of providing written informed 
+consent/assent.",81,,9.3.1,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+inclusion,3,"Diagnosis of HAE-1/2 based upon all of the following: 
+a. Documented clinical history consistent with HAE (subcutaneous or mucosal, 
+nonpruritic swelling without accompanying urticaria) 
+b. At least one of the following: 
+− Age ≤40 years at reported onset of first angioedema symptoms  
+− Family history consistent with HAE-1/2 
+− C1q performed by the central laboratory is above the lower limit of the normal 
+range 
+c. Diagnostic testing results to confirm HAE-1/2:  
+− Participants on long-term prophylactic HAE therapies with C1-INH or danazol at 
+the time of study entry must provide documentation of a historical laboratory test 
+showing C1-INH functional level <50%. 
+− For all other participants, C1-INH functional level of <50% must be shown by 
+chromogenic assay performed by the central laboratory as part of the screening 
+procedures.",81,,9.3.1,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+inclusion,4,History of at least 2 HAE attacks in the last 3 months before screening.,81,,9.3.1,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+inclusion,5,"Experience with using standard-of-care treatment to effectively manage on-demand 
+treatment for HAE attacks.",81,,9.3.1,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+inclusion,6,"If a participant is receiving long-term prophylactic therapy with one of the following 
+medications indicated for HAE: plasma-derived C1-INH, danazol at less than or equal to 
+200 mg/day, anti-fibrinolytics, berotralstat, or lanadelumab, they must be on a stable dose 
+and regimen for at least 6 months before the Screening Visit and intend to remain on the 
+same dose for the duration of the study.",81,,9.3.1,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+inclusion,7,"SELECTION AND WITHDRAWAL OF PARTICIPANTS 
+The study will enroll approximately 120 adult and adolescent participants (≥12 to ≤75 years of 
+age, ≥40 kg body weight) with HAE-1/2. The study will target enrollment of approximately 
+9 adolescent participants (≥12 to <18 years of age at the time of screening).  
+The study is planned to be conducted at study sites in approximately 30 countries. 
+7.1. 
+Participant Inclusion Criteria 
+Participants must meet all of the following criteria to be enrolled in this study:",81,,9.3.1,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+inclusion,8,Body weight ≥40 kg.,82,,9.3.1,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+inclusion,9,"Female participants of childbearing potential (or who become of childbearing potential 
+during the study) must agree to the protocol specified pregnancy testing and to be 
+abstinent from heterosexual intercourse or to use an acceptable contraception method 
+from enrollment until 30 days after the last study drug administration.  
+There are no contraceptive requirements for male participants.",82,,9.3.1,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+inclusion,10,"In the opinion of the Investigator, the participant (and parent/caregiver for adolescent 
+participants) is willing and able to comply with the protocol. 
+7.2.",82,,9.3.1,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,1,"Any female who is pregnant, plans to become pregnant, or is breastfeeding.",82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,2,Any diagnosis of angioedema other than HAE-1/2.,82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,3,"Any clinically significant comorbidity or systemic dysfunction (e.g., cardiovascular, 
+gastrointestinal, renal, neurological, respiratory) that, in the opinion of the 
+Investigator, would interfere with the participant’s safety or ability to participate in the 
+study.",82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,4,"Use of attenuated androgens for short-term prophylaxis within the last 30 days before the 
+time of randomization.",82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,5,"Abnormal hepatic function (aspartate aminotransferase [AST] >2×upper limit of normal 
+[ULN], alanine aminotransferase [ALT] >2×ULN, or total bilirubin >1.5×ULN, or Child-
+Pugh class B or C). Participants with Gilbert’s syndrome, being defined as an isolated 
+increase in total bilirubin ≤3×ULN, with AST and ALT in the normal range, will not be 
+excluded.",82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,6,"History of alcohol or drug abuse within the previous year, or current evidence of 
+substance dependence or abuse.",82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,7,"Capable of recording, without assistance, electronic HAE diary and ePRO data using an 
+electronic device, as evidenced by the competency assessment conducted during the 
+screening phase.",82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,8,"Currently participating in any other investigational drug study or receiving other 
+investigational treatment within the last 30 days, or within 5 half-lives (whichever is 
+longer) of the time of randomization.",82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,9,"Female participants of childbearing potential (or who become of childbearing potential 
+during the study) must agree to the protocol specified pregnancy testing and to be 
+abstinent from heterosexual intercourse or to use an acceptable contraception method 
+from enrollment until 30 days after the last study drug administration.  
+There are no contraceptive requirements for male participants.",82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,10,"In the opinion of the Investigator, the participant (and parent/caregiver for adolescent 
+participants) is willing and able to comply with the protocol. 
+7.2. 
+Participant Exclusion Criteria 
+Participants who meet any of the following criteria will be excluded from the study.",82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING
+exclusion,11,Known hypersensitivity to deucrictibant or any of the excipients of study drug.,82,,9.3.2,LOW_MATCH,FULL,DETERMINISTIC,PENDING

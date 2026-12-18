@@ -1,0 +1,548 @@
+{
+  "study_id": "SYN-P369-8801",
+  "label": "SYNTHETIC FIXTURE \u2014 not a clinical study",
+  "package": {
+    "canonical_study_id": "SYN-P369-8801",
+    "package_status": "VALID",
+    "verified_protocol": true,
+    "matched_sap": true,
+    "matched_tlf": true,
+    "unresolved_conflicts": [],
+    "can_generate": true,
+    "can_generate_reason": "",
+    "enforcement_mode": "HARD_BLOCK",
+    "hard_block_active": true,
+    "accepted_for_population": false
+  },
+  "export": {
+    "docx": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_9_acceptance\\synthetic_csr\\SYN-P369-8801_supported_draft.docx",
+    "pdf": "C:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\oncology_phase36_9_acceptance\\synthetic_csr\\SYN-P369-8801_supported_draft.pdf",
+    "placed": [
+      "12.1 Extent of Exposure (no source evidence)",
+      "12.2.2 Incidence of Adverse Events (no source evidence)",
+      "12.2.3 Treatment Related Adverse Events (no source evidence)",
+      "12.2.4 Listing of Adverse Events by Patients (appendix pointer)",
+      "12.3 Serious Adverse Events (no source evidence)",
+      "12.4 Deaths (no source evidence)",
+      "12.7 Safety Conclusions (evidence-gated draft)",
+      "8 Study Objectives"
+    ],
+    "missing": [
+      "9.7.1 SAP content (no readable text in the SAP)"
+    ],
+    "section12_phase2": {
+      "study": "",
+      "sections": {
+        "12.1": {
+          "title": "EXTENT OF EXPOSURE",
+          "purpose": "Actual treatment/procedure exposure (duration, dose, cycles, % exposed).",
+          "semantic_contract": {
+            "protocol_concepts": [
+              "planned dose",
+              "dose frequency",
+              "treatment duration",
+              "dose modification",
+              "dose interruption",
+              "treatment discontinuation",
+              "compliance"
+            ],
+            "required_result_concepts": [
+              "exposure_duration",
+              "doses_administered",
+              "subjects_exposed"
+            ],
+            "allowed_table_types": [
+              "EXPOSURE_TABLE",
+              "TREATMENT_COMPLIANCE_TABLE"
+            ],
+            "forbidden_source_roles": [
+              "CONCOMITANT_MEDICATION",
+              "ECG",
+              "LAB_RESULT",
+              "VITAL_SIGN"
+            ],
+            "patient_listing_allowed": true,
+            "aggregate_table_allowed": true
+          },
+          "protocol_mapping": [],
+          "result_evidence": [],
+          "status": "NO_VALID_SOURCE_EVIDENCE"
+        },
+        "12.2.1": {
+          "title": "BRIEF SUMMARY OF ADVERSE EVENTS",
+          "purpose": "Overall AE / SAE / TEAE / treatment-related AE summary (high-level).",
+          "semantic_contract": {
+            "protocol_concepts": [
+              "AE definition",
+              "severity",
+              "seriousness",
+              "causality",
+              "treatment-emergent",
+              "safety population"
+            ],
+            "required_result_concepts": [
+              "subjects_with_ae",
+              "subjects_with_sae",
+              "overall_summary"
+            ],
+            "allowed_table_types": [
+              "AE_INCIDENCE_TABLE",
+              "AE_SUMMARY_TABLE",
+              "SAE_SUMMARY_TABLE"
+            ],
+            "forbidden_source_roles": [
+              "CONCOMITANT_MEDICATION",
+              "ECG",
+              "LAB_RESULT",
+              "VITAL_SIGN"
+            ],
+            "patient_listing_allowed": false,
+            "aggregate_table_allowed": true
+          },
+          "protocol_mapping": [],
+          "result_evidence": [],
+          "status": "NO_VALID_SOURCE_EVIDENCE"
+        },
+        "12.2.2": {
+          "title": "INCIDENCE OF ADVERSE EVENTS",
+          "purpose": "Aggregate AE incidence by SOC/PT, treatment group, severity, relationship.",
+          "semantic_contract": {
+            "protocol_concepts": [
+              "AE definition",
+              "severity",
+              "treatment-emergent",
+              "collection period"
+            ],
+            "required_result_concepts": [
+              "ae_incidence",
+              "soc_pt_counts"
+            ],
+            "allowed_table_types": [
+              "AE_INCIDENCE_TABLE",
+              "AE_SUMMARY_TABLE",
+              "TREATMENT_RELATED_AE_TABLE"
+            ],
+            "forbidden_source_roles": [
+              "CONCOMITANT_MEDICATION",
+              "ECG",
+              "LAB_RESULT",
+              "VITAL_SIGN"
+            ],
+            "patient_listing_allowed": false,
+            "aggregate_table_allowed": true
+          },
+          "protocol_mapping": [],
+          "result_evidence": [],
+          "status": "NO_VALID_SOURCE_EVIDENCE"
+        },
+        "12.2.3": {
+          "title": "TREATMENT RELATED ADVERSE EVENTS",
+          "purpose": "Actual treatment-related (causality) AE results.",
+          "semantic_contract": {
+            "protocol_concepts": [
+              "causal relationship",
+              "severity",
+              "treatment-emergent",
+              "safety population"
+            ],
+            "required_result_concepts": [
+              "treatment_related_ae",
+              "causality"
+            ],
+            "allowed_table_types": [
+              "TREATMENT_RELATED_AE_TABLE"
+            ],
+            "forbidden_source_roles": [
+              "CONCOMITANT_MEDICATION",
+              "ECG",
+              "LAB_RESULT",
+              "VITAL_SIGN"
+            ],
+            "patient_listing_allowed": false,
+            "aggregate_table_allowed": true
+          },
+          "protocol_mapping": [],
+          "result_evidence": [],
+          "status": "NO_VALID_SOURCE_EVIDENCE"
+        },
+        "12.2.4": {
+          "title": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+          "purpose": "Patient-level AE listing (subject-level rows).",
+          "semantic_contract": {
+            "protocol_concepts": [],
+            "required_result_concepts": [
+              "patient_ae_rows"
+            ],
+            "allowed_table_types": [
+              "PATIENT_LEVEL_AE_LISTING"
+            ],
+            "forbidden_source_roles": [
+              "CONCOMITANT_MEDICATION",
+              "ECG",
+              "LAB_RESULT",
+              "VITAL_SIGN"
+            ],
+            "patient_listing_allowed": true,
+            "aggregate_table_allowed": false
+          },
+          "protocol_mapping": [],
+          "result_evidence": [],
+          "status": "NO_VALID_SOURCE_EVIDENCE"
+        },
+        "12.3": {
+          "title": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+          "purpose": "Actual SAE / significant-AE results.",
+          "semantic_contract": {
+            "protocol_concepts": [
+              "SAE definition",
+              "seriousness criteria",
+              "hospitalization",
+              "life-threatening",
+              "death",
+              "causality",
+              "reporting",
+              "follow-up"
+            ],
+            "required_result_concepts": [
+              "subjects_with_sae",
+              "sae_by_soc_pt",
+              "treatment_related_sae"
+            ],
+            "allowed_table_types": [
+              "DEATH_PATIENT_LISTING",
+              "DEATH_SUMMARY_TABLE",
+              "SAE_PATIENT_LISTING",
+              "SAE_SUMMARY_TABLE"
+            ],
+            "forbidden_source_roles": [
+              "CONCOMITANT_MEDICATION",
+              "ECG",
+              "LAB_RESULT",
+              "VITAL_SIGN"
+            ],
+            "patient_listing_allowed": true,
+            "aggregate_table_allowed": true
+          },
+          "protocol_mapping": [],
+          "result_evidence": [],
+          "status": "NO_VALID_SOURCE_EVIDENCE"
+        },
+        "12.4": {
+          "title": "DEATHS",
+          "purpose": "Actual deaths (as a safety event) \u2014 counts, cause, treatment relationship.",
+          "semantic_contract": {
+            "protocol_concepts": [
+              "death reporting",
+              "cause of death",
+              "causality",
+              "follow-up",
+              "fatal AE/SAE"
+            ],
+            "required_result_concepts": [
+              "death_count",
+              "cause_of_death",
+              "treatment_relationship"
+            ],
+            "allowed_table_types": [
+              "DEATH_PATIENT_LISTING",
+              "DEATH_SUMMARY_TABLE"
+            ],
+            "forbidden_source_roles": [
+              "CONCOMITANT_MEDICATION",
+              "ECG",
+              "LAB_RESULT",
+              "VITAL_SIGN"
+            ],
+            "patient_listing_allowed": true,
+            "aggregate_table_allowed": true
+          },
+          "protocol_mapping": [],
+          "result_evidence": [],
+          "status": "NO_VALID_SOURCE_EVIDENCE"
+        }
+      }
+    },
+    "section12_result": {
+      "study_id": null,
+      "section": "12",
+      "extractor_version": "phase3-1.0",
+      "status": "NO_RESULTS",
+      "subsections": {
+        "12.1": {
+          "section": "12.1",
+          "title": "EXTENT OF EXPOSURE",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "results": [],
+          "protocol_definitions": [],
+          "evidence_found": [],
+          "evidence_rejected": [],
+          "validation": {
+            "study_identity": "PASS",
+            "section_membership": "PASS",
+            "table_type": "PASS",
+            "numeric_validation": "PASS"
+          },
+          "required_result_concepts": [
+            "exposure_duration",
+            "doses_administered",
+            "subjects_exposed"
+          ]
+        },
+        "12.2.1": {
+          "section": "12.2.1",
+          "title": "BRIEF SUMMARY OF ADVERSE EVENTS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "results": [],
+          "protocol_definitions": [],
+          "evidence_found": [],
+          "evidence_rejected": [],
+          "validation": {
+            "study_identity": "PASS",
+            "section_membership": "PASS",
+            "table_type": "PASS",
+            "numeric_validation": "PASS"
+          },
+          "required_result_concepts": [
+            "subjects_with_ae",
+            "subjects_with_sae",
+            "overall_summary"
+          ]
+        },
+        "12.2.2": {
+          "section": "12.2.2",
+          "title": "INCIDENCE OF ADVERSE EVENTS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "results": [],
+          "protocol_definitions": [],
+          "evidence_found": [],
+          "evidence_rejected": [],
+          "validation": {
+            "study_identity": "PASS",
+            "section_membership": "PASS",
+            "table_type": "PASS",
+            "numeric_validation": "PASS"
+          },
+          "required_result_concepts": [
+            "ae_incidence",
+            "soc_pt_counts"
+          ]
+        },
+        "12.2.3": {
+          "section": "12.2.3",
+          "title": "TREATMENT RELATED ADVERSE EVENTS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "results": [],
+          "protocol_definitions": [],
+          "evidence_found": [],
+          "evidence_rejected": [],
+          "validation": {
+            "study_identity": "PASS",
+            "section_membership": "PASS",
+            "table_type": "PASS",
+            "numeric_validation": "PASS"
+          },
+          "required_result_concepts": [
+            "treatment_related_ae",
+            "causality"
+          ]
+        },
+        "12.2.4": {
+          "section": "12.2.4",
+          "title": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "results": [],
+          "protocol_definitions": [],
+          "evidence_found": [],
+          "evidence_rejected": [],
+          "validation": {
+            "study_identity": "PASS",
+            "section_membership": "PASS",
+            "table_type": "PASS",
+            "numeric_validation": "PASS"
+          },
+          "required_result_concepts": [
+            "patient_ae_rows"
+          ]
+        },
+        "12.3": {
+          "section": "12.3",
+          "title": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "results": [],
+          "protocol_definitions": [],
+          "evidence_found": [],
+          "evidence_rejected": [],
+          "validation": {
+            "study_identity": "PASS",
+            "section_membership": "PASS",
+            "table_type": "PASS",
+            "numeric_validation": "PASS"
+          },
+          "required_result_concepts": [
+            "subjects_with_sae",
+            "sae_by_soc_pt",
+            "treatment_related_sae"
+          ]
+        },
+        "12.4": {
+          "section": "12.4",
+          "title": "DEATHS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "results": [],
+          "protocol_definitions": [],
+          "evidence_found": [],
+          "evidence_rejected": [],
+          "validation": {
+            "study_identity": "PASS",
+            "section_membership": "PASS",
+            "table_type": "PASS",
+            "numeric_validation": "PASS"
+          },
+          "required_result_concepts": [
+            "death_count",
+            "cause_of_death",
+            "treatment_relationship"
+          ]
+        }
+      },
+      "audit": {
+        "accepted": 0,
+        "rejected": 0,
+        "rejections": []
+      }
+    },
+    "section12_reconcile": {
+      "status": "PASS",
+      "arms_checked": 0,
+      "numeric_conflicts": [],
+      "cross_conflicts": [],
+      "population_conflicts": [],
+      "section_population": {},
+      "death_counts_by_section": {},
+      "summary": "0 numeric conflict(s), 0 cross-subsection conflict(s), 0 population conflict(s) across 0 reconciled arm(s)"
+    },
+    "section12_generated": {
+      "study_id": null,
+      "section": "12",
+      "title": "SAFETY EVALUATION",
+      "subsections": {
+        "12.1": {
+          "section": "12.1",
+          "title": "EXTENT OF EXPOSURE",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "narrative": [],
+          "table": null,
+          "planned": [],
+          "citation": "",
+          "cross_reference": null
+        },
+        "12.2.1": {
+          "section": "12.2.1",
+          "title": "BRIEF SUMMARY OF ADVERSE EVENTS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "narrative": [],
+          "table": null,
+          "planned": [],
+          "citation": "",
+          "cross_reference": null
+        },
+        "12.2.2": {
+          "section": "12.2.2",
+          "title": "INCIDENCE OF ADVERSE EVENTS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "narrative": [],
+          "table": null,
+          "planned": [],
+          "citation": "",
+          "cross_reference": null
+        },
+        "12.2.3": {
+          "section": "12.2.3",
+          "title": "TREATMENT RELATED ADVERSE EVENTS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "narrative": [],
+          "table": null,
+          "planned": [],
+          "citation": "",
+          "cross_reference": null
+        },
+        "12.2.4": {
+          "section": "12.2.4",
+          "title": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "narrative": [],
+          "table": null,
+          "planned": [],
+          "citation": "",
+          "cross_reference": null
+        },
+        "12.3": {
+          "section": "12.3",
+          "title": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "narrative": [],
+          "table": null,
+          "planned": [],
+          "citation": "",
+          "cross_reference": null
+        },
+        "12.4": {
+          "section": "12.4",
+          "title": "DEATHS",
+          "status": "NO_VALID_SOURCE_EVIDENCE",
+          "review_status": "NO_VALID_SOURCE_EVIDENCE",
+          "narrative": [],
+          "table": null,
+          "planned": [],
+          "citation": "",
+          "cross_reference": null
+        }
+      },
+      "claim_ledger": [],
+      "generation_metadata": {
+        "generation_id": "47e3a4a45e904cf69a4276ca6c2dd071",
+        "study_id": null,
+        "extractor_version": "phase3-1.0",
+        "generator_version": "phase4-1.0",
+        "generated_at": "2026-10-20T18:29:54.886054+00:00"
+      },
+      "citations": [],
+      "validation": {
+        "overall_status": "PASS",
+        "checks": {
+          "study_identity": "PASS",
+          "section_membership": "PASS",
+          "evidence_grounding": "PASS",
+          "numeric_integrity": "PASS",
+          "table_integrity": "PASS",
+          "patient_listing_integrity": "PASS",
+          "protocol_result_separation": "PASS",
+          "source_conflict": "PASS",
+          "unsupported_claims": "PASS",
+          "cross_study_contamination": "PASS"
+        },
+        "unsupported_claim_count": 0
+      }
+    },
+    "toc": {
+      "updated": true,
+      "toc_fields": 1,
+      "errors": []
+    }
+  },
+  "template_unchanged": true,
+  "accepted_for_population": false
+}

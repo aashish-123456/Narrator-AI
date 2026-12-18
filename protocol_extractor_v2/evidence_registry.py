@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from csr_exc import swallow
 
 PARAGRAPH, TABLE, FIGURE, LISTING = "PARAGRAPH", "TABLE", "FIGURE", "LISTING"
 PLANNED, PLANNED_METHOD, ACTUAL, ARTIFACT = "PLANNED", "PLANNED_METHOD", "ACTUAL", "ARTIFACT"
@@ -194,8 +195,8 @@ def _normalize_doc(result, source_type: str, filename: str, start_order: int,
                 doms = _er.classify_domains(item)
                 if doms:
                     item.domain = next((d for d in _DOMAIN_PRECEDENCE if d in doms), sorted(doms)[0])
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "evidence_registry")
             out.append(item)
             order += 1
     return out
@@ -215,8 +216,8 @@ def build_registry(docs: list) -> EvidenceRegistry:
             canon = _spg.canonical_fingerprint(proto["result"])
             reg.canonical = {k: v for k, v in canon.items() if k != "_ctx"}
             study_id = canon.get("study_id") or canon.get("protocol_number") or ""
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "evidence_registry")
     reg.study_id = study_id
 
     order = 1

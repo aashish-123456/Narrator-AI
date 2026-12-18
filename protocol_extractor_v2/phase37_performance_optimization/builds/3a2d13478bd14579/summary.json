@@ -1,0 +1,109 @@
+{
+  "build_id": "3a2d13478bd14579",
+  "label": "CSR Word export",
+  "total_s": 3311.91,
+  "timer": {
+    "label": "CSR Word export",
+    "total_s": 3311.9,
+    "stages": [
+      {
+        "stage": "env_parallel",
+        "elapsed_s": 0.2,
+        "delta_s": 0.2,
+        "workers": 6
+      },
+      {
+        "stage": "rag_optional",
+        "elapsed_s": 0.27,
+        "delta_s": 0.07
+      },
+      {
+        "stage": "prep_bundles",
+        "elapsed_s": 86.04,
+        "delta_s": 85.77
+      },
+      {
+        "stage": "word_template_opened",
+        "elapsed_s": 160.36,
+        "delta_s": 74.32
+      },
+      {
+        "stage": "word_body_assembly_done",
+        "elapsed_s": 3265.75,
+        "delta_s": 3105.39
+      },
+      {
+        "stage": "word_toc_save",
+        "elapsed_s": 3298.24,
+        "delta_s": 32.49,
+        "seconds": 25.23
+      },
+      {
+        "stage": "word_tlf_html",
+        "elapsed_s": 3298.24,
+        "delta_s": 0.0,
+        "seconds": 0.02,
+        "cache_hits": 33,
+        "cache_miss": 0
+      },
+      {
+        "stage": "word_tlf_insert",
+        "elapsed_s": 3298.24,
+        "delta_s": 0.0,
+        "seconds": 23.56
+      },
+      {
+        "stage": "word_insert_file_total",
+        "elapsed_s": 3298.24,
+        "delta_s": 0.0,
+        "seconds": 31.76
+      },
+      {
+        "stage": "word_fill_template",
+        "elapsed_s": 3311.75,
+        "delta_s": 13.51,
+        "placed": 97,
+        "tlf_insert_count": null,
+        "tlf_items_in": null,
+        "tlf_html_s": 0.016280900221318007,
+        "tlf_insert_s": 23.56016509840265,
+        "insert_file_s": 31.755188597366214,
+        "tlf_html_cache_hit": 33
+      },
+      {
+        "stage": "copy_downloads",
+        "elapsed_s": 3311.79,
+        "delta_s": 0.03
+      },
+      {
+        "stage": "validation",
+        "elapsed_s": 3311.89,
+        "delta_s": 0.1
+      },
+      {
+        "stage": "multi_protocol_optional",
+        "elapsed_s": 3311.89,
+        "delta_s": 0.0
+      }
+    ],
+    "workers": {
+      "CSR_TABLE_WORKERS": "6",
+      "CSR_FIGURE_WORKERS": "6",
+      "CSR_BUNDLE_WORKERS": "3",
+      "CSR_TLF_INSERT_BATCH": "3",
+      "CSR_LLM_CONCURRENCY": "6"
+    }
+  },
+  "meta": {
+    "session_label": "CSR Word export",
+    "export_total_s": 3311.9,
+    "export_label": "CSR Word export"
+  },
+  "workers": {
+    "CSR_TABLE_WORKERS": "6",
+    "CSR_FIGURE_WORKERS": "6",
+    "CSR_BUNDLE_WORKERS": "3",
+    "CSR_TLF_INSERT_BATCH": "3",
+    "CSR_LLM_CONCURRENCY": "6"
+  }
+}

@@ -1,0 +1,23 @@
+category,description,existing_tests,status,gap
+A,Study identity & package boundaries,study_package_gate / study_identity_gate tests,PARTIAL,No component-boundary (page-range) test for the composite package.
+B,Protocol/amendment precedence,—,MISSING,No test that amendment label != protocol number.
+C,SAP extraction & stat-method classification,partial in tests_regression,PARTIAL,No §9.7.1 concise-vs-full-SAP assertion.
+D,TLF extraction & numeric integrity,tests_phase10_table_integrity,PARTIAL,No source-vs-CSR numeric cell comparison fixture.
+E,Table reconstruction & image fallback,tests_tlf_render_v4 (_grid_is_degenerate),PARTIAL,No IMAGE_ONLY vs TRUE_EMPTY classification test (TEST-TBL-007).
+F,X-marker & SoA grid preservation,—,MISSING,TEST-TBL-005/006 to add.
+G,Caption/summary association,placement_id tests,PARTIAL,TEST-TBL-003/004/008 (identity-bound association) to add.
+H,Section routing,section12 routing tests,PARTIAL,ethics!=lab routing assertion missing (TEST-TBL-003).
+I,Objective/endpoint completeness,tests_regression objectives,PRESENT,Keep.
+J,Eligibility completeness,tests_regression criteria,PRESENT,Keep.
+K,Analysis-population consistency,section12_reconcile tests,PARTIAL,Denominator-crossing guard test to add.
+L,Efficacy result validation,—,MISSING,Needs results-TLF fixture.
+M,Safety result validation,section12 tests,PARTIAL,Needs results-TLF fixture.
+N,Ethics/investigator table handling,—,MISSING,TEST-TBL-003/004.
+O,Footnote completeness,SoA footnote tests,PARTIAL,TEST-TBL-006 superscript-association.
+P,Figure extraction/interpretation,csr_figures tests,PARTIAL,Embedded-figure render assertion.
+Q,DOCX rendering,acceptance suites,PARTIAL,—
+R,PDF rendering,—,MISSING,No automated PDF page inspection.
+S,Composition snapshot consistency,csr_composition tests,PARTIAL,—
+T,Source traceability,—,MISSING,No source_component_id provenance assertion.
+U,Regression,tests_regression (165 pass app interpreter),PRESENT,Keep; guard .venv-1 interpreter trap.
+V,Security / hosted-inference controls,study_package_gate / provider gates,PARTIAL,No test that identity gate cannot be LLM-overridden.

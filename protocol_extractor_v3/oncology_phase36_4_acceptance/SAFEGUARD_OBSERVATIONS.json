@@ -1,0 +1,33 @@
+[
+  {
+    "study_id": "SYN-P36-CARD-1001",
+    "sponsor_status": "VERIFIED",
+    "sponsor_value": "Synthetic Cardiology Research Unit",
+    "planned_n_status": "VERIFIED",
+    "planned_n_values": [
+      "20"
+    ],
+    "planned_n_selected": false
+  },
+  {
+    "study_id": "SYN-P36-NEURO-2001",
+    "sponsor_status": "NOT_FOUND",
+    "sponsor_value": "",
+    "planned_n_status": "VERIFIED",
+    "planned_n_values": [
+      "60"
+    ],
+    "planned_n_selected": false
+  },
+  {
+    "study_id": "SYN-P36-ONC-3001",
+    "sponsor_status": "VERIFIED",
+    "sponsor_value": "Synthetic Oncology Institute",
+    "planned_n_status": "CONFLICT",
+    "planned_n_values": [
+      "30",
+      "36"
+    ],
+    "planned_n_selected": false
+  }
+]

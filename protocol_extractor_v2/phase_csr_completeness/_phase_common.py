@@ -16,9 +16,9 @@ ATT = Path(
 )
 PROTO = ATT / "A_Phase_3__Randomized__Double-blind__Placebo-controlled__Cross-over_Study_of_Oral_Deucrictibant_6.pdf"
 TLF = ATT / "Tables_and_figures.pdf"
-TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc")
+TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
 CANON = "PHA022121-C306"
-EXPECTED_TEMPLATE_SHA = "c2434c646ca4441b06bb0735ead8d1a00e85da8d3fc3bf782dc8f0747875dd77"
+EXPECTED_TEMPLATE_SHA = "ea5c92f11cebbf9ae9b4136a40da95a1e13782a18f46184c347a4319bfc78fe2"
 
 CSR_CANDIDATES = [
     OUT / "CORRECTED_CSR.docx",

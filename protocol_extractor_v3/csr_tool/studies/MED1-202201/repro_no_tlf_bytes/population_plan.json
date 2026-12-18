@@ -1,0 +1,1515 @@
+{
+  "cover": {
+    "heading": "Cover page",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "report_date from study metadata"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "signatures": {
+    "heading": "Signature pages",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §4 'Trial Administration structure' (p.15)",
+        "num": "4",
+        "title": "Trial Administration structure",
+        "score": 81,
+        "extract": "entity_list",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "entity_list",
+        "note": "signatory list if supplied"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "1": {
+    "heading": "TITLE PAGE",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 87,
+        "extract": "exact_value",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "study dates (FPFV/LPLV), report date, sponsor signatory"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "2": {
+    "heading": "SYNOPSIS",
+    "class": "SYNTHESIS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §SYN 'Synopsis' (p.7)",
+        "num": "SYN",
+        "title": "Synopsis",
+        "score": 97,
+        "extract": "condense",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "3": {
+    "heading": "TABLE OF CONTENTS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "4": {
+    "heading": "LIST OF ABBREVIATIONS & DEFINITION OF TERMS",
+    "class": "INDEX",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §3 'Abbreviations' (p.13)",
+        "num": "3",
+        "title": "Abbreviations",
+        "score": 97,
+        "extract": "glossary_table",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "SAP",
+        "ref": "SAP §9.1 'Abbreviations' (p.64)",
+        "num": "9.1",
+        "title": "Abbreviations",
+        "score": 94,
+        "extract": "glossary_table",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "5": {
+    "heading": "ETHICS AND REGULATORY APPROVAL",
+    "class": "CONDUCT",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "5.1": {
+    "heading": "INDEPENDENT ETHICS COMMITTEE APPROVAL",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "ethics_approvals[]: site, investigator, committee, chair, approval dates per protocol version"
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §16.2 'Ethics Committee' (p.44)",
+        "num": "16.2",
+        "title": "Ethics Committee",
+        "score": 98,
+        "extract": "tense_shift",
+        "max_words": 80
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "5.2": {
+    "heading": "ETHICAL CONDUCT OF THE STUDY",
+    "class": "BOILERPLATE",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §16 'Ethics and Good Clinical Practice' (p.44)",
+        "num": "16",
+        "title": "Ethics and Good Clinical Practice",
+        "score": 101,
+        "extract": "tense_shift",
+        "max_words": 60
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "5.3": {
+    "heading": "PATIENT INFORMATION AND CONSENT",
+    "class": "BOILERPLATE",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §16.7 'Subject Information and Informed Consent' (p.45)",
+        "num": "16.7",
+        "title": "Subject Information and Informed Consent",
+        "score": 100,
+        "extract": "tense_shift",
+        "max_words": 120
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "5.4": {
+    "heading": "REGULATORY APPROVAL",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "regulatory_approvals[]: authority, date, reference; registry IDs"
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §10.4 'Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent' (p.35)",
+        "num": "10.4",
+        "title": "Reporting requirements to Belgian Ethics Committees (EC’s) and Belgian Competent",
+        "score": 68,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "6": {
+    "heading": "INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE",
+    "class": "ADMIN",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §4 'Trial Administration structure' (p.15)",
+        "num": "4",
+        "title": "Trial Administration structure",
+        "score": 105,
+        "extract": "entity_list",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "entity_list",
+        "note": null
+      }
+    ],
+    "missing_tlf_categories": [
+      "INVESTIGATOR_LIST"
+    ]
+  },
+  "7": {
+    "heading": "INTRODUCTION",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "7.1": {
+    "heading": "[THERAPEUTIC AREA]",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5 'Introduction' (p.18)",
+        "num": "5",
+        "title": "Introduction",
+        "score": 97,
+        "extract": "intro_full",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "7.2": {
+    "heading": "RATIONALE FOR THE STUDY",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5 'Introduction' (p.18)",
+        "num": "5",
+        "title": "Introduction",
+        "score": 97,
+        "extract": "intro_full",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "8": {
+    "heading": "STUDY OBJECTIVES",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5.3 'Primary Objective' (p.20)",
+        "num": "5.3",
+        "title": "Primary Objective",
+        "score": 96,
+        "extract": "list",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5.4 'Primary Endpoint' (p.20)",
+        "num": "5.4",
+        "title": "Primary Endpoint",
+        "score": 94,
+        "extract": "list",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "SAP",
+        "ref": "SAP §5.1 'Primary Endpoint' (p.57)",
+        "num": "5.1",
+        "title": "Primary Endpoint",
+        "score": 94,
+        "extract": "list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9": {
+    "heading": "INVESTIGATIONAL PLAN",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.1": {
+    "heading": "OVERALL STUDY DESIGN AND PLAN",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §6.1 'Trial Design' (p.22)",
+        "num": "6.1",
+        "title": "Trial Design",
+        "score": 104,
+        "extract": "tense_shift",
+        "max_words": 250
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §6.2 'Treatment Groups' (p.22)",
+        "num": "6.2",
+        "title": "Treatment Groups",
+        "score": 94,
+        "extract": "list",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §2 'Study Flow Chart' (p.12)",
+        "num": "2",
+        "title": "Study Flow Chart",
+        "score": 97,
+        "extract": "figure",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.1.1": {
+    "heading": "STUDY TIMING",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §6.5 'Time Schedule' (p.22)",
+        "num": "6.5",
+        "title": "Time Schedule",
+        "score": 108,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "actual FPFV/LPLV supersede planned dates"
+      },
+      {
+        "pull": 2,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §2 'Study Flow Chart' (p.12)",
+        "num": "2",
+        "title": "Study Flow Chart",
+        "score": 97,
+        "extract": "figure",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.1.2": {
+    "heading": "STUDY LOCATION",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "sites[] with enrolment counts"
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §4 'Trial Administration structure' (p.15)",
+        "num": "4",
+        "title": "Trial Administration structure",
+        "score": 75,
+        "extract": "entity_list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": [
+      "SITE_INVESTIGATOR_CHARACTERISTICS"
+    ]
+  },
+  "9.2": {
+    "heading": "DISCUSSION OF STUDY DESIGN",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §7.5 'Randomization' (p.24)",
+        "num": "7.5",
+        "title": "Randomization",
+        "score": 102,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5.4 'Primary Endpoint' (p.20)",
+        "num": "5.4",
+        "title": "Primary Endpoint",
+        "score": 98,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.3": {
+    "heading": "SELECTION OF STUDY POPULATION",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §7 'Trial Population and Selection Criteria' (p.23)",
+        "num": "7",
+        "title": "Trial Population and Selection Criteria",
+        "score": 77,
+        "extract": "tense_shift",
+        "max_words": 100
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.3.1": {
+    "heading": "INCLUSION CRITERIA",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §7.2 'Inclusion Criteria' (p.23)",
+        "num": "7.2",
+        "title": "Inclusion Criteria",
+        "score": 94,
+        "extract": "verbatim_list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.3.2": {
+    "heading": "EXCLUSION CRITERIA",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §7.3 'Exclusion Criteria' (p.23)",
+        "num": "7.3",
+        "title": "Exclusion Criteria",
+        "score": 94,
+        "extract": "verbatim_list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.3.3": {
+    "heading": "WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §14.2 'Termination of the Trial for Individual Subjects' (p.41)",
+        "num": "14.2",
+        "title": "Termination of the Trial for Individual Subjects",
+        "score": 98,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4": {
+    "heading": "TREATMENTS",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.4.1": {
+    "heading": "TREATMENTS ADMINISTERED",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §6.2 'Treatment Groups' (p.22)",
+        "num": "6.2",
+        "title": "Treatment Groups",
+        "score": 98,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9 'Trial Procedures' (p.27)",
+        "num": "9",
+        "title": "Trial Procedures",
+        "score": 97,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9.1.2 'Endoscopic examination' (p.28)",
+        "num": "9.1.2",
+        "title": "Endoscopic examination",
+        "score": 91,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §4 'Trial Administration structure' (p.15)",
+        "num": "4",
+        "title": "Trial Administration structure",
+        "score": 87,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.2": {
+    "heading": "DESCRIPTION OF INVESTIGATIONAL PRODUCTS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.1 'Specification of Investigational device' (p.25)",
+        "num": "8.1",
+        "title": "Specification of Investigational device",
+        "score": 102,
+        "extract": "table_fill",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "batch/lot numbers, software versions actually used"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.3": {
+    "heading": "METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §7.5 'Randomization' (p.24)",
+        "num": "7.5",
+        "title": "Randomization",
+        "score": 104,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.4": {
+    "heading": "SELECTION OF DOSES IN THE STUDY",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.2 'Description of Investigational device under investigation' (p.25)",
+        "num": "8.2",
+        "title": "Description of Investigational device under investigation",
+        "score": 94,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.5": {
+    "heading": "SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9.1.2 'Endoscopic examination' (p.28)",
+        "num": "9.1.2",
+        "title": "Endoscopic examination",
+        "score": 81,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9 'Trial Procedures' (p.27)",
+        "num": "9",
+        "title": "Trial Procedures",
+        "score": 67,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.6": {
+    "heading": "BLINDING",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §7.5 'Randomization' (p.24)",
+        "num": "7.5",
+        "title": "Randomization",
+        "score": 80,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.7": {
+    "heading": "PRIOR AND CONCOMITANT THERAPY",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.4.2 'Concomitant therapy / medication for trial specific illness' (p.26)",
+        "num": "8.4.2",
+        "title": "Concomitant therapy / medication for trial specific illness",
+        "score": 81,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9.1.2 'Endoscopic examination' (p.28)",
+        "num": "9.1.2",
+        "title": "Endoscopic examination",
+        "score": 99,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9 'Trial Procedures' (p.27)",
+        "num": "9",
+        "title": "Trial Procedures",
+        "score": 87,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.4.8": {
+    "heading": "TREATMENT COMPLIANCE",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.3 'Subject Compliance' (p.25)",
+        "num": "8.3",
+        "title": "Subject Compliance",
+        "score": 94,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5": {
+    "heading": "EFFICACY AND SAFETY VARIABLES",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.5.1": {
+    "heading": "EFFICACY AND SAFETY MEASUREMENTS ASSESSED",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9.1 'Methods of Assessment' (p.27)",
+        "num": "9.1",
+        "title": "Methods of Assessment",
+        "score": 102,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §10.3 'Documentation and Reporting of AEs and SAEs' (p.34)",
+        "num": "10.3",
+        "title": "Documentation and Reporting of AEs and SAEs",
+        "score": 84,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9.1.3 'AEs' (p.30)",
+        "num": "9.1.3",
+        "title": "AEs",
+        "score": 81,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §1 'Schedule of Activities' (p.12)",
+        "num": "1",
+        "title": "Schedule of Activities",
+        "score": 97,
+        "extract": "soa_table",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.2": {
+    "heading": "APPROPRIATENESS OF MEASUREMENTS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5.4 'Primary Endpoint' (p.20)",
+        "num": "5.4",
+        "title": "Primary Endpoint",
+        "score": 100,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §9.1 'Methods of Assessment' (p.27)",
+        "num": "9.1",
+        "title": "Methods of Assessment",
+        "score": 92,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5.1 'Background and trial rationale' (p.18)",
+        "num": "5.1",
+        "title": "Background and trial rationale",
+        "score": 74,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "SAP",
+        "ref": "SAP §1 'Introduction and General Considerations' (p.55)",
+        "num": "1",
+        "title": "Introduction and General Considerations",
+        "score": 105,
+        "extract": "summarize",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.3": {
+    "heading": "EFFICACY VARIABLES",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §5.1 'Primary Endpoint' (p.57)",
+        "num": "5.1",
+        "title": "Primary Endpoint",
+        "score": 94,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5.4 'Primary Endpoint' (p.20)",
+        "num": "5.4",
+        "title": "Primary Endpoint",
+        "score": 94,
+        "extract": "list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.3.1": {
+    "heading": "Primary Analysis Variables",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §5.1 'Primary Endpoint' (p.57)",
+        "num": "5.1",
+        "title": "Primary Endpoint",
+        "score": 98,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5.4 'Primary Endpoint' (p.20)",
+        "num": "5.4",
+        "title": "Primary Endpoint",
+        "score": 94,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.5.3.2": {
+    "heading": "Secondary Analysis Variables",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §5.2.1 'Lesions' (p.58)",
+        "num": "5.2.1",
+        "title": "Lesions",
+        "score": 81,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §5.2 'Secondary Endpoints' (p.58)",
+        "num": "5.2",
+        "title": "Secondary Endpoints",
+        "score": 74,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §5.2.2 'Procedure Times & Characteristics' (p.59)",
+        "num": "5.2.2",
+        "title": "Procedure Times & Characteristics",
+        "score": 71,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §5.6 'Secondary Endpoints' (p.20)",
+        "num": "5.6",
+        "title": "Secondary Endpoints",
+        "score": 94,
+        "extract": "list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.6": {
+    "heading": "DATA QUALITY ASSURANCE",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §15.1 'Monitoring' (p.43)",
+        "num": "15.1",
+        "title": "Monitoring",
+        "score": 100,
+        "extract": "summarize",
+        "max_words": 250
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §15 'Monitoring' (p.43)",
+        "num": "15",
+        "title": "Monitoring",
+        "score": 99,
+        "extract": "summarize",
+        "max_words": 250
+      },
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §15.2 'Source Data Verification' (p.43)",
+        "num": "15.2",
+        "title": "Source Data Verification",
+        "score": 90,
+        "extract": "summarize",
+        "max_words": 250
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "audits performed → Appendix 16.1.9"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.7": {
+    "heading": "STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE",
+    "class": "METHODS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "9.7.1": {
+    "heading": "STATISTICAL AND ANALYTICAL PLANS",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §1 'Introduction and General Considerations' (p.55)",
+        "num": "1",
+        "title": "Introduction and General Considerations",
+        "score": 105,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "SAP",
+        "ref": "SAP §3.1 'Full Analysis Set (FAS)' (p.56)",
+        "num": "3.1",
+        "title": "Full Analysis Set (FAS)",
+        "score": 84,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "SAP",
+        "ref": "SAP §3 'Analysis populations' (p.56)",
+        "num": "3",
+        "title": "Analysis populations",
+        "score": 77,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "SAP",
+        "ref": "SAP §3.2 'Per Protocol Set (PPS)' (p.56)",
+        "num": "3.2",
+        "title": "Per Protocol Set (PPS)",
+        "score": 74,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 2,
+        "doc": "SAP",
+        "ref": "SAP §4 'Baseline patients characteristics' (p.56)",
+        "num": "4",
+        "title": "Baseline patients characteristics",
+        "score": 97,
+        "extract": "summarize",
+        "max_words": 80
+      },
+      {
+        "pull": 3,
+        "doc": "SAP",
+        "ref": "SAP §5.1 'Primary Endpoint' (p.57)",
+        "num": "5.1",
+        "title": "Primary Endpoint",
+        "score": 104,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 4,
+        "doc": "SAP",
+        "ref": "SAP §5.2.4 'Statistical Methods' (p.62)",
+        "num": "5.2.4",
+        "title": "Statistical Methods",
+        "score": 91,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 4,
+        "doc": "SAP",
+        "ref": "SAP §5.2 'Secondary Endpoints' (p.58)",
+        "num": "5.2",
+        "title": "Secondary Endpoints",
+        "score": 64,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 5,
+        "doc": "SAP",
+        "ref": "SAP §6 'Planned subgroup analyses' (p.62)",
+        "num": "6",
+        "title": "Planned subgroup analyses",
+        "score": 97,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 6,
+        "doc": "SAP",
+        "ref": "SAP §7 'Adverse and serious adverse events' (p.63)",
+        "num": "7",
+        "title": "Adverse and serious adverse events",
+        "score": 97,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 6,
+        "doc": "SAP",
+        "ref": "SAP §3.3 'Safety Analysis Set' (p.56)",
+        "num": "3.3",
+        "title": "Safety Analysis Set",
+        "score": 84,
+        "extract": "summarize",
+        "max_words": null
+      },
+      {
+        "pull": 7,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.2.6 'Interim Analysis' (p.38)",
+        "num": "11.2.6",
+        "title": "Interim Analysis",
+        "score": 91,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.7.2": {
+    "heading": "DETERMINATION OF SAMPLE SIZE",
+    "class": "METHODS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.2.3 'Sample Size Calculation' (p.37)",
+        "num": "11.2.3",
+        "title": "Sample Size Calculation",
+        "score": 101,
+        "extract": "tense_shift",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.8": {
+    "heading": "CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §2 'Changes in the planned analysis' (p.55)",
+        "num": "2",
+        "title": "Changes in the planned analysis",
+        "score": 97,
+        "extract": "tense_shift",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "summarize",
+        "note": "conduct changes (site closures, procedural changes)"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "9.8.1": {
+    "heading": "PROTOCOL AMENDMENTS",
+    "class": "CONDUCT",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "amendments[] version, date, summary"
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "10": {
+    "heading": "STUDY POPULATION",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DISPOSITION"
+    ]
+  },
+  "10.1": {
+    "heading": "DISPOSITION OF PATIENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DISPOSITION",
+      "ANALYSIS_SETS"
+    ]
+  },
+  "10.2": {
+    "heading": "PROTOCOL DEVIATIONS",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "table_fill",
+        "note": "deviation log"
+      }
+    ],
+    "missing_tlf_categories": [
+      "PROTOCOL_DEVIATIONS"
+    ]
+  },
+  "11": {
+    "heading": "EFFICACY EVALUATIONS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "11.1": {
+    "heading": "DATA SETS ANALYSED",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "SAP",
+        "ref": "SAP §3 'Analysis populations' (p.56)",
+        "num": "3",
+        "title": "Analysis populations",
+        "score": 77,
+        "extract": "one_line_pointer",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": [
+      "ANALYSIS_SETS",
+      "DISPOSITION",
+      "EFFICACY_PRIMARY",
+      "EFFICACY_SUBGROUP"
+    ]
+  },
+  "11.2": {
+    "heading": "DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DEMOGRAPHICS_BASELINE",
+      "SITE_INVESTIGATOR_CHARACTERISTICS",
+      "PRIOR_CONMED"
+    ]
+  },
+  "11.3": {
+    "heading": "MEASUREMENTS OF TREATMENT COMPLIANCE",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §8.3 'Subject Compliance' (p.25)",
+        "num": "8.3",
+        "title": "Subject Compliance",
+        "score": 94,
+        "extract": "one_line_pointer",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": [
+      "EXPOSURE_COMPLIANCE"
+    ]
+  },
+  "11.4": {
+    "heading": "STUDY DURATION",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "CONDUCT",
+        "available": false,
+        "extract": "exact_value",
+        "note": "FPFV/LPLV"
+      }
+    ],
+    "missing_tlf_categories": [
+      "EXPOSURE_COMPLIANCE",
+      "DISPOSITION"
+    ]
+  },
+  "11.5": {
+    "heading": "EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "11.5.1": {
+    "heading": "ANALYSIS OF EFFICACY",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "EFFICACY_PRIMARY",
+      "EFFICACY_SECONDARY",
+      "EFFICACY_SUBGROUP"
+    ]
+  },
+  "11.5.2": {
+    "heading": "STATISTICAL/ANALYTICAL ISSUES",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 1,
+        "doc": "SAP",
+        "ref": "SAP §1 'Introduction and General Considerations' (p.55)",
+        "num": "1",
+        "title": "Introduction and General Considerations",
+        "score": 97,
+        "extract": "one_line_pointer",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": [
+      "EFFICACY_SENSITIVITY",
+      "EFFICACY_SUBGROUP"
+    ]
+  },
+  "11.5.2.1": {
+    "heading": "HANDLING OF DROPOUTS OR MISSING DATA",
+    "class": "RESULTS",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "SAP",
+        "ref": "SAP §1 'Introduction and General Considerations' (p.55)",
+        "num": "1",
+        "title": "Introduction and General Considerations",
+        "score": 91,
+        "extract": "one_line_pointer",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §11.2.8 'Handling of Drop-outs, Withdrawal, and Missing Data' (p.38)",
+        "num": "11.2.8",
+        "title": "Handling of Drop-outs, Withdrawal, and Missing Data",
+        "score": 91,
+        "extract": "one_line_pointer",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": [
+      "EFFICACY_SENSITIVITY",
+      "DISPOSITION"
+    ]
+  },
+  "11.5.3": {
+    "heading": "TABULATION OF INDIVIDUAL RESPONSE DATA",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": [
+      "BY_PATIENT_LISTING"
+    ]
+  },
+  "11.5.4": {
+    "heading": "DRUGDOSE AND RELATIONSHIP TO RESPONSE",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DOSE_RESPONSE_PKPD"
+    ]
+  },
+  "11.5.5": {
+    "heading": "BY-PATIENT DISPLAYS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": [
+      "BY_PATIENT_LISTING"
+    ]
+  },
+  "11.5.6": {
+    "heading": "EFFICACY CONCLUSIONS",
+    "class": "SYNTHESIS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "12": {
+    "heading": "SAFETY EVALUATION",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "12.1": {
+    "heading": "EXTENT OF EXPOSURE",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "EXPOSURE_COMPLIANCE"
+    ]
+  },
+  "12.2": {
+    "heading": "ADVERSE EVENTS (AE’s)",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "12.2.1": {
+    "heading": "BRIEF SUMMARY OF ADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_OVERVIEW"
+    ]
+  },
+  "12.2.2": {
+    "heading": "INCIDENCE OFADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_INCIDENCE"
+    ]
+  },
+  "12.2.3": {
+    "heading": "TREATMENT RELATED ADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_RELATED"
+    ]
+  },
+  "12.2.4": {
+    "heading": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": [
+      "AE_LISTING"
+    ]
+  },
+  "12.3": {
+    "heading": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "SAE_SIGNIFICANT"
+    ]
+  },
+  "12.4": {
+    "heading": "DEATHS",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DEATHS",
+      "AE_OVERVIEW"
+    ]
+  },
+  "12.5": {
+    "heading": "CLINICAL LABORATORY EVALUATION",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "LABORATORY"
+    ]
+  },
+  "12.5.1": {
+    "heading": "EVALUATION OF EACH LABORATORY PARAMETER",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "LABORATORY"
+    ]
+  },
+  "12.6": {
+    "heading": "VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY",
+    "class": "RESULTS",
+    "hits": [],
+    "missing_tlf_categories": [
+      "VITALS_PE_ECG_OTHER"
+    ]
+  },
+  "12.7": {
+    "heading": "SAFETY CONCLUSIONS",
+    "class": "SYNTHESIS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "13": {
+    "heading": "DISCUSSION AND OVERALL CONCLUSIONS",
+    "class": "SYNTHESIS",
+    "hits": [],
+    "missing_tlf_categories": []
+  },
+  "14": {
+    "heading": "TABLES, FIGURES AND GRAPHS",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": [
+      "DISPOSITION",
+      "PROTOCOL_DEVIATIONS",
+      "ANALYSIS_SETS",
+      "DEMOGRAPHICS_BASELINE",
+      "SITE_INVESTIGATOR_CHARACTERISTICS",
+      "PRIOR_CONMED",
+      "EXPOSURE_COMPLIANCE",
+      "EFFICACY_PRIMARY",
+      "EFFICACY_SECONDARY",
+      "EFFICACY_SUBGROUP",
+      "EFFICACY_SENSITIVITY",
+      "DOSE_RESPONSE_PKPD",
+      "AE_OVERVIEW",
+      "AE_INCIDENCE",
+      "AE_RELATED",
+      "AE_LISTING",
+      "SAE_SIGNIFICANT",
+      "DEATHS",
+      "LABORATORY",
+      "VITALS_PE_ECG_OTHER",
+      "INVESTIGATOR_LIST",
+      "BY_PATIENT_LISTING"
+    ]
+  },
+  "15": {
+    "heading": "REFERENCES",
+    "class": "INDEX",
+    "hits": [
+      {
+        "pull": 0,
+        "doc": "PROTOCOL",
+        "ref": "PROTOCOL §19 'References' (p.48)",
+        "num": "19",
+        "title": "References",
+        "score": 97,
+        "extract": "citation_list",
+        "max_words": null
+      },
+      {
+        "pull": 1,
+        "doc": "SAP",
+        "ref": "SAP §8 'References' (p.64)",
+        "num": "8",
+        "title": "References",
+        "score": 97,
+        "extract": "citation_list",
+        "max_words": null
+      }
+    ],
+    "missing_tlf_categories": []
+  },
+  "16": {
+    "heading": "APPENDICES",
+    "class": "INDEX",
+    "hits": [],
+    "missing_tlf_categories": []
+  }
+}

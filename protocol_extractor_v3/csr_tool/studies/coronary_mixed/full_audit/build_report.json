@@ -1,0 +1,68 @@
+{
+  "docx": "c:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_tool\\studies\\coronary_mixed\\full_audit\\coronary_mixed_CSR.docx",
+  "trace": "c:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_tool\\studies\\coronary_mixed\\full_audit\\coronary_mixed_CSR_trace.csv",
+  "segmentation": "c:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_tool\\studies\\coronary_mixed\\full_audit\\segmentation.json",
+  "population_plan": "c:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_tool\\studies\\coronary_mixed\\full_audit\\population_plan.json",
+  "protocol_blocks": 49,
+  "sap_blocks": 30,
+  "tlf_blocks": 59,
+  "trace_rows": 443,
+  "open_gaps": 111,
+  "populated": false,
+  "accepted_for_population": false,
+  "tlf_structured_count": 29,
+  "local_llm": {
+    "available": false,
+    "detail": "skip",
+    "drafted": [],
+    "skipped": []
+  },
+  "pdf": "c:\\Users\\aashish\\Downloads\\AI-Tool-Stack\\protocol_extractor_v2\\csr_tool\\studies\\coronary_mixed\\full_audit\\coronary_mixed_CSR.pdf",
+  "study_id": "",
+  "engine": "csr_rulebook_v2",
+  "used_worked_example": false,
+  "automatic_qc_approval": false,
+  "qc_status": "QC_FAILED",
+  "reason": "QC1-5 findings are present. The draft is not QC-approved. POPULATED requires an authenticated reviewer on this exact content version.",
+  "template_unchanged": true,
+  "content_complete": false,
+  "production": {
+    "generation_path": "rulebook",
+    "local_llm_available": false,
+    "local_llm_detail": "skip",
+    "oidc": "BLOCKED_NOT_CONFIGURED",
+    "oidc_detail": {
+      "mechanism": "streamlit_oidc",
+      "operational": false,
+      "production_ready": false,
+      "production_reason": "BLOCKED_NOT_CONFIGURED",
+      "authlib_installed": true,
+      "settings": {
+        "redirect_uri": "absent",
+        "cookie_secret": "absent",
+        "client_id": "absent",
+        "client_secret": "absent",
+        "server_metadata_url": "absent"
+      },
+      "redirect_uri": "absent",
+      "required_role": "evidence_identity_reviewer",
+      "issuer_validation": "NOT_CONFIGURED",
+      "audience_validation": "NOT_CONFIGURED",
+      "token_expiry": "principal_from_claims rejects expired exp",
+      "typed_name_accepted": false,
+      "secrets_in_report": false,
+      "end_to_end_oidc": "BLOCKED",
+      "blocker": "OIDC submissions are disabled. Configuration is incomplete. Missing: redirect_uri, cookie_secret, client_id, client_secret, server_metadata_url. No provider registration is available, and a typed reviewer name is not accepted.",
+      "accepted_for_population": false
+    },
+    "populated": false,
+    "accepted_for_population": false,
+    "production_ready": false,
+    "reason": "CSR generation uses the rulebook engine. OIDC is not operational. OIDC submissions are disabled. Configuration is incomplete. Missing: redirect_uri, cookie_secret, client_id, client_secret, server_metadata_url. No provider registration is available, and a typed reviewer name is not accepted.POPULATED stays false until an authenticated reviewer accepts the exact content version."
+  },
+  "qc_summary": {
+    "QC6": 36,
+    "QC2": 7,
+    "QC1": 10
+  }
+}

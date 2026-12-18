@@ -1,0 +1,272 @@
+{
+  "package_cache_key": "8fa9d10b335f169df0e3ff327e2783330d57160befc2e4b63f0497040af5604f",
+  "conflicts": [
+    {
+      "abbreviation": "SAE",
+      "candidate_expansions": [
+        "Severe adverse event",
+        "serious adverse event"
+      ],
+      "occurrences": [
+        {
+          "candidate_expansion": "Serious Adverse Event",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 14,
+          "surrounding_context": "Trial Short Title: CADLYII Trial Code: MED1-202201 Confidential Version 6.0 / 02.04.2025 11 / 48 SAE Serious Adverse Event SCB/ SZB Study Center Bonn (Studienzentrum Bonn) SDV Source data verification TMF Trial Master File (HD) WLE (High-definition) White-light endoscopy V Visit WCBP Women of childbea",
+          "target_csr_section": "12",
+          "supporting_evidence_id": ""
+        },
+        {
+          "candidate_expansion": "serious adverse events",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 27,
+          "surrounding_context": "is contacted by telephone 1 - 30 days after the endoscopic examination. Histopathology outcomes and possible adverse or serious adverse events are checked and documented. 9.1 Methods of Assessment The following section will give an overview and adequate explanations to the examinations and procedures to be performed in t",
+          "target_csr_section": "12",
+          "supporting_evidence_id": ""
+        },
+        {
+          "candidate_expansion": "Severe adverse event",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 32,
+          "surrounding_context": "te 3: For users or other persons, this definition is restricted to events re- lated to investigational medical devices. Severe adverse event (SAE) An adverse event that : a) led to a death, b) led to serious deterioration in the health of the subject, that either resulted in 1) a life-threatening illness or injury, or ",
+          "target_csr_section": "12",
+          "supporting_evidence_id": "EV-000372"
+        },
+        {
+          "candidate_expansion": "serious adverse event",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 32,
+          "surrounding_context": "-existing condition, or a procedure required by the CIP, without serious deterioration in health, is not con- sidered a serious adverse event. Note 2: This includes device deficiencies that might have led to a serious ad- verse event if a) suitable action had not been taken or b) intervention had not been made or c) if ",
+          "target_csr_section": "12",
+          "supporting_evidence_id": "EV-000372"
+        },
+        {
+          "candidate_expansion": "serious adverse event",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 32,
+          "surrounding_context": "-existing condition, or a procedure required by the CIP, without serious deterioration in health, is not con- sidered a serious adverse event. Note 2: This includes device deficiencies that might have led to a serious ad- verse event if a) suitable action had not been taken or b) intervention had not been made or c) if ",
+          "target_csr_section": "12",
+          "supporting_evidence_id": "EV-000372"
+        },
+        {
+          "candidate_expansion": "serious adverse event",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 33,
+          "surrounding_context": "dverse device effect (SADE) An adverse device effect that has resulted in any of the consequences char- acteristic of a serious adverse event or that might have led to any of these consequences if suitable action had not been taken or intervention had not been made or if circumstances had been less opportune. Unanticipa",
+          "target_csr_section": "12",
+          "supporting_evidence_id": ""
+        },
+        {
+          "candidate_expansion": "serious adverse event",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 34,
+          "surrounding_context": ".2.2 Assessment of Seriousness Determination of the seriousness of the adverse event according to the definitions for a serious adverse event (SAE) given in section 11.1.1. 10.2.3 Assessment of Causality The investigators must state their opinion concerning the relationship of SAEs to the study therapy/study pro- cedure",
+          "target_csr_section": "12",
+          "supporting_evidence_id": "EV-000384"
+        },
+        {
+          "candidate_expansion": "serious adverse event",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 34,
+          "surrounding_context": ".2.2 Assessment of Seriousness Determination of the seriousness of the adverse event according to the definitions for a serious adverse event (SAE) given in section 11.1.1. 10.2.3 Assessment of Causality The investigators must state their opinion concerning the relationship of SAEs to the study therapy/study pro- cedure",
+          "target_csr_section": "12",
+          "supporting_evidence_id": "EV-000384"
+        },
+        {
+          "candidate_expansion": "serious adverse events",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 54,
+          "surrounding_context": "....................................................................... 11 6 Planned subgroup analyses 11 7 Adverse and serious adverse events 12 8 References 13 9 Appendix 13 9.1 Abbreviations ....................................................................................................................... 13 ",
+          "target_csr_section": "12",
+          "supporting_evidence_id": ""
+        },
+        {
+          "candidate_expansion": "serious adverse events",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 63,
+          "surrounding_context": "ormance.All analyses will be exploratory and interpreted descriptively without formal hypothesis testing. 7 Adverse and serious adverse events Adverse events (AEs) and serious adverse events (SAEs) will be summarized descriptively, overall and separately by study arm (HD-WLE vs HD-WLE + CAD EYE).The following aspects wil",
+          "target_csr_section": "12",
+          "supporting_evidence_id": ""
+        },
+        {
+          "candidate_expansion": "serious adverse events",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 63,
+          "surrounding_context": "ormance.All analyses will be exploratory and interpreted descriptively without formal hypothesis testing. 7 Adverse and serious adverse events Adverse events (AEs) and serious adverse events (SAEs) will be summarized descriptively, overall and separately by study arm (HD-WLE vs HD-WLE + CAD EYE).The following aspects wil",
+          "target_csr_section": "12",
+          "supporting_evidence_id": ""
+        },
+        {
+          "candidate_expansion": "Serious Adverse Event",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 64,
+          "surrounding_context": "nal Conference on Harmonisation ICMJE International Committee of Medical Journal Editors ISF Investigator Site File SAE Serious Adverse Event SAR Serious Adverse Reaction SUSAR Suspected Unexpected Serious Adverse Reaction TMF Trial Master File ",
+          "target_csr_section": "12",
+          "supporting_evidence_id": ""
+        }
+      ],
+      "resolution_status": "UNRESOLVED_CONTEXT_DEPENDENT",
+      "review_status": "REVIEW_REQUIRED",
+      "reason": "The source uses serious and severe for different concepts; no global SAE expansion is valid."
+    },
+    {
+      "abbreviation": "HD-WLE",
+      "candidate_expansions": [
+        "high definition white light endoscope",
+        "high-definition white light endoscopy"
+      ],
+      "occurrences": [
+        {
+          "candidate_expansion": "high-definition white-light endoscopy",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 18,
+          "surrounding_context": "scopy to standard white-light endoscopy. The by far largest and well-designed trial by Rivero-Sánchez et al showed that high-definition white-light endoscopy is not inferior to chromoendoscopy [24]. The European Society for Gastrointestinal Endoscopy (ESGE) states that “the use of chromoendoscopy may be of benefit in individuals with L",
+          "target_csr_section": "9/11",
+          "supporting_evidence_id": ""
+        },
+        {
+          "candidate_expansion": "high-definition white light endoscopy",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 22,
+          "surrounding_context": "e) and interval to last colonoscopy (12-23 months, 24- 36 months, index colonoscopies or >36 months). • Arm 1: standard high-definition white light endoscopy (HD-WLE) • Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD EYE 6.3 Number of centers / endoscopists This is an international multicenter ",
+          "target_csr_section": "9/11",
+          "supporting_evidence_id": "EV-000197"
+        },
+        {
+          "candidate_expansion": "high-definition white light endoscopy",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 22,
+          "surrounding_context": "e) and interval to last colonoscopy (12-23 months, 24- 36 months, index colonoscopies or >36 months). • Arm 1: standard high-definition white light endoscopy (HD-WLE) • Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD EYE 6.3 Number of centers / endoscopists This is an international multicenter ",
+          "target_csr_section": "9/11",
+          "supporting_evidence_id": "EV-000197"
+        },
+        {
+          "candidate_expansion": "high-definition white light endoscopy",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 24,
+          "surrounding_context": "subjects eligible for randomization will be randomly assigned to one of the following treatment Arms: • Arm 1: standard high-definition white light endoscopy (HD-WLE) • Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD EYE Randomization is carried out according to a predefined randomization proce",
+          "target_csr_section": "9/11",
+          "supporting_evidence_id": "EV-000247"
+        },
+        {
+          "candidate_expansion": "high-definition white light endoscopy",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 24,
+          "surrounding_context": "subjects eligible for randomization will be randomly assigned to one of the following treatment Arms: • Arm 1: standard high-definition white light endoscopy (HD-WLE) • Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD EYE Randomization is carried out according to a predefined randomization proce",
+          "target_csr_section": "9/11",
+          "supporting_evidence_id": "EV-000247"
+        },
+        {
+          "candidate_expansion": "high-definition white light endoscopy",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 27,
+          "surrounding_context": "illed. Treatment (Intervention) Phase Patients will be randomized to two different intervention arms: • Arm 1: standard high-definition white light endoscopy (HD-WLE) • Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD EYE Follow-up (FU) The patient is contacted by telephone 1 - 30 days after the",
+          "target_csr_section": "9/11",
+          "supporting_evidence_id": "EV-000282"
+        },
+        {
+          "candidate_expansion": "high-definition white light endoscopy",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 27,
+          "surrounding_context": "illed. Treatment (Intervention) Phase Patients will be randomized to two different intervention arms: • Arm 1: standard high-definition white light endoscopy (HD-WLE) • Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD EYE Follow-up (FU) The patient is contacted by telephone 1 - 30 days after the",
+          "target_csr_section": "9/11",
+          "supporting_evidence_id": "EV-000282"
+        },
+        {
+          "candidate_expansion": "high-definition white light endoscopy",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 28,
+          "surrounding_context": "s can be included again. Butylscopolamine can be administered upon the discretion of the endoscopist. • Arm 1: standard high-definition white light endoscopy (HD-WLE) In arm 1, the endoscope is forwarded to the (neo-) terminal ileum/cecum. After reaching the (neo-) terminal ileum, time measurement begins. Withdrawal will be done with a",
+          "target_csr_section": "9/11",
+          "supporting_evidence_id": "EV-000307"
+        },
+        {
+          "candidate_expansion": "high definition white light endoscope",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 28,
+          "surrounding_context": "ileum/cecum. After reaching the (neo-) terminal ileum, time measurement begins. Withdrawal will be done with a standard high definition white light endoscope (HD-WLE). Endoscopists are required to comply with a minimum of 6 minutes of inspection. All detected polyps will be described by size (measured by an endoscopic equipment as size",
+          "target_csr_section": "9/11",
+          "supporting_evidence_id": "EV-000307"
+        },
+        {
+          "candidate_expansion": "high-definition white light endoscopy",
+          "source_document": "Oncology Study protocol..pdf",
+          "source_page": 29,
+          "surrounding_context": "sentative his- topathological result. All similar lesions will be documented as hyperplastic lesions. • Arm 2: standard high-definition white light endoscopy (HD-WLE) with additional use of CAD EYE In arm 2, the endoscope is forwarded to the (neo-) terminal ileum/cecum. After reaching the (neo-) terminal ileum/cecum, time measurement b",
+          "target_csr_section": "9/11",
+          "supporting_evidence_id": "EV-000314"
+        }
+      ],
+      "resolution_status": "UNRESOLVED_CONTEXT_DEPENDENT",
+      "review_status": "REVIEW_REQUIRED",
+      "reason": "The source uses endoscopy for the procedure and endoscope for the device; each occurrence must retain its local expansion."
+    }
+  ],
+  "undefined_abbreviations": [
+    "CADLYII",
+    "CAD",
+    "EYE",
+    "SCB",
+    "CADLY",
+    "PD",
+    "ISO",
+    "CADEYE",
+    "EPCAM",
+    "MD",
+    "PASS",
+    "CE",
+    "CRA",
+    "CRF",
+    "EC",
+    "GCP",
+    "ICH",
+    "TMF",
+    "HD",
+    "WLE",
+    "DNA",
+    "CRC-associated",
+    "AI-assisted",
+    "AI",
+    "CADE-EYE",
+    "ELUXEO",
+    "LCI",
+    "CI",
+    "SJ",
+    "BLI",
+    "DIN",
+    "EN",
+    "SAS",
+    "ICH-GCP",
+    "MMR",
+    "PD-1",
+    "EFirst",
+    "I-SCAN",
+    "ACG",
+    "SCAN",
+    "LEIPZIG",
+    "GERMANY",
+    "STARD-AI",
+    "CONSORT-AI",
+    "SPIRIT-AI",
+    "AI-based",
+    "IBM",
+    "SPSS",
+    "CONSORT",
+    "HA",
+    "NICE",
+    "JNET",
+    "KF",
+    "DG",
+    "STARD",
+    "CTC",
+    "DSMB",
+    "EAC",
+    "ICMJE",
+    "SAR",
+    "SUSAR",
+    "DR",
+    "WL"
+  ],
+  "undefined_count": 63,
+  "rule": "No definition was supplied from general medical knowledge."
+}

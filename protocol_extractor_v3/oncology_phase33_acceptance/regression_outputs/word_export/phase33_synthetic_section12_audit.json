@@ -1,0 +1,608 @@
+{
+  "accepted": 5,
+  "rejected": 65,
+  "rejections": [
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P33-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P33-BASE2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P33-AE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P33-SAE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:SAE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "SAE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P33-DEATH",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P33-LAB",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.1",
+      "candidate_id": "EV-P33-VITAL",
+      "reasons": [
+        "FORBIDDEN_ROLE:VITAL_SIGN",
+        "WRONG_TABLE_TYPE:VITAL_SIGN_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "VITAL_SIGN_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P33-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P33-BASE2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P33-EXP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P33-DEATH",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P33-LAB",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.1",
+      "candidate_id": "EV-P33-VITAL",
+      "reasons": [
+        "FORBIDDEN_ROLE:VITAL_SIGN",
+        "WRONG_TABLE_TYPE:VITAL_SIGN_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "VITAL_SIGN_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P33-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P33-BASE2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P33-EXP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P33-SAE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:SAE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "SAE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P33-DEATH",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P33-LAB",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "EV-P33-VITAL",
+      "reasons": [
+        "FORBIDDEN_ROLE:VITAL_SIGN",
+        "WRONG_TABLE_TYPE:VITAL_SIGN_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "VITAL_SIGN_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P33-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P33-BASE2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P33-EXP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P33-AE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P33-SAE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:SAE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "SAE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P33-DEATH",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P33-LAB",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "EV-P33-VITAL",
+      "reasons": [
+        "FORBIDDEN_ROLE:VITAL_SIGN",
+        "WRONG_TABLE_TYPE:VITAL_SIGN_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "VITAL_SIGN_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P33-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P33-BASE2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P33-EXP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P33-AE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P33-SAE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:SAE_SUMMARY_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "SAE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P33-DEATH",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P33-LAB",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "EV-P33-VITAL",
+      "reasons": [
+        "FORBIDDEN_ROLE:VITAL_SIGN",
+        "WRONG_TABLE_TYPE:VITAL_SIGN_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "VITAL_SIGN_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P33-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P33-BASE2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P33-EXP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P33-AE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P33-DEATH",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P33-LAB",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.3",
+      "candidate_id": "EV-P33-VITAL",
+      "reasons": [
+        "FORBIDDEN_ROLE:VITAL_SIGN",
+        "WRONG_TABLE_TYPE:VITAL_SIGN_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "VITAL_SIGN_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P33-EFF",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P33-BASE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P33-BASE2",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P33-EXP",
+      "reasons": [
+        "WRONG_TABLE_TYPE:EXPOSURE_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "EXPOSURE_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P33-AE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:AE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "AE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P33-SAE",
+      "reasons": [
+        "WRONG_TABLE_TYPE:SAE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "SAE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P33-DEATH",
+      "reasons": [
+        "WRONG_TABLE_TYPE:OTHER"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "OTHER"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P33-LAB",
+      "reasons": [
+        "FORBIDDEN_ROLE:LAB_RESULT",
+        "WRONG_TABLE_TYPE:LAB_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "LAB_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "EV-P33-VITAL",
+      "reasons": [
+        "FORBIDDEN_ROLE:VITAL_SIGN",
+        "WRONG_TABLE_TYPE:VITAL_SIGN_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "VITAL_SIGN_TABLE"
+    }
+  ]
+}

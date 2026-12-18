@@ -1,0 +1,13 @@
+{
+  "page_count": 1,
+  "text_hash": "25701e1f2fa14573f0f13b65c1aa8307e45573b28d772e10bcc87aeb47c6181f",
+  "llm_calls": 0,
+  "model": "gemma4:31b",
+  "base_url": "http://127.0.0.1:11434",
+  "direct_page_count": 1,
+  "study_id_equivalent": true,
+  "objective_equivalent": true,
+  "page_count_equivalent": true,
+  "model_call": "NOT_RUN",
+  "status": "PASS"
+}

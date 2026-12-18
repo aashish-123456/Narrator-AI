@@ -1,0 +1,90 @@
+criterion_type,criterion_number,source_text,source_page,printed_page,in_csr_numbered,csr_match_status,validation_status
+inclusion,1,"Provision of written informed consent. If the participant is a minor (i.e., <18 years of age 
+or as determined by local law), consent will be obtained from the participant’s 
+parent/legally designated representative/guardian and written assent will be obtained 
+from the participant, per country regulations.",82,,no,LOW_MATCH,GAP
+inclusion,2,"Male or female, aged ≥12 to ≤75 years at the time of providing written informed 
+consent/assent.",82,,no,LOW_MATCH,GAP
+inclusion,3,"Diagnosis of HAE based upon the following: 
+a. For participants with HAE type 1/2: 
+• Documented clinical history consistent with HAE (subcutaneous or mucosal, 
+nonpruritic swelling without accompanying urticaria) 
+• At least one of the following: 
+− Age ≤30 years at reported onset of first angioedema symptoms  
+− Family history consistent with HAE type 1/2 
+− C1q performed by the central laboratory is above the lower limit of the normal 
+range 
+• Diagnostic testing results to confirm HAE type 1/2:  
+− Participants on long-term prophylactic HAE therapies with C1-INH or danazol at 
+the time of study entry must provide documentation of a historical laboratory test 
+showing C1-INH functional level <50%. 
+Note: If a confirmatory C1-INH test is required, the sample should be collected at 
+least 5 half-lives after the last dose of C1-INH or danazol. This procedure will not 
+be considered an interruption of stable LTP treatment. 
+− For all other participants with HAE type 1/2, C1-INH functional level of <50% 
+must be shown by chromogenic assay performed by the central laboratory as part 
+of the screening procedures.  
+b. For participants with HAE type 3: 
+• Recurrent angioedema attacks wi",82,,no,LOW_MATCH,GAP
+inclusion,4,History of at least 2 HAE attacks in the last 3 months before screening.,83,,no,LOW_MATCH,GAP
+inclusion,5,"Experience with using standard-of-care treatment to effectively manage on-demand 
+treatment for HAE attacks.",83,,no,LOW_MATCH,GAP
+inclusion,6,"Either: 
+• Is on a stable dose and regimen of long-term prophylactic therapy with one of the 
+following medications indicated for HAE: plasma-derived C1-INH, danazol at 
+≤200 mg/day, anti-fibrinolytics, berotralstat, or lanadelumab, for at least 6 months 
+before the Screening Visit and intend to remain on the same dose for the duration of 
+the study 
+OR 
+• Is receiving only on-demand treatment, and has not used long-term prophylactic 
+treatment within the following durations before the Screening Visit, as specified 
+below: 
+− Plasma-derived C1-INH, berotralstat, anti-fibrinolytics, or attenuated androgens 
+for at least 2 weeks 
+− Lanadelumab for at least 10 weeks",83,,no,LOW_MATCH,GAP
+inclusion,7,"Capable of recording, without assistance, electronic HAE diary and ePRO data using an 
+electronic device, as evidenced by the competency assessment conducted during the 
+Screening Phase.",83,,no,LOW_MATCH,GAP
+inclusion,8,For adolescent participants aged ≥12 to <18 years: body weight ≥40 kg.,83,,no,LOW_MATCH,GAP
+inclusion,9,"Female participants of childbearing potential (or who become of childbearing potential 
+during the study) must agree to the protocol specified pregnancy testing and to be",83,,no,LOW_MATCH,GAP
+inclusion,10,"In the opinion of the Investigator, the participant (and parent/caregiver for adolescent 
+participants) is willing and able to comply with the protocol. 
+7.2.",84,,no,LOW_MATCH,GAP
+exclusion,1,"Any female who is pregnant, plans to become pregnant, or is breastfeeding.",47,,no,LOW_MATCH,GAP
+exclusion,2,Any diagnosis of angioedema other than HAE.,47,,no,LOW_MATCH,GAP
+exclusion,3,"Any clinically significant comorbidity or systemic dysfunction (e.g., cardiovascular, 
+gastrointestinal, renal, neurological, respiratory) that, in the opinion of the Investigator, would 
+interfere with the participant’s safety or ability to participate in the study.",47,,no,LOW_MATCH,GAP
+exclusion,4,Use of attenuated androgens for short-term prophylaxis within 2 weeks before screening.,47,,no,LOW_MATCH,GAP
+exclusion,5,"Abnormal hepatic function (aspartate aminotransferase [AST] >2×upper limit of normal 
+[ULN], alanine aminotransferase [ALT] >2×ULN, or total bilirubin >1.5×ULN, or Child-Pugh 
+class B or C). Participants with Gilbert’s syndrome, being defined as an isolated increase in 
+total bilirubin ≤3×ULN, with AST and ALT in the normal range, will not be excluded.",47,,no,LOW_MATCH,GAP
+exclusion,6,Abnormal renal function (estimated glomerular filtration rate <60 mL/min/1.73 m2).,47,,no,LOW_MATCH,GAP
+exclusion,7,"History of alcohol or drug abuse within the previous year, or current evidence of substance 
+dependence or abuse.",47,,no,LOW_MATCH,GAP
+exclusion,8,Has received prior on-demand HAE treatment with deucrictibant.,47,,no,LOW_MATCH,GAP
+exclusion,9,"Currently participating in any other investigational drug study or receiving other 
+investigational treatment within the last 30 days, or within 5 half-lives (whichever is longer) of 
+the time of randomization.",47,,no,LOW_MATCH,GAP
+exclusion,10,Prior gene therapy for any indication at any time.,47,,no,LOW_MATCH,GAP
+exclusion,11,"Use of concomitant medications with systemic absorption that are strong inhibitors of 
+CYP3A4 (such as clarithromycin, itraconazole, ketoconazole, and ritonavir) or strong inducers 
+of CYP3A4 (such as carbamazepine and phenytoin) within the last 30 days or within 5 half-
+lives (whichever is longer) of the time of randomization.",47,,no,LOW_MATCH,GAP
+exclusion,12,"Known hypersensitivity to deucrictibant or any of the excipients of study drug. 
+Test therapy, dosage, and mode of administration: 
+Deucrictibant is the active ingredient, previously referred to as PHA121 or PHA-022121.  
+The study drug consists of deucrictibant (20 mg strength) and matching placebo for oral use. 
+A study drug-treated attack refers to an attack that has been treated with orally administered 
+deucrictibant 20 mg or matching placebo in a double-blinded fashion. 
+Timing of Treatment: 
+Day 1 Visit  
+Adolescents only (≥12 to <18 years) will receive deucrictibant (20 mg) in a non-attack state for PK 
+assessment on Day 1 at the study site.  
+Treatment Phase  
+Adults and adolescents: Double-blinded study drug will be dispensed to each participant according to 
+their randomized crossover treatment sequence for use during the Treatment Phase. Participants will 
+self-administer oral doses of study drug: deucrictibant for the first qualifying attack followed by 
+placebo for the second qualifying attack or the reverse order.",47,,no,LOW_MATCH,GAP

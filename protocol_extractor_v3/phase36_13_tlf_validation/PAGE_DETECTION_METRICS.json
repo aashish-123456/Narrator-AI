@@ -1,0 +1,8 @@
+{
+  "true_positives": 21,
+  "false_positives": 1,
+  "false_negatives": 3,
+  "precision": 0.9545,
+  "recall": 0.875,
+  "f1": 0.913
+}

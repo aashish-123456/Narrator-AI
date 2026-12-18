@@ -12,6 +12,7 @@ import argparse
 import os
 import sys
 from pathlib import Path
+from csr_exc import swallow
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -43,8 +44,8 @@ def configure_ollama(model: str) -> str:
         from pip_api.config import get_settings
 
         get_settings.cache_clear()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "scripts/section_population_inventory")
     import pip_bridge  # noqa: F401 — applies pip_bridge Ollama defaults when key present
 
     try:

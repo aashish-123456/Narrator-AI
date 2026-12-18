@@ -1,0 +1,16 @@
+{
+  "candidates": 19,
+  "images_present": 19,
+  "all_unassessed": true,
+  "decisions_recorded": 0,
+  "logged_out_refused": true,
+  "missing_role_refused": true,
+  "expired_refused": true,
+  "mapping_does_not_confirm_identity": true,
+  "ambiguous_protected": true,
+  "oidc_status": "BLOCKED",
+  "production_submissions_enabled": false,
+  "browser_tested": false,
+  "claim_set_is_not_provider_authentication": true,
+  "passed": true
+}

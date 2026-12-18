@@ -1,0 +1,15 @@
+{
+  "inspected_file": "synthetic_csr/SYN-P369-8801_synthetic_csr.pdf",
+  "method": "PyMuPDF text extraction of every page",
+  "pages": 28,
+  "characters": 24214,
+  "tokens_present": {
+    "SYN-P369-8801": false,
+    "A-101-WART-303": false,
+    "ELCA-1016": false,
+    "SYNTHETIC": false
+  },
+  "interpretation": "The file is a rendered template shell. It does not contain the synthetic study id or the synthetic table value.",
+  "browser_inspection": "NOT_RUN",
+  "clinical_validation": false
+}

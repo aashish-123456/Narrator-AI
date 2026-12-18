@@ -1,0 +1,43 @@
+# Phase 36.3 test results
+
+- `python tests_phase36_3_integrity.py` — PASS, passed 5, failed 0
+- `python tests_phase36_2_quality.py` — PASS, passed 9, failed 0
+- `python tests_phase36_1_repair.py` — PASS, passed 4, failed 0
+- `python tests_phase9_gate.py` — PASS, passed 16, failed 0
+- `python tests_phase10_table_integrity.py` — PASS, passed 12, failed 0
+- `python tests_phase11_provenance.py` — PASS, passed 2, failed 0
+- `python tests_phase12_provenance.py` — PASS, passed 11, failed 0
+- `python tests_phase13_identity_review.py` — PASS, passed 5, failed 0
+- `python tests_phase14_reviewer_adjudication.py` — PASS, passed 6, failed 0
+- `python tests_phase15_reviewer_authorization.py` — PASS, passed 4, failed 0
+- `python tests_phase16_oidc_validation.py` — PASS, passed 4, failed 0
+- `python tests_regression.py` — PASS, passed 137, failed 0
+- `python tests_export_bridge.py` — PASS, passed 23, failed 0
+- `python tests_csr_intelligence.py` — PASS, passed 18, failed 0
+- `python tests_master_prompt.py` — PASS, passed 48, failed 0
+- `python tests_csr_section_integrity.py` — PASS, passed 6, failed 0
+- `python tests_frontmatter_direct.py` — PASS, passed 49, failed 0
+- `python tests_phase17_acceptance.py` — NOT_RUN
+- `python tests_phase18_compatibility.py` — NOT_RUN
+- `python tests_phase19_compatibility.py` — NOT_RUN
+- `python tests_phase20_compatibility.py` — NOT_RUN
+- `python tests_phase21_acceptance.py` — NOT_RUN
+- `python tests_phase22_acceptance.py` — NOT_RUN
+- `python tests_phase23_acceptance.py` — NOT_RUN
+- `python tests_phase24_acceptance.py` — NOT_RUN
+- `python tests_phase25_acceptance.py` — NOT_RUN
+- `python tests_phase26_acceptance.py` — NOT_RUN
+- `python tests_phase27_acceptance.py` — NOT_RUN
+- `python tests_phase28_acceptance.py` — NOT_RUN
+- `python tests_phase29_acceptance.py` — NOT_RUN
+- `python tests_phase30_acceptance.py` — NOT_RUN
+- `python tests_phase31_acceptance.py` — NOT_RUN
+- `python tests_phase32_acceptance.py` — NOT_RUN
+- `python tests_phase33_acceptance.py` — NOT_RUN
+- `python tests_phase34_acceptance.py` — NOT_RUN
+- `python tests_phase35_acceptance.py` — NOT_RUN
+- `python tests_phase36_acceptance.py` — NOT_RUN
+- `python tests_phase36_2_acceptance.py` — NOT_RUN
+- `python tests_frontmatter.py` — NOT_RUN
+- `production OIDC review` — BLOCKED
+- `qualified clinical review` — NOT_RUN

@@ -45,6 +45,7 @@ import csr_builder  # noqa: E402
 import csr_section11 as S11  # noqa: E402
 import csr_export  # noqa: E402
 from csr_tool.csr_build_package import extract_package  # noqa: E402
+from csr_exc import swallow
 
 _NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
 _TABLE_CAP = re.compile(r"(?i)\btable\s+(?:s)?\d+(?:\.\d+)*\b")
@@ -158,8 +159,8 @@ def main() -> int:
     sec981 = ""
     try:
         sec981 = csr_builder.extract_sec981_protocol_text(pkg[0]["result"], title_page=page) or ""
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/_gemma4_cloud_e2e_compare")
 
     w("\n## Word export")
     outdir = tempfile.mkdtemp(prefix="openrouter_e2e_")

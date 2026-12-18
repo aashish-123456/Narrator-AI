@@ -1,0 +1,1605 @@
+{
+  "label": "coronary_mixed",
+  "protocol_blocks": 49,
+  "sap_blocks": 30,
+  "tlf_blocks": 59,
+  "tlf_structured": 29,
+  "sections_with_issues": 32,
+  "sections": [
+    {
+      "id": "cover",
+      "class": "ADMIN",
+      "heading": "Cover page",
+      "mapped": false,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "signatures",
+      "class": "ADMIN",
+      "heading": "Signature pages",
+      "mapped": false,
+      "hits": 2,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "Leave block blank; never invent signatories."
+      ],
+      "empty": true,
+      "issues": [
+        "fallback_only"
+      ]
+    },
+    {
+      "id": "1",
+      "class": "ADMIN",
+      "heading": "TITLE PAGE",
+      "mapped": true,
+      "hits": 2,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "2",
+      "class": "SYNTHESIS",
+      "heading": "SYNOPSIS",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "3",
+      "class": "INDEX",
+      "heading": "TABLE OF CONTENTS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "4",
+      "class": "INDEX",
+      "heading": "LIST OF ABBREVIATIONS & DEFINITION OF TERMS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "5",
+      "class": "CONDUCT",
+      "heading": "ETHICS AND REGULATORY APPROVAL",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "5.1",
+      "class": "CONDUCT",
+      "heading": "INDEPENDENT ETHICS COMMITTEE APPROVAL",
+      "mapped": true,
+      "hits": 2,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 1
+      },
+      "tables": 0,
+      "words": 35,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "5.2",
+      "class": "BOILERPLATE",
+      "heading": "ETHICAL CONDUCT OF THE STUDY",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 1
+      },
+      "tables": 0,
+      "words": 76,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "5.3",
+      "class": "BOILERPLATE",
+      "heading": "PATIENT INFORMATION AND CONSENT",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 2
+      },
+      "tables": 0,
+      "words": 82,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "5.4",
+      "class": "CONDUCT",
+      "heading": "REGULATORY APPROVAL",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[DATA REQUIRED — regulatory approval/notification dates per country (eTMF)]"
+      ],
+      "empty": true,
+      "issues": [
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "6",
+      "class": "ADMIN",
+      "heading": "INVESTIGATORS AND STUDY ADMINISTRATIVE STRUCTURE",
+      "mapped": true,
+      "hits": 2,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "INVESTIGATOR_LIST"
+      ],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "7",
+      "class": "METHODS",
+      "heading": "INTRODUCTION",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "7.1",
+      "class": "METHODS",
+      "heading": "[THERAPEUTIC AREA]",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "para": 12
+      },
+      "tables": 0,
+      "words": 806,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "7.2",
+      "class": "METHODS",
+      "heading": "RATIONALE FOR THE STUDY",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "para": 16
+      },
+      "tables": 0,
+      "words": 604,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "8",
+      "class": "METHODS",
+      "heading": "STUDY OBJECTIVES",
+      "mapped": true,
+      "hits": 2,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 11
+      },
+      "tables": 0,
+      "words": 171,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9",
+      "class": "METHODS",
+      "heading": "INVESTIGATIONAL PLAN",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "9.1",
+      "class": "METHODS",
+      "heading": "OVERALL STUDY DESIGN AND PLAN",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 1
+      },
+      "tables": 0,
+      "words": 31,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.1.1",
+      "class": "METHODS",
+      "heading": "STUDY TIMING",
+      "mapped": true,
+      "hits": 2,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 2
+      },
+      "tables": 0,
+      "words": 71,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.1.2",
+      "class": "CONDUCT",
+      "heading": "STUDY LOCATION",
+      "mapped": true,
+      "hits": 5,
+      "tlf_hits": 4,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.2",
+      "class": "METHODS",
+      "heading": "DISCUSSION OF STUDY DESIGN",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.3",
+      "class": "METHODS",
+      "heading": "SELECTION OF STUDY POPULATION",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 2
+      },
+      "tables": 0,
+      "words": 68,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.3.1",
+      "class": "METHODS",
+      "heading": "INCLUSION CRITERIA",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.3.2",
+      "class": "METHODS",
+      "heading": "EXCLUSION CRITERIA",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.3.3",
+      "class": "METHODS",
+      "heading": "WITHDRAWAL OF PATIENTS FROM THERAPY OR ASSESSMENT",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.4",
+      "class": "METHODS",
+      "heading": "TREATMENTS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "9.4.1",
+      "class": "METHODS",
+      "heading": "TREATMENTS ADMINISTERED",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 5
+      },
+      "tables": 0,
+      "words": 162,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.4.2",
+      "class": "METHODS",
+      "heading": "DESCRIPTION OF INVESTIGATIONAL PRODUCTS",
+      "mapped": true,
+      "hits": 2,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.4.3",
+      "class": "METHODS",
+      "heading": "METHOD OF ASSIGNING PATIENTS TO TREATMENT GROUPS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.4.4",
+      "class": "METHODS",
+      "heading": "SELECTION OF DOSES IN THE STUDY",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "Device/no-dose study: 'Not applicable. [Device] was used within its intended purpose as described in Section 9.4.2.'"
+      ],
+      "empty": true,
+      "issues": [
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.4.5",
+      "class": "METHODS",
+      "heading": "SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 5
+      },
+      "tables": 0,
+      "words": 162,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.4.6",
+      "class": "METHODS",
+      "heading": "BLINDING",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "'This was an open-label study.' + any masked assessors"
+      ],
+      "empty": true,
+      "issues": [
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.4.7",
+      "class": "METHODS",
+      "heading": "PRIOR AND CONCOMITANT THERAPY",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 5
+      },
+      "tables": 0,
+      "words": 162,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.4.8",
+      "class": "METHODS",
+      "heading": "TREATMENT COMPLIANCE",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 3
+      },
+      "tables": 0,
+      "words": 112,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.5",
+      "class": "METHODS",
+      "heading": "EFFICACY AND SAFETY VARIABLES",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "9.5.1",
+      "class": "METHODS",
+      "heading": "EFFICACY AND SAFETY MEASUREMENTS ASSESSED",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.5.2",
+      "class": "METHODS",
+      "heading": "APPROPRIATENESS OF MEASUREMENTS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.5.3",
+      "class": "METHODS",
+      "heading": "EFFICACY VARIABLES",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 3,
+        "bullet": 4
+      },
+      "tables": 0,
+      "words": 138,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.5.3.1",
+      "class": "METHODS",
+      "heading": "Primary Analysis Variables",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.5.3.2",
+      "class": "METHODS",
+      "heading": "Secondary Analysis Variables",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.6",
+      "class": "METHODS",
+      "heading": "DATA QUALITY ASSURANCE",
+      "mapped": true,
+      "hits": 4,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 3,
+        "para": 10
+      },
+      "tables": 0,
+      "words": 556,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.7",
+      "class": "METHODS",
+      "heading": "STATISTICAL METHODS PLANNED IN THE PROTOCOL & DETERMINATION OF SAMPLE SIZE",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "9.7.1",
+      "class": "METHODS",
+      "heading": "STATISTICAL AND ANALYTICAL PLANS",
+      "mapped": true,
+      "hits": 8,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 8,
+        "para": 13,
+        "bullet": 4
+      },
+      "tables": 0,
+      "words": 618,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.7.2",
+      "class": "METHODS",
+      "heading": "DETERMINATION OF SAMPLE SIZE",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "label": 1,
+        "para": 1,
+        "bullet": 4
+      },
+      "tables": 0,
+      "words": 134,
+      "placeholders": [],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "9.8",
+      "class": "CONDUCT",
+      "heading": "CHANGES IN THE CONDUCT OF THE STUDY OR PLANNED ANALYSES",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "9.8.1",
+      "class": "CONDUCT",
+      "heading": "PROTOCOL AMENDMENTS",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "State final protocol version/date from title page + '[DATA REQUIRED — amendment history (versions 1.0–n)]'"
+      ],
+      "empty": true,
+      "issues": [
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "10",
+      "class": "RESULTS",
+      "heading": "STUDY POPULATION",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "DISPOSITION"
+      ],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[DATA REQUIRED — Disposition table (TLF category DISPOSITION)]"
+      ],
+      "empty": true,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:DISPOSITION"
+      ]
+    },
+    {
+      "id": "10.1",
+      "class": "RESULTS",
+      "heading": "DISPOSITION OF PATIENTS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "DISPOSITION",
+        "ANALYSIS_SETS"
+      ],
+      "kinds": {
+        "placeholder": 2
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[DATA REQUIRED — Disposition table (TLF category DISPOSITION)]",
+        "[DATA REQUIRED — Analysis Sets table (TLF category ANALYSIS_SETS)]"
+      ],
+      "empty": true,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:DISPOSITION,ANALYSIS_SETS",
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "10.2",
+      "class": "RESULTS",
+      "heading": "PROTOCOL DEVIATIONS",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "PROTOCOL_DEVIATIONS"
+      ],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[DATA REQUIRED — Protocol Deviations table (TLF category PROTOCOL_DEVIATIONS)]"
+      ],
+      "empty": true,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:PROTOCOL_DEVIATIONS",
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "11",
+      "class": "RESULTS",
+      "heading": "EFFICACY EVALUATIONS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "11.1",
+      "class": "RESULTS",
+      "heading": "DATA SETS ANALYSED",
+      "mapped": true,
+      "hits": 15,
+      "tlf_hits": 14,
+      "missing_tlf_categories": [
+        "ANALYSIS_SETS",
+        "DISPOSITION"
+      ],
+      "kinds": {
+        "label": 1,
+        "para": 1,
+        "bullet": 2,
+        "title": 7,
+        "placeholder": 9,
+        "table": 7,
+        "note": 7
+      },
+      "tables": 7,
+      "words": 73,
+      "placeholders": [
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[DATA REQUIRED — Analysis Sets table (TLF category ANALYSIS_SETS)]",
+        "[DATA REQUIRED — Disposition table (TLF category DISPOSITION)]"
+      ],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "11.2",
+      "class": "RESULTS",
+      "heading": "DEMOGRAPHIC AND OTHER BASELINE CHARACTERISTICS",
+      "mapped": true,
+      "hits": 8,
+      "tlf_hits": 8,
+      "missing_tlf_categories": [
+        "PRIOR_CONMED"
+      ],
+      "kinds": {
+        "placeholder": 6,
+        "title": 4,
+        "table": 4,
+        "note": 4
+      },
+      "tables": 4,
+      "words": 0,
+      "placeholders": [
+        "[AUTO-EXTRACT — LLM rewrite pending (prompt RESULTS_NARRATIVE)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[DATA REQUIRED — Prior Conmed table (TLF category PRIOR_CONMED)]"
+      ],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "11.3",
+      "class": "RESULTS",
+      "heading": "MEASUREMENTS OF TREATMENT COMPLIANCE",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "EXPOSURE_COMPLIANCE"
+      ],
+      "kinds": {
+        "label": 1,
+        "para": 3,
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 112,
+      "placeholders": [
+        "[DATA REQUIRED — Exposure Compliance table (TLF category EXPOSURE_COMPLIANCE)]"
+      ],
+      "empty": false,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:EXPOSURE_COMPLIANCE"
+      ]
+    },
+    {
+      "id": "11.4",
+      "class": "RESULTS",
+      "heading": "STUDY DURATION",
+      "mapped": true,
+      "hits": 1,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "EXPOSURE_COMPLIANCE",
+        "DISPOSITION"
+      ],
+      "kinds": {
+        "placeholder": 2
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[DATA REQUIRED — Exposure Compliance table (TLF category EXPOSURE_COMPLIANCE)]",
+        "[DATA REQUIRED — Disposition table (TLF category DISPOSITION)]"
+      ],
+      "empty": true,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:EXPOSURE_COMPLIANCE,DISPOSITION",
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "11.5",
+      "class": "RESULTS",
+      "heading": "EFFICACYRESULTS AND TABULATIONS OF PATIENT DATA",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "11.5.1",
+      "class": "RESULTS",
+      "heading": "ANALYSIS OF EFFICACY",
+      "mapped": true,
+      "hits": 20,
+      "tlf_hits": 20,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "placeholder": 11,
+        "title": 10,
+        "table": 10,
+        "note": 10
+      },
+      "tables": 10,
+      "words": 0,
+      "placeholders": [
+        "[AUTO-EXTRACT — LLM rewrite pending (prompt RESULTS_NARRATIVE)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]"
+      ],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "11.5.2",
+      "class": "RESULTS",
+      "heading": "STATISTICAL/ANALYTICAL ISSUES",
+      "mapped": true,
+      "hits": 10,
+      "tlf_hits": 10,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "title": 5,
+        "placeholder": 5,
+        "table": 5,
+        "note": 5
+      },
+      "tables": 5,
+      "words": 0,
+      "placeholders": [
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]"
+      ],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "11.5.2.1",
+      "class": "RESULTS",
+      "heading": "HANDLING OF DROPOUTS OR MISSING DATA",
+      "mapped": true,
+      "hits": 8,
+      "tlf_hits": 8,
+      "missing_tlf_categories": [
+        "DISPOSITION"
+      ],
+      "kinds": {
+        "title": 4,
+        "placeholder": 5,
+        "table": 4,
+        "note": 4
+      },
+      "tables": 4,
+      "words": 0,
+      "placeholders": [
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[DATA REQUIRED — Disposition table (TLF category DISPOSITION)]"
+      ],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "11.5.3",
+      "class": "INDEX",
+      "heading": "TABULATION OF INDIVIDUAL RESPONSE DATA",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "BY_PATIENT_LISTING"
+      ],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "11.5.4",
+      "class": "RESULTS",
+      "heading": "DRUGDOSE AND RELATIONSHIP TO RESPONSE",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "DOSE_RESPONSE_PKPD"
+      ],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[DATA REQUIRED — Dose Response Pkpd table (TLF category DOSE_RESPONSE_PKPD)]"
+      ],
+      "empty": true,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:DOSE_RESPONSE_PKPD",
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "11.5.5",
+      "class": "INDEX",
+      "heading": "BY-PATIENT DISPLAYS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "BY_PATIENT_LISTING"
+      ],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "11.5.6",
+      "class": "SYNTHESIS",
+      "heading": "EFFICACY CONCLUSIONS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "Generate only when 11.5.1 primary result is present; else '[PENDING — depends on primary efficacy result]'"
+      ],
+      "empty": true,
+      "issues": [
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "12",
+      "class": "RESULTS",
+      "heading": "SAFETY EVALUATION",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "12.1",
+      "class": "RESULTS",
+      "heading": "EXTENT OF EXPOSURE",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "EXPOSURE_COMPLIANCE"
+      ],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[DATA REQUIRED — Exposure Compliance table (TLF category EXPOSURE_COMPLIANCE)]"
+      ],
+      "empty": true,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:EXPOSURE_COMPLIANCE",
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "12.2",
+      "class": "RESULTS",
+      "heading": "ADVERSE EVENTS (AE’s)",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "12.2.1",
+      "class": "RESULTS",
+      "heading": "BRIEF SUMMARY OF ADVERSE EVENTS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "AE_OVERVIEW"
+      ],
+      "kinds": {
+        "placeholder": 2
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[AUTO-EXTRACT — LLM rewrite pending (prompt RESULTS_NARRATIVE)]",
+        "[DATA REQUIRED — Ae Overview table (TLF category AE_OVERVIEW)]"
+      ],
+      "empty": true,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:AE_OVERVIEW",
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "12.2.2",
+      "class": "RESULTS",
+      "heading": "INCIDENCE OFADVERSE EVENTS",
+      "mapped": true,
+      "hits": 12,
+      "tlf_hits": 12,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "title": 6,
+        "placeholder": 6,
+        "table": 6,
+        "note": 6
+      },
+      "tables": 6,
+      "words": 0,
+      "placeholders": [
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]"
+      ],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "12.2.3",
+      "class": "RESULTS",
+      "heading": "TREATMENT RELATED ADVERSE EVENTS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "AE_RELATED"
+      ],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[DATA REQUIRED — Ae Related table (TLF category AE_RELATED)]"
+      ],
+      "empty": true,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:AE_RELATED",
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "12.2.4",
+      "class": "INDEX",
+      "heading": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "AE_LISTING"
+      ],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "12.3",
+      "class": "RESULTS",
+      "heading": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "SAE_SIGNIFICANT"
+      ],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[DATA REQUIRED — Sae Significant table (TLF category SAE_SIGNIFICANT)]"
+      ],
+      "empty": true,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:SAE_SIGNIFICANT",
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "12.4",
+      "class": "RESULTS",
+      "heading": "DEATHS",
+      "mapped": true,
+      "hits": 5,
+      "tlf_hits": 5,
+      "missing_tlf_categories": [
+        "AE_OVERVIEW"
+      ],
+      "kinds": {
+        "title": 2,
+        "placeholder": 4,
+        "table": 2,
+        "note": 2
+      },
+      "tables": 2,
+      "words": 0,
+      "placeholders": [
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[DATA REQUIRED — Figure s2 could not be parsed from the TLF package]",
+        "[DATA REQUIRED — Ae Overview table (TLF category AE_OVERVIEW)]"
+      ],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "12.5",
+      "class": "RESULTS",
+      "heading": "CLINICAL LABORATORY EVALUATION",
+      "mapped": true,
+      "hits": 2,
+      "tlf_hits": 2,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "title": 1,
+        "placeholder": 1,
+        "table": 1,
+        "note": 1
+      },
+      "tables": 1,
+      "words": 0,
+      "placeholders": [
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]"
+      ],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "12.5.1",
+      "class": "RESULTS",
+      "heading": "EVALUATION OF EACH LABORATORY PARAMETER",
+      "mapped": true,
+      "hits": 2,
+      "tlf_hits": 2,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "title": 1,
+        "placeholder": 1,
+        "table": 1,
+        "note": 1
+      },
+      "tables": 1,
+      "words": 0,
+      "placeholders": [
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]"
+      ],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "12.6",
+      "class": "RESULTS",
+      "heading": "VITAL SIGNS, PHYSICAL FINDINGS AND OTHER OBSERVATIONS RELATED TO SAFETY",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [
+        "VITALS_PE_ECG_OTHER"
+      ],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "[DATA REQUIRED — Vitals Pe Ecg Other table (TLF category VITALS_PE_ECG_OTHER)]"
+      ],
+      "empty": true,
+      "issues": [
+        "results_section_no_tlf_matched",
+        "missing_tlf_categories:VITALS_PE_ECG_OTHER",
+        "no_content"
+      ]
+    },
+    {
+      "id": "12.7",
+      "class": "SYNTHESIS",
+      "heading": "SAFETY CONCLUSIONS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "placeholder": 1
+      },
+      "tables": 0,
+      "words": 0,
+      "placeholders": [
+        "'[PENDING — depends on AE results]'"
+      ],
+      "empty": true,
+      "issues": [
+        "fallback_only",
+        "no_content"
+      ]
+    },
+    {
+      "id": "13",
+      "class": "SYNTHESIS",
+      "heading": "DISCUSSION AND OVERALL CONCLUSIONS",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": [
+        "no_content"
+      ]
+    },
+    {
+      "id": "14",
+      "class": "INDEX",
+      "heading": "TABLES, FIGURES AND GRAPHS",
+      "mapped": true,
+      "hits": 59,
+      "tlf_hits": 59,
+      "missing_tlf_categories": [],
+      "kinds": {
+        "placeholder": 31,
+        "title": 29,
+        "table": 29,
+        "note": 29
+      },
+      "tables": 29,
+      "words": 0,
+      "placeholders": [
+        "[AUTO-EXTRACT — LLM rewrite pending (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[TABLE SUMMARY REQUIRED — 10–15 line contextual summary (prompt TABLE_SUMMARY)]",
+        "[DATA REQUIRED — Figure s2 could not be parsed from the TLF package]"
+      ],
+      "empty": false,
+      "issues": []
+    },
+    {
+      "id": "15",
+      "class": "INDEX",
+      "heading": "REFERENCES",
+      "mapped": true,
+      "hits": 2,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    },
+    {
+      "id": "16",
+      "class": "INDEX",
+      "heading": "APPENDICES",
+      "mapped": true,
+      "hits": 0,
+      "tlf_hits": 0,
+      "missing_tlf_categories": [],
+      "kinds": {},
+      "tables": 0,
+      "words": 0,
+      "placeholders": [],
+      "empty": true,
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "accepted": 2,
+  "rejected": 5,
+  "rejections": [
+    {
+      "section": "12.1",
+      "candidate_id": "T-SYN-P36-ONC-3001-1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:SAE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "SAE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.2",
+      "candidate_id": "T-SYN-P36-ONC-3001-1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:SAE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "SAE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.3",
+      "candidate_id": "T-SYN-P36-ONC-3001-1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:SAE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "SAE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.2.4",
+      "candidate_id": "T-SYN-P36-ONC-3001-1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:SAE_SUMMARY_TABLE",
+        "AGGREGATE_NOT_A_LISTING"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "SAE_SUMMARY_TABLE"
+    },
+    {
+      "section": "12.4",
+      "candidate_id": "T-SYN-P36-ONC-3001-1",
+      "reasons": [
+        "WRONG_TABLE_TYPE:SAE_SUMMARY_TABLE"
+      ],
+      "validator": "SectionMembershipValidator",
+      "table_type": "SAE_SUMMARY_TABLE"
+    }
+  ]
+}

@@ -30,6 +30,7 @@ from csr_tool.build_reference_csr import (
 import csr_assembly as CA
 import csr_sections_56 as s56
 import evidence_router as er
+from csr_exc import swallow
 
 
 def main() -> int:
@@ -50,8 +51,8 @@ def main() -> int:
     centres = None
     try:
         centres = CA.enrolling_centres(pkg[1]["result"]) if len(pkg) > 1 else None
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/_e2e_full_pdf")
     study_ctx = getattr(page, "study_context", None)
     section_bundles = {}
     try:
@@ -60,8 +61,8 @@ def main() -> int:
             ("12", lambda: er.build_section12_bundles(items, figs, study_ctx=study_ctx)),
             ("11.5", lambda: {"11.5": er.build_section_11_5_bundle(items, figs, study_ctx=study_ctx)}),
         ])
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/_e2e_full_pdf")
     content_t.mark("content_done")
     cbt.write_report(content_t)
 
@@ -91,7 +92,7 @@ def main() -> int:
         pdf_path = ce.export_pdf_from_docx(str(docx), str(dl_pdf))
         pdf = Path(pdf_path) if pdf_path else Path()
     export_t.mark("copy_downloads")
-    cbt.write_report(export_t)
+    cbt.merge_content_and_export_timing(export_t)
 
     doc_audit = _audit_docx(dl_docx)
     pdf_ok = pdf.is_file() and pdf.stat().st_size > 50_000

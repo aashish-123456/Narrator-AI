@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 import re
 from dataclasses import dataclass
+from csr_exc import swallow
 
 # Decisive foreign-study signals when the canonical protocol is already known (COPD/mepolizumab
 # vs HIV/valganciclovir vs warts SAP language). Study-agnostic: matched against table text only
@@ -109,8 +110,8 @@ def _assess_tlf_table_strict(
                         "no canonical token overlap + foreign markers",
                         would_block=True,
                     )
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tlf_placement_gate")
 
     return TlfGateResult(True, "MATCH" if canonical else "UNKNOWN", "", would_block=False)
 

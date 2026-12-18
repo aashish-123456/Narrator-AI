@@ -1,0 +1,111 @@
+{
+  "search_scope": {
+    "configured_source_directory": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables",
+    "source_files": [
+      {
+        "path": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology Study protocol..pdf",
+        "sha256": "4e25d093ca277e29f06574024b8fb6677931a39cd2e3e3a79758a1dea32b6806",
+        "bytes": 1431464
+      },
+      {
+        "path": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\Oncology study tables..pdf",
+        "sha256": "c38ac71525454e81ca85abf31dfab4ecf84a9c58f57f3ebd70497cd047e529f8",
+        "bytes": 467723
+      }
+    ],
+    "derivative_files_inspected_as_leads_not_evidence": [
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\csr_population_map.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\csr_population_validation_report.md",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_130017\\generation_audit.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_134248\\generation_audit.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_141044\\expected_template_headings.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_141044\\generation_audit.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_143422\\expected_template_headings.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_143422\\generation_audit.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_143422\\MED1-202201_CSR_Verification_20261006_143422_section12_audit.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_143422\\MED1-202201_CSR_Verification_20261006_143422_section12_final.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_143422\\MED1-202201_CSR_Verification_20261006_143422_section12_final.md",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_143422\\MED1-202201_CSR_Verification_20261006_143422_section12_result.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_143422\\MED1-202201_CSR_Verification_20261006_143422_section12_validation.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_143422\\template_heading_comparison.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_143422\\verification_report.md",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\gpt_selection_table.md",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\oncology_115_v2.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\ONCOLOGY_PACKAGE_IDENTITY_REPORT.md",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\oncology_revalidation.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\oncology_v2_check.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\population_map_refinement_report.json",
+      "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\population_map_refinement_report.md"
+    ],
+    "manifest": "C:\\Users\\aashish\\Downloads\\Oncology Study Protocol and Tables\\CSR_Verification_20261006_143422\\generation_audit.json"
+  },
+  "finding": "NO_ACTUAL_SAFETY_RESULTS_IN_AVAILABLE_SOURCE_PACKAGE",
+  "categories": [
+    {
+      "category": "EXPOSURE",
+      "status": "ABSENT_FROM_AVAILABLE_SOURCE_PACKAGE",
+      "searched_sources": [
+        "Oncology Study protocol..pdf",
+        "Oncology study tables..pdf"
+      ],
+      "inspection_result": "Protocol/SAP contains planned methods or definitions only. The TLF supplement contains efficacy, operator and procedure tables and no observed safety result.",
+      "required_artifact": "Subject exposure or treatment-compliance result table/listing",
+      "review_status": "REVIEW_REQUIRED"
+    },
+    {
+      "category": "ADVERSE_EVENTS",
+      "status": "ABSENT_FROM_AVAILABLE_SOURCE_PACKAGE",
+      "searched_sources": [
+        "Oncology Study protocol..pdf",
+        "Oncology study tables..pdf"
+      ],
+      "inspection_result": "Protocol/SAP contains planned methods or definitions only. The TLF supplement contains efficacy, operator and procedure tables and no observed safety result.",
+      "required_artifact": "Treatment-emergent/all adverse-event incidence table and patient listing",
+      "review_status": "REVIEW_REQUIRED"
+    },
+    {
+      "category": "SERIOUS_ADVERSE_EVENTS",
+      "status": "ABSENT_FROM_AVAILABLE_SOURCE_PACKAGE",
+      "searched_sources": [
+        "Oncology Study protocol..pdf",
+        "Oncology study tables..pdf"
+      ],
+      "inspection_result": "Protocol/SAP contains planned methods or definitions only. The TLF supplement contains efficacy, operator and procedure tables and no observed safety result.",
+      "required_artifact": "SAE summary table and SAE patient listing",
+      "review_status": "REVIEW_REQUIRED"
+    },
+    {
+      "category": "DEATHS",
+      "status": "ABSENT_FROM_AVAILABLE_SOURCE_PACKAGE",
+      "searched_sources": [
+        "Oncology Study protocol..pdf",
+        "Oncology study tables..pdf"
+      ],
+      "inspection_result": "Protocol/SAP contains planned methods or definitions only. The TLF supplement contains efficacy, operator and procedure tables and no observed safety result.",
+      "required_artifact": "Death summary and patient listing",
+      "review_status": "REVIEW_REQUIRED"
+    },
+    {
+      "category": "LABORATORY_RESULTS",
+      "status": "ABSENT_FROM_AVAILABLE_SOURCE_PACKAGE",
+      "searched_sources": [
+        "Oncology Study protocol..pdf",
+        "Oncology study tables..pdf"
+      ],
+      "inspection_result": "Protocol/SAP contains planned methods or definitions only. The TLF supplement contains efficacy, operator and procedure tables and no observed safety result.",
+      "required_artifact": "Observed laboratory shift/change tables",
+      "review_status": "REVIEW_REQUIRED"
+    },
+    {
+      "category": "VITAL_SIGNS",
+      "status": "ABSENT_FROM_AVAILABLE_SOURCE_PACKAGE",
+      "searched_sources": [
+        "Oncology Study protocol..pdf",
+        "Oncology study tables..pdf"
+      ],
+      "inspection_result": "Protocol/SAP contains planned methods or definitions only. The TLF supplement contains efficacy, operator and procedure tables and no observed safety result.",
+      "required_artifact": "Observed vital-sign change/abnormality tables",
+      "review_status": "REVIEW_REQUIRED"
+    }
+  ]
+}

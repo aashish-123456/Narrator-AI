@@ -1,0 +1,85 @@
+{
+  "suites": [
+    {
+      "command": "python tests_phase9_gate.py",
+      "exit_code": 1,
+      "passed": 15,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.31,
+      "status": "FAILED"
+    },
+    {
+      "command": "python tests_phase10_table_integrity.py",
+      "exit_code": 1,
+      "passed": 11,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.3,
+      "status": "FAILED"
+    },
+    {
+      "command": "python tests_phase11_provenance.py",
+      "exit_code": 1,
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.49,
+      "status": "FAILED"
+    },
+    {
+      "command": "python tests_phase12_provenance.py",
+      "exit_code": 1,
+      "passed": 10,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.28,
+      "status": "FAILED"
+    },
+    {
+      "command": "python tests_phase13_identity_review.py",
+      "exit_code": 1,
+      "passed": 4,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.34,
+      "status": "FAILED"
+    },
+    {
+      "command": "python tests_phase14_reviewer_adjudication.py",
+      "exit_code": 1,
+      "passed": 5,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 0.33,
+      "status": "FAILED"
+    },
+    {
+      "command": "python tests_phase15_reviewer_authorization.py",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.38,
+      "status": "PASSED"
+    },
+    {
+      "command": "python tests_phase16_oidc_validation.py",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 1.22,
+      "status": "PASSED"
+    },
+    {
+      "command": "python tests_regression.py",
+      "exit_code": 0,
+      "passed": 146,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 22.5,
+      "status": "PASSED"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "study_id": null,
+  "section": "12",
+  "title": "SAFETY EVALUATION",
+  "subsections": {
+    "12.1": {
+      "section": "12.1",
+      "title": "EXTENT OF EXPOSURE",
+      "status": "EXTRACTED",
+      "review_status": "AUTO_ACCEPTED",
+      "narrative": [
+        {
+          "text": "SYN: exposed 20 in Value.",
+          "evidence_ids": [
+            "77ebb6fad3c6"
+          ]
+        }
+      ],
+      "table": null,
+      "planned": [],
+      "citation": "[Source: Table P34 Extent of exposure]",
+      "cross_reference": null
+    },
+    "12.2.1": {
+      "section": "12.2.1",
+      "title": "BRIEF SUMMARY OF ADVERSE EVENTS",
+      "status": "EXTRACTED",
+      "review_status": "AUTO_ACCEPTED",
+      "narrative": [
+        {
+          "text": "SYN was reported in 8/20 (40.0%) in Value.",
+          "evidence_ids": [
+            "ce2ebf02273b"
+          ]
+        },
+        {
+          "text": "SYN was reported in 2/20 (10.0%) in Value.",
+          "evidence_ids": [
+            "ebadcace33fc"
+          ]
+        }
+      ],
+      "table": null,
+      "planned": [],
+      "citation": "[Source: Table P34 Adverse events; Table P34 Serious adverse events]",
+      "cross_reference": "Overall adverse-event incidence is summarized in Section 12.2.2."
+    },
+    "12.2.2": {
+      "section": "12.2.2",
+      "title": "INCIDENCE OF ADVERSE EVENTS",
+      "status": "EXTRACTED",
+      "review_status": "AUTO_ACCEPTED",
+      "narrative": [
+        {
+          "text": "The incidence of adverse events by system organ class and preferred term is presented in the table below.",
+          "evidence_ids": [
+            "29fdec36a2f5"
+          ]
+        }
+      ],
+      "table": {
+        "markdown": "| Preferred Term | Value |\n|---|---|\n| SYN | 8/20 (40.0%) |",
+        "evidence_ids": [
+          "29fdec36a2f5"
+        ]
+      },
+      "planned": [],
+      "citation": "[Source: Table P34 Adverse events]",
+      "cross_reference": null
+    },
+    "12.2.3": {
+      "section": "12.2.3",
+      "title": "TREATMENT RELATED ADVERSE EVENTS",
+      "status": "NO_VALID_SOURCE_EVIDENCE",
+      "review_status": "NO_VALID_SOURCE_EVIDENCE",
+      "narrative": [],
+      "table": null,
+      "planned": [],
+      "citation": "",
+      "cross_reference": null
+    },
+    "12.2.4": {
+      "section": "12.2.4",
+      "title": "LISTING OF ADVERSE EVENTS BY PATIENTS",
+      "status": "NO_VALID_SOURCE_EVIDENCE",
+      "review_status": "NO_VALID_SOURCE_EVIDENCE",
+      "narrative": [],
+      "table": null,
+      "planned": [],
+      "citation": "",
+      "cross_reference": null
+    },
+    "12.3": {
+      "section": "12.3",
+      "title": "SERIOUS ADVERSE EVENTS AND OTHER SIGNIFICANT ADVERSE EVENTS",
+      "status": "EXTRACTED",
+      "review_status": "AUTO_ACCEPTED",
+      "narrative": [
+        {
+          "text": "Serious adverse events are presented in the table below.",
+          "evidence_ids": [
+            "6f6e1b14069e"
+          ]
+        }
+      ],
+      "table": {
+        "markdown": "| Preferred Term | Value |\n|---|---|\n| SYN | 2/20 (10.0%) |",
+        "evidence_ids": [
+          "6f6e1b14069e"
+        ]
+      },
+      "planned": [],
+      "citation": "[Source: Table P34 Serious adverse events]",
+      "cross_reference": null
+    },
+    "12.4": {
+      "section": "12.4",
+      "title": "DEATHS",
+      "status": "NO_VALID_SOURCE_EVIDENCE",
+      "review_status": "NO_VALID_SOURCE_EVIDENCE",
+      "narrative": [],
+      "table": null,
+      "planned": [],
+      "citation": "",
+      "cross_reference": null
+    }
+  },
+  "claim_ledger": [
+    {
+      "claim_id": "Cd5366b3b",
+      "section": "12.1",
+      "claim_type": "12_1",
+      "text": "SYN: exposed 20 in Value.",
+      "evidence_ids": [
+        "77ebb6fad3c6"
+      ],
+      "supported": true
+    },
+    {
+      "claim_id": "C0b73ad95",
+      "section": "12.2.1",
+      "claim_type": "12_2_1",
+      "text": "SYN was reported in 8/20 (40.0%) in Value.",
+      "evidence_ids": [
+        "ce2ebf02273b"
+      ],
+      "supported": true
+    },
+    {
+      "claim_id": "C99a3f79f",
+      "section": "12.2.1",
+      "claim_type": "12_2_1",
+      "text": "SYN was reported in 2/20 (10.0%) in Value.",
+      "evidence_ids": [
+        "ebadcace33fc"
+      ],
+      "supported": true
+    },
+    {
+      "claim_id": "C240d9f97",
+      "section": "12.2.2",
+      "claim_type": "TABLE_LEAD",
+      "text": "The incidence of adverse events by system organ class and preferred term is presented in the table below.",
+      "evidence_ids": [
+        "29fdec36a2f5"
+      ],
+      "supported": true
+    },
+    {
+      "claim_id": "C169e7103",
+      "section": "12.3",
+      "claim_type": "TABLE_LEAD",
+      "text": "Serious adverse events are presented in the table below.",
+      "evidence_ids": [
+        "6f6e1b14069e"
+      ],
+      "supported": true
+    }
+  ],
+  "generation_metadata": {
+    "generation_id": "9eb7718792b041c99602fa131390dfac",
+    "study_id": null,
+    "extractor_version": "phase3-1.0",
+    "generator_version": "phase4-1.0",
+    "generated_at": "2026-10-19T18:00:22.609559+00:00"
+  },
+  "citations": [
+    {
+      "section": "12.1",
+      "citation": "[Source: Table P34 Extent of exposure]"
+    },
+    {
+      "section": "12.2.1",
+      "citation": "[Source: Table P34 Adverse events; Table P34 Serious adverse events]"
+    },
+    {
+      "section": "12.2.2",
+      "citation": "[Source: Table P34 Adverse events]"
+    },
+    {
+      "section": "12.3",
+      "citation": "[Source: Table P34 Serious adverse events]"
+    }
+  ],
+  "validation": {
+    "overall_status": "PASS",
+    "checks": {
+      "study_identity": "PASS",
+      "section_membership": "PASS",
+      "evidence_grounding": "PASS",
+      "numeric_integrity": "PASS",
+      "table_integrity": "PASS",
+      "patient_listing_integrity": "PASS",
+      "protocol_result_separation": "PASS",
+      "source_conflict": "PASS",
+      "unsupported_claims": "PASS",
+      "cross_study_contamination": "PASS"
+    },
+    "unsupported_claim_count": 0
+  }
+}

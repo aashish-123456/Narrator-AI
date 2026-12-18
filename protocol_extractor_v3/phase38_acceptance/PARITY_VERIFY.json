@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "protocol_id": true,
+    "sponsor": true,
+    "introduction": true,
+    "study_timing": true,
+    "objectives": true,
+    "soa": true,
+    "teae_abbr": true,
+    "personnel": true
+  },
+  "all_pass": true,
+  "intro_len": 9857,
+  "protocol": "PHA022121-C306",
+  "sponsor": "Pharvaris Netherlands",
+  "ref_pages": 152,
+  "notes": "Deterministic parity gate before CSR rebuild. Matches 13 Nov structural prerequisites."
+}

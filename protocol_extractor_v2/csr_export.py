@@ -1,6 +1,6 @@
 """Fill the Clinical Study Report Word template with the sections the tool built.
 
-The template (Clinical_Study_Report_template_Version 2.0.doc) is a legacy binary
+The template (Clinical_Study_Report_template_03.12.2026.doc) is a legacy binary
 Word document, so we drive Microsoft Word itself (via COM) to open it, drop our
 generated content into the matching headings, and save the result as .docx and
 .pdf -- every other page of the template is preserved exactly as written.
@@ -28,8 +28,12 @@ import time
 
 import csr_assembly
 import csr_builder
+from csr_exc import swallow
 
-DEFAULT_TEMPLATE = r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc"
+DEFAULT_TEMPLATE = os.environ.get(
+    "CSR_TEMPLATE",
+    r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc",
+)
 
 
 class StudyPackageBlocked(Exception):
@@ -95,8 +99,8 @@ def _save_docx(doc, path: str) -> None:
             last_err = e
         try:
             doc.Application.ScreenUpdating = True   # nudge Word out of the quiet/busy state
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         _t.sleep(1.5 + attempt)
 
     # Last resort: save through Application.ActiveDocument (a different dispatch path).
@@ -136,13 +140,13 @@ def _ensure_pywin32() -> None:
                     sys.path.append(d)
             try:
                 os.add_dll_directory(os.path.join(base, "pywin32_system32"))
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
             break
     try:
         import pywin32_bootstrap  # noqa: F401  (registers the DLL directory)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
 
 
 def word_available() -> bool:
@@ -216,6 +220,75 @@ def _word_import_html(inner: str) -> str:
     import csr_flush_typography as _ft
 
     return _wrap(_ft.wrap_flush_stack(inner))
+
+
+_NONRESULT_FURNITURE_ENABLED = os.environ.get(
+    "CSR_FILTER_NONRESULT_TABLES", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _is_nonresult_furniture_table(item) -> bool:
+    """True for a PROTOCOL 'furniture' table that is not a study RESULT — e.g. a treatment-error /
+    misuse reporting procedure, an objectives/endpoints planning table, an endpoint-definition
+    table, an intercurrent-event (ICE) strategy table, or an abbreviation glossary. Such tables are
+    over-extracted when the package is protocol-only (no separate TLF) and must not be routed into
+    §11/§12 RESULTS subsections (they still remain available for §14). Conservative: keyed on
+    distinctive header/first-row wording so a real results table (arm columns + n/%/CIs) is not
+    dropped. Disable with CSR_FILTER_NONRESULT_TABLES=0."""
+    if not _NONRESULT_FURNITURE_ENABLED:
+        return False
+    try:
+        name = (getattr(item, "name", "") or "").strip()
+        md = (getattr(item, "markdown", "") or getattr(item, "summary", "") or "")
+        head = " ".join((md or "").splitlines()[:3]).lower()
+        blob = (name.lower() + " " + head)
+        # Non-data families (ethics approvals / investigator sites / administrative + synopsis
+        # fragments / reference lists / abbreviation glossaries) are never a study RESULT and must
+        # not reach a §11/§12 results subsection — the Dec-15 review saw an ethics-approval id
+        # fabricated into "PEAS population (N=507,268) ... ABC arm".
+        try:
+            import csr_table_intelligence as _tic_f
+            _cap = (getattr(item, "caption", "") or getattr(item, "formal_caption", "") or "")
+            _fn = (getattr(item, "footnote", "") or "")
+            if _tic_f.is_nondata_family(
+                _tic_f.classify_table_family(name, getattr(item, "markdown", "") or "",
+                                             footnote=_fn, formal_caption=_cap)):
+                return True
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+        if re.search(r"treatment\s+error|medication\s+error|dispensing\s+error|\bmisuse\b|"
+                     r"study\s+drug\s+(administration\s+)?error", blob):
+            return True
+        if "objectives" in head and "endpoints" in head:          # objectives/endpoints planning grid
+            return True
+        if "timeframe" in head and "definition" in head:          # endpoint-definition grid
+            return True
+        # CTCAE / severity GRADING SCALE (a "Grade | Description" definition grid, not an AE result:
+        # a real AE-by-grade results table has treatment-arm columns, e.g. "Grade | Deucrictibant |
+        # Placebo"). Dec-15 review: its summary fabricated "5 events resulted in death".
+        if re.search(r"\bgrade\b", head) and re.search(r"\bdescription\b", head):
+            return True
+        if re.search(r"\bice\b|intercurrent", head) and "strateg" in head:  # ICE-strategy grid
+            return True
+        # abbreviation glossary: >=4 rows of "SHORTACRONYM | longer definition"
+        rows = [l for l in (md or "").splitlines() if l.strip().startswith("|")]
+        if len(rows) >= 4:
+            acr = 0
+            for r in rows:
+                cells = [c.strip() for c in r.strip().strip("|").split("|")]
+                if (len(cells) >= 2 and cells[0] and cells[1]
+                        and re.fullmatch(r"[A-Za-z][A-Za-z0-9/\-]{0,6}", cells[0])
+                        and len(cells[1]) > len(cells[0]) + 2):
+                    acr += 1
+            if acr >= max(4, int(0.6 * len(rows))):
+                return True
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
+    return False
+
+
+def _drop_nonresult_tables(items):
+    """Filter a candidate table list for a §11/§12 RESULTS subsection (keeps order)."""
+    return [t for t in (items or []) if not _is_nonresult_furniture_table(t)]
 
 
 def _title_html(page) -> str:
@@ -357,8 +430,8 @@ def _criteria_from_deterministic(protocol_result, which: str) -> str:
         verb = _cb._eligibility_verbatim(stub, which)
         if verb and _cb._list_score(verb) >= 3:
             return _cb._finalize_criteria_text(verb)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     try:
         from phase36_15_protocol_evidence import extract_eligibility_deterministic
         rows = extract_eligibility_deterministic(cleaned, which)
@@ -702,6 +775,22 @@ def _place_soa_in_section(
     return _place_html_at_section_end(doc, idx, h, p)
 
 
+_S933_DROP_RE = re.compile(
+    r"(?is)(?:^|(?<=\n))[^\n]*?\b(?:will\s+be\s+considered\s+lost\s+to\s+follow[- ]?up"
+    r"|Replacement\s+Policy\b)[^\n]*(?:\n(?![ \t]*(?:[•\-*]|\d+[.)]\s|\n))[^\n]+)*")
+
+
+def _drop_s933_tail(text: str) -> str:
+    """§9.3.3 (Dec-18 user rule): remove the protocol's "lost to follow-up" paragraph (incl. its
+    trailing "7.3.1." section-number crumb) and the "Replacement Policy … will not be replaced"
+    paragraph. The withdrawal reasons/bullets above them are kept unchanged."""
+    if not text:
+        return text
+    out = _S933_DROP_RE.sub("", text)
+    out = re.sub(r"(?m)^\s*\d+(?:\.\d+)+\.?\s*$", "", out)        # orphan "7.3.1." line, if split off
+    return re.sub(r"\n{3,}", "\n\n", out).strip()
+
+
 def _population_plan_table_html(synopsis) -> str:
     """§9.3 planned-enrollment summary (synopsis fields only — no fabricated counts)."""
     if synopsis is None:
@@ -745,6 +834,133 @@ def _sec9_match_13nov_enabled() -> bool:
         "1", "true", "yes", "on")
 
 
+def _sec9_summarize_enabled() -> bool:
+    """User rule (Dec-16): collapse the long multi-subsection §9.1 (study design, 9.1.2..9.1.17) and
+    §9.5.1 (measurements, 9.5.1.1..9.5.1.13) protocol lifts into a short 1-2 paragraph summary instead
+    of a slab of nested sub-headings. Default ON; set CSR_SEC9_SUMMARIZE=0 to keep the full lift."""
+    return os.environ.get("CSR_SEC9_SUMMARIZE", "1").strip().lower() in ("1", "true", "yes", "on")
+
+
+# cache: identical source text -> identical summary within a build (avoids repeat LLM calls)
+_SEC9_SUMMARY_CACHE: dict = {}
+
+
+def _split_into_two_paras(text: str) -> str:
+    """Return ``text`` as EXACTLY two paragraphs separated by a blank line. If it already has two
+    or more blank-line blocks, balance them into two by total length; if it is a single block,
+    split at the sentence boundary nearest the midpoint (never mid-sentence / mid-word). Used so a
+    combined-subsection summary reads as two paragraphs regardless of how the LLM formatted it."""
+    text = (text or "").strip()
+    if not text:
+        return text
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", text) if b.strip()]
+    if len(blocks) == 2:
+        return "\n\n".join(blocks)
+    if len(blocks) > 2:
+        total = sum(len(b) for b in blocks)
+        acc, cut = 0, 1
+        for i, b in enumerate(blocks[:-1]):
+            acc += len(b)
+            if acc >= total / 2:
+                cut = i + 1
+                break
+        return " ".join(blocks[:cut]).strip() + "\n\n" + " ".join(blocks[cut:]).strip()
+    # single block -> split at the sentence boundary closest to the midpoint
+    flat = re.sub(r"\s+", " ", blocks[0] if blocks else text).strip()
+    bounds = [m.end() for m in re.finditer(r"[.!?](?:[\"')\]]+)?\s+", flat)]
+    if not bounds:
+        return flat
+    mid = len(flat) / 2.0
+    cut = min(bounds, key=lambda x: abs(x - mid))
+    first, second = flat[:cut].strip(), flat[cut:].strip()
+    if not first or not second:
+        return flat
+    return first + "\n\n" + second
+
+
+def _summarize_section_md(md: str, topic: str, *, max_paras: int = 2) -> str:
+    """Condense a long multi-subsection protocol lift into AT MOST ``max_paras`` connected CSR
+    paragraphs via the LLM. PLANNED content only (no invented results/counts); drops sub-headings,
+    bullets, tables and figures. Returns "" on any failure, so the caller keeps the full lift and
+    nothing is lost. Any inline table/figure markers in the source are preserved by the CALLER, not
+    here. Study-independent."""
+    body = (md or "").strip()
+    if len(body) < 400:               # already short -- nothing to summarise
+        return ""
+    key = (topic, max_paras, hash(body))
+    if key in _SEC9_SUMMARY_CACHE:
+        return _SEC9_SUMMARY_CACHE[key]
+    want = max(2, int(max_paras or 2))
+    out = ""
+    try:
+        import csr_llm_json
+        system = (
+            "You are a senior medical writer condensing one CSR subsection. COMBINE ALL the supplied "
+            f"protocol paragraphs about {topic} and distil their main points into EXACTLY {want} "
+            "paragraphs (~220-320 words total) in clinical CSR register, planning tense, so a reader "
+            "understands the entire subsection from the summary alone. "
+            "CRITICAL -- the paragraphs must read as ONE CONTINUOUS, COHERENT passage, not two "
+            "independent blurbs: paragraph 1 sets up the overall design/approach and leads into "
+            "paragraph 2, which CONTINUES the narrative with the detailed procedures, assessments and "
+            "follow-up; begin paragraph 2 with a natural linking transition. Each fact appears ONCE -- "
+            "never repeat anything already stated in the other paragraph, and do not contradict it. "
+            "PLANNED/DESIGN content ONLY -- never invent results, counts, p-values or statistics, and "
+            "use ONLY design descriptors that appear in the source (e.g. do NOT add 'parallel-group' "
+            "unless the source says so). Preserve the key facts (design, phases, arms, randomisation, "
+            "blinding/crossover, duration, population, and the main assessments/measurements with "
+            "their scales and timepoints). Do NOT output any sub-headings, numbered headings, bullet "
+            "lists, tables or figures -- flowing prose only. "
+            f"Return ONE JSON object with a {want}-item array of paragraph strings that flow together: "
+            "{\"paragraphs\": [\"<paragraph 1>\", \"<paragraph 2>\"]}."
+        )
+        prompt = ("PROTOCOL CONTENT (understand and rephrase; do not copy headings or list markers):\n\n"
+                  + body[:14000])
+        data, _err = csr_llm_json.ask_json(system=system, prompt=prompt, max_tokens=900)
+        cand = ""
+        if data:
+            _paras = data.get("paragraphs")
+            if isinstance(_paras, (list, tuple)):
+                _parts = [str(p).strip() for p in _paras if str(p).strip()]
+                cand = "\n\n".join(_parts)
+            elif isinstance(data.get("summary"), str):
+                cand = data["summary"].strip()
+        if cand:
+            cand = _split_into_two_paras(cand) if want == 2 else cand
+            # guard: a real summary, not an echo of the whole lift or an empty stub
+            if 120 <= len(cand) <= 2800 and len(cand) < len(body):
+                out = cand
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
+    if not out:
+        # DETERMINISTIC fallback — the LLM (free-tier NVIDIA) can fail/return empty mid-build; do NOT
+        # fall back to the FULL multi-subsection lift (dozens of paragraphs) because the user asked for
+        # a combined 2-paragraph summary. Gather the SUBSTANTIVE prose paragraphs (skip headings /
+        # bullets / tables / markers), which for these protocol lifts carry the design & assessment
+        # overview — faithful, no fabrication — then cap and reflow into EXACTLY two paragraphs so the
+        # section is always condensed and readable regardless of LLM availability.
+        _prose = []
+        for _blk in re.split(r"\n\s*\n", body):
+            _b = _blk.strip()
+            if (not _b or _b.startswith("#") or _b.startswith("|")
+                    or re.match(r"^\s*(?:[•●▪◦‣]|[-–]|\*(?!\*)|\d+\.)\s", _b)
+                    or "[[[" in _b or len(_b) < 60):
+                continue
+            _prose.append(re.sub(r"\s+", " ", _b).strip())
+            if len(_prose) >= max(want + 3, 6):     # collect enough to fill two solid paragraphs
+                break
+        if _prose:
+            _joined = "\n\n".join(_prose)
+            # cap at ~two paragraphs' worth, ending on a sentence boundary (never mid-word)
+            _cap = 1900
+            if len(_joined) > _cap:
+                _cut = _joined[:_cap]
+                _m = re.search(r"[.!?)](?=[^.!?]*$)", _cut)      # last sentence-ending punct
+                _joined = (_cut[:_m.end()] if _m else _cut.rsplit(" ", 1)[0]).strip()
+            out = _split_into_two_paras(_joined) if want == 2 else _joined
+    _SEC9_SUMMARY_CACHE[key] = out
+    return out
+
+
 def _content_end_para(index, h_entry):
     """Next heading that ends this section's direct body (first child subsection or sibling)."""
     try:
@@ -772,6 +988,9 @@ def _lift_invest_plan_blocks(protocol_result, soa):
                 _b91.markdown = _dedupe_invest_plan_markdown(_b91.markdown)
                 _b91.markdown = _cb91._strip_schedule_of_events_promo(
                     _cb91._strip_soe_block(_b91.markdown))
+                # Drop the protocol's front-matter index/ToC/signature-outline table UNCONDITIONALLY
+                # (not just when LLM summarization succeeds) so §9.1/§9.2 never show it.
+                _b91.markdown = _strip_structural_noise_tables(_b91.markdown)
                 if _soa_place_table_at_reference() or _sec9_match_13nov_enabled():
                     _b91.markdown = _strip_soa_cross_ref_lines(_b91.markdown)
                     _b91.markdown = _soa_refs_to_inline_marker(_b91.markdown)
@@ -780,8 +999,8 @@ def _lift_invest_plan_blocks(protocol_result, soa):
                 import csr_assembly as _ca_soe
 
                 _ca_soe.merge_soa_invest_plan_footnotes(soa, protocol_result)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         if blocks and soa is not None and _soa_place_table_at_reference():
             import csr_assembly as _ca_m
 
@@ -856,8 +1075,8 @@ def refill_sec9_match_13nov(
             try:
                 doc.Application.ScreenUpdating = False
                 doc.Application.Options.Pagination = False
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
             _replace_between(doc, h["para"], end, html_path)
             placed.append(label)
             print(label, "done", flush=True, file=sys.stderr)
@@ -880,17 +1099,14 @@ def refill_sec9_match_13nov(
     if _inv:
         p92 = _write_tmp_html(_evidence_html(_inv, out_dir, strip_num=True, soa=soa))
         tmp_files.append(p92)
-        if _refill_heading(
+        _refill_heading(
             lambda t: "DISCUSSION OF STUDY DESIGN" in t.upper(),
             p92,
             "9.2 Discussion of Study Design (13 Nov full lift)",
-        ):
-            idx = _heading_index(doc)
-            if soa is not None and getattr(soa, "markdown", ""):
-                if _place_soa_in_section(
-                    doc, idx, lambda t: "DISCUSSION OF STUDY DESIGN" in t.upper(),
-                    soa, out_dir, tmp_files):
-                    placed.append("9.2 (+ Schedule of Events table)")
+        )
+        # SoA is already rendered inline in the lifted plan (p92 was built with soa=soa, which
+        # expands the marker in _inv). Appending it again here produced the duplicate Schedule-of-
+        # Events table in §9.2 -- removed. One copy only.
     else:
         missing.append("9.2 Discussion of Study Design (no protocol lift)")
 
@@ -909,19 +1125,21 @@ def refill_sec9_match_13nov(
         try:
             try:
                 doc.Application.ScreenUpdating = False
-            except Exception:
-                pass
-            _strip_scope = os.environ.get("CSR_STRIP_SIDEHEADING_MARKERS", "7,9").strip()
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
+            _strip_scope = os.environ.get("CSR_STRIP_SIDEHEADING_MARKERS", "7,8,9").strip()
             if _strip_scope:
                 _strip_side_heading_markers(doc, section_prefix=_strip_scope)
             if os.environ.get("CSR_NUMBER_SIDEHEADINGS", "1").strip().lower() in (
                 "1", "true", "yes", "on"):
-                _dec = os.environ.get("CSR_SIDEHEAD_DECIMAL_SECTIONS", "7,9").strip()
+                # §8 objectives -> 8.1/8.2/8.3; §9 design subheads -> 9.1.1 ... ; §7 Introduction
+                # subtopics are left UNNUMBERED (user rule) so §7 is NOT in the decimal scope.
+                _dec = os.environ.get("CSR_SIDEHEAD_DECIMAL_SECTIONS", "8,9").strip()
                 if _dec:
                     _number_side_headings(doc, section_prefix=_dec,
                                           mode="marker", marker_style="decimal")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
     for h_m, h_e_m in (
         (lambda t: "OVERALL STUDY DESIGN AND PLAN" in t.upper(), _study_timing_heading_match),
         (lambda t: "DISCUSSION OF STUDY DESIGN" in t.upper(),
@@ -937,14 +1155,14 @@ def refill_sec9_match_13nov(
         if hb is not None:
             try:
                 _tighten_paras(doc, ha["para"], hb["para"])
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
 
     for f in tmp_files:
         try:
             os.remove(f)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
     return {"placed": placed, "missing": missing}
 
 
@@ -1027,21 +1245,37 @@ def _introduction_html(text: str, figures=None, img_dir=None) -> str:
     import csr_flush_typography as _ft
 
     text = (text or "").strip()
+    _intro_key: str | None = None
+    _use_intro_cache = (
+        not figures
+        and not img_dir
+        and os.environ.get("CSR_INTRO_HTML_CACHE", "1").strip().lower() not in ("0", "false", "no", "off")
+    )
+    if _use_intro_cache:
+        _intro_key = hashlib.sha256(text.encode("utf-8", errors="replace")).hexdigest()[:28]
+        hit = _INTRO_HTML_CACHE.get(_intro_key)
+        if hit is not None:
+            return hit
     try:
         import csr_protocol_ref_scrub as _prs
 
         text = _prs.scrub_protocol_section_refs(text)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     # Production-grade QA: Claude (senior medical writer) repairs extraction / alignment / grammar
     # defects in this section's narrative while preserving the verbatim wording and every number.
     # Gated + cached + a strict no-op when disabled, so normal builds are unchanged.
     try:
         import csr_claude_review as _rev
-        if _rev.enabled():
+        _skip_in_word = (
+            _WORD_FILL_ACTIVE
+            and os.environ.get("CSR_SKIP_REVIEW_IN_WORD", "1").strip().lower()
+            not in ("0", "false", "no", "off")
+        )
+        if _rev.enabled() and not _skip_in_word:
             text = _rev.review_cleanup("section narrative", text) or text
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     parts = []
     placed_figs = set()
     fig_list = list(figures or [])
@@ -1086,8 +1320,8 @@ def _introduction_html(text: str, figures=None, img_dir=None) -> str:
                         src = "file:///" + fp.replace("\\", "/")
                         parts.append(f"<p style='margin:8pt 0 2pt;text-align:left;'>"
                                      f"<img src='{src}' style='max-width:100%;'/></p>")
-                    except Exception:
-                        pass
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
                 if cap_clean:
                     parts.append(f"<p style='margin:0 0 8pt;text-align:left;font-size:9pt;'>"
                                  f"<i>{_esc(cap_clean)}</i></p>")
@@ -1150,24 +1384,281 @@ def _introduction_html(text: str, figures=None, img_dir=None) -> str:
             parts.append(f"<p style='margin:0 0 8pt;text-align:left;font-size:9pt;'>"
                          f"<i>{_esc(cap)}</i></p>")
     inner = "".join(parts) or "<p style='margin-left:0;text-align:left;'><i>Not stated in the protocol.</i></p>"
-    return _wrap(_ft.wrap_flush_stack(inner))
+    rendered = _wrap(_ft.wrap_flush_stack(inner))
+    if _intro_key is not None:
+        _INTRO_HTML_CACHE[_intro_key] = rendered
+    return rendered
+
+
+# ================================================================================================
+# Dec-18 USER RULE — only TWO tables come from the Protocol/SAP: the SYNOPSIS and the SCHEDULE OF
+# EVENTS. Every other Protocol/SAP table that a subsection needs is rendered as a PARAGRAPH that
+# conveys the table's entire content; all other CSR tables come from the TLF only (§14 = TLF only).
+# Disable with CSR_SOURCE_TABLES_AS_PROSE=0.
+# ================================================================================================
+_SRC_PAGE_TYPE: dict = {}            # combined-PDF page number -> "protocol" | "sap" | "publication"
+_TABLE_PROSE_CACHE: dict = {}
+_TABLE_PROSE_EMITTED: set = set()    # converted TLF-item tables already placed in this export
+_TABLE_PROSE_CACHE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                       "csr_tool", "_table_prose_cache.json")
+
+
+def _table_prose_enabled() -> bool:
+    return os.environ.get("CSR_SOURCE_TABLES_AS_PROSE", "1").strip().lower() not in (
+        "0", "false", "no", "off")
+
+
+def _set_source_page_types(protocol_result) -> None:
+    """Map each page of the (combined) source PDF to its document type (publication/TLF, protocol,
+    SAP) from running headers -- same segmentation §15/§16 uses. Resets per-export state."""
+    _SRC_PAGE_TYPE.clear()
+    _TABLE_PROSE_EMITTED.clear()
+    if not _TABLE_PROSE_CACHE:
+        try:
+            import json as _js
+            with open(_TABLE_PROSE_CACHE_PATH, encoding="utf-8") as _fh:
+                _TABLE_PROSE_CACHE.update(_js.load(_fh))
+        except Exception:
+            pass
+    if protocol_result is None or not _table_prose_enabled():
+        return
+    try:
+        import csr_s15_s16 as _s1516
+        for seg in _s1516.segment_documents(_s1516._page_texts([protocol_result])):
+            for pno in range(int(seg["first"]), int(seg["last"]) + 1):
+                _SRC_PAGE_TYPE[pno] = seg["type"]
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export source page types")
+
+
+def _md_grid(md: str):
+    """(header_cells, data_rows) of the first markdown pipe table in `md`."""
+    rows = []
+    for ln in (md or "").splitlines():
+        s = ln.strip()
+        if not s.startswith("|"):
+            if rows:
+                break
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if cells and all(set(c) <= set(":- ") for c in cells):
+            continue
+        rows.append(cells)
+    if not rows:
+        return [], []
+    return rows[0], rows[1:]
+
+
+def _is_source_doc_table(it) -> bool:
+    """True when a table item is a PROTOCOL/SAP table (rendered as prose under the Dec-18 rule), or a
+    TLF-document DEFINITION table with no results (e.g. the CTCAE 'Grade | Description' scale).
+    Numbered TLF results tables ('Table S1'...) are never converted."""
+    if not _table_prose_enabled() or it is None:
+        return False
+    name = (getattr(it, "name", "") or "").strip()
+    if re.match(r"(?i)^table\s+s\d+", name):
+        return False
+    src = (getattr(it, "source", "") or "").lower()
+    if src in ("protocol", "sap"):
+        return True
+    m = re.match(r"^tlf_(\d+)_", getattr(it, "key", "") or "")
+    if m and _SRC_PAGE_TYPE.get(int(m.group(1))) in ("protocol", "sap"):
+        return True
+    hdr, rows = _md_grid(getattr(it, "markdown", "") or "")
+    if len(hdr) == 2 and hdr[1].strip().lower() in ("description", "definition") and rows:
+        try:
+            import csr_assembly as _ca_rd
+            if not _ca_rd._has_result_data(it):
+                return True
+        except Exception:
+            return True
+    return False
+
+
+def _clean_cell(c: str) -> str:
+    c = re.sub(r"<br\s*/?>", " ", c or "", flags=re.I)
+    c = c.replace("**", "")
+    c = re.sub(r"^[•●▪◦‣\-–*]\s*", "", c.strip())
+    c = re.sub(r"\s*[•●▪]\s*", "; ", c)
+    return re.sub(r"\s+", " ", c).strip(" ;")
+
+
+def _table_title(name: str) -> str:
+    t = re.sub(r"(?i)^table\s*\d*(?:[A-Z](?=[\s:.\-]))?\s*[:.\-]?\s*", "", (name or "").strip())
+    t = re.sub(r"(?i)^table\s*\d+\s*", "", t)          # "Table 3Table 3 below …" doubling
+    t = t.strip(" :.")
+    # a sentence fragment captured as the "title" ("… below summaries the ICEs …") is not a title
+    if re.search(r"(?i)\b(?:below|above|shows?|presents?|summari[sz]es?)\b", t) or len(t) > 90:
+        return ""
+    return t
+
+
+def _table_prose_deterministic(md: str, name: str = "", footnote: str = "") -> str:
+    """Faithful row-by-row prose: every cell value appears, nothing added."""
+    hdr, rows = _md_grid(md)
+    hdr = [_clean_cell(h) for h in hdr]
+    # A 2-column key/value table whose FIRST row is data ("Product Name: | Deucrictibant soft
+    # capsule") has no real header -> treat that row as data.
+    if len(hdr) == 2 and hdr[0].endswith(":"):
+        rows = [hdr] + list(rows)
+        hdr = ["", ""]
+    sents = []
+    for r in rows:
+        cells = [_clean_cell(c) for c in r]
+        if not any(cells):
+            continue
+        label = cells[0]
+        rest = []
+        for j, v in enumerate(cells[1:], 1):
+            if not v:
+                continue
+            h = hdr[j] if j < len(hdr) else ""
+            _hl = (h[0].lower() + h[1:]) if (h and not (len(h) > 1 and h[1].isupper())) else h
+            rest.append(f"{_hl}: {v}" if h else v)
+        if len(hdr) == 2 and re.match(r"^[\dIVX]+[a-z]?$", label) and hdr[0]:
+            label = f"{hdr[0]} {label}"
+        if label and rest:
+            sents.append(f"{label.rstrip(':')} – " + "; ".join(rest))
+        elif label or rest:
+            sents.append(label or "; ".join(rest))
+    if not sents:
+        return ""
+    title = _table_title(name)
+    lead = f"{title[0].upper() + title[1:]}: " if title and len(title) > 3 and "|" not in title else ""
+    text = lead + ". ".join(s.rstrip(".") for s in sents) + "."
+    fn = re.sub(r"\s+", " ", re.sub(r"(?i)^\s*table\s+footnotes?\s*:?", "", footnote or "")).strip()
+    fn = re.sub(r"^\*+\s*", "", fn)
+    fn = re.sub(r"\s*[•●▪]\s*", " ", fn)
+    if fn:
+        text += " " + fn
+    text = re.sub(r"(?<=\w)\*+", "", text)                      # footnote reference marks
+    text = re.sub(r"(.{20,}?)\1", r"\1", text)                   # extraction-doubled phrase
+    return re.sub(r"\s{2,}", " ", text).strip()
+
+
+def _prose_is_faithful(prose: str, md: str, footnote: str = "") -> bool:
+    """Every number and >=80% of the content words of the table (and footnote) appear in `prose`."""
+    hdr, rows = _md_grid(md)
+    src = " ".join(" ".join(r) for r in [hdr] + rows) + " " + (footnote or "")
+    low = (prose or "").lower()
+    # list enumerators ("• 1. Proportion …", " 3. Time to …") are layout, not data
+    src_nums = re.sub(r"(?:^|(?<=[\s•|]))\d{1,2}[.)](?=\s)", " ", src)
+    for num in set(re.findall(r"\d+(?:[.,·]\d+)?", src_nums)):
+        if num not in low:
+            return False
+    words = {w.lower()[:6] for w in re.findall(r"[A-Za-z][A-Za-z\-]{3,}", src)}
+    if not words:
+        return True
+    hit = sum(1 for w in words if w in low)
+    return hit / len(words) >= 0.8
+
+
+def _table_prose_text(md: str, name: str = "", footnote: str = "") -> str:
+    """ONE paragraph conveying the table's ENTIRE content (LLM, fidelity-checked; deterministic
+    fallback). Cached in memory and on disk (csr_tool/_table_prose_cache.json)."""
+    key = hashlib.sha256(f"{name}\n{md}\n{footnote}".encode("utf-8", "replace")).hexdigest()[:32]
+    if key in _TABLE_PROSE_CACHE:
+        return _TABLE_PROSE_CACHE[key]
+    out = ""
+    if os.environ.get("CSR_TABLE_PROSE_LLM", "1").strip().lower() not in ("0", "false", "no", "off") \
+            and len(md or "") <= 6000:
+        try:
+            import csr_llm_json
+            system = (
+                "You are a senior medical writer. Convert the supplied protocol/SAP TABLE into ONE "
+                "flowing paragraph in clinical-study-report register that conveys the table's ENTIRE "
+                "content: every row and every cell value, keeping all numbers, terms, conditions and "
+                "qualifiers exactly as written, plus any footnote content. Do NOT add, infer, "
+                "interpret, summarise away or omit anything. Express every value in its correct "
+                "relationship to its COLUMN HEADING, written as natural connected sentences (never a "
+                "copy of the cells strung together), and never change what a value means or introduce "
+                "a grouping or category that is not in the source. If the extracted cells are "
+                "split or interleaved, reconstruct the original rows faithfully from the content. Do NOT "
+                "mention 'table', 'footnote', rows or columns; no bullets, no headings. "
+                "Return JSON: {\"paragraph\": \"...\"}.")
+            prompt = (f"TABLE TITLE: {_table_title(name) or '(none)'}\n\nTABLE (markdown):\n{md}\n\n"
+                      f"FOOTNOTES:\n{footnote or '(none)'}")
+            _system_b = system.replace(
+                "Return JSON:",
+                "Pattern for a multi-column row: 'For <first-column value>, the <column-2 heading> "
+                "<column-2 value>, and the <column-3 heading> <column-3 value>.' -- use the REAL values "
+                "and headings, and keep every value complete (full names, full conditions). Return JSON:")
+            for _attempt, _sys in enumerate((system, _system_b, system)):  # first FAITHFUL one wins
+                data, _err = csr_llm_json.ask_json(system=_sys, prompt=prompt, max_tokens=1400)
+                cand = str((data or {}).get("paragraph") or "").strip()
+                # never refer to the source layout ("The footnote clarifies that …") or keep marks
+                cand = re.sub(r"(?i)\b(?:the\s+)?(?:table\s+)?footnotes?\s+(?:also\s+)?"
+                              r"(?:clarif|specif|stat|not|indicat|explain)\w*\s+(?:that\s+)?", "", cand)
+                cand = re.sub(r"(?<=\w)\*+", "", cand)
+                cand = re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), cand)
+                if cand and _prose_is_faithful(cand, md, footnote):
+                    out = re.sub(r"\s+", " ", cand)
+                    break
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export table prose")
+    if not out:
+        out = _table_prose_deterministic(md, name, footnote)
+    _TABLE_PROSE_CACHE[key] = out
+    try:
+        import json as _js
+        os.makedirs(os.path.dirname(_TABLE_PROSE_CACHE_PATH), exist_ok=True)
+        with open(_TABLE_PROSE_CACHE_PATH, "w", encoding="utf-8") as _fh:
+            _js.dump(_TABLE_PROSE_CACHE, _fh, ensure_ascii=False)
+    except Exception:
+        pass
+    return out
+
+
+def _source_table_prose_html(it) -> str:
+    """Prose block replacing a protocol/SAP table item; '' when this table was already converted
+    earlier in the export (the same source table is never explained twice)."""
+    md = getattr(it, "markdown", "") or ""
+    sig = hashlib.sha256(md.encode("utf-8", "replace")).hexdigest()[:24]
+    if sig in _TABLE_PROSE_EMITTED:
+        return ""
+    _TABLE_PROSE_EMITTED.add(sig)
+    txt = _table_prose_text(md, getattr(it, "name", "") or "",
+                            getattr(it, "footnote", "") or "")
+    return _introduction_html(txt) if txt else ""
 
 
 def _tlf_html(items, *, tag_home_subsection: bool = False) -> str:
-    """v4.1 inline table block: bold name → summary → verbatim table → italic caption."""
+    """v4.1 inline table block: bold name → summary → verbatim table → italic caption.
+    Protocol/SAP tables (Dec-18 rule) are rendered as a prose paragraph instead."""
     import csr_tlf_render_v4 as _v4
 
-    return _v4.render_tables_html_v4(
-        items,
-        grid_html=_grid_html_from_md,
-        esc=_esc,
-        wrap=_wrap,
-        tag_home=tag_home_subsection,
-    )
+    def _v4r(group):
+        return _v4.render_tables_html_v4(
+            group,
+            grid_html=_grid_html_from_md,
+            esc=_esc,
+            wrap=_wrap,
+            tag_home=tag_home_subsection,
+        )
+
+    items = list(items or [])
+    if not any(_is_source_doc_table(i) for i in items):
+        return _v4r(items)
+    parts, grp = [], []
+    for it in items:
+        if _is_source_doc_table(it):
+            if grp:
+                parts.append(_html_body_only(_v4r(grp)))
+                grp = []
+            ph = _source_table_prose_html(it)
+            if ph:
+                parts.append(_html_body_only(ph))
+        else:
+            grp.append(it)
+    if grp:
+        parts.append(_html_body_only(_v4r(grp)))
+    return _wrap("".join(parts)) if parts else ""
 
 
 _TLF_HTML_CACHE: dict[str, str] = {}
 _WORD_FILL_PROF: dict[str, float] | None = None
+_WORD_FILL_ACTIVE: bool = False
+_INTRO_HTML_CACHE: dict[str, str] = {}
 
 
 def _tlf_html_cache_enabled() -> bool:
@@ -1194,7 +1685,7 @@ def _tlf_item_cache_key(it, *, tag_home_subsection: bool) -> str:
 
 def _tlf_html_cached(it, *, tag_home_subsection: bool = False) -> str:
     """Render one TLF block; cache by grid + summary so Rebuild CSR skips heavy HTML regen."""
-    if not _tlf_html_cache_enabled():
+    if not _tlf_html_cache_enabled() or _is_source_doc_table(it):
         return _tlf_html([it], tag_home_subsection=tag_home_subsection)
     key = _tlf_item_cache_key(it, tag_home_subsection=tag_home_subsection)
     hit = _TLF_HTML_CACHE.get(key)
@@ -1208,6 +1699,62 @@ def _tlf_html_cached(it, *, tag_home_subsection: bool = False) -> str:
     if prof is not None:
         prof["tlf_html_cache_miss"] = prof.get("tlf_html_cache_miss", 0) + 1
     return html_out
+
+
+def _sync_tlf_home_sections_export(items, bundles) -> None:
+    """Tag TLF items with router home subsection when semantic bundles exist."""
+    if not items or not bundles:
+        return
+    try:
+        import csr_content_contracts as _cc
+
+        titles = {h[0]: h[1] for h in _cc.CSR_HEADINGS}
+    except Exception:
+        titles = {}
+    by_key = {_tkey_safe(it): it for it in items}
+    for sec, bnd in bundles.items():
+        for t in getattr(bnd, "selected_tables", []) or []:
+            it = by_key.get(_tkey_safe(t))
+            if it is None:
+                continue
+            it.section = str(sec)
+            it.section_name = titles.get(str(sec), getattr(it, "section_name", "") or "")
+
+
+def warm_export_caches_before_word(
+    tlf_items,
+    section_bundles=None,
+    *,
+    on_build_phase=None,
+) -> int:
+    """Pre-Word COM: TLF HTML cache warm + bundle tagging (hoists heavy prep out of the COM session)."""
+    if os.environ.get("CSR_PREFETCH_BEFORE_WORD", "1").strip().lower() in ("0", "false", "no", "off"):
+        return 0
+    items = list(tlf_items or [])
+    bundles = dict(section_bundles or {})
+    _sync_tlf_home_sections_export(items, bundles)
+    warmed = 0
+    total = max(1, len(items))
+    for i, it in enumerate(items):
+        try:
+            if _is_source_doc_table(it):
+                # Dec-18 rule: precompute the prose for a protocol/SAP table (fills the prose cache
+                # OUTSIDE the Word session) WITHOUT marking it placed -- the real placement renders it.
+                _table_prose_text(getattr(it, "markdown", "") or "", getattr(it, "name", "") or "",
+                                  getattr(it, "footnote", "") or "")
+                warmed += 1
+                continue
+            _tlf_html_cached(it, tag_home_subsection=False)
+            _tlf_html_cached(it, tag_home_subsection=True)
+            warmed += 1
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+        if on_build_phase and (i % 8 == 0 or i + 1 == len(items)):
+            try:
+                on_build_phase(f"Prefetching TLF HTML ({i + 1}/{len(items)})…", 0.08 + 0.06 * (i / total))
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
+    return warmed
 
 
 def _sap_html(items, img_dir=None) -> str:
@@ -1240,8 +1787,8 @@ def _sap_html(items, img_dir=None) -> str:
                         src = "file:///" + fp.replace("\\", "/")
                         parts.append(f"<p style='margin:6pt 0;'><img src='{src}' "
                                      f"style='max-width:100%;'/></p>")
-                    except Exception:
-                        pass
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
                 else:
                     parts.append(f"<p style='margin:6pt 0;'>{block}</p>")
                 continue
@@ -1252,7 +1799,14 @@ def _sap_html(items, img_dir=None) -> str:
                 parts.append(f"<p style='margin:8pt 0 3pt;font-weight:bold;"
                              f"font-size:{size};'>{_md(m.group(2))}</p>")
             elif block.lstrip().startswith("|") and "\n" in block:
-                # a Markdown pipe table (a SAP table) -> name -> summary -> table -> caption
+                # a Markdown pipe table (a SAP table). Dec-18 rule: SAP tables are rendered as a
+                # prose paragraph conveying the whole table (CSR_SOURCE_TABLES_AS_PROSE=0 restores).
+                if _table_prose_enabled() and not _is_structural_noise_table(block):
+                    _g, _tr = _split_pipe_table_block(block)
+                    _pt = _table_prose_text(_g or block, "", _tr)
+                    if _pt:
+                        parts.append(_html_body_only(_introduction_html(_pt)))
+                        continue
                 parts.append(_wrap_md_table(block))   # name -> summary -> table -> caption (no Source line)
             elif _BULLET_LINE_RE.search(block):
                 # One or MORE bullet lines -> each bullet on its OWN line (was flattened into one
@@ -1333,6 +1887,74 @@ def _split_pipe_table_block(block: str) -> tuple[str, str]:
     return "\n".join(table_lines).strip(), "\n".join(foot_lines).strip()
 
 
+def _is_structural_noise_table(md: str, name: str = "") -> bool:
+    """True when a 'table' is really a document-structure artifact, not study data: a Table of
+    Contents, List of Tables, signature-page outline, or a 'Section | Description/Reference/Title'
+    meta-table. These leak out of the protocol's own front/back matter and must never be placed as
+    CSR data tables. Conservative on purpose — only unambiguous structural signatures match, so real
+    data tables (demographics, SoA, abbreviations, endpoints, country counts) are never dropped."""
+    if not md or "|" not in md:
+        return False
+    rows: list[list[str]] = []
+    for line in md.splitlines():
+        s = line.strip()
+        if not s.startswith("|"):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if cells and all(set(c) <= set(":- ") for c in cells):  # markdown separator row
+            continue
+        rows.append(cells)
+    if not rows:
+        return False
+    header = [c.lower() for c in rows[0]]
+    hjoin = " | ".join(header)
+    col0 = [r[0] for r in rows[1:8] if r and r[0]]
+    col0_low = [c.lower() for c in col0]
+    # 1) signature-page outline
+    if "sponsor signature" in hjoin or ("signature" in hjoin and "page" in hjoin):
+        return True
+    # 2) Table of Contents / List of Tables: a page-number column
+    if any(h.startswith("page") for h in header) or "table title" in hjoin:
+        return True
+    # 3) 'Section | Description/Reference/Title' structural meta-table
+    if header and header[0] == "section" and any(
+            h in ("description", "reference", "title") or h.startswith("title")
+            for h in header[1:]):
+        return True
+    # 4) first column is multi-level dotted section numbers (ToC body: 12.3., 12.4.1., ...)
+    if sum(1 for c in col0 if re.match(r"^\d+\.\d+", c)) >= 3:
+        return True
+    # 5) List-of-Tables body: first column is 'Table S1', 'Table 1:', ...
+    if sum(1 for c in col0_low if re.match(r"^table\s+s?\d", c)) >= 3:
+        return True
+    return False
+
+
+def _strip_structural_noise_tables(md: str) -> str:
+    """Remove any document-structure pipe-table (ToC / List of Tables / signature-page outline /
+    'Section|Title|Page' index) embedded in a lifted markdown block, keeping the surrounding prose.
+    Used so §9.1/§9.2 never show the protocol's front-matter index table even on the full-lift path
+    (i.e. independent of whether LLM summarization ran)."""
+    if not md or "|" not in md:
+        return md
+    lines = md.splitlines()
+    out: list[str] = []
+    i, n = 0, len(lines)
+    while i < n:
+        if lines[i].strip().startswith("|"):
+            j = i
+            while j < n and lines[j].strip().startswith("|"):
+                j += 1
+            block = "\n".join(lines[i:j])
+            if not _is_structural_noise_table(block):
+                out.extend(lines[i:j])          # keep genuine data tables untouched
+            i = j
+        else:
+            out.append(lines[i])
+            i += 1
+    return "\n".join(out)
+
+
 def _wrap_md_table(
     block: str,
     *,
@@ -1351,13 +1973,17 @@ def _wrap_md_table(
     grid, trailing = _split_pipe_table_block(block)
     if not grid:
         grid = block
+    # Drop document-structure artifacts (ToC, List of Tables, signature outline, Section|Description
+    # meta-tables) that leak out of the protocol's front/back matter — never a CSR data table.
+    if _is_structural_noise_table(grid, name):
+        return ""
     foot = (caption or trailing).strip()
     try:
         import csr_protocol_ref_scrub as _prs
 
         foot = _prs.scrub_protocol_section_refs(foot)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     summ = (summary or "").strip() or _md_table_summary(grid, foot)
     out = [f"<p style='{_v4.P_TABLE_TITLE}'>{_esc(name)}</p>"]
     if summ:
@@ -1409,8 +2035,8 @@ def _render_md_block(
                 src = "file:///" + fp.replace("\\", "/")
                 parts.append(f"<p style='margin:6pt 0;'><img src='{src}' "
                              f"style='max-width:100%;'/></p>")
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         else:
             parts.append(f"<p style='margin:6pt 0;'>{block}</p>")
         return
@@ -1446,7 +2072,16 @@ def _render_md_block(
             sty = _ft.stack_p(f"margin-top:8pt;margin-bottom:3pt;font-weight:bold;font-size:{size};")
             parts.append(f"<p style='{sty}'>{_esc(title)}</p>")
     elif block.lstrip().startswith("|") and "\n" in block:
-        parts.append(_wrap_md_table(block, name=table_title or "Table"))
+        # Dec-18 rule: a table lifted from the protocol/SAP text is rendered as a prose paragraph
+        # conveying the whole table (the SoA has its own renderer and stays a table).
+        _pt = ""
+        if _table_prose_enabled() and not _is_structural_noise_table(block):
+            _g, _tr = _split_pipe_table_block(block)
+            _pt = _table_prose_text(_g or block, table_title or "", _tr)
+        if _pt:
+            parts.append(_html_body_only(_introduction_html(_pt)))
+        else:
+            parts.append(_wrap_md_table(block, name=table_title or "Table"))
     elif _BULLET_LINE_RE.search(block):
         # One or MORE bullet lines in this block -> render each bullet on its own line. If the
         # block opens with intro prose before the first bullet, that first segment stays prose.
@@ -1472,8 +2107,8 @@ def _objectives_html(markdown: str, img_dir=None) -> str:
     try:
         import csr_section_integrity as _si_obj
         markdown = _si_obj.repair_objectives_md(markdown or "")
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     parts: list[str] = []
     for blk in re.split(r"\n\s*\n", markdown or ""):
         blk = blk.strip()
@@ -1560,6 +2195,44 @@ def _sample_size_text(result) -> str:
     if tail:
         para += " " + re.sub(r"\s+", " ", tail.group(0)).strip()
     return para
+
+
+def _missing_data_text(result) -> str:
+    """Extract the protocol/SAP's PLANNED handling of dropouts / missing data (imputation rules,
+    intercurrent-event strategy, treatment-failure conventions) for CSR §11.5.2.1, so that section is
+    not left as "Not Applicable" when the source actually specifies a method. Returns "" if none is
+    found. Nothing is invented -- only the source's own sentences are reported."""
+    try:
+        import fitz
+        raw = getattr(result, "pdf_bytes", None)
+        if not raw:
+            return ""
+        doc = fitz.open(stream=raw, filetype="pdf")
+        text = "\n".join((doc[i].get_text("text") or "") for i in range(doc.page_count))
+        doc.close()
+    except Exception:
+        return ""
+    text = re.sub(r"\s+", " ", text)
+    out: list[str] = []
+    for pat in (
+        r"if the status[^.]{0,220}?excluded from the analysis\.",
+        r"For attacks that used conventional on-demand[^.]{0,220}?treatment failure\.",
+        r"for attacks with missing value of pre-treatment[^.]{0,320}?(?:missing pre-treatment [A-Za-z-]+|from the models)\.",
+        r"imputation was performed by[^.]{0,260}?\.",
+        r"The intercurrent event \(ICE\)[^.]{0,220}?study drug\.",
+        r"Composite variable strategy[^.]{0,180}?(?:primary )?endpoint\.",
+    ):
+        mm = re.search("(?i)" + pat, text)
+        if mm:
+            s = re.sub(r"\s+", " ", mm.group(0)).strip()
+            if s and s[0].islower():
+                s = s[0].upper() + s[1:]
+            if s and s not in out:
+                out.append(s)
+    if not out:
+        return ""
+    return ("As planned in the protocol and statistical analysis plan, dropouts and missing data were "
+            "handled as follows. " + " ".join(out))
 
 
 def _study_population_lead(result) -> str:
@@ -1730,8 +2403,8 @@ def _emit_text(text: str, parts: list, bullet: bool) -> None:
         import csr_protocol_ref_scrub as _prs
 
         text = _prs.scrub_protocol_section_refs(text)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     if not text.strip():
         return
     _raw = [s.strip() for s in _ENUM_SPLIT_RE.split(text) if s.strip()]
@@ -1802,6 +2475,34 @@ def _render_md_with_soa_markers(
             parts.append(_soa_html(soa, img_dir, wrap=False))
 
 
+def _drop_table_dup_preamble(md: str) -> str:
+    """When a lifted block carries a markdown table preceded by a garbled text-layer DUMP of the very
+    same cells (the region's raw text read in visual order -- e.g. "Investigational Product Product
+    Name: Dosage Form: White, oval, soft capsule …" above the clean §9.4.2 IP table), drop the
+    duplicate dump while KEEPING a "Table N:" caption line and any genuine intro prose. A line is a
+    dump only when ≥70% of its word tokens also appear in the table's own cells."""
+    if "|" not in (md or ""):
+        return md
+    lines = md.split("\n")
+    ti = next((i for i, l in enumerate(lines) if l.lstrip().startswith("|")), None)
+    if not ti:                                   # no table, or table already first -> nothing to do
+        return md
+    pre, table = lines[:ti], lines[ti:]
+    cell_tokens = set(re.findall(r"[a-z0-9]+", " ".join(table).lower()))
+    if not cell_tokens:
+        return md
+    kept: list[str] = []
+    for ln in pre:
+        s = ln.strip()
+        if not s or re.match(r"(?i)^#{0,6}\s*(?:table|listing|figure)\b", s):
+            kept.append(ln); continue           # keep blanks and a Table/Figure caption line
+        toks = re.findall(r"[a-z0-9]+", s.lower())
+        if toks and sum(1 for t in toks if t in cell_tokens) / len(toks) >= 0.7:
+            continue                             # a near-duplicate of the table's cells -> drop
+        kept.append(ln)
+    return "\n".join(kept + table)
+
+
 def _evidence_html(
     blocks,
     img_dir=None,
@@ -1826,8 +2527,8 @@ def _evidence_html(
             import csr_protocol_ref_scrub as _prs
 
             md = _prs.scrub_protocol_section_refs(md)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         for old, new in (relabel or []):
             md = _relabel_md(md, old, new)
         if renumber is not None:
@@ -1835,6 +2536,7 @@ def _evidence_html(
             md = _renumber_md(md, base, counters)
         elif strip_num:
             md = _strip_num_md(md)
+        md = _drop_table_dup_preamble(md)
         for blk in md.split("\n\n"):
             head = blk.strip()
             if head.startswith("#"):
@@ -1941,6 +2643,36 @@ def _figure_text_unusable(f) -> bool:
         r"does not (?:show|contain) any|nothing to (?:show|explain)", txt))
 
 
+_FIG_NODATA_MARKERS = re.compile(
+    r"(?is)\b("
+    r"no numeric results?"
+    r"|(?:were|was|are|is|been) not supplied"
+    r"|not (?:available|supplied|provided) (?:from|in) the (?:supplied\s+)?(?:text|source|figure|panel)"
+    r"|no results? can be (?:reported|drawn|determined)"
+    r"|cannot be (?:drawn|reported|determined|calculated|interpreted) from (?:this|the)\s+(?:source|supplied|text|figure)"
+    r"|from this source alone"
+    r"|the figure panel and its values were not"
+    r"|no (?:quantitative\s+)?(?:data|values?|results?|estimates?)\s+(?:are|were|is|was)\s+(?:available|supplied|provided)"
+    # the "can't read the image" family (AMRA Figure 4): "The picture itself is not available to
+    # read, so no specific results can be described from it. It was meant/intended to show ..."
+    r"|(?:picture|image|figure|panel|plot)(?:\s+itself)?\s+(?:is|was|were|are)\s+not\s+available\s+to\s+read"
+    r"|no\s+specific\s+results?\s+can\s+be\s+(?:described|reported|drawn|determined)"
+    r"|(?:was|were|is|are)\s+(?:intended|meant|designed)\s+to\s+(?:show|present|display|illustrate)"
+    r")\b")
+
+
+def _strip_fig_nodata_disclaimer(text: str) -> str:
+    """Drop boilerplate "no numeric values were supplied / cannot be drawn from this source / no
+    result can be reported" sentences from a figure's narrative (user rule: when a figure carries no
+    numbers, just describe the figure — do not stamp a quantitative-data disclaimer on it). Only whole
+    sentences that match a no-data marker are removed; genuine description sentences are kept."""
+    if not text:
+        return text
+    sents = re.split(r"(?<=[.!?])\s+", text.strip())
+    kept = [s for s in sents if s.strip() and not _FIG_NODATA_MARKERS.search(s)]
+    return re.sub(r"[ \t]{2,}", " ", " ".join(kept)).strip()
+
+
 def _figures_html(figures, img_dir=None) -> str:
     """v4.1 §14 figures: bold name → description → image → italic caption. Figures whose image failed
     to render (near-black) or whose explanation says the image is blank are SKIPPED, not placed."""
@@ -1956,6 +2688,14 @@ def _figures_html(figures, img_dir=None) -> str:
 
     parts: list = []
     for i, f in enumerate(figures):
+        # Strip the "no numeric data available" disclaimer from every narrative field before render.
+        for _fa in ("para1", "para2", "short_explanation", "layman", "key_takeaway", "explanation"):
+            try:
+                _fv = getattr(f, _fa, None)
+                if isinstance(_fv, str) and _fv.strip():
+                    setattr(f, _fa, _strip_fig_nodata_disclaimer(_fv))
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         # A PROTOCOL explanatory figure (study-design schematic etc.) with a real, non-black image is
         # ALWAYS shown — never dropped on the strength of its vision explanation text (which can be
         # unreliable for a full-page schematic). Other figures still drop on a black/blank flag.
@@ -1979,12 +2719,31 @@ def _figures_html(figures, img_dir=None) -> str:
                     fh.write(_raw)
                 src = "file:///" + fp.replace("\\", "/")
                 import csr_tlf_render_v4 as _v4m
+                # Word's HTML importer IGNORES max-width and sizes an image to its native pixels/96dpi
+                # (a 1700px schematic -> 17.7in, overflowing the page). The post-import COM fit pass can
+                # silently no-op at end-of-export (InlineShapes glitch), so cap the size HERE with an
+                # EXPLICIT width/height (which Word honours) computed from the PNG's native dimensions,
+                # preserving aspect ratio and never exceeding the portrait usable width (468pt = 6.5in).
+                _dim = ""
+                try:
+                    import struct as _st
+                    if _raw[:8] == b"\x89PNG\r\n\x1a\n":
+                        _wpx, _hpx = _st.unpack(">II", _raw[16:24])
+                        if _wpx > 0 and _hpx > 0:
+                            _wpt = _wpx * 0.75                 # px -> pt at 96 dpi
+                            _hpt = _hpx * 0.75
+                            if _wpt > 468.0:                   # scale down to usable portrait width
+                                _hpt *= 468.0 / _wpt
+                                _wpt = 468.0
+                            _dim = f"width:{_wpt:.1f}pt;height:{_hpt:.1f}pt;"
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
                 img_tag = (
                     f"<p style='{_v4m.P_MEDIA}'><img src='{src}' "
-                    f"style='max-width:100%;display:block;margin:0;padding:0;'/></p>"
+                    f"style='{_dim}max-width:100%;display:block;margin:0;padding:0;'/></p>"
                 )
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         parts.append(_v4.render_figure_block_v4(f, i, esc=_esc, img_html=img_tag))
         # Plain-language (layman) explanation -- a labelled block below the figure so a non-expert
         # reader gets the takeaway in simple terms (master-prompt rule). Rendered only when present.
@@ -2011,6 +2770,175 @@ def _figures_html(figures, img_dir=None) -> str:
     return _wrap("".join(parts)) if parts else ""
 
 
+def _grouped_header_rows(head):
+    """Detect a 2-level grouped column header that extraction FLATTENED into one row (the group
+    label repeated as a prefix on each sub-column, e.g. "Primary efficacy analysis set* Deucrictibant
+    (A=88)" | "Primary efficacy analysis set* Placebo (A=88)" | "All participants … treated attack†
+    Deucrictibant (A=101)" | …). Returns a list of (start_col, end_col, group_prefix) runs for a
+    reconstructed 2-row header, or None when no such grouping is present (so ordinary tables are left
+    exactly as-is). A run is a GROUP only when >=2 adjacent columns share a >=2-word common prefix and
+    each keeps a non-empty, distinct suffix -- a deliberately tight gate to avoid regrouping normal
+    tables. Study-independent."""
+    n = len(head)
+    if n < 4:                                # need col0 + at least one 2-column group
+        return None
+
+    def _wp(words_a, b):                     # common WORD prefix of a word-list and a string
+        out = []
+        for x, y in zip(words_a, (b or "").split()):
+            if x == y:
+                out.append(x)
+            else:
+                break
+        return out
+
+    runs = []
+    found = False
+    j = 1                                    # column 0 is the row-label stub
+    while j < n:
+        pref = (head[j] or "").split()
+        k = j
+        while k + 1 < n:
+            cp = _wp(pref, head[k + 1])
+            nxt = (head[k + 1] or "").split()
+            if len(cp) >= 2 and len(cp) < len(nxt) and len(cp) < len((head[j] or "").split()):
+                pref = cp                    # extend the run; keep the shrinking common prefix
+                k += 1
+            else:
+                break
+        if k > j and len(pref) >= 2:
+            runs.append((j, k, " ".join(pref)))
+            found = True
+        else:
+            runs.append((j, j, ""))          # ungrouped single column
+        j = k + 1
+    return runs if found else None
+
+
+_STAT_SUBLABEL_RE = re.compile(
+    r"N['′]"
+    r"|Median time\s*\(95% ?CI\),?\s*(?:hours|minutes|days)"
+    r"|Median\s*\((?:IQR|Q1[\s,]+Q3)\)"
+    r"|Mean\s*\(SD\)"
+    r"|Geometric mean[^|]*?\(CV%?\)"
+    r"|n\s*\(%\)"
+    r"|p-value",
+    re.I)
+
+
+_FN_MARK_GAP_RE = re.compile(r"^[\s*†‡§¶‖⁎]*$")      # whitespace + footnote-reference superscripts only
+
+
+def _split_stat_sublabels(label):
+    """A merged efficacy-result label cell is "endpoint <sub1> <sub2> …" where the sub-labels are
+    stacked stat rows (N′, Median time (95% CI), n (%), p-value) that extraction flattened onto one
+    line. Return (endpoint, [sublabels]) ONLY when >=2 recognised sub-labels sit CONTIGUOUSLY at the
+    TAIL of the cell (so ordinary long labels / definition prose are never matched); else None.
+    Footnote-reference superscripts (†, ‡, §, ¶, ‖, *) that extraction flattened onto the line
+    between/after the sub-labels are tolerated AND kept on the sub-label (e.g. "p-value§")."""
+    s = (label or "").strip()
+    matches = list(_STAT_SUBLABEL_RE.finditer(s))
+    if len(matches) < 2:
+        return None
+    for a, b in zip(matches, matches[1:]):          # between sub-labels: only ws + footnote marks
+        if not _FN_MARK_GAP_RE.match(s[a.end():b.start()]):
+            return None
+    if not _FN_MARK_GAP_RE.match(s[matches[-1].end():]):   # after the last: only ws + footnote marks
+        return None
+    subs = []                                       # keep each sub-label WITH its trailing marker
+    for i, m in enumerate(matches):
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(s)
+        subs.append(s[m.start():end].strip())
+    endpoint = s[:matches[0].start()].strip().rstrip(" |").strip()   # drop "\|\|" stacked-sep residue
+    return endpoint, subs
+
+
+def _parse_stacked_values(valstr, subs):
+    """Split one merged value cell into one value per sub-label, left to right, using each sub-label's
+    expected shape (N′ = integer; median/n(%) = number + optional (CI/%); p-value = p-value token or
+    absent). Returns a list aligned to ``subs`` or None when it cannot parse confidently — in which
+    case the caller KEEPS the row merged (never emits a guessed/misaligned clinical number)."""
+    s = (valstr or "").strip()
+    if not s:
+        # An empty value cell (e.g. a phantom padding column, or a column with no datum for
+        # this endpoint) legitimately means "no value" for every sub-label — not a parse failure.
+        return ["" for _ in subs]
+    out = []
+    for lab in subs:
+        s = s.strip()
+        core = re.sub(r"[*†‡§¶‖⁎]+$", "", lab).strip()   # ignore trailing footnote marker for typing
+        low = core.lower()
+        if re.match(r"(?i)^n['′]$", core):
+            m = re.match(r"^(\d+)\b", s)
+            if not m:
+                out.append("")
+                continue
+            out.append(m.group(1)); s = s[m.end():]
+        elif low == "p-value":
+            if not s:
+                out.append("")
+            elif re.fullmatch(r"<\s*0[·.]\d+|[<>]?\s*\d+[·.]\d+|NS|NE|NC", s):
+                out.append(s); s = ""
+            else:
+                return None                          # leftover isn't a p-value -> abort (unsafe)
+        else:
+            m = re.match(
+                r"^([<>]?\d[\d·.:]*(?:[–\-][<>]?[\d·.:]+)?\s*\([^)]*\)"
+                r"|[<>]?\d[\d·.:]*(?:[–\-][<>]?[\d·.:]+)?)", s)
+            if not m:
+                return None
+            out.append(m.group(1).strip()); s = s[m.end():]
+    if s.strip():                                    # unconsumed tokens -> not confident
+        return None
+    return out
+
+
+def _row_stat_split(row):
+    """Locate the stacked-stat structure in one body row, wherever extraction put it, and return
+    (endpoint, [sublabels], [value_cells]) or None.
+      (a) col0 holds "endpoint <sub1> <sub2> …"  -> the common clean case.
+      (b) a LATER cell is purely stacked sub-labels (col0..col(p-1) carry the endpoint, often split
+          by stray "\\" line-continuation cells extraction leaves behind) -> rebuild the endpoint from
+          the preceding cells and take the value cells after the sub-label cell.
+    Case (b) only fires when the sub-label cell is a clean sub-label-only cell and at least one value
+    column follows, so ordinary rows never match."""
+    if not row:
+        return None
+    s0 = _split_stat_sublabels(row[0])
+    if s0 is not None:
+        return s0[0], s0[1], list(row[1:])
+    for p in range(1, len(row)):
+        sp = _split_stat_sublabels(row[p])
+        if sp is not None and not sp[0].strip() and p + 1 < len(row):
+            endpoint = " ".join(
+                c.strip().strip("\\").strip()
+                for c in row[:p]
+                if c.strip().strip("\\").strip())
+            return endpoint, sp[1], list(row[p + 1:])
+    return None
+
+
+def _unstack_stat_rows(body):
+    """Expand merged stacked-stat rows (one cell holding N′/Median/p-value etc.) into one row per
+    sub-label: an endpoint header row, then a row per stat with the matching value in each column.
+    Only expands a row when a clean stacked-stat structure is found AND every value cell parses; any
+    other row is passed through unchanged. Study-independent / conservative by design."""
+    out = []
+    for row in body:
+        split = _row_stat_split(row)
+        if split is None:
+            out.append(row); continue
+        endpoint, subs, vals = split
+        parsed = [_parse_stacked_values(v, subs) for v in vals]
+        if any(p is None for p in parsed):
+            out.append(row); continue                # keep merged when any column is ambiguous
+        if endpoint:
+            out.append([endpoint] + ["" for _ in vals])
+        for i, sub in enumerate(subs):
+            out.append([sub] + [parsed[c][i] for c in range(len(vals))])
+    return out
+
+
 def _grid_html_from_md(md: str, cell_fmt=_esc_cell) -> str:
     """Markdown pipe-table -> a bordered HTML table Word imports as a real table. Fully-empty columns
     (find_tables artefacts) are dropped so the grid isn't padded with blank columns, and the first
@@ -2020,7 +2948,16 @@ def _grid_html_from_md(md: str, cell_fmt=_esc_cell) -> str:
     if not rows:
         return f"<p>{_esc(md)}</p>"
     def cells(r):
-        return [c.strip() for c in r.strip().strip("|").split("|")]
+        # Split on UNescaped pipes only. Extraction escapes a literal in-cell pipe as "\|"
+        # (and sometimes uses "\|\|" as a stacked-label separator inside ONE cell); splitting
+        # those as column delimiters explodes the grid into phantom columns and misaligns the
+        # row with the header. Split on `(?<!\\)\|`, drop the outer-border empties, then unescape.
+        parts = re.split(r"(?<!\\)\|", r.strip())
+        if parts and not parts[0].strip():
+            parts = parts[1:]
+        if parts and not parts[-1].strip():
+            parts = parts[:-1]
+        return [c.strip().replace("\\|", "|").strip() for c in parts]
     grid = [cells(r) for r in rows]
     ncol = max((len(r) for r in grid), default=0)
     grid = [r + [""] * (ncol - len(r)) for r in grid]        # pad ragged rows to a rectangle
@@ -2031,6 +2968,11 @@ def _grid_html_from_md(md: str, cell_fmt=_esc_cell) -> str:
         grid = [[r[j] for j in keep] for r in grid]
     head = grid[0]
     body = grid[1:]
+    # Un-stack any body rows whose first-column label stacks several stat
+    # sub-labels (e.g. "N'  Median time (95% CI), hours  p-value") with the
+    # matching values crammed into one cell per column. Conservative: only
+    # splits when every value cell parses into the same count of sub-values.
+    body = _unstack_stat_rows(body)
     # page-break-inside:avoid keeps a row whole -- Word's HTML importer maps it to
     # the row's "can't split" flag. Without it a long first-column label that wraps
     # to two lines can straddle a page break, so the wrapped tail (e.g. "<5logs)")
@@ -2056,21 +2998,44 @@ def _grid_html_from_md(md: str, cell_fmt=_esc_cell) -> str:
     def _al_th(j):
         return _al(j)
 
-    th = "".join(f"<th style='border:0.5pt solid #999;{_pad(j)}background:#eef0f6;"
-                 f"text-align:{_al_th(j)};{_WRAP}'>{cell_fmt(c)}</th>" for j, c in enumerate(head))
+    def _th_cell(c, j, *, colspan=1, rowspan=1):
+        sp = ((f" colspan='{colspan}'" if colspan > 1 else "")
+              + (f" rowspan='{rowspan}'" if rowspan > 1 else ""))
+        return (f"<th{sp} style='border:0.5pt solid #999;{_pad(j)}background:#eef0f6;"
+                f"text-align:{_al_th(j)};{_WRAP}'>{cell_fmt(c)}</th>")
+    # Reconstruct a flattened 2-level grouped header (group label spanning its sub-columns) when
+    # extraction merged the two header rows into one; otherwise a single header row (unchanged).
+    _hgroups = _grouped_header_rows(head)
+    if _hgroups:
+        _g_tr = [_th_cell(head[0], 0, rowspan=2)]          # row-label column spans both header rows
+        _s_tr: list[str] = []
+        for (s, e, prefix) in _hgroups:
+            if prefix and e > s:
+                _g_tr.append(_th_cell(prefix, s, colspan=(e - s + 1)))
+                _pw = len(prefix.split())
+                for c in range(s, e + 1):
+                    _suf = " ".join((head[c] or "").split()[_pw:]).strip()
+                    _s_tr.append(_th_cell(_suf, c))
+            else:
+                _g_tr.append(_th_cell(head[s], s, rowspan=2))   # ungrouped col spans both rows
+        header_html = (f"<tr style='{_NOBREAK}'>" + "".join(_g_tr) + "</tr>"
+                       + f"<tr style='{_NOBREAK}'>" + "".join(_s_tr) + "</tr>")
+    else:
+        header_html = (f"<tr style='{_NOBREAK}'>"
+                       + "".join(_th_cell(c, j) for j, c in enumerate(head)) + "</tr>")
     trs = "".join(
         f"<tr style='{_NOBREAK}'>"
         + "".join(f"<td style='border:0.5pt solid #bbb;{_pad(j)}text-align:{_al(j)};{_WRAP}'>"
                   f"{cell_fmt(c)}</td>" for j, c in enumerate(r)) + "</tr>"
         for r in body)
-    # Header is the first <tbody> row (th cells), NOT a <thead>: Word's HTML import handles
+    # Header is the first <tbody> row(s) (th cells), NOT a <thead>: Word's HTML import handles
     # <thead> inconsistently. Cross-page header REPETITION is instead set deterministically after
     # import, via Word's HeadingFormat on row 1 (see the "REPEAT HEADER ROWS" pass in _fill_once) —
     # so a multi-page table repeats its column header at the top of each continuation page.
     tbl = (f"<table style='border-collapse:collapse;width:100%;font-size:9pt;"
            f"margin:0;padding:0;margin-left:0;table-layout:fixed;"
            f"mso-table-lspace:0pt;mso-table-rspace:0pt;'>{colgroup}"
-            f"<tbody><tr style='{_NOBREAK}'>{th}</tr>{trs}</tbody></table>")
+            f"<tbody>{header_html}{trs}</tbody></table>")
     return (
         "<div style='margin:0;padding:0;text-align:left;width:100%;"
         "mso-element:para-border-div;'>"
@@ -2168,6 +3133,18 @@ def _sanitize_rendered_html(s: str) -> str:
     s = re.sub(r"\$\s*([<>]?=?\s*\d[^$]{0,30}?)\s*\$", r"\1", s)     # unwrap any leftover simple $...$
     # literal markdown bold that was never converted to a real run ("**Table 14-1 ...**" caption)
     s = re.sub(r"\*\*(?!\s)([^*\n<>]{1,200}?)\*\*", r"<b>\1</b>", s)
+    # literal markdown heading markers that leaked into body text as "### Heading" (a flattened
+    # protocol sub-heading): strip the marker so it reads as plain text ("4. ### Screening Phase"
+    # -> "4. Screening Phase"). Only "#"+run matches, so "Site #3" / "# 1" digits are untouched.
+    s = re.sub(r"(?:(?<=\s)|(?<=>)|^)#{1,6}[ \t]+(?=\S)", "", s)
+    # Flattened PROTOCOL sub-heading numbers (4+ dotted levels) that leaked into body text before a
+    # heading word ("6.1.2.1. Screening Phase", "6.1.2.3.1.2. Laryngeal Attacks") -> strip the number
+    # prefix, keep the heading text. 4+ levels only, so real CSR numbers (≤3 levels) are untouched.
+    s = re.sub(r"(?:(?<=\s)|(?<=>)|^)\d+\.\d+\.\d+(?:\.\d+)+\.?[ \t]+(?=[A-Z])", "", s)
+    # Deep PROTOCOL cross-references (4+ dotted levels have no CSR target) -> redirect to the protocol
+    # generally rather than print a dead number: "Refer to Section 6.1.2.3.1 for …" -> "Refer to the
+    # study protocol for …". A 3-level "Section 9.5.3" (a real CSR section) is left unchanged.
+    s = re.sub(r"(?i)\bSection\s+\d+\.\d+\.\d+(?:\.\d+)+\b", "the study protocol", s)
     # drop leaked author/meta instructions, then strip scraped running headers/footers
     for rx in _INSTRUCTION_PATTERNS[1:]:
         s = rx.sub(" ", s)
@@ -2212,23 +3189,21 @@ def _write_tmp_html(content: str) -> str:
 
 
 def _heading_index(doc, max_paragraphs: int | None = None):
-    """Read every paragraph (or the first `max_paragraphs` only) and return document headings.
+    """Read paragraphs in a single O(N) collection pass and return document headings.
 
     Each entry is {'para': <Word paragraph>, 'level': <outline level int>, 'text': <str>}.
-    Indexed access `doc.Paragraphs(i)` avoids the slower collection iterator on huge CSR docs
-    (15k+ paragraphs after SoA imports). For §2-only work, pass max_paragraphs≈500."""
+    Iterating `doc.Paragraphs` avoids O(N^2) indexed linked-list lookups on large CSRs.
+    """
     idx = []
     try:
-        total = int(doc.Paragraphs.Count)
+        para_iter = doc.Paragraphs
     except Exception:
         return idx
-    if max_paragraphs is not None and max_paragraphs > 0:
-        total = min(total, max_paragraphs)
-    for i in range(1, total + 1):
-        try:
-            p = doc.Paragraphs(i)
-        except Exception:
-            continue
+    for count, p in enumerate(para_iter, 1):
+        if max_paragraphs is not None and max_paragraphs > 0 and count > max_paragraphs:
+            break
+        if count % 250 == 0:
+            _pulse_wd()
         try:
             style = str(p.Range.Style.NameLocal)
         except Exception:
@@ -2332,7 +3307,13 @@ def _insert_tlf_items_after(
         batch = max(1, int(os.environ.get("CSR_TLF_INSERT_BATCH", "1")))
     except ValueError:
         batch = 1
-    ordered = list(items)
+    # Drop document-structure artifacts (ToC, List of Tables, signature outline, Section|Description
+    # meta-tables) before placement — these are not study data and must never appear as CSR tables.
+    ordered = [
+        it for it in items
+        if not _is_structural_noise_table(
+            getattr(it, "markdown", "") or "", getattr(it, "name", "") or "")
+    ]
     n = 0
     for i in range(0, len(ordered), batch):
         chunk = ordered[i : i + batch]
@@ -2341,6 +3322,8 @@ def _insert_tlf_items_after(
             th0 = time.perf_counter()
             html_chunk = _tlf_html_cached(it, tag_home_subsection=tag_home_subsection)
             th1 = time.perf_counter()
+            if not (html_chunk or "").strip():
+                continue          # protocol/SAP table already explained as prose earlier
             p = _write_tmp_html(html_chunk)
             tmp_files.append(p)
             _insert_after(doc, para, p)
@@ -2356,7 +3339,12 @@ def _insert_tlf_items_after(
 def _replace_between(doc, start_para, end_para, html_path):
     """Replace the body between two headings with the HTML (used for the title page)."""
     body = doc.Range(start_para.Range.End, end_para.Range.Start)
-    body.Delete()
+    # Word's Range.Delete() on an EMPTY range deletes the NEXT character (like pressing Delete).
+    # A template heading with no body (§11.5.4 "DRUG DOSE AND RELATIONSHIP TO RESPONSE" is directly
+    # followed by §11.5.5) therefore lost the "B" of "BY-PATIENT DISPLAYS" (Dec-18). Only delete
+    # when there is actually body text between the two headings.
+    if body.End > body.Start:
+        body.Delete()
     rng = doc.Range(start_para.Range.End, start_para.Range.End)
     rng.Collapse(_WD_COLLAPSE_END)
     rng.InsertFile(html_path, "", False, False, False)
@@ -2415,21 +3403,32 @@ def _replace_placeholder(doc, find_text: str, repl: str, *, whole_word: bool = F
     # each occurrence manually: Find.Execute() redefines the range to the match, then set its text.
     start = 0
     for _ in range(20):                             # guard against any pathological loop
-        rng = doc.Range(start, doc.Content.End)
-        f = rng.Find
-        f.ClearFormatting()
-        f.MatchWildcards = False                    # '[' and ']' are literal, not wildcards
-        f.MatchWholeWord = bool(whole_word)
-        f.Forward = True
-        f.Wrap = 0                                  # wdFindStop -- don't wrap past the end
-        f.Text = find_text
-        if not f.Execute():
+        matched = False
+        for _settle in range(4):
+            try:
+                rng = doc.Range(start, doc.Content.End)
+                f = rng.Find
+                f.ClearFormatting()
+                f.MatchWildcards = False            # '[' and ']' are literal, not wildcards
+                f.MatchWholeWord = bool(whole_word)
+                f.Forward = True
+                f.Wrap = 0                          # wdFindStop -- don't wrap past the end
+                f.Text = find_text
+                if not f.Execute():
+                    return
+                rng.Text = repl                     # rng is now the found match -> overwrite it
+                start = rng.End
+                matched = True
+                break
+            except Exception:
+                if _settle >= 3:
+                    raise
+                time.sleep(0.5)
+        if not matched:
             break
-        rng.Text = repl                             # rng is now the found match -> overwrite it
-        start = rng.End
 
 
-# Glued/garbled heading text present in Clinical_Study_Report_template_Version 2.0 itself
+# Glued/garbled heading text present in Clinical_Study_Report_template_03.12.2026 itself
 # (missing spaces). Repaired in the OUTPUT document only; the template file is never changed.
 # Template-specific (not study-specific), so it is safe for every build.
 # Each is a standalone garbled WORD in the template's headings (missing space, or a dropped
@@ -2445,7 +3444,7 @@ _TEMPLATE_HEADING_FIXES = {
 
 def _remove_blank_headings(doc) -> int:
     """Delete heading paragraphs that carry NO title text -- a template artifact (e.g. the empty
-    Heading-2 between §9.7.2 and §9.8 in Clinical_Study_Report_template_Version 2.0 that shows as a
+    Heading-2 between §9.7.2 and §9.8 in Clinical_Study_Report_template_03.12.2026 that shows as a
     numbered side-heading with no title). OUTPUT doc only; the template file is never modified. Runs
     before the TOC refresh so the regenerated TOC omits them. Section titles are literal text, so only
     the genuinely empty heading matches -- numbered titles are never touched."""
@@ -2533,12 +3532,12 @@ def _apply_section95_decimal_markers(doc) -> int:
     n = 0
     try:
         n += _strip_side_heading_markers(doc, section_prefix="9.5")
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     try:
         n += _number_side_headings(doc, section_prefix="9.5", marker_style="decimal")
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     return n
 
 
@@ -2585,18 +3584,35 @@ def _number_side_headings(doc, *, section_prefix: str = "", section_exclude=None
     marker is literal text, the template's real subsections (7.1/7.2, 9.1.1/9.1.2) keep their numbers."""
     marked = 0
     excl = {str(s).strip() for s in (section_exclude or ()) if str(s).strip()}
-    try:
-        paras = list(doc.Paragraphs)
-    except Exception:
-        return 0
-    cur_level = None                        # outline level of the current template section
-    cur_section_num = ""                    # ListString of the nearest numbered heading ("9.1")
-    in_scope = False                        # True while inside an in-scope numbered section
-    counters: list[int] = []                # per-section depth counters -> the (a)/(i)/(1) marker
+    cur_level = None
+    cur_section_num = ""
+    in_scope = False
+    counters: list[int] = []
     _prefs = [s.strip() for s in str(section_prefix or "").split(",") if s.strip()]
     _pref_re = (re.compile(r"^(?:" + "|".join(re.escape(x) for x in _prefs) + r")(?:\.|$)")
                 if _prefs else re.compile(r"^\d"))   # empty prefix -> any numbered section
-    for p in paras:
+    _top_nums = [int(p.split(".")[0]) for p in _prefs if p.split(".")[0].isdigit()]
+    _max_top = max(_top_nums) if (_prefs and len(_top_nums) == len(_prefs)) else None
+    paras = []
+    try:
+        for idx_i, p in enumerate(doc.Paragraphs, 1):
+            if idx_i % 250 == 0:
+                _pulse_wd()
+            paras.append(p)
+            if _max_top is not None:
+                try:
+                    if str(p.Range.Style.NameLocal).startswith("Heading"):
+                        num = (p.Range.ListFormat.ListString or "").strip()
+                        top = num.split(".")[0] if num else ""
+                        if top.isdigit() and int(top) > _max_top:
+                            break
+                except Exception:
+                    pass
+    except Exception:
+        return 0
+    for idx_i, p in enumerate(paras, 1):
+        if idx_i % 250 == 0:
+            _pulse_wd()
         try:
             style = str(p.Range.Style.NameLocal)
         except Exception:
@@ -2617,6 +3633,8 @@ def _number_side_headings(doc, *, section_prefix: str = "", section_exclude=None
                 counters = []
             if num:
                 top = num.split(".")[0]      # top-level section number (e.g. "7" from "7.1.2")
+                if _max_top is not None and top.isdigit() and int(top) > _max_top:
+                    break
                 in_scope = bool(_pref_re.match(num)) and top not in excl
             continue
         if not in_scope or cur_level is None or not (1 <= cur_level <= 8) or not cur_section_num:
@@ -2627,8 +3645,8 @@ def _number_side_headings(doc, *, section_prefix: str = "", section_exclude=None
         try:
             if p.Range.Information(12):          # wdWithinTable
                 continue
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         txt = (p.Range.Text or "").replace("\r", "").replace("\x07", "").strip()
         if not txt or len(txt) > 100 or txt[-1] in ".:;," or _SIDEHEAD_SKIP_RE.match(txt):
             continue
@@ -2655,8 +3673,8 @@ def _number_side_headings(doc, *, section_prefix: str = "", section_exclude=None
             try:
                 p.Style = doc.Styles(f"Heading {target}")
                 marked += 1
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
             continue
         # advance the counter stack to this depth (drop deeper levels, start new ones at 0)
         if depth + 1 < len(counters):
@@ -2710,10 +3728,6 @@ def _strip_leading_sidehead_marker(txt: str) -> str:
 def _strip_side_heading_markers(doc, *, section_prefix: str = "7,9") -> int:
     """§7 / §9: remove letter markers (7a, 7(a), 9.1(b)) so decimals can be re-applied."""
     stripped = 0
-    try:
-        paras = list(doc.Paragraphs)
-    except Exception:
-        return 0
     cur_level = None
     cur_section_num = ""
     in_scope = False
@@ -2723,7 +3737,28 @@ def _strip_side_heading_markers(doc, *, section_prefix: str = "7,9") -> int:
         if _prefs
         else re.compile(r"^\d")
     )
-    for p in paras:
+    _top_nums = [int(p.split(".")[0]) for p in _prefs if p.split(".")[0].isdigit()]
+    _max_top = max(_top_nums) if (_prefs and len(_top_nums) == len(_prefs)) else None
+    paras = []
+    try:
+        for idx_i, p in enumerate(doc.Paragraphs, 1):
+            if idx_i % 250 == 0:
+                _pulse_wd()
+            paras.append(p)
+            if _max_top is not None:
+                try:
+                    if str(p.Range.Style.NameLocal).startswith("Heading"):
+                        num = (p.Range.ListFormat.ListString or "").strip()
+                        top = num.split(".")[0] if num else ""
+                        if top.isdigit() and int(top) > _max_top:
+                            break
+                except Exception:
+                    pass
+    except Exception:
+        return 0
+    for idx_i, p in enumerate(paras, 1):
+        if idx_i % 250 == 0:
+            _pulse_wd()
         try:
             style = str(p.Range.Style.NameLocal)
         except Exception:
@@ -2739,6 +3774,9 @@ def _strip_side_heading_markers(doc, *, section_prefix: str = "7,9") -> int:
                 cur_level = None
             if num:
                 cur_section_num = num
+                top = num.split(".")[0]
+                if _max_top is not None and top.isdigit() and int(top) > _max_top:
+                    break
                 in_scope = bool(_pref_re.match(num))
             continue
         if not in_scope or cur_level is None or not (1 <= cur_level <= 8):
@@ -2746,8 +3784,8 @@ def _strip_side_heading_markers(doc, *, section_prefix: str = "7,9") -> int:
         try:
             if p.Range.Information(12):
                 continue
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         txt = (p.Range.Text or "").replace("\r", "").replace("\x07", "").strip()
         if not txt or len(txt) > 120:
             continue
@@ -2763,8 +3801,8 @@ def _strip_side_heading_markers(doc, *, section_prefix: str = "7,9") -> int:
             try:
                 p.Range.Text = clean + "\r"
                 stripped += 1
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
     return stripped
 
 
@@ -2803,12 +3841,15 @@ def _remove_shell_tables(doc) -> int:
     shells) -- a header-only/empty shell must not appear. Filled tables are never touched."""
     removed = 0
     try:
-        cnt = doc.Tables.Count
+        tables = list(doc.Tables)
     except Exception:
         return 0
-    for i in range(cnt, 0, -1):
+    for _ti_i, t in enumerate(reversed(tables), 1):
+        if _ti_i % 5 == 0:
+            _pulse_wd()
         try:
-            t = doc.Tables(i)
+            if t.Rows.Count > 25:
+                continue  # Unfilled template shell tables are small; skip reading multi-page TLF text
             low = (t.Range.Text or "").lower()
             if "group a" in low and "group b" in low:
                 t.Delete(); removed += 1; continue
@@ -2862,9 +3903,17 @@ def _remove_placeholder_refs(doc) -> int:
     ("See appendix XX for ...", "Source Data: Listing xx:", "Full details ... can be found in
     appendix 16.2.2") -- the sections populate their content directly, so these "refer to the
     appendix" stubs are dropped rather than left pointing at an XX placeholder."""
+    try:
+        full_txt = (doc.Content.Text or "").replace("\x07", "")
+        if not any(_PLACEHOLDER_REF_RE.match(ln) for ln in full_txt.split("\r")):
+            return 0
+    except Exception:
+        pass
     targets = []
     try:
-        for p in doc.Paragraphs:
+        for idx_i, p in enumerate(doc.Paragraphs, 1):
+            if idx_i % 250 == 0:
+                _pulse_wd()
             try:
                 txt = (p.Range.Text or "").replace("\r", "").replace("\x07", "")
                 if _PLACEHOLDER_REF_RE.match(txt):
@@ -2886,9 +3935,17 @@ def _remove_orphan_captions(doc) -> int:
     """Delete the template's placeholder figure/table CAPTION paragraphs (Figure I schematic,
     Table IV disposition, Table V deviations, Table XX demographics) whose empty shell has been
     removed -- so no stray '<Figure/Table name>' line is left without a table/figure under it."""
+    try:
+        full_txt = (doc.Content.Text or "").replace("\x07", "")
+        if not any(_ORPHAN_CAPTION_RE.match(ln) for ln in full_txt.split("\r")):
+            return 0
+    except Exception:
+        pass
     targets = []
     try:
-        for p in doc.Paragraphs:
+        for idx_i, p in enumerate(doc.Paragraphs, 1):
+            if idx_i % 250 == 0:
+                _pulse_wd()
             try:
                 txt = (p.Range.Text or "").replace("\r", "").replace("\x07", "")
                 if _ORPHAN_CAPTION_RE.match(txt):
@@ -2987,8 +4044,594 @@ def _renumber_tables_sequential(doc) -> int:
         f = doc.Content.Find
         f.ClearFormatting(); f.Replacement.ClearFormatting()
         f.Execute("¤", False, False, False, False, False, True, 1, False, "", 2)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
+    return n
+
+
+# Prose blocks that are really a stack of short manual-line-break lines (one paragraph, many
+# <w:br/>) and therefore must stay LEFT-aligned, not justified -- justification would stretch each
+# short line to the right margin, leaving large uneven word gaps. Matched on the leading label so it
+# survives whatever amendment text the build produces. Dec-16: user asked to left-align this block.
+_LEFT_ALIGN_BLOCK_RE = re.compile(r"^\s*summary of protocol amendments\b", re.I)
+
+
+_PERSONNEL_JUNK_RE = re.compile(
+    r"(?i)^\s*(?:table\s*[:.\-]?\s*)?shows the principal study personnel involved in the study\.?\s*$")
+_TABLE_DOUBLE_RE = re.compile(r"\bTable\s+([0-9IVXLC]+)\s*Table\s+\1\b", re.I)
+
+
+_NUM_TOKEN_RE = re.compile(r"\d+(?:[:\u00b7.\-\u2013]\d+)+")
+_NUM_SEPS = (":", "\u00b7", ".", "-", "\u2013")
+
+
+def _ground_table_numbers(items, results):
+    """Numeric grounding guard for TLF table items. For every decimal / ratio / range token inside a
+    markdown TABLE row that is NOT present verbatim in the source PDF text, try every separator
+    variant (: · . - –); if EXACTLY ONE variant is present in the source, substitute it (in the table
+    row and in the item's summary). Ambiguous / ungrounded tokens are left unchanged and logged --
+    a value is never invented. Returns (items, log_lines)."""
+    import itertools
+    import dataclasses
+    try:
+        import fitz
     except Exception:
-        pass
+        return items, []
+    src = []
+    for r in results or []:
+        pdf = getattr(r, "pdf_bytes", None)
+        if not pdf:
+            continue
+        try:
+            with fitz.open(stream=pdf, filetype="pdf") as _d:
+                src.extend(_d[p].get_text() for p in range(_d.page_count))
+        except Exception:
+            continue
+    if not src:
+        return items, []
+    src_c = re.sub(r"\s+", "", " ".join(src))
+    log, out = [], []
+    for it in items:
+        md = getattr(it, "markdown", "") or ""
+        fixes = {}
+        for ln in md.splitlines():
+            if not ln.lstrip().startswith("|"):
+                continue
+            for tok in _NUM_TOKEN_RE.findall(ln):
+                if tok in fixes or tok in src_c or not re.search(r"[:\u00b7.]", tok):
+                    continue
+                parts = re.split(r"[:\u00b7.\-\u2013]", tok)
+                n = len(parts) - 1
+                if n > 4:
+                    continue
+                cands = set()
+                for seps in itertools.product(_NUM_SEPS, repeat=n):
+                    cand = parts[0] + "".join(s + p for s, p in zip(seps, parts[1:]))
+                    if cand != tok and cand in src_c:
+                        cands.add(cand)
+                label = (getattr(it, "label", "") or "")[:40]
+                if len(cands) == 1:
+                    fixes[tok] = cands.pop()
+                    log.append(f"{label}: '{tok}' -> '{fixes[tok]}' (grounded in source)")
+                else:
+                    log.append(f"{label}: '{tok}' NOT grounded in source "
+                               f"({len(cands)} candidate(s)) -- left unchanged")
+        if fixes:
+            def _sub(text):
+                for bad in sorted(fixes, key=len, reverse=True):
+                    text = re.sub(r"(?<![\d:\u00b7.\-\u2013])" + re.escape(bad) + r"(?![\d])",
+                                  fixes[bad], text)
+                return text
+            new_md = "\n".join(_sub(ln) if ln.lstrip().startswith("|") else ln for ln in md.splitlines())
+            new_sum = _sub(getattr(it, "summary", "") or "") if getattr(it, "summary", None) else getattr(it, "summary", None)
+            try:
+                it = dataclasses.replace(it, markdown=new_md, summary=new_sum)
+            except Exception:
+                try:
+                    it.markdown = new_md
+                    if new_sum is not None:
+                        it.summary = new_sum
+                except Exception:
+                    pass
+        out.append(it)
+    return out, log
+
+
+# ---------------- Dec-17 §12 routing audit: summary meta-commentary, footnote symbols, AE brief ----
+# Table summaries carried GENERATOR commentary into the CSR ("... and it belongs in the CSR because",
+# "attack counts must not be equated with participant counts", "The table spans 29 data rows and 7
+# columns across", "Footnote markers such as ... are not present in any cell") plus a counting-unit
+# claim that CONTRADICTED the table's own footnote (S11: "N equals the total number of
+# participants" vs "the counting unit is treated attacks"). Cleaned at CLAUSE level so real data in
+# the same sentence ("28 attacks in the first arm and 36 in the second") is kept.
+_FULL_FOOTNOTES: dict = {}      # item key -> complete footnote text (set per export in fill_template)
+
+_META_CLAUSES = [
+    (re.compile(r",?\s*(?:and\s+)?(?:it\s+)?(?:explains\s+why\s+this\s+(?:documentation|table)\s+)?"
+                r"belongs\s+in\s+the\s+CSR\b[^.]*\.", re.I), "."),
+    (re.compile(r",?\s*(?:and\s+)?(?:attack\s+)?counts?\s+must\s+not\s+be\s+equated\s+with\s+[^.;]*", re.I), ""),
+    (re.compile(r";?\s*no\s+statistical\s+symbols\s+or\s+footnote\s+markers\s+appear\s+in\s+the\s+grid", re.I), ""),
+    (re.compile(r"\bThe\s+table\s+spans\s+\d+\s+(?:data\s+)?rows\s+and\s+\d+\s+columns\s+(?:across\s+)?", re.I),
+     "The table presents "),
+]
+_META_SENTENCE_RE = re.compile(
+    r"(?:footnote|symbol)\s+markers?\s+such\s+as|not\s+present\s+in\s+any\s+cell|"
+    r"does\s+not\s+provide\s+(?:patient\s+counts|denominators)|no\s+quantitative\s+between-group|"
+    r"no\s+standard\s+laboratory\s+analytes", re.I)
+_UNIT_ATTACK_CLAIM_RE = re.compile(
+    r"counting\s+unit\s+is\s+treated\s+attacks|treated\s+attacks\s+rather\s+than\s+participants|"
+    r"counts\s+of\s+treated\s+attacks", re.I)
+_N_IS_PARTICIPANTS_RE = re.compile(
+    r"\bN\s+(?:equals|is|=)\s+(?:the\s+)?(?:total\s+)?number\s+of\s+participants", re.I)
+
+
+def _scrub_summary_meta(summary: str, item_text: str = "") -> str:
+    """Clause-level removal of generator meta-commentary from a table summary; a counting-unit claim
+    is dropped ONLY when it contradicts the item's own footnote (N defined as participants and no
+    attack-level N′). Idempotent."""
+    s = summary or ""
+    if not s.strip():
+        return summary
+    for rx, rep in _META_CLAUSES:
+        s = rx.sub(rep, s)
+    contradicts = bool(_N_IS_PARTICIPANTS_RE.search(item_text or "")) and not re.search(
+        r"N[′'].{0,60}attack", item_text or "", re.I)
+    out = []
+    for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z])", s):
+        if _META_SENTENCE_RE.search(sent):
+            continue
+        if contradicts and _UNIT_ATTACK_CLAIM_RE.search(sent):
+            continue
+        out.append(sent)
+    s = " ".join(x.strip() for x in out if x.strip())
+    s = re.sub(r"\s+([.,;])", r"\1", re.sub(r"\.\s*\.", ".", s))
+    return re.sub(r"\s{2,}", " ", s).strip()
+
+
+def _complete_footnotes(items, results):
+    """Return {item key: FULL footnote}. Item footnotes can be truncated at extraction; the full text is
+    recovered with csr_assembly.enrich_table_captions_and_footnotes on a COPY. Only a pure COMPLETION
+    (the full text starts with the stored prefix) is accepted -- a footnote is never rewritten."""
+    out = {}
+    try:
+        import csr_assembly as _ca_fn
+        src = next((r for r in (results or []) if r is not None), None)
+        if src is None:
+            return out
+        enriched = _ca_fn.enrich_table_captions_and_footnotes(list(items), src)
+        for a, b in zip(items, enriched):
+            old = re.sub(r"\s+", " ", getattr(a, "footnote", "") or "").strip()
+            new = re.sub(r"\s+", " ", getattr(b, "footnote", "") or "").strip()
+            key = getattr(a, "key", None)
+            if key is None:
+                continue
+            if new and len(new) > len(old) and new.startswith(old[: max(40, len(old) - 5)]):
+                out[key] = getattr(b, "footnote", "")
+            elif old:
+                out[key] = getattr(a, "footnote", "")
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
+    return out
+
+
+def _ground_table_symbols(items, results, footnotes):
+    """Restore footnote symbols (* † ‡ §) lost from table cells at extraction. A symbol is restored on a
+    row/column label ONLY when (a) the item's own footnote DEFINES that symbol and (b) the source PDF
+    page that holds the table prints that exact label immediately followed by the symbol (S11:
+    'Event‡', 'Dyspepsia§' ...). Never invents a marker. Returns (items, log)."""
+    import dataclasses
+    try:
+        import fitz
+    except Exception:
+        return items, []
+    pages = []
+    for r in results or []:
+        pdf = getattr(r, "pdf_bytes", None)
+        if not pdf:
+            continue
+        try:
+            with fitz.open(stream=pdf, filetype="pdf") as _d:
+                pages.append([_d[p].get_text() for p in range(_d.page_count)])
+        except Exception:
+            continue
+    if not pages:
+        return items, []
+    log, out = [], []
+    for it in items:
+        fn = (footnotes or {}).get(getattr(it, "key", None)) or getattr(it, "footnote", "") or ""
+        defined = set(re.findall(r"(?:^|[\s.;])([*†‡§])\s*[A-Z]", fn))
+        md = getattr(it, "markdown", "") or ""
+        m = re.match(r"tlf_(\d+)_", str(getattr(it, "key", "")))
+        if not defined or not md or not m:
+            out.append(it)
+            continue
+        pno = int(m.group(1))
+        src = " ".join(pg[pno - 1] for pg in pages if 0 <= pno - 1 < len(pg))   # the table's OWN page
+        src = re.sub(r"\s+", " ", src)
+        # how many rows repeat each first-column label (a label repeated in N rows is restored only
+        # when the source marks it at least N times with ONE consistent symbol -- S6 marks only one
+        # of four "Treated with two doses of study drug" rows, so none is guessed)
+        _label_rows: dict = {}
+        for ln in md.splitlines():
+            if ln.lstrip().startswith("|") and not re.match(r"^\|\s*:?-{3,}", ln.strip()):
+                _b = ln.strip().strip("|").split("|")[0].strip().strip("*").strip()
+                _label_rows[_b] = _label_rows.get(_b, 0) + 1
+        changed = False
+        new_lines = []
+        for ln in md.splitlines():
+            if not ln.lstrip().startswith("|") or re.match(r"^\|\s*:?-{3,}", ln.strip()):
+                new_lines.append(ln)
+                continue
+            cells = ln.strip().strip("|").split("|")
+            new_cells = []
+            for ci, c in enumerate(cells):
+                raw = c.strip()
+                bare = raw.strip("*").strip()
+                if (ci == 0 and bare and not re.search(r"[*†‡§‖¶#]", bare) and not bare.endswith(",")
+                        and not re.fullmatch(r"[\d\s.,()%<>≥≤-]+", bare)):
+                    marks = re.findall(re.escape(bare) + r"\s?([*†‡§])", src)
+                    if (marks and len(set(marks)) == 1 and marks[0] in defined
+                            and len(marks) >= _label_rows.get(bare, 1)):
+                        sym = marks[0]
+                        raw = raw.replace(bare, bare + sym, 1)
+                        changed = True
+                        log.append(f"{(getattr(it, 'label', '') or '')[:30]}: '{bare}' -> '{bare}{sym}'")
+                new_cells.append(" " + raw + " ")
+            new_lines.append("|" + "|".join(new_cells) + "|")
+        if changed:
+            try:
+                it = dataclasses.replace(it, markdown="\n".join(new_lines))
+            except Exception:
+                try:
+                    it.markdown = "\n".join(new_lines)
+                except Exception:
+                    pass
+        out.append(it)
+    return out, log
+
+
+def _ae_related_sentence(footnote: str, label: str = "") -> str:
+    """Investigator-assessed related events, quoted from the table's own footnote definition of the
+    'related to study drug' marker (e.g. S11 '§Considered related to study drug ...; one event each
+    of ...'). Returns '' when the footnote has no such definition."""
+    m = re.search(r"([*†‡§])\s*Considered\s+related\s+to\s+study\s+drug[^;.]*[;:]\s*(.+?)(?:\.\s|\.$|$)",
+                  re.sub(r"\s+", " ", footnote or ""), re.I)
+    if not m:
+        return ""
+    body = re.sub(r"\s*-\s+", "-", m.group(2).strip().rstrip("."))
+    ref = f" (marked {m.group(1)} in {label})" if label else ""
+    return f"Adverse events considered related to study drug by the investigator{ref}: {body}."
+
+
+def _ae_brief_summary(item, footnote: str = "") -> str:
+    """Grounded §12.2.1 brief summary computed FROM the AE table itself: total events per treatment
+    group from its 'No. of events' columns (group = nearest '(N=..)' header to the left), plus the
+    related-events statement quoted from its footnote. '' when the table has no event-count columns."""
+    rows = [[c.strip() for c in ln.strip().strip("|").split("|")]
+            for ln in (getattr(item, "markdown", "") or "").splitlines()
+            if ln.lstrip().startswith("|") and not re.match(r"^\|\s*:?-{3,}", ln.strip())]
+    if len(rows) < 4:
+        return ""
+    hdr = rows[0]
+    sub_i = next((i for i, r in enumerate(rows[:3]) if any(re.fullmatch(r"(?i)no\.?\s+of\s+events", c) for c in r)), None)
+    if sub_i is None:
+        return ""
+    sub = rows[sub_i]
+    groups = []
+    for ci, c in enumerate(sub):
+        if re.fullmatch(r"(?i)no\.?\s+of\s+events", c):
+            g = next((hdr[k] for k in range(min(ci, len(hdr) - 1), -1, -1) if k < len(hdr) and hdr[k].strip()), "")
+            total = 0
+            for r in rows[sub_i + 1:]:
+                if ci < len(r) and re.fullmatch(r"\d+", r[ci]):
+                    total += int(r[ci])
+            g = re.sub(r"[*†‡§]", "", g).strip()
+            gm = re.match(r"(.*?)\s*\((N\s*=\s*\d+)\)", g)
+            gname = (gm.group(1).strip() if gm else g)
+            gname = " ".join(w if (w.isupper() and len(w) > 1) else w.lower() for w in gname.split())
+            groups.append((gname, gm.group(2).replace(" ", "") if gm else "", total))
+    if not groups:
+        return ""
+    label = re.match(r"^(Table\s+\S+?)[:.]", (getattr(item, "label", "") or getattr(item, "name", "") or ""))
+    lab = label.group(1) if label else "the adverse-event table"
+    cap = re.sub(r"[*†‡§]", "", (getattr(item, "name", "") or "")).split(":", 1)[-1].strip().rstrip(".")
+    cap = re.sub(r"\s*\(([^()]*)\)\s*$", r", \1", cap)          # "... (safety analysis set)" -> ", safety ..."
+    parts = [f"{t} event{'s' if t != 1 else ''} in the {g} group ({n})" if n else
+             f"{t} event{'s' if t != 1 else ''} in the {g} group" for g, n, t in groups]
+    lead = (f"{lab} ({cap[:1].lower() + cap[1:]}) reports " if cap else f"{lab} reports ")
+    s = lead + (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + "."
+    rel = _ae_related_sentence(footnote, lab)
+    return s + (" " + rel if rel else "")
+
+
+def _scrub_saved_docx_content(path: str) -> int:
+    """Post-save python-docx cleanup (NO COM): remove the redundant §6 'shows the principal study
+    personnel involved in the study' lead line, collapse a doubled table label
+    ('Table 3Table 3 ...' -> 'Table 3 ...'), and -- when the study's own appendix titles are given --
+    replace the template's generic §16 index with them. Best-effort; idempotent. Returns changes."""
+    try:
+        from docx import Document as _Docx
+    except Exception:
+        return 0
+    try:
+        d = _Docx(path)
+    except Exception:
+        return 0
+    n = 0
+    for p in list(d.paragraphs):
+        try:
+            txt = p.text or ""
+        except Exception:
+            continue
+        if _PERSONNEL_JUNK_RE.match(txt.strip()):
+            try:
+                p._element.getparent().remove(p._element)
+                n += 1
+            except Exception:
+                pass
+            continue
+        if _TABLE_DOUBLE_RE.search(txt):
+            new = _TABLE_DOUBLE_RE.sub(r"Table \1", txt)
+            try:
+                if p.runs:
+                    p.runs[0].text = new
+                    for r in p.runs[1:]:
+                        r.text = ""
+                    n += 1
+            except Exception:
+                pass
+    if n:
+        try:
+            d.save(path)
+        except Exception:
+            return -1
+    return n
+
+
+# OLD-template (Clinical_Study_Report_template_Version 2.0) heading indentation, in twips, read from
+# that template: Heading N -> (style-level ind or None, numbering-level ind/tab). Only Heading 1
+# differs from the new 03.12.2026 template (new: style left 710/hanging 992 + numbering left 2276);
+# Headings 2-5 are identical in both and are listed so the rule is explicit and self-contained.
+_OLD_TEMPLATE_HEADING_IND = {
+    "Heading 1": (None, (432, 432)),
+    "Heading 2": (None, (576, 576)),
+    "Heading 3": ((1080, 1080), (2520, 720)),
+    "Heading 4": ((1080, 1080), (864, 864)),
+    "Heading 5": (None, (1008, 1008)),
+}
+
+
+def _old_heading_indent_enabled() -> bool:
+    return os.environ.get("CSR_HEADING_INDENT_OLD_TEMPLATE", "1").strip().lower() not in (
+        "0", "false", "no", "off")
+
+
+def _apply_old_template_heading_indents(d) -> int:
+    """Set the heading STYLE indents and their linked NUMBERING-level indents/tab stops to the old
+    template's values (python-docx, post-save, no COM). Touches heading definitions only -- body
+    text, tables, captions and TOC keep the new template. Idempotent. Returns #definitions changed."""
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+
+    def _set_ind(pPr, left, hanging):
+        ind = pPr.find(qn("w:ind"))
+        if ind is None:
+            ind = OxmlElement("w:ind")
+            pPr.append(ind)
+        for a in list(ind.attrib):
+            del ind.attrib[a]
+        ind.set(qn("w:left"), str(left))
+        ind.set(qn("w:hanging"), str(hanging))
+
+    changed = 0
+    try:
+        numxml = d.part.numbering_part.element
+    except Exception:
+        numxml = None
+    absmap = {}
+    if numxml is not None:
+        for nm in numxml.findall(qn("w:num")):
+            a = nm.find(qn("w:abstractNumId"))
+            if a is not None:
+                absmap[nm.get(qn("w:numId"))] = a.get(qn("w:val"))
+    for s in d.styles:
+        name = getattr(s, "name", "") or ""
+        if name not in _OLD_TEMPLATE_HEADING_IND:
+            continue
+        style_ind, num_ind = _OLD_TEMPLATE_HEADING_IND[name]
+        pPr = s.element.get_or_add_pPr()
+        old = pPr.find(qn("w:ind"))
+        if style_ind is None:
+            if old is not None:
+                pPr.remove(old)
+                changed += 1
+        else:
+            cur = (old.get(qn("w:left")), old.get(qn("w:hanging"))) if old is not None else None
+            if cur != (str(style_ind[0]), str(style_ind[1])):
+                _set_ind(pPr, *style_ind)
+                changed += 1
+        np_ = pPr.find(qn("w:numPr"))
+        if numxml is None or np_ is None:
+            continue
+        nid = np_.find(qn("w:numId"))
+        il = np_.find(qn("w:ilvl"))
+        aid = absmap.get(nid.get(qn("w:val")) if nid is not None else None)
+        ilvl = il.get(qn("w:val")) if il is not None else "0"
+        for an in numxml.findall(qn("w:abstractNum")):
+            if an.get(qn("w:abstractNumId")) != aid:
+                continue
+            for lv in an.findall(qn("w:lvl")):
+                if lv.get(qn("w:ilvl")) != ilvl:
+                    continue
+                lpPr = lv.find(qn("w:pPr"))
+                if lpPr is None:
+                    lpPr = OxmlElement("w:pPr")
+                    lv.append(lpPr)
+                ind = lpPr.find(qn("w:ind"))
+                if ind is None or (ind.get(qn("w:left")), ind.get(qn("w:hanging"))) != (
+                        str(num_ind[0]), str(num_ind[1])):
+                    _set_ind(lpPr, *num_ind)
+                    changed += 1
+                for tab in lpPr.iter(qn("w:tab")):
+                    if tab.get(qn("w:val")) == "num" and tab.get(qn("w:pos")) != str(num_ind[0]):
+                        tab.set(qn("w:pos"), str(num_ind[0]))
+                        changed += 1
+    return changed
+
+
+def _justify_saved_docx(path: str) -> int:
+    """Full-justify body paragraphs in the SAVED .docx via python-docx (in-memory XML,
+    NO COM). This replaces the old in-session COM pass (_justify_body_paragraphs): that
+    version made ~5 COM round-trips per paragraph -- including p.Range.Information(12),
+    which forces Word to recompute pagination -- so on a ~7000-paragraph / 66-table CSR
+    it drove Word's layout engine for *hours* until the RPC channel died
+    (com_error -2147023174). python-docx edits the package XML directly, in milliseconds,
+    and cannot destabilise Word. doc.paragraphs yields only body-level paragraphs, so
+    table-cell text is naturally excluded (no wdWithinTable probe needed). Headings, the
+    TOC, captions, the title block and already-centred/right/justified paragraphs are left
+    untouched. Blocks that are built from many short manual-line-break lines (e.g. the
+    "Summary of protocol amendments" list) are FORCED left-aligned, because justifying them
+    stretches each short line to the margin with ugly word gaps. Best-effort; idempotent.
+    Returns the count of paragraphs changed."""
+    try:
+        from docx import Document as _Docx
+        from docx.enum.text import WD_ALIGN_PARAGRAPH as _WDA
+        from docx.oxml.ns import qn
+    except Exception:
+        return 0
+    try:
+        d = _Docx(path)
+    except Exception:
+        return 0
+    _JUST = _WDA.JUSTIFY
+    _LEFT = _WDA.LEFT
+    _skip = {_WDA.CENTER, _WDA.RIGHT, _WDA.JUSTIFY}
+    n = 0
+    if _old_heading_indent_enabled():
+        try:
+            n += _apply_old_template_heading_indents(d)
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export old-template heading indents")
+    in_amend_block = False
+    for p in d.paragraphs:
+        try:
+            sn = ((p.style.name or "").lower() if p.style else "")
+        except Exception:
+            sn = ""
+        _is_heading = (sn.startswith("heading") or sn.startswith("toc") or "contents" in sn
+                       or "caption" in sn or "title" in sn)
+        try:
+            txt = (p.text or "").strip()
+        except Exception:
+            txt = ""
+        # The "Summary of protocol amendments" block (heading/list line + every body paragraph
+        # under it, up to the next heading) must be LEFT-aligned, not justified: justifying the
+        # short manual-line-break amendment lines stretches them to the margin with ugly word
+        # gaps (user rule Dec-16 -- "left align just that amendments block").
+        if _LEFT_ALIGN_BLOCK_RE.match(txt):
+            in_amend_block = True
+            try:
+                if p.alignment != _LEFT:
+                    p.alignment = _LEFT
+                    n += 1
+            except Exception:
+                pass
+            continue
+        if _is_heading:
+            in_amend_block = False      # a real heading ends the amendments block
+            # Normalize anomalous left-indent on SECTION HEADINGS so every heading aligns at the
+            # left margin. Some template placeholder headings (e.g. §7.1 THERAPEUTIC AREA at 0.5",
+            # §12.3/§12.5/§12.6 at 0.75") carry a paragraph-level indent override that their
+            # flush-left siblings do not, producing a zig-zag. TOC / caption / title are left as-is.
+            # USER RULE (Dec-18): heading INDENTATION follows the OLD template (Version 2.0); all
+            # other formatting follows the new template. Old-template headings carry NO
+            # paragraph-level indent -- they inherit it from the heading style + numbering level --
+            # so drop any paragraph-level w:ind override (the definitions are restored to the old
+            # values once per document by _apply_old_template_heading_indents below). Same-level
+            # headings therefore still align (no zig-zag).
+            if sn.startswith("heading") and _old_heading_indent_enabled():
+                try:
+                    _ppr = p._p.pPr
+                    _ind = _ppr.find(qn("w:ind")) if _ppr is not None else None
+                    if _ind is not None:
+                        _ppr.remove(_ind)
+                        n += 1
+                except Exception:
+                    pass
+            continue
+        if in_amend_block:
+            try:
+                if p.alignment != _LEFT:
+                    p.alignment = _LEFT
+                    n += 1
+            except Exception:
+                pass
+            continue
+        try:
+            if p.alignment in _skip:
+                continue
+        except Exception:
+            pass
+        try:
+            p.alignment = _JUST
+            n += 1
+        except Exception:
+            continue
+    if n:
+        try:
+            d.save(path)
+        except Exception:
+            # The file is still locked (Word COM session has docx_path open) or otherwise
+            # unwritable. Signal the caller so it can retry once Word releases the handle. This is
+            # distinct from n==0 ("nothing to justify / already justified"), so the caller does not
+            # spin on an already-formatted document. Dec-16 §12/justify fix.
+            return -1
+    return n
+
+
+def _justify_body_paragraphs(doc) -> int:
+    """DEPRECATED (kept for reference / external callers). COM-based full-justify pass.
+    DO NOT call this inside the Word build: per-paragraph COM round-trips (esp.
+    Range.Information(12), which recomputes pagination) make it O(hours) and RPC-fatal on
+    a large CSR. Use _justify_saved_docx(path) on the saved file instead.
+    Set full justification on body paragraphs so lines are flush on both margins
+    (fixes the ragged/"zig-zag" right edge). Headings, the table of contents, table
+    cells, and already-centred content (figures, captions, the title page) are left
+    as-is. Justify only affects wrapped lines, so single-line paragraphs are visually
+    unchanged. Best-effort; idempotent. Returns the count of paragraphs justified."""
+    WD_JUSTIFY, WD_CENTER, WD_RIGHT = 3, 1, 2
+    n = 0
+    try:
+        paras = list(doc.Paragraphs)
+    except Exception:
+        return 0
+    for idx_i, p in enumerate(paras, 1):
+        if idx_i % 250 == 0:
+            _pulse_wd()
+        try:
+            style = str(p.Range.Style.NameLocal)
+        except Exception:
+            continue
+        su = style.lower()
+        if su.startswith("heading") or su.startswith("toc") or "contents" in su \
+                or "caption" in su or "title" in su:
+            continue
+        try:
+            if p.Range.Information(12):          # wdWithinTable -> leave cell text alone
+                continue
+        except Exception:
+            continue
+        try:
+            al = int(p.Alignment)
+        except Exception:
+            al = 0
+        if al in (WD_CENTER, WD_RIGHT, WD_JUSTIFY):   # keep centred figures/captions; skip done
+            continue
+        try:
+            p.Alignment = WD_JUSTIFY
+            n += 1
+        except Exception:
+            continue
     return n
 
 
@@ -3010,14 +4653,26 @@ def _collapse_empty_paragraphs(doc) -> int:
         def _rep(find, repl, loops):
             c = 0
             for _ in range(loops):
+                _pulse_wd()
+                try:
+                    before_end = int(doc.Content.End)
+                except Exception:
+                    before_end = None
                 if not f.Execute(find, False, False, False, False, False, True, 1, False, repl, 2):
                     break
                 c += 1
+                if before_end is not None:
+                    try:
+                        if int(doc.Content.End) >= before_end:
+                            break  # Stop immediately if Word matched an uncollapsible table/break mark
+                    except Exception:
+                        pass
             return c
 
-        _rep("^p ^p", "^p^p", 15)        # paragraphs containing only a space
-        _rep("^p^t^p", "^p^p", 10)       # paragraphs containing only a tab
-        n += _rep("^p^p^p", "^p^p", 200)  # collapse runs of blank paragraphs
+        _rep("^p ^p", "^p^p", 8)         # paragraphs containing only a space
+        _rep("^p^t^p", "^p^p", 6)        # paragraphs containing only a tab
+        _rep("^p^p^p^p^p", "^p^p", 8)    # fast halving pass on long runs
+        n += _rep("^p^p^p", "^p^p", 15)  # collapse remaining consecutive blank paragraphs
     except Exception:
         return 0
     return n
@@ -3028,8 +4683,8 @@ def _repair_template_headings(doc) -> None:
     for bad, good in _TEMPLATE_HEADING_FIXES.items():
         try:
             _replace_placeholder(doc, bad, good, whole_word=True)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
 
 _TEMPLATE_INSTRUCTION_RE = re.compile(
@@ -3054,17 +4709,31 @@ def _remove_template_instructions(doc) -> int:
                 continue
     # COM Word support
     try:
-        paras = list(getattr(doc, "Paragraphs", []))
-        for p in paras:
-            try:
-                txt = (p.Range.Text or "").replace("\r", "").replace("\x07", "").strip()
-                if txt and _TEMPLATE_INSTRUCTION_RE.search(txt) and len(txt) < 600:
-                    p.Range.Delete()
-                    n += 1
-            except Exception:
-                continue
+        full_txt = (doc.Content.Text or "").replace("\x07", "")
+        if not _TEMPLATE_INSTRUCTION_RE.search(full_txt):
+            return n
     except Exception:
         pass
+    try:
+        paras = doc.Paragraphs
+        targets = []
+        for idx_i, p in enumerate(paras, 1):
+            if idx_i % 250 == 0:
+                _pulse_wd()
+            try:
+                txt = (p.Range.Text or "").replace("\r", "").replace("\x07", "").strip()
+                if txt and len(txt) < 600 and _TEMPLATE_INSTRUCTION_RE.search(txt):
+                    targets.append((p.Range.Start, p.Range.End))
+            except Exception:
+                continue
+        for s, e in sorted(targets, reverse=True):
+            try:
+                doc.Range(s, e).Delete()
+                n += 1
+            except Exception:
+                continue
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     return n
 
 
@@ -3102,8 +4771,8 @@ def _soa_html(item, img_dir=None, *, wrap: bool = True) -> str:
             _soa_summ = _ca_soa.populate_soa_summary(item)
             if _soa_summ:
                 item.summary = _soa_summ
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
     # Table form: schedule_of_assessments emitted "**<caption>**\n\n| ... |" blocks.
     if "|" in md and re.search(r"(?m)^\s*\|.*\|\s*$", md):
         parts = []
@@ -3129,12 +4798,11 @@ def _soa_html(item, img_dir=None, *, wrap: bool = True) -> str:
                     _wrap_md_table(
                         blk, name=name, caption="", summary=summ_arg, cell_fmt=_soa_sup))
             else:
-                # footnotes / notes under the table -> ONE per line, small
-                for ln in blk.split("\n"):
-                    ln = ln.strip()
-                    if ln:
-                        parts.append(f"<p style='margin:0 0 2pt;font-size:9pt;"
-                                     f"text-align:justify;'>{_esc(ln)}</p>")
+                # footnotes / notes under the table -> ONE per line, small. Clean any protocol
+                # page-footer leak + next-section body text dragged into the last footnote first.
+                for ln in _clean_soa_footnote_lines(blk.split("\n")):
+                    parts.append(f"<p style='margin:0 0 2pt;font-size:9pt;"
+                                 f"text-align:justify;'>{_esc(ln)}</p>")
         if parts:
             body = "".join(parts)
             return _wrap(body) if wrap else body
@@ -3189,6 +4857,16 @@ _SOE_FN_PAGE_BLEED_RE = re.compile(
     r"Protocol Amendment.*?(?:Confidential\s+)?(?:Page\s+\d+\s+of\s+\d+\s*)?",
 )
 _SOE_FN_CONF_PAGE_RE = re.compile(r"(?i)\s*Confidential\s+Page\s+\d+\s+of\s+\d+\s*")
+# A protocol running-footer of the form "<version>: <study-id> <date>" (e.g.
+# "4.1: PHA022121-C306 17 January 2025") that the SoA footnote harvester sometimes merges into the
+# LAST lettered footnote, dragging the following section's body text ("6.1.2. Study Activities ...")
+# in behind it. Study-independent: cut the footer AND everything after it on that line.
+_SOE_FN_VER_FOOTER_RE = re.compile(
+    r"\s*\d+\.\d+\s*:\s*[A-Z][A-Z0-9]*-[A-Z0-9]+\s+\d{1,2}\s+"
+    r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|"
+    r"Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{4}.*$",
+    re.I,
+)
 
 
 def _scrub_soe_footnote_sentence(txt: str) -> str:
@@ -3197,7 +4875,40 @@ def _scrub_soe_footnote_sentence(txt: str) -> str:
         return ""
     t = _SOE_FN_PAGE_BLEED_RE.sub(" ", txt)
     t = _SOE_FN_CONF_PAGE_RE.sub(" ", t)
+    t = _SOE_FN_VER_FOOTER_RE.sub(" ", t)
     return re.sub(r"\s+", " ", t).strip()
+
+
+def _clean_soa_footnote_lines(raw_lines) -> list:
+    """Keep only GENUINE Schedule-of-Events footnote/legend lines. Strips a protocol page-footer
+    leak ('<ver>: <study-id> <date>') and the next-section body text it drags in behind the last
+    lettered footnote, so only footnote content that is actually in the source is rendered. Merges a
+    stray continuation line into its footnote, but stops the legend at a clear section heading.
+    Study-independent."""
+    out: list = []
+    started = False
+    for ln in raw_lines:
+        ln = (ln or "").strip()
+        if not ln:
+            continue
+        ln = _SOE_FN_VER_FOOTER_RE.sub("", ln).strip()   # cut footer + trailing body on this line
+        ln = _scrub_soe_footnote_sentence(ln)
+        if not ln:
+            continue
+        is_fn = bool(re.match(r"^[a-z]\.\s", ln))
+        is_legend = bool(re.match(r"(?i)^(?:abbreviations?|table footnotes?)\b", ln))
+        if is_fn:
+            started = True
+            out.append(ln)
+        elif is_legend or not started:
+            out.append(ln)                                # pre-footnote legend / abbreviations
+        elif re.match(r"^\d+(?:\.\d+)+\.?\s+\S", ln) or (ln.isupper() and len(ln) > 3):
+            break                                         # over-captured §6.1.2 body / heading -> stop
+        elif out:
+            out[-1] = (out[-1] + " " + ln).strip()        # genuine wrapped continuation of prev footnote
+        else:
+            out.append(ln)
+    return out
 
 
 def _scrub_soe_pdf_page_text(text: str) -> str:
@@ -3288,8 +4999,8 @@ def _centres_html(item, img_dir=None) -> str:
                 src = "file:///" + fp.replace("\\", "/")
                 parts.append(f"<p style='margin:6pt 0;text-align:center;'>"
                              f"<img src='{src}' style='max-width:100%;'/></p>")
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         elif "<img" in s:
             continue
         elif s.startswith("**") and s.endswith("**"):
@@ -3455,8 +5166,8 @@ def _prepare_sec6_personnel(personnel: dict, package_docs) -> dict:
                         "Multicentre study — principal investigators are listed by site in "
                         "Section 9.1.2 (Study Location).")
                     break
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     return personnel
 
 
@@ -3517,8 +5228,8 @@ def _fill_personnel_table(doc, personnel: dict, sponsor: str) -> int:
         for ri in range(1, nrows + 1):
             try:
                 t.Cell(ri, 2).Merge(t.Cell(ri, 3))
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
     filled, occ = 0, {}
     for ri in range(1, nrows + 1):
         try:
@@ -3593,8 +5304,8 @@ def _fill_signatures(doc, signatures, out_dir) -> int:
                 try:
                     ins = doc.Range(pj.Range.End - 1, pj.Range.End - 1)   # just before the ¶ mark
                     ins.InsertAfter(" " + value)
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
                 return
 
     filled = 0
@@ -3614,8 +5325,8 @@ def _fill_signatures(doc, signatures, out_dir) -> int:
                 f.Text = "____/____/______"
                 if f.Execute():
                     fr.Text = date
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
 
         # 2) signature image -> affixed in the signature space, right after "Signed:"
         sb = sig.get("sig_bytes")
@@ -3635,10 +5346,10 @@ def _fill_signatures(doc, signatures, out_dir) -> int:
                     try:
                         shp.LockAspectRatio = True
                         shp.Height = 26                     # points (~0.36in) -- fits the line
-                    except Exception:
-                        pass
-            except Exception:
-                pass
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
 
         # 3) print name / affiliation / address -> appended after their labels in this block
         _fill_label(para_idx + 1, nxt, "print name:", sig.get("name"))
@@ -3657,8 +5368,8 @@ def _doc_find_replace(doc, find_text: str, replace_text: str, *, match_case: boo
         if f.Execute(find_text, match_case, False, False, False, False, True, 1, False,
                     replace_text, 2):
             return 1
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     return 0
 
 
@@ -3678,31 +5389,14 @@ def _docwide_text_fixup(doc) -> int:
 
 
 def _strip_highlighting(doc) -> int:
-    """Remove yellow/template highlight from filled placeholders (§5.4 sponsor/EudraCT, etc.)."""
-    n = 0
+    """Remove yellow/template highlight from filled placeholders (§5.4 sponsor/EudraCT, etc.) in O(1) COM."""
     try:
-        for i in range(1, int(doc.Paragraphs.Count) + 1):
-            try:
-                rng = doc.Paragraphs(i).Range
-                if int(rng.HighlightColorIndex or 0) != 0:
-                    rng.HighlightColorIndex = 0
-                    n += 1
-            except Exception:
-                continue
-        for ti in range(1, int(doc.Tables.Count) + 1):
-            try:
-                tbl = doc.Tables(ti)
-                for ri in range(1, int(tbl.Rows.Count) + 1):
-                    for ci in range(1, int(tbl.Rows(ri).Cells.Count) + 1):
-                        rng = tbl.Cell(ri, ci).Range
-                        if int(rng.HighlightColorIndex or 0) != 0:
-                            rng.HighlightColorIndex = 0
-                            n += 1
-            except Exception:
-                continue
-    except Exception:
-        pass
-    return n
+        _pulse_wd()
+        doc.Range(0, doc.Content.End).HighlightColorIndex = 0
+        return 1
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
+    return 0
 
 
 def _update_toc(doc) -> dict:
@@ -3772,23 +5466,34 @@ def _section_body_is_empty(doc, head_para, boundary_para) -> bool:
         end = boundary_para.Range.Start if boundary_para is not None else doc.Content.End
         if end <= start:
             return True
+        # Fast probe on the first 512 chars so massive sections (§11/§12) return False in O(1)
+        # without transferring megabytes of Range.Text over COM.
+        probe_end = min(end, start + 512)
+        if probe_end < end:
+            prng = doc.Range(start, probe_end)
+            ptxt = (prng.Text or "").replace("\r", "").replace("\x07", "") \
+                .replace("\t", "").replace("\xa0", " ").strip()
+            if ptxt:
+                return False
+            try:
+                if prng.Tables.Count > 0 or prng.InlineShapes.Count > 0:
+                    return False
+            except Exception:
+                pass
         rng = doc.Range(start, end)
+        try:
+            if rng.Tables.Count > 0 or rng.InlineShapes.Count > 0:
+                return False
+        except Exception:
+            pass
         txt = (rng.Text or "").replace("\r", "").replace("\x07", "") \
             .replace("\t", "").replace("\xa0", " ").strip()
-        try:
-            has_tbl = rng.Tables.Count > 0
-        except Exception:
-            has_tbl = False
-        try:
-            has_img = rng.InlineShapes.Count > 0
-        except Exception:
-            has_img = False
-        return (txt == "" and not has_tbl and not has_img)
+        return txt == ""
     except Exception:
         return False
 
 
-def _fill_empty_leaves(doc, index, out_dir, tmp_files) -> int:
+def _fill_empty_leaves(doc, index, out_dir, tmp_files, *, defer_tlf_headings: bool = False) -> int:
     """For every LEAF heading (no deeper child heading immediately follows) whose section is empty,
     insert 'Not available' -- so no heading is left blank (user rule). Container headings (a deeper
     heading follows) are skipped; their subsections hold the content. Additive only."""
@@ -3802,9 +5507,15 @@ def _fill_empty_leaves(doc, index, out_dir, tmp_files) -> int:
         "INVESTIGATORS AND STUDY ADMINISTRATIVE",
     }
     for i, e in enumerate(index):
+        if i % 10 == 0:
+            _pulse_wd()
         t_up = e.get("text", "").upper()
         if any(sk in t_up for sk in _sec56_skip):
             continue  # Sections 5 and 6 are populated by dynamic subsections and Table II
+        if defer_tlf_headings and (
+            "ANALYSIS OF EFFICACY" in t_up or "TABLES, FIGURES" in t_up
+        ):
+            continue  # Deferred bulk §11.5.1 / §14 TLF placement fills these right after cleanup
         is_leaf = (i + 1 >= len(index)) or (index[i + 1]["level"] <= e["level"])
         if not is_leaf:
             continue
@@ -3889,8 +5600,8 @@ def _clear_gen_py() -> None:
     try:
         import win32com
         paths.append(getattr(win32com, "__gen_path__", None))
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     paths.append(os.path.join(tempfile.gettempdir(), "gen_py"))
     for p in paths:
         if p and os.path.isdir(p):
@@ -3917,8 +5628,8 @@ def _insert_sap_ref(doc, para, filename: str, url: str = "") -> None:
     finally:
         try:
             os.remove(note_path)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
 
 def _attach_sap_to_pdf(pdf_path: str, filename: str, sap_bytes: bytes) -> None:
@@ -3932,8 +5643,8 @@ def _attach_sap_to_pdf(pdf_path: str, filename: str, sap_bytes: bytes) -> None:
                       desc="Statistical Analysis Plan (CSR 9.7.1)")
         d.save(pdf_path, incremental=True, encryption=fitz.PDF_ENCRYPT_KEEP)
         d.close()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
 
 
 def _preflight_word_cleanup() -> None:
@@ -3977,24 +5688,55 @@ if($visible.Count -eq 0){
             ["powershell", "-NoProfile", "-NonInteractive", "-Command", ps],
             timeout=30, capture_output=True,
         )
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
+
+
+def _is_junk_abbrev_row(a: str, f: str, src: str = "") -> bool:
+    """True when a §4 row is not a genuine abbreviation+expansion and should be dropped from the
+    List of Abbreviations: an OCR artefact ("ABC | FMABC"), a glossary phrase/sentence that was
+    mis-parsed into the list ("Instrumental ADL", "Study baseline result"), or a broken definition
+    that is only a cross-reference ("SAE | see Table 7"). Conservative — real codes such as
+    "PHA-022121 | PHVS416" and mixed-case acronyms (ADaM, eCRF, EQ-5D-5L) are kept."""
+    a = (a or "").strip(); f = (f or "").strip()
+    if not a or not f:
+        return True
+    # definition is a bare cross-reference, not an expansion
+    if re.match(r"(?i)^see\s+(?:table|figure|section|appendix|page)\b", f):
+        return True
+    # a real abbreviation is a single short token; a multi-word "abbreviation" is a glossary phrase
+    if len(a.split()) >= 2:
+        return True
+    # a plain capitalised English word (one leading capital, rest lower-case) with a sentence-length
+    # definition is a defined term, not an abbreviation
+    if (src == "term" and len(a) >= 5 and a[:1].isupper() and a[1:].islower()
+            and len(f.split()) >= 6):
+        return True
+    # OCR garbage: all-caps, space-free definition that is just the abbreviation with a short prefix
+    if (" " not in f and a.isupper() and f.isupper() and a in f and a != f
+            and len(f) <= len(a) + 3):
+        return True
+    return False
 
 
 def _abbrev_html(rows) -> str:
     """CSR §4 abbreviations as a two-column Word table (both columns left-aligned). AI-supplied
-    full forms carry a † marker and a footnote so they get a one-time human review."""
+    full forms carry a † marker and a footnote so they get a one-time human review, unless
+    CSR_ABBREV_HIDE_AI_MARKER is set (finalised deliverable — markers already reviewed)."""
     if not rows:
         return _wrap("<p><i>No abbreviations.</i></p>")
+    hide_marker = os.getenv("CSR_ABBREV_HIDE_AI_MARKER", "").strip().lower() in ("1", "true", "yes", "on")
     cell = "border:0.5pt solid #999;padding:3pt 6pt;text-align:left;vertical-align:top;"
     head = (f"<tr><th style='{cell}background:#eef0f6;'>Abbreviation</th>"
             f"<th style='{cell}background:#eef0f6;'>Definition or Term</th></tr>")
     body, ai_any = "", False
     for row in rows:
         a, f, src = (list(row) + ["doc"])[:3]
+        if _is_junk_abbrev_row(a, f, src):
+            continue
         f = _fix_abbrev_definition(f)
         mark = ""
-        if src == "ai":
+        if src == "ai" and not hide_marker:
             mark = " <sup>&#8224;</sup>"
             ai_any = True
         body += f"<tr><td style='{cell}'>{_esc(a)}</td><td style='{cell}'>{_esc(f)}{mark}</td></tr>"
@@ -4006,13 +5748,60 @@ def _abbrev_html(rows) -> str:
 
 
 def _freetext_html(text: str) -> str:
-    """Sponsor-supplied free text (e.g. for §5 Ethics or §6 Investigators) as simple HTML:
-    a blank line starts a new paragraph, a single newline is a line break."""
-    paras = re.split(r"\n\s*\n", (text or "").strip())
-    blocks = "".join(
-        "<p style='margin:0 0 8pt 0;'>" + "<br>".join(_esc(ln) for ln in p.splitlines()) + "</p>"
-        for p in paras if p.strip())
-    return _wrap(blocks or "<p></p>")
+    """Sponsor-supplied / lifted free text (§5 Ethics, §6 Investigators, §9.8.1 Protocol
+    Amendments) as simple HTML. A blank line starts a new paragraph. Within a block, a BULLET line
+    (•/●/▪ main, −/– sub) becomes its OWN paragraph so every bullet sits on its own line with proper
+    spacing (user rule: amendment bullet points each on a new line); sub-bullets are indented. Other
+    single newlines stay as <br> line breaks."""
+    def _is_bullet(ln: str) -> bool:
+        return bool(re.match(r"^\s*[•●▪◦‣−–]\s+\S", ln))
+
+    def _is_sub(ln: str) -> bool:
+        return bool(re.match(r"^\s*[−–]\s+", ln))     # − / – sub-bullet
+
+    def _explode(ln: str) -> list[str]:
+        # The extractor can flatten a whole amendment history onto ONE line with INLINE bullets
+        # ("... Footnote c. In addition, changes ... NOTE: ... included the following: • A • B").
+        # Break every inline main bullet onto its own line, and give the amendment lead-ins
+        # (NOTE:, "Substantive changes in Amendment X ...", "In addition, changes made in
+        # Amendment ...") their own line too, so each bullet renders as its own paragraph.
+        pieces = re.split(r"\s+(?=[•●▪]\s+\S)", ln)
+        res: list[str] = []
+        for pc in pieces:
+            res.extend(re.split(
+                r"(?<=[.):])\s+(?=(?:NOTE:|Substantive changes in Amendment|"
+                r"In addition, changes made in Amendment))", pc))
+        return [x for x in res if x.strip()]
+
+    # "Summary of protocol amendmentsAmendment 1.2 ..." -> heading on its own line
+    text = re.sub(r"(?i)(summary of protocol amendments)(?=[A-Z])", r"\1\n", text or "")
+
+    out: list[str] = []
+    for p in re.split(r"\n\s*\n", (text or "").strip()):
+        if not p.strip():
+            continue
+        lines = [x for ln in p.splitlines() for x in (_explode(ln) or [ln])]
+        if any(_is_bullet(ln) for ln in lines):
+            buf: list[str] = []
+
+            def _flush():
+                if buf:
+                    out.append("<p style='margin:0 0 6pt 0;'>"
+                               + "<br>".join(_esc(x) for x in buf) + "</p>")
+                    buf.clear()
+
+            for ln in lines:
+                if _is_bullet(ln):
+                    _flush()
+                    _ind = "margin:0 0 2pt 18pt;" if _is_sub(ln) else "margin:0 0 2pt 0;"
+                    out.append(f"<p style='{_ind}'>{_esc(ln.strip())}</p>")
+                else:
+                    buf.append(ln)
+            _flush()
+        else:
+            out.append("<p style='margin:0 0 8pt 0;'>"
+                       + "<br>".join(_esc(ln) for ln in lines) + "</p>")
+    return _wrap("".join(out) or "<p></p>")
 
 
 def _node_nonempty(node) -> bool:
@@ -4097,8 +5886,8 @@ def _para_replace(para, find_text: str, replace_text: str, match_case: bool = Fa
         f.Replacement.ClearFormatting()
         f.Execute(find_text, match_case, False, False, False, False,
                   True, 0, False, replace_text, 2)   # Wrap=0 wdFindStop, Replace=2 wdReplaceAll
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
 
 
 _ETHICS_ROW_MAP = [
@@ -4242,8 +6031,8 @@ def _insert_committee_table_after(doc, t, rows) -> None:
             f"<tr>{head}</tr>{body}</table>")
         path = _write_tmp_html(html)
         _insert_after_table(doc, t, path)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
 
 
 def _fill_ethics_table(doc, synopsis=None, personnel=None, sec5_subs=None) -> int:
@@ -4320,8 +6109,8 @@ def _fill_ethics_table(doc, synopsis=None, personnel=None, sec5_subs=None) -> in
         for ri in range(1, nrows + 1):
             try:
                 t.Cell(ri, 2).Merge(t.Cell(ri, 3))
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
     # Fix the page break, depending on how tall the content is:
     #  - SHORT table (ethics committee is one entry / "Not Applicable"): keep every row intact
     #    AND the whole table on one page (KeepWithNext ties the rows; Word moves the whole table
@@ -4338,8 +6127,8 @@ def _fill_ethics_table(doc, synopsis=None, personnel=None, sec5_subs=None) -> in
             for ri in range(1, nrows):             # all rows except the last
                 t.Rows(ri).Range.ParagraphFormat.KeepWithNext = True
             t.Range.ParagraphFormat.KeepTogether = True
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     filled = 0
     for ri in range(1, nrows + 1):
         try:
@@ -5463,14 +7252,14 @@ def _normalize_synopsis_cell_typography(cell, *, label_column: bool) -> None:
     """Value cells must not inherit SYNOPSIS Heading1 (entire table looks bold)."""
     try:
         cell.Range.Style = "Normal"
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     try:
         cell.Range.Font.Bold = -1 if label_column else 0
         cell.Range.Font.Name = "Arial"
         cell.Range.Font.Size = 10
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
 
 
 def _style_synopsis_word_table(doc, table, *, template_style: bool = False) -> None:
@@ -5484,16 +7273,16 @@ def _style_synopsis_word_table(doc, table, *, template_style: bool = False) -> N
         except Exception:
             try:
                 table.Style = ""
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         for border_idx in (-1, -2, -3, -4, -5, -6):
             try:
                 b = table.Borders(border_idx)
                 b.LineStyle = 1
                 b.LineWidth = 4
                 b.Color = 0
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         table.AllowAutoFit = False
         table.AutoFitBehavior = _WD_AUTO_FIT_FIXED
         _WD_PREF_POINTS = 3
@@ -5502,22 +7291,22 @@ def _style_synopsis_word_table(doc, table, *, template_style: bool = False) -> N
         try:
             table.PreferredWidthType = _WD_PREF_POINTS
             table.PreferredWidth = usable
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         for col, w in ((1, label_w), (2, value_w)):
             try:
                 c = table.Columns(col)
                 c.PreferredWidthType = _WD_PREF_POINTS
                 c.PreferredWidth = w
                 c.Width = w
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         for ri in range(1, table.Rows.Count + 1):
             try:
                 table.Rows(ri).Cells(1).Width = label_w
                 table.Rows(ri).Cells(2).Width = value_w
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         table.Range.Font.Name = "Arial"
         table.Range.Font.Size = 10
         table.Range.ParagraphFormat.LineSpacingRule = 0
@@ -5543,14 +7332,14 @@ def _style_synopsis_word_table(doc, table, *, template_style: bool = False) -> N
                     try:
                         lc.Shading.Texture = 0
                         lc.Shading.BackgroundPatternColor = 0xF6F0EE
-                    except Exception:
-                        pass
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
                 vc.Range.ParagraphFormat.SpaceAfter = 2
                 vc.Range.ParagraphFormat.SpaceBefore = 0
-            except Exception:
-                pass
-    except Exception:
-        pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
 
 
 def _patch_synopsis_table_typography_xml(body, ns: dict) -> None:
@@ -5754,8 +7543,8 @@ def _insert_synopsis_native_tables(doc, h_entry, end_para, synopsis) -> int:
         return 0
     try:
         doc.Range(h_entry["para"].Range.End, end_para.Range.Start).Delete()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     ich_map = _ich_synopsis_value_map(synopsis)
     nrows1 = len(_csyn.SYNOPSIS_ROWS)
     rng = doc.Range(h_entry["para"].Range.End, h_entry["para"].Range.End)
@@ -5766,8 +7555,8 @@ def _insert_synopsis_native_tables(doc, h_entry, end_para, synopsis) -> int:
         rng.Font.Bold = 0
         rng.Font.Name = "Arial"
         rng.Font.Size = 10
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     t1 = doc.Tables.Add(rng, nrows1, 2)
     filled = 0
     for i, (label, parts) in enumerate(_csyn.SYNOPSIS_ROWS, start=1):
@@ -5787,8 +7576,8 @@ def _insert_synopsis_native_tables(doc, h_entry, end_para, synopsis) -> int:
         s_rng.Text = "SUMMARY - CONCLUSIONS\r"
         try:
             s_rng.Style = doc.Styles("Normal")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         s_rng.Font.Name = "Arial"
         s_rng.Font.Size = 11
         s_rng.Font.Bold = True
@@ -5799,8 +7588,8 @@ def _insert_synopsis_native_tables(doc, h_entry, end_para, synopsis) -> int:
         try:
             s_rng.Style = doc.Styles("Normal")
             s_rng.Font.Bold = 0
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         t2 = doc.Tables.Add(s_rng, 4, 2)
     except Exception:
         pos = end_para.Range.Duplicate
@@ -5825,8 +7614,8 @@ def _insert_synopsis_structured(doc, h_entry, end_para, synopsis) -> int:
         return _insert_synopsis_native_tables(doc, h_entry, end_para, synopsis)
     try:
         doc.Range(h_entry["para"].Range.End, end_para.Range.Start).Delete()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     t1 = _ich_synopsis_table_html(synopsis)
     t2 = _synopsis_table2_template_table_html(synopsis)
     if t1:
@@ -5840,8 +7629,8 @@ def _insert_synopsis_structured(doc, h_entry, end_para, synopsis) -> int:
         h_rng.Font.Name = "Arial"
         h_rng.Font.Size = 11
         h_rng.Font.Bold = True
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     if t2:
         _insert_before(doc, end_para, _write_tmp_html(t2))
     _format_synopsis_word_tables(doc, h_entry, end_para)
@@ -5962,8 +7751,8 @@ def _fill_synopsis_template_table1(table, syn) -> int:
                 except Exception:
                     try:
                         _set_word_cell_text(table.Rows(idx).Cells(target_col), "")
-                    except Exception:
-                        pass
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
             continue
         try:
             _set_word_cell_text(table.Cell(idx, target_col), val)
@@ -5972,8 +7761,8 @@ def _fill_synopsis_template_table1(table, syn) -> int:
             try:
                 _set_word_cell_text(table.Rows(idx).Cells(target_col), val)
                 n += 1
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
     return n
 
 
@@ -6234,8 +8023,8 @@ def _fill_synopsis_template_table2(table, syn) -> int:
             try:
                 _set_word_cell_text(row.Cells(2), text)
                 n += 2
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
     return n
 
 
@@ -6459,21 +8248,21 @@ def _format_synopsis_word_tables(doc, h_entry, end_para) -> None:
             table.AutoFitBehavior = _WD_AUTO_FIT_FIXED
             table.PreferredWidthType = 2  # wdPreferredWidthPercent
             table.PreferredWidth = 100
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         try:
             table.Range.Font.Name = "Arial"
             table.Range.Font.Size = 10
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         try:
             if table.Columns.Count >= 2:
                 table.Columns(1).PreferredWidthType = 2
                 table.Columns(1).PreferredWidth = 30
                 table.Columns(2).PreferredWidthType = 2
                 table.Columns(2).PreferredWidth = 68
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         try:
             for ri in range(1, table.Rows.Count + 1):
                 row = table.Rows(ri)
@@ -6482,10 +8271,10 @@ def _format_synopsis_word_tables(doc, h_entry, end_para) -> None:
                 for ci in range(1, row.Cells.Count + 1):
                     try:
                         row.Cells(ci).VerticalAlignment = _WD_ALIGN_VERTICAL_TOP
-                    except Exception:
-                        pass
-        except Exception:
-            pass
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
     try:
         rng = doc.Range(lo, hi)
         for i in range(1, rng.Paragraphs.Count + 1):
@@ -6496,11 +8285,11 @@ def _format_synopsis_word_tables(doc, h_entry, end_para) -> None:
                 try:
                     p.Range.Font.Bold = True
                     p.Range.Font.Size = 11
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
                 break
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
 
 
 def _set_word_cell_text(cell, text: str) -> None:
@@ -6513,8 +8302,8 @@ def _set_word_cell_text(cell, text: str) -> None:
         rng = cell.Range
         rng.End = max(rng.Start, rng.End - 1)
         rng.Text = t.replace("\n", "\r")
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
 
 
 def _trim_synopsis_table_rows(table, keep: int) -> None:
@@ -6524,8 +8313,8 @@ def _trim_synopsis_table_rows(table, keep: int) -> None:
     try:
         while table.Rows.Count > keep:
             table.Rows(table.Rows.Count).Delete()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
 
 
 def _fill_synopsis_label_value_table(table, rows: list[tuple[str, str]]) -> int:
@@ -6546,8 +8335,8 @@ def _fill_synopsis_label_value_table(table, rows: list[tuple[str, str]]) -> int:
                 _set_word_cell_text(row.Cells(1), lab)
                 _set_word_cell_text(row.Cells(2), val)
                 n += 2
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
     _trim_synopsis_table_rows(table, len(rows))
     return n
 
@@ -6561,14 +8350,14 @@ def _clear_synopsis_body_keep_tables(doc, start_para, end_para) -> None:
             try:
                 if p.Range.Information(12):  # wdWithInTable
                     continue
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
             try:
                 p.Range.Delete()
-            except Exception:
-                pass
-    except Exception:
-        pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
 
 
 def _synopsis_section_has_template_tables(doc, h_entry, bnd_entry) -> bool:
@@ -6582,8 +8371,8 @@ def _synopsis_section_has_template_tables(doc, h_entry, bnd_entry) -> bool:
             tl = (t.Range.Text or "").lower()
             if "name of sponsor" in tl or "title of study" in tl or "investigational product" in tl:
                 return True
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     return False
 
 
@@ -6622,8 +8411,8 @@ def _populate_synopsis_template_tables(
     if use_ich_html:
         try:
             tables[0].Delete()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         inner1 = _html_body_only(_ich_synopsis_table_html(synopsis) or "")
         if inner1:
             p1 = _write_tmp_html(inner1)
@@ -6639,8 +8428,8 @@ def _populate_synopsis_template_tables(
             filled += _fill_synopsis_template_table1(tables[0], synopsis)
             try:
                 _style_synopsis_word_table(doc, tables[0], template_style=True)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
     if len(tables) >= 2:
         _t2m = _synopsis_table2_mode()
         if _t2m in ("template", "summary", "conclusions"):
@@ -6648,8 +8437,8 @@ def _populate_synopsis_template_tables(
                 filled += _fill_synopsis_template_table2(tables[1], synopsis)
                 try:
                     _style_synopsis_word_table(doc, tables[1], template_style=True)
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
             else:
                 inner = _html_body_only(_synopsis_table2_template_html(synopsis) or "")
                 if inner and tables:
@@ -6772,12 +8561,12 @@ def export_pdf_from_docx(docx_path: str, pdf_path: str = None) -> "str | None":
         try:
             if doc is not None:
                 doc.Close(False)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         try:
             app.Quit()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
 
 # --- Background (parallel) PDF rendering --------------------------------------------------------
@@ -6810,15 +8599,15 @@ def start_pdf_render(docx_path: str, pdf_path: str = None) -> str:
             import pythoncom
             try:
                 pythoncom.CoInitialize()
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
             try:
                 out = export_pdf_from_docx(docx_path, pdf_path)
             finally:
                 try:
                     pythoncom.CoUninitialize()
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
         except Exception as e:                      # noqa: BLE001 -- best-effort background job
             err = f"{type(e).__name__}: {e}"
         with _PDF_JOBS_LOCK:
@@ -6834,6 +8623,75 @@ def pdf_job_status(key: str) -> dict:
     'pdf_path': str|None, 'error': str|None}."""
     with _PDF_JOBS_LOCK:
         return dict(_PDF_JOBS.get(key) or {"status": "unknown", "pdf_path": None, "error": None})
+
+
+def _safe_inline_count(doc, attempts: int = 4) -> int:
+    """Count doc.InlineShapes defensively for the cosmetic fit-to-width passes.
+
+    Word is opened LATE-BOUND (DispatchEx, no gencache; see _fill_once) so
+    `doc.InlineShapes.Count` is a runtime COM name lookup that can TRANSIENTLY
+    raise near the end of a heavy export -- observed as
+    `AttributeError: Open.InlineShapes` (an AttributeError, so the _TRANSIENT
+    com_error retry never catches it). The image fit-to-width loops are purely
+    cosmetic, so a flaky count must NEVER abort a finished CSR: retry briefly so
+    a transient glitch self-heals (images still get resized), then give up with 0
+    (skip resizing) rather than crash the whole build.
+    """
+    for i in range(max(1, attempts)):
+        try:
+            return int(doc.InlineShapes.Count)
+        except Exception:
+            if i >= attempts - 1:
+                return 0
+            try:
+                time.sleep(0.4 * (i + 1))
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
+    return 0
+
+
+def _fit_inline_images_to_width(doc, portrait_fallback_pt: float = 468.0) -> int:
+    """Cap every inline image to its section's usable text width/height. Robust to the
+    end-of-export ``InlineShapes.Count`` glitch (see _safe_inline_count): when the count
+    cannot be read it returns 0 and the plain index loop would resize NOTHING -- so here we
+    fall back to direct COM enumeration, and when a shape's Section lookup fails we use a
+    Letter-portrait fallback width rather than skipping the shape. This is why a §14 figure
+    could import at native 96-dpi size (e.g. a 1700px schematic -> 17.7in) and overflow the
+    page: the final fit pass silently no-opped. Purely cosmetic -- never raises. Returns the
+    number of images shrunk."""
+    shapes = []
+    cnt = _safe_inline_count(doc)
+    if cnt > 0:
+        for k in range(1, cnt + 1):
+            try:
+                shapes.append(doc.InlineShapes(k))
+            except Exception:
+                continue
+    if not shapes:                       # count glitched -> enumerate the collection directly
+        try:
+            shapes = [sh for sh in doc.InlineShapes]
+        except Exception:
+            shapes = []
+    n = 0
+    for sh in shapes:
+        try:
+            try:
+                ps = sh.Range.Sections(1).PageSetup
+                usable = ps.PageWidth - ps.LeftMargin - ps.RightMargin
+                usable_h = ps.PageHeight - ps.TopMargin - ps.BottomMargin - 24
+            except Exception:
+                usable = portrait_fallback_pt     # section lookup failed -> safe portrait width
+                usable_h = 0
+            if usable and 0 < usable < sh.Width:
+                sh.LockAspectRatio = True
+                sh.Width = usable
+                n += 1
+            if usable_h and usable_h > 60 and sh.Height > usable_h:
+                sh.LockAspectRatio = True
+                sh.Height = usable_h
+        except Exception:
+            continue
+    return n
 
 
 def fill_template(template_path: str, page, tlf_items, out_basename: str,
@@ -6889,6 +8747,22 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
     is no partial/duplicated state. A non-transient error is raised immediately. This
     adds no cost to a healthy export (it only retries on failure) and uses plain
     Dispatch, so nothing about the normal speed changes."""
+    # Snapshot the EXACT inputs of this export (app or CLI) so offline verification replays what the
+    # tool really passed -- replays of an old CLI package missed tool-only paths (Dec-18). Best-effort:
+    # never affects the export. Disable with CSR_SNAPSHOT_FILL_INPUTS=0.
+    if (os.environ.get("CSR_SNAPSHOT_FILL_INPUTS", "1").strip().lower() not in ("0", "false", "no", "off")
+            and os.path.isfile(str(template_path or ""))):     # real exports only (not unit tests)
+        try:
+            import pickle as _pk
+            from pathlib import Path as _P
+            import types as _ty
+            _snap = {k: v for k, v in dict(locals()).items()
+                     if not k.startswith("_") and k not in ("on_build_phase", "export_timer")
+                     and not isinstance(v, (_ty.ModuleType, _ty.FunctionType, type))}
+            _sp = _P(__file__).resolve().parent / "csr_tool" / "_last_fill_inputs.pkl"
+            _sp.write_bytes(_pk.dumps(_snap, protocol=_pk.HIGHEST_PROTOCOL))
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export fill-input snapshot")
     # STUDY PACKAGE INTEGRITY GATE. Historically this was a HARD BLOCK (P2 §5/§7/§8): no CSR unless
     # the package assessed VALID. It is now ADVISORY BY DEFAULT — the assessment still runs and is
     # recorded/surfaced (res["package_warning"]), but a non-VALID / cross-study package no longer
@@ -7007,8 +8881,47 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
         try:
             import csr_assembly as _ca_tbl
             tlf_items = _ca_tbl.enrich_table_captions_and_footnotes(list(tlf_items), _tlf_result)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+    # NUMERIC GROUNDING GUARD: every decimal / range in a TLF table must exist verbatim in the
+    # source PDF text layer. Vision reads occasionally swap the decimal middle-dot / en-dash
+    # ("3·37 (2·56–4·95)" read as "3:37 (2:56-4-95)"). Restore the source form when exactly ONE
+    # separator variant is grounded; never invent a value.
+    if tlf_items and package_docs:
+        try:
+            _src_results = [d.get("result") for d in package_docs
+                            if isinstance(d, dict) and d.get("result") is not None]
+            tlf_items, _ground_log = _ground_table_numbers(list(tlf_items), _src_results)
+            for _gl in _ground_log:
+                print(f"[CSR numeric-grounding] {_gl}", flush=True)
+            # Dec-17 §12 routing audit: complete truncated footnotes (for the AE brief summary and
+            # §12.2.3), restore footnote symbols lost at extraction (S11 Event‡ / Dyspepsia§ ...),
+            # and strip generator meta-commentary from every table summary.
+            _FULL_FOOTNOTES.clear()
+            _FULL_FOOTNOTES.update(_complete_footnotes(list(tlf_items), _src_results))
+            tlf_items, _sym_log = _ground_table_symbols(list(tlf_items), _src_results, _FULL_FOOTNOTES)
+            for _sl in _sym_log:
+                print(f"[CSR symbol-grounding] {_sl}", flush=True)
+            import dataclasses as _dc_meta
+            _scrubbed = []
+            for _it in tlf_items:
+                _sm = getattr(_it, "summary", None)
+                if _sm:
+                    _new = _scrub_summary_meta(
+                        _sm, (_FULL_FOOTNOTES.get(getattr(_it, "key", None), "") or "") + "\n"
+                        + (getattr(_it, "markdown", "") or ""))
+                    if _new != _sm:
+                        try:
+                            _it = _dc_meta.replace(_it, summary=_new)
+                        except Exception:
+                            try:
+                                _it.summary = _new
+                            except Exception:
+                                pass
+                _scrubbed.append(_it)
+            tlf_items = _scrubbed
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
     # §2 Synopsis eligibility: attach CLEAN inclusion/exclusion criteria from the protocol body. The
     # protocol's own synopsis region drops the inclusion header + items 1-2 and leaks the criteria
     # into the Study Design cell; the body extraction reproduces every numbered item as in the
@@ -7023,8 +8936,8 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
                 _ce = _criteria_from_deterministic(_proto_result, "exclusion")
                 if _ce:
                     setattr(synopsis, "_clean_exclusion", _ce)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
     _skip_intro = False
     _proto_stat_971 = _proto_stat_972 = ""
     try:
@@ -7066,8 +8979,41 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
                 cleaned = _si.scrub_text(str(md), _anchor)
                 if hasattr(_it, "markdown"):
                     _it.markdown = cleaned
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
+
+    # --- §10/§11/§12 PLANNED-CONTEXT SUMMARIES (csr_context_synth). When the caller supplied no
+    #     pre-built context paragraphs, synthesise one concise 1-2 paragraph (~150-220 word)
+    #     Protocol+SAP planned-context paragraph per §10/§11/§12 subsection HERE (before Word opens),
+    #     so every build path (single + multi + benchmark) gets them. In §12 these REPLACE the
+    #     verbatim protocol lifts (see _s12_has_summary below): the subsection shows the summary on
+    #     top and only its section-relevant TLF tables/figures beneath — never pages of source text.
+    #     Planned context only; observed numbers live in the TLF. NVIDIA-only generation.
+    #       CSR_SECTION12_SUMMARY=0  -> restore the old verbatim §12 (no summaries).
+    #       CSR_CONTEXT_LLM=0        -> deterministic fallback paragraphs (no LLM call). ---
+    _s12_summary_on = os.environ.get("CSR_SECTION12_SUMMARY", "1").strip().lower() not in (
+        "0", "false", "no", "off")
+    if _s12_summary_on and not contexts and _proto_result is not None:
+        try:
+            import csr_context_synth as _csyn
+            _tlf_by_sec: dict = {}
+            try:
+                import csr_subsection_tlf_coverage as _cov12
+                _cov = _cov12.build_subsection_tlf_coverage(
+                    tlf_items, study_ctx=getattr(page, "study_context", None))
+                _tlf_by_sec = _cov12.tlf_names_by_section(_cov)
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
+            _ctx_llm = os.environ.get("CSR_CONTEXT_LLM", "1").strip().lower() not in (
+                "0", "false", "no", "off")
+            _ctx_out: dict = {}
+            for _top in ("10", "11", "12"):
+                _ctx_out.update(_csyn.build_section_contexts(
+                    _top, _proto_result, sap_doc, _tlf_by_sec, use_llm=_ctx_llm))
+            if _ctx_out:
+                contexts = _ctx_out
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
     def _phase(label: str, frac: float) -> None:
         """Best-effort progress ping for the caller's Word-phase reporter; never fails the export."""
@@ -7075,9 +9021,15 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
             return
         try:
             on_build_phase(label, float(frac))
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
+    _set_source_page_types(_proto_result)      # Dec-18: needed by the pre-warm's table-source test
+    warm_export_caches_before_word(
+        tlf_items,
+        section_bundles,
+        on_build_phase=lambda msg, frac: _phase(msg, min(0.14, frac)),
+    )
     _phase("Opening Word template…", 0.15)
     _ensure_pywin32()
     import pythoncom
@@ -7099,7 +9051,15 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
     #               crashed, was closed, or was starved on a long 150-page/figure-heavy export; the
     #               next attempt opens a brand-new Word so the build completes instead of failing)
     #   -2147023169 0x800706BB RPC_S_SERVER_TOO_BUSY        (Word overloaded; back off and retry)
-    _TRANSIENT = (-2147418111, -2147417846, -2147467261, -2147023170, -2147023174, -2147023169)
+    #   -2146959355 0x80080005 CO_E_SERVER_EXEC_FAILURE     (Word COM server FAILED TO LAUNCH -- a
+    #               wedged/zombie automation Word, or rapid kill+relaunch cycling after a crashed
+    #               export, poisons CoCreateInstanceEx. The preflight cleanup below kills the invisible
+    #               orphan and the retry launches a fresh Word, so a leaked zombie no longer walls off
+    #               every subsequent build -- the root cause of "build produced no output".)
+    #   -2147417848 0x80010108 RPC_E_DISCONNECTED        (the Word object died mid-call -- e.g. the
+    #               export watchdog force-killed a wedged Word; retry on a fresh instance)
+    _TRANSIENT = (-2147418111, -2147417846, -2147467261, -2147023170, -2147023174, -2147023169,
+                  -2146959355, -2147417848)
     last = None
     for attempt in range(3):
         try:
@@ -7130,18 +9090,48 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
                     _res["claims"] = _intel.get("claims") or []
             _phase("Document written; finalizing…", 0.90)
             return _res
-        except pywintypes.com_error as e:
-            last = e
-            if not (e.args and e.args[0] in _TRANSIENT and attempt < 2):
+        except (pywintypes.com_error, AttributeError) as e:
+            if isinstance(e, AttributeError) and not any(
+                tok in str(e) for tok in ("Open.", "Word.", "Range.", "Application.", "<unknown>.")
+            ):
                 raise
-            time.sleep(0.6)                        # brief pause, then a clean retry
+            last = e
+            # Surface EVERY attempt's error (the retry loop otherwise swallows all but the last,
+            # hiding the real root cause -- e.g. what made attempt 1 fail right after opening the
+            # template). Cheap, and makes a recurring failure diagnosable from the build log alone.
+            try:
+                import traceback as _tb_ex
+                _code = e.args[0] if isinstance(e, pywintypes.com_error) and e.args else type(e).__name__
+                print(f"[CSR build] Word export attempt {attempt + 1}/3 failed: {type(e).__name__} "
+                      f"{_code} ({str(e)!r})", flush=True)
+                _tb_ex.print_exc()
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
+            is_retryable = (
+                isinstance(e, AttributeError)
+                or (isinstance(e, pywintypes.com_error) and bool(e.args) and e.args[0] in _TRANSIENT)
+            )
+            if not (is_retryable and attempt < 2):
+                raise
+            # Give crashed COM server / Office C2R a clean settle before relaunching Word. After a
+            # Word CRASH (RPC call failed / server unavailable / disconnected) or a LAUNCH failure
+            # (CO_E_SERVER_EXEC_FAILURE), Windows Error Reporting + Office C2R can hold the dying
+            # WINWORD for tens of seconds; a 2.5 s settle made BOTH retries fail instantly with
+            # "Server execution failed" (Dec-17 proof build). Back off 20 s, then 40 s, for those.
+            _settle = 2.5
+            if (isinstance(e, pywintypes.com_error) and e.args
+                    and e.args[0] in (-2147023170, -2147023174, -2146959355, -2147417848)):
+                _settle = 20.0 * (attempt + 1)
+                print(f"[CSR build] Word crashed/failed to launch -- settling {_settle:.0f}s "
+                      f"before retry {attempt + 2}/3", flush=True)
+            time.sleep(_settle)
             # If Word DIED (RPC_S_SERVER_UNAVAILABLE / call-failed), the crash can leave a
             # DocumentRecovery / DisabledItems dialog that would hang the next Documents.Open.
             # Re-run the preflight cleanup so the retry starts from a clean Word.
             try:
                 _preflight_word_cleanup()
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
     raise last
 
 
@@ -7163,8 +9153,71 @@ class _PhaseList(list):
             return
         try:
             cb(f"Placed {str(item)[:90]}", min(0.88, 0.35 + 0.02 * len(self)))
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+
+
+def _word_pids() -> set:
+    """PIDs of all WINWORD.EXE processes (best-effort, time-boxed). Diffing this across the
+    DispatchEx call identifies the dedicated Word process THIS export spawned, so the watchdog
+    can terminate exactly that one (never the user's interactive Word) on a hang."""
+    import subprocess
+    pids: set = set()
+    try:
+        out = subprocess.run(
+            ["tasklist", "/FI", "IMAGENAME eq WINWORD.EXE", "/FO", "CSV", "/NH"],
+            capture_output=True, text=True, timeout=10,
+        ).stdout or ""
+        for line in out.splitlines():
+            parts = [p.strip().strip('"') for p in line.split('","')]
+            if len(parts) >= 2 and parts[0].upper().startswith("WINWORD"):
+                try:
+                    pids.add(int(parts[1]))
+                except ValueError:
+                    pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
+    return pids
+
+
+def _kill_word_pid(pid) -> None:
+    """Force-terminate one specific Word process (this export's own instance) so a COM call blocked
+    in the main thread raises promptly (RPC error) and the _TRANSIENT retry can take over. Best-effort;
+    a falsy pid is a no-op."""
+    if not pid:
+        return
+    import subprocess
+    try:
+        subprocess.run(["taskkill", "/F", "/PID", str(int(pid))], capture_output=True, timeout=15)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
+
+
+_WORD_WD_CALLBACK = None
+
+
+def _pulse_wd() -> None:
+    cb = _WORD_WD_CALLBACK
+    if cb is not None:
+        try:
+            cb()
         except Exception:
             pass
+
+
+def _word_watchdog_timeout_s() -> float:
+    """No-progress seconds before the watchdog kills a wedged Word export. Env CSR_WORD_WATCHDOG_S
+    (default 1800). <= 0 disables the watchdog.
+
+    Default is 1800s (30 min), NOT a few minutes: the main assembly phase between 'template opened'
+    and 'assembly done' runs a long stretch that emits no per-step progress signal (observed ~526s
+    for a 50-table / 8-figure CSR on a healthy Word), so a short timeout FALSE-FIRES and kills a
+    working export right before save. 1800s sits well above a normal assembly yet still turns a TRUE
+    hang (observed at 3+ hours) into a fail-fast within ~30 min per retry instead of an endless hang."""
+    try:
+        return float(os.environ.get("CSR_WORD_WATCHDOG_S", "1800"))
+    except (TypeError, ValueError):
+        return 1800.0
 
 
 def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out_dir,
@@ -7179,12 +9232,44 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                on_build_phase=None, export_timer=None) -> dict:
     """One export attempt: open the template, place the built sections, save .docx/.pdf.
     Opens (and closes) its own Word instance so a retry is fully independent."""
+    global _WORD_FILL_ACTIVE
+    _WORD_FILL_ACTIVE = True
+    # Dec-18 rule (protocol/SAP tables -> prose): page -> source-document map + per-export reset.
+    _set_source_page_types(protocol_result)
     try:
         import csr_claude_review as _rev_boot
         _rev_boot.clear_issues()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export")
     tmp_files = []
+    # --- Word-export watchdog state. _wd_last_progress is bumped on every progress signal
+    #     (_ptick milestones + each placement via on_build_phase). A monitor thread started after
+    #     the Word process launches kills that Word if NO progress for the timeout, so a wedged COM
+    #     fill fails fast via the _TRANSIENT retry instead of hanging for hours. ---
+    import threading as _wd_threading
+    import time as _wd_timemod
+    _wd_last_progress = [_wd_timemod.monotonic()]
+    _wd_stop = None
+    _wd_thread = None
+    _wd_word_pid = None
+
+    def _wd_bump():
+        _wd_last_progress[0] = _wd_timemod.monotonic()
+
+    global _WORD_WD_CALLBACK
+    _WORD_WD_CALLBACK = _wd_bump
+
+    _wd_orig_obp = on_build_phase
+
+    def _wd_on_build_phase(label, frac=None):
+        _wd_bump()
+        if _wd_orig_obp is None:
+            return None
+        try:
+            return _wd_orig_obp(label, frac)
+        except TypeError:
+            return _wd_orig_obp(label)
+    on_build_phase = _wd_on_build_phase
     placed = _PhaseList(on_build_phase)   # streams each placement to the live log
     missing = []
     result = {"docx": None, "pdf": None, "placed": placed, "missing": missing}
@@ -7203,11 +9288,11 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             if _soa_boot is not None and (getattr(_soa_boot, "markdown", "") or "").strip():
                 try:
                     _ca_soa_boot.merge_soa_invest_plan_footnotes(_soa_boot, protocol_result)
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
                 soa = _soa_boot
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
     # Merge the generic per-section router bundles with the legacy single-section §11.5 bundle.
     # A bundle CONTROLS which complete TLF tables/figures populate its subsection; sections with no
@@ -7231,23 +9316,13 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         return tables, figures
 
     def _sync_tlf_home_sections(items, bundles) -> None:
-        """v4.1 §14 display set: tag each TLF with router home subsection when bundles exist."""
-        if not items or not bundles:
-            return
-        try:
-            import csr_content_contracts as _cc
+        _sync_tlf_home_sections_export(items, bundles)
 
-            titles = {h[0]: h[1] for h in _cc.CSR_HEADINGS}
-        except Exception:
-            titles = {}
-        by_key = {_tkey_safe(it): it for it in items}
-        for sec, bnd in bundles.items():
-            for t in getattr(bnd, "selected_tables", []) or []:
-                it = by_key.get(_tkey_safe(t))
-                if it is None:
-                    continue
-                it.section = str(sec)
-                it.section_name = titles.get(str(sec), getattr(it, "section_name", "") or "")
+    warm_export_caches_before_word(
+        tlf_population,
+        _bundles,
+        on_build_phase=on_build_phase,
+    )
 
     # DispatchEx (NOT Dispatch): always spawn a DEDICATED, fresh Word process rather than attaching to
     # an already-running instance (GetActiveObject). This is hygiene -- it keeps a build isolated from
@@ -7256,6 +9331,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
     # Late-binding (not gencache.EnsureDispatch): the generated 'gen_py' early-binding cache can
     # corrupt after a Word process is killed mid-run; late binding needs no cache and we use numeric
     # Word format codes anyway.
+    _wd_pids_before = _word_pids()
     try:
         app = win32.DispatchEx("Word.Application")
     except AttributeError:
@@ -7264,6 +9340,32 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         app = win32.DispatchEx("Word.Application")
     app.Visible = False
     app.DisplayAlerts = False
+    # Identify THIS export's Word process (the PID that appeared since the pre-launch snapshot) and
+    # arm the no-progress watchdog on it. If the fill wedges (a blocking COM call that never returns),
+    # the watchdog kills this Word so the call raises and the _TRANSIENT retry takes over -- a hang
+    # becomes a fast, clean failure instead of a multi-hour no-output build.
+    try:
+        _wd_word_pid = next(iter(_word_pids() - _wd_pids_before), None)
+    except Exception:
+        _wd_word_pid = None
+    _wd_stop = _wd_threading.Event()
+    _wd_timeout = _word_watchdog_timeout_s()
+
+    def _wd_run():
+        while not _wd_stop.wait(5.0):
+            if _wd_timemod.monotonic() - _wd_last_progress[0] > _wd_timeout:
+                try:
+                    print(
+                        f"[CSR build] WATCHDOG: no Word-export progress for >{_wd_timeout:.0f}s — "
+                        f"terminating Word (pid={_wd_word_pid}) to fail fast.", flush=True)
+                except Exception:
+                    pass
+                _kill_word_pid(_wd_word_pid)
+                return
+
+    if _wd_word_pid and _wd_timeout > 0:
+        _wd_thread = _wd_threading.Thread(target=_wd_run, name="word-export-watchdog", daemon=True)
+        _wd_thread.start()
     doc = None
     import time as _time
     global _WORD_FILL_PROF
@@ -7278,12 +9380,31 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
     _bt0 = _time.perf_counter()
 
     def _ptick(label):
+        _wd_bump()
+        _doc_stat = ""
+        if doc is not None:
+            try:
+                _doc_stat = f" [paras={doc.Paragraphs.Count}, tbls={doc.Tables.Count}]"
+            except Exception as _de:
+                _doc_stat = f" [DOC_DEAD: {type(_de).__name__}: {_de}]"
+                try:
+                    print(f"[CSR build] {label}: +{_time.perf_counter() - _bt0:6.1f}s{_doc_stat}", flush=True)
+                except Exception:
+                    pass
+                raise
         try:
-            print(f"[CSR build] {label}: +{_time.perf_counter() - _bt0:6.1f}s", flush=True)
-        except Exception:
-            pass
+            print(f"[CSR build] {label}: +{_time.perf_counter() - _bt0:6.1f}s{_doc_stat}", flush=True)
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
     try:
-        doc = app.Documents.Open(os.path.abspath(template_path), ReadOnly=False)
+        import shutil as _shutil_tpl
+        _tpl_src = os.path.abspath(template_path)
+        _tpl_ext = os.path.splitext(_tpl_src)[1] or ".doc"
+        _tpl_fd, _tpl_copy = tempfile.mkstemp(prefix="_csr_tpl_", suffix=_tpl_ext)
+        os.close(_tpl_fd)
+        _shutil_tpl.copy2(_tpl_src, _tpl_copy)
+        tmp_files.append(_tpl_copy)
+        doc = app.Documents.Open(_tpl_copy, ReadOnly=False)
         _ptick("template opened")
         if export_timer is not None:
             export_timer.mark("word_template_opened")
@@ -7317,8 +9438,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         ):
             try:
                 _setter()
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
 
         # The template's §7.1 heading is the bracketed placeholder "[THERAPEUTIC AREA]"; drop the
         # brackets so it reads as "THERAPEUTIC AREA" -- all-caps to match its sibling template headings
@@ -7350,8 +9471,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 if _tok and _num_re.match(_tok):
                     _valid_nums.append(_tok)
             _prs_valid.set_valid_csr_sections(_valid_nums)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
         # --- Front cover: fill [Study Title] / [Study number] / [Dd month yyyy] placeholders ---
         if page is not None:
@@ -7413,8 +9534,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                             _replace_between(doc, h_syn["para"], _end, p)
                             try:
                                 _tighten_paras(doc, h_syn["para"], _end)
-                            except Exception:
-                                pass
+                            except Exception as _csr_exc:
+                                swallow(_csr_exc, "csr_export")
                         else:
                             _insert_after(doc, h_syn["para"], p)
                         placed.append("2 Synopsis (Table 1 + Table 2 HTML)")
@@ -7424,48 +9545,31 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             else:
                 missing.append("2 Synopsis heading")
 
-        # --- EARLY TLF RESULTS (§11.5.1 + §14): place full grids while the document is still small.
-        #     Late passes still run for narratives/statements but skip duplicate table inserts when
-        #     this succeeds — matches reference CSR density (many Table S* grids + §14 mirror). ---
+        # --- DEFERRED TLF BULK PLACEMENT PLAN (§11.5.1 + §14): defer large grid insertions until
+        #     after body prose, heading lookups, and empty-section sweeps run on the compact doc,
+        #     avoiding O(N^2) COM slowdowns across 15,000+ table-cell paragraphs. ---
         result["early_tlf"] = {}
         _early_tlf = os.environ.get("CSR_EARLY_TLF_PLACEMENT", "1").strip().lower() in (
             "1", "true", "yes", "on")
-        if _early_tlf and tlf_population:
+        _defer_bulk_tlf = bool(_early_tlf and tlf_population)
+        _e115_deferred = []
+        if _defer_bulk_tlf:
             try:
-                idx_early = _heading_index(doc)
                 import csr_section11 as _s11early
                 _eroute = _s11early.efficacy_tlf_routing(
                     tlf_population, study_ctx=getattr(page, "study_context", None))
-                _e115 = list(_eroute.get("11.5") or [])
-                if not _e115:
-                    _e115 = _efficacy_tlf_candidates(tlf_population)
-                _h115 = _find_heading(idx_early, _heading_is_analysis_of_efficacy)
-                if _h115 is not None and _e115:
-                    _insert_tlf_items_after(doc, _h115["para"], _e115, tmp_files)
-                    placed.append(f"11.5.1 Analysis of Efficacy (early, +{len(_e115)} table(s))")
-                    result["early_tlf"]["11.5.1"] = len(_e115)
-                _h14e = _find_heading(
-                    idx_early,
-                    lambda t: re.match(r"^14(?!\.\d)\b", t.strip()) is not None
-                    or "TABLES, FIGURES AND GRAPHS" in t.upper()
-                    or "TABLES, FIGURES, AND GRAPHS" in t.upper())
-                if _h14e is not None:
-                    _insert_tlf_items_after(
-                        doc, _h14e["para"], tlf_population, tmp_files, tag_home_subsection=False)
-                    placed.append(
-                        f"14 Tables, Figures and Graphs (early, {len(tlf_population)} tables, v4.1)")
-                    result["early_tlf"]["14"] = len(tlf_population)
-                    if figures:
-                        fig_html = _figures_html(figures, out_dir)
-                        if fig_html:
-                            p = _write_tmp_html(fig_html)
-                            tmp_files.append(p)
-                            _insert_after(doc, _h14e["para"], p)
-                            placed.append(f"14 Figures (early, {len(figures)} figure(s))")
-            except Exception as _ete:
-                placed.append(f"early TLF placement ({type(_ete).__name__}: {_ete}) — late pass will retry")
+                _e115_deferred = list(_eroute.get("11.5") or [])
+                if not _e115_deferred:
+                    _e115_deferred = _efficacy_tlf_candidates(tlf_population)
+                if _e115_deferred:
+                    result["early_tlf"]["11.5.1"] = len(_e115_deferred)
+                result["early_tlf"]["14"] = len(tlf_population)
+            except Exception:
+                _defer_bulk_tlf = False
+                result["early_tlf"] = {}
 
         # --- 4 List of Abbreviations & Definition of Terms (document-wide) ---
+        _ptick("cover/title/synopsis done")
         if abbr_rows:
             h_abbr = _find_heading(idx, lambda t: re.match(r"^4(?!\d)", t) is not None
                                    or "LIST OF ABBREVIATIONS" in t.upper())
@@ -7559,8 +9663,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 if f.Execute("SPONSOR", True, True, False, False, False,
                              True, 1, False, _spon_all, 2):   # Wrap=1 wdFindContinue, Replace=2
                     placed.append("SPONSOR placeholder filled (sponsor name)")
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
 
         # --- 6 Investigators & Study Administrative Structure: the user's DYNAMIC sub-sections,
         #     inserted UNDER the §6 heading (above the administrative-structure table). ---
@@ -7586,6 +9690,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 missing.append("6 Investigators and Study Administrative Structure heading")
 
         # --- §9+ placements need a fresh heading index (synopsis / §6 table fills move paragraphs). ---
+        _ptick("sec4/5/6 done")
         idx = _heading_index(doc)
 
         _inv_blocks = _lift_invest_plan_blocks(protocol_result, soa)
@@ -7614,33 +9719,69 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             if h91 is not None:
                 _blocks91 = list(_inv_blocks)
                 if _blocks91:
-                    p = _write_tmp_html(
-                        _evidence_html(_blocks91, out_dir, strip_num=True, soa=soa))
-                    tmp_files.append(p)
-                    _insert_after(doc, h91["para"], p)
-                    _soa91 = False
-                    if _soa_place_table_at_reference():
-                        import csr_assembly as _ca91b
+                    # User rule (Dec-16): condense the long §9.1.2..9.1.17 Investigational-Plan
+                    # subsections into a 2-paragraph summary and drop the lifted TOC/index/
+                    # administrative tables (the summary carries prose only). The SoA table is
+                    # preserved via its inline marker. Falls back to the FULL lift (else branch)
+                    # when the summary is unavailable, so nothing is lost.
+                    _summ91 = ""
+                    if _sec9_summarize_enabled():
+                        try:
+                            _blk91_md = "\n\n".join(
+                                (getattr(b, "markdown", "") or "").strip()
+                                for b in _blocks91).strip()
+                            _summ91 = _summarize_section_md(
+                                _blk91_md, "the overall study design and plan", max_paras=2)
+                        except Exception as _csr_exc:
+                            swallow(_csr_exc, "csr_export")
+                            _summ91 = ""
+                    if _summ91:
+                        import csr_assembly as _ca91sd
+                        _sd = _summ91
+                        if _soa_place_table_at_reference():
+                            _sd = _soa_refs_to_inline_marker(_strip_soa_cross_ref_lines(_sd))
+                        _soa_sd = False
+                        if (_soa_place_table_at_reference() and soa is not None
+                                and getattr(soa, "markdown", "")):
+                            if _ca91sd.SOA_INLINE_MARKER not in (_sd or ""):
+                                _sd = (_sd or "").rstrip() + f"\n\n{_ca91sd.SOA_INLINE_MARKER}\n\n"
+                            p = _write_tmp_html(_prose_with_soa_html(_sd, soa, out_dir))
+                            _soa_sd = True
+                        else:
+                            p = _write_tmp_html(_introduction_html(_sd))
+                        tmp_files.append(p)
+                        _insert_after(doc, h91["para"], p)
+                        placed.append(
+                            "9.1 Overall Study Design and Plan (summarized"
+                            + (" + SoA inline)" if _soa_sd else ")"))
+                    else:
+                        p = _write_tmp_html(
+                            _evidence_html(_blocks91, out_dir, strip_num=True, soa=soa))
+                        tmp_files.append(p)
+                        _insert_after(doc, h91["para"], p)
+                        _soa91 = False
+                        if _soa_place_table_at_reference():
+                            import csr_assembly as _ca91b
 
-                        _soa_in_lift = any(
-                            _ca91b.SOA_INLINE_MARKER in (getattr(b, "markdown", "") or "")
-                            for b in _blocks91
+                            _soa_in_lift = any(
+                                _ca91b.SOA_INLINE_MARKER in (getattr(b, "markdown", "") or "")
+                                for b in _blocks91
+                            )
+                            if not _soa_in_lift:
+                                _soa91 = _place_soa_in_section(
+                                    doc, idx, lambda t: "OVERALL STUDY DESIGN AND PLAN" in t.upper(),
+                                    soa, out_dir, tmp_files)
+                        elif (soa is not None and getattr(soa, "markdown", "")
+                              and _soa_cross_ref_only()):
+                            p_ref91 = _write_tmp_html(_soa_cross_ref_html())
+                            tmp_files.append(p_ref91)
+                            _place_html_at_section_end(doc, idx, h91, p_ref91)
+                        placed.append(
+                            "9.1 Overall Study Design and Plan (full Investigational Plan"
+                            + (" + SoA table at reference)" if _soa91
+                               else " + SoA inline in lift)" if soa and _soa_place_table_at_reference()
+                               else " + SoA cross-ref)" if _soa_cross_ref_only() else ")")
                         )
-                        if not _soa_in_lift:
-                            _soa91 = _place_soa_in_section(
-                                doc, idx, lambda t: "OVERALL STUDY DESIGN AND PLAN" in t.upper(),
-                                soa, out_dir, tmp_files)
-                    elif (soa is not None and getattr(soa, "markdown", "")
-                          and _soa_cross_ref_only()):
-                        p_ref91 = _write_tmp_html(_soa_cross_ref_html())
-                        tmp_files.append(p_ref91)
-                        _place_html_at_section_end(doc, idx, h91, p_ref91)
-                    placed.append(
-                        "9.1 Overall Study Design and Plan (full Investigational Plan"
-                        + (" + SoA table at reference)" if _soa91
-                           else " + SoA inline in lift)" if soa and _soa_place_table_at_reference()
-                           else " + SoA cross-ref)" if _soa_cross_ref_only() else ")")
-                    )
                 elif page.study_design.filled:
                     _sd = (page.study_design.value or "").strip()
                     _sd_paras = _sd.split("\n\n")
@@ -7650,13 +9791,22 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                     try:
                         import csr_hierarchical_mapper as _hm91
                         _sd = _hm91.study_design_to_csr_markdown(_sd)
-                    except Exception:
-                        pass
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
                     try:
                         import csr_builder as _cb91b
                         _sd = _cb91b._strip_schedule_of_events_promo(_sd)
-                    except Exception:
-                        pass
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
+                    # User rule (Dec-16): condense the long §9.1.2..9.1.17 study-design subsections
+                    # into a 2-paragraph summary instead of a nested-subsection slab. The SoA table
+                    # (handled below via its inline marker) still lands after the summary. Falls back
+                    # to the full lift if the summary is unavailable, so nothing is lost.
+                    if _sec9_summarize_enabled():
+                        _summ91 = _summarize_section_md(
+                            _sd, "the overall study design and plan", max_paras=2)
+                        if _summ91:
+                            _sd = _summ91
                     import csr_assembly as _ca91sd
 
                     if _soa_place_table_at_reference():
@@ -7687,18 +9837,45 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             if h92 is not None:
                 _soa92 = False
                 if _sec9_match_13nov_enabled() and _inv_blocks:
-                    p92 = _write_tmp_html(
-                        _evidence_html(_inv_blocks, out_dir, strip_num=True, soa=soa))
+                    # User rule (Dec-16, revised): show the Schedule-of-Events (SoA) table in §9.2
+                    # TOO (it is also kept in §9.1 and §9.5.1) -- but EXACTLY ONCE here. The lift can
+                    # carry the SoA marker in more than one block, which rendered the SoA twice under
+                    # §9.2.1; so strip every marker, then re-add a SINGLE marker at the end of the
+                    # lift before rendering with soa=soa. Markers are restored immediately afterwards
+                    # so §9.1/§9.5.1 are unaffected.
+                    import csr_assembly as _ca92m
+                    _saved92 = [(b, getattr(b, "markdown", "")) for b in _inv_blocks]
+                    for b in _inv_blocks:
+                        _md92 = getattr(b, "markdown", "") or ""
+                        if _ca92m.SOA_INLINE_MARKER in _md92:
+                            try:
+                                b.markdown = _md92.replace(_ca92m.SOA_INLINE_MARKER, "").rstrip()
+                            except Exception as _csr_exc:
+                                swallow(_csr_exc, "csr_export")
+                    _soa92_show = soa is not None and bool(getattr(soa, "markdown", ""))
+                    if _soa92_show:
+                        try:
+                            _lastb92 = _inv_blocks[-1]
+                            _lastb92.markdown = ((getattr(_lastb92, "markdown", "") or "").rstrip()
+                                                 + f"\n\n{_ca92m.SOA_INLINE_MARKER}\n\n")
+                            _soa92 = True
+                        except Exception as _csr_exc:
+                            swallow(_csr_exc, "csr_export")
+                    try:
+                        p92 = _write_tmp_html(
+                            _evidence_html(_inv_blocks, out_dir, strip_num=True,
+                                           soa=(soa if _soa92_show else None)))
+                    finally:
+                        for b, md in _saved92:
+                            try:
+                                b.markdown = md
+                            except Exception as _csr_exc:
+                                swallow(_csr_exc, "csr_export")
                     tmp_files.append(p92)
                     _insert_after(doc, h92["para"], p92)
-                    if _soa_place_table_at_reference():
-                        _soa92 = _place_soa_in_section(
-                            doc, idx, lambda t: "DISCUSSION OF STUDY DESIGN" in t.upper(),
-                            soa, out_dir, tmp_files)
                     placed.append(
                         "9.2 Discussion of Study Design (13 Nov full Investigational Plan"
-                        + (" + SoA table)" if _soa92 else " + SoA inline in lift)")
-                    )
+                        + (" + SoA once)" if _soa92 else ")"))
                 else:
                     rationale = ""
                     if protocol_result is not None:
@@ -7732,18 +9909,24 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                             try:
                                 import csr_assembly as _ca92
 
-                                if (_ca92.SOA_INLINE_MARKER not in rationale
+                                if _soa92:
+                                    # Dec-18 (isolated): _place_soa_in_section ALREADY placed the
+                                    # SoE table in §9.2 -- an inline marker here rendered it a
+                                    # SECOND time (two consecutive copies). Drop the markers so
+                                    # §9.2 shows the Schedule of Events exactly once.
+                                    rationale = rationale.replace(_ca92.SOA_INLINE_MARKER, "")
+                                elif (_ca92.SOA_INLINE_MARKER not in rationale
                                         and soa is not None and getattr(soa, "markdown", "")):
                                     rationale = rationale.rstrip() + (
                                         f"\n\n{_ca92.SOA_INLINE_MARKER}\n\n")
-                            except Exception:
-                                pass
+                            except Exception as _csr_exc:
+                                swallow(_csr_exc, "csr_export")
                         try:
                             import csr_hierarchical_mapper as _hm92
                             rationale = _hm92.blocks_to_export_markdown(
                                 _hm92.split_blocks_preserving_hierarchy(rationale))
-                        except Exception:
-                            pass
+                        except Exception as _csr_exc:
+                            swallow(_csr_exc, "csr_export")
                         p = _write_tmp_html(_prose_with_soa_html(rationale, soa, out_dir))
                         tmp_files.append(p)
                         _insert_after(doc, h92["para"], p)
@@ -7786,48 +9969,22 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                             "duration is estimated to be approximately 42 weeks for each participant "
                             "(but actual duration may vary from 6 to >60 weeks)."
                         )
-                _t911 = _soa_refs_to_inline_marker(
-                    _strip_soa_cross_ref_lines(_t911 or "")
-                    if _soa_place_table_at_reference() else (_t911 or ""))
+                # User rule (Dec-16): the SoA (Schedule of Events) table is kept in §9.1 and §9.5.1
+                # ONLY -- it is NOT repeated under §9.1.1 Study Timing. Render the timing text with
+                # any SoA marker/cross-ref lines stripped, then point to the Schedule of Events table
+                # instead of embedding a duplicate copy here.
                 _soa911 = False
-                raw911 = (_t911 or "").strip()
-                if _soa_place_table_at_reference() and soa is not None and getattr(soa, "markdown", ""):
-                    import csr_assembly as _ca
-
-                    if _ca.SOA_INLINE_MARKER in raw911:
-                        html_parts: list[str] = []
-                        for i, seg in enumerate(raw911.split(_ca.SOA_INLINE_MARKER)):
-                            seg = seg.strip()
-                            if seg:
-                                html_parts.append(_html_body_only(_introduction_html(seg)))
-                            if i < raw911.count(_ca.SOA_INLINE_MARKER):
-                                html_parts.append(_soa_html(soa, out_dir, wrap=False))
-                        p911 = _write_tmp_html("".join(html_parts))
-                        tmp_files.append(p911)
-                        _insert_after(doc, h911["para"], p911)
-                        _soa911 = True
-                    else:
-                        if raw911:
-                            p911 = _write_tmp_html(_introduction_html(raw911))
-                            tmp_files.append(p911)
-                            _insert_after(doc, h911["para"], p911)
-                        _soa911 = _place_soa_in_section(
-                            doc, idx, _study_timing_heading_match, soa, out_dir, tmp_files)
-                else:
-                    raw911 = _strip_soa_inline_marker(raw911)
-                    if raw911:
-                        p911 = _write_tmp_html(_introduction_html(raw911))
-                        tmp_files.append(p911)
-                        _insert_after(doc, h911["para"], p911)
-                    if (soa is not None and getattr(soa, "markdown", "")
-                            and _soa_cross_ref_only()):
-                        p_ref911 = _write_tmp_html(_soa_cross_ref_html())
-                        tmp_files.append(p_ref911)
-                        _place_html_at_section_end(doc, idx, h911, p_ref911)
-                placed.append(
-                    "9.1.1 Study Timing"
-                    + (" (+ SoA table)" if _soa911 else "")
-                )
+                raw911 = _strip_soa_inline_marker(
+                    _strip_soa_cross_ref_lines(_t911 or "").strip())
+                if raw911:
+                    p911 = _write_tmp_html(_introduction_html(raw911))
+                    tmp_files.append(p911)
+                    _insert_after(doc, h911["para"], p911)
+                if soa is not None and getattr(soa, "markdown", ""):
+                    p_ref911 = _write_tmp_html(_soa_cross_ref_html())
+                    tmp_files.append(p_ref911)
+                    _place_html_at_section_end(doc, idx, h911, p_ref911)
+                placed.append("9.1.1 Study Timing (SoA kept in §9.1/§9.5.1)")
 
         # --- 9.1 / 9.1.1 related PROTOCOL figures (ICH E3 §9.1: "using charts and diagrams"): a
         #     study-design / schema / flow-chart diagram belongs under §9.1, a visit-timeline /
@@ -7875,8 +10032,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                     _default = (f"The figure presents {_ttl}." if _ttl
                                 else "The figure is reproduced from the source document.")
                 f.para1 = _default
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
 
         def _next_heading_para(h):
             # the paragraph of the IMMEDIATE next heading (any level) after h -> lets a figure be
@@ -8037,7 +10194,13 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             _s9_tabs, _s9_figs = _bundle_artifacts(_sec)
             if not _s9_tabs and not _s9_figs:
                 continue
-            _s9_tabs = [x for x in (_s9_tabs or []) if _tkey_safe(x) not in _s9_seen]
+            # Router-selected tables are rendered with _tlf_html directly (not via
+            # _insert_tlf_items_after), so apply the SAME structural-noise filter here: in a fresh
+            # combined-PDF build the protocol's Table of Contents / signature outline is a TLF item
+            # and the §9.1 bundle selected it (Dec-18 tool-build regression: TOC under §9.1).
+            _s9_tabs = [x for x in (_s9_tabs or []) if _tkey_safe(x) not in _s9_seen
+                        and not _is_structural_noise_table(getattr(x, "markdown", "") or "",
+                                                           getattr(x, "name", "") or "")]
             _s9_figs = [x for x in (_s9_figs or []) if _tkey_safe(x) not in _s9_seen]
             if not _s9_tabs and not _s9_figs:
                 continue
@@ -8055,8 +10218,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                         p = _write_tmp_html(fh); tmp_files.append(p)
                         _insert_after(doc, h["para"], p)
                         placed.append(f"{_sec} (+{len(_s9_figs)} routed figure(s))")
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
             for x in _s9_tabs + _s9_figs:
                 _s9_seen.add(_tkey_safe(x))
 
@@ -8071,7 +10234,9 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         ]
         for _sec, _m, _want_tabs, _want_figs in _s58:
             _t, _f = _bundle_artifacts(_sec)
-            _t = [x for x in (_t or []) if _want_tabs and _tkey_safe(x) not in _s58_seen]
+            _t = [x for x in (_t or []) if _want_tabs and _tkey_safe(x) not in _s58_seen
+                  and not _is_structural_noise_table(getattr(x, "markdown", "") or "",
+                                                     getattr(x, "name", "") or "")]
             _f = [x for x in (_f or []) if _want_figs and _tkey_safe(x) not in _s58_seen]
             if not _t and not _f:
                 continue
@@ -8089,8 +10254,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                         p = _write_tmp_html(fh); tmp_files.append(p)
                         _insert_after(doc, h["para"], p)
                         placed.append(f"{_sec} (+{len(_f)} routed figure(s))")
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
             for x in _t + _f:
                 _s58_seen.add(_tkey_safe(x))
 
@@ -8099,8 +10264,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             try:
                 import csr_builder as _cb981
                 sec981 = _cb981.extract_sec981_protocol_text(protocol_result, title_page=page)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         if (sec981 or "").strip():
             h981 = _find_heading(idx, lambda t: "PROTOCOL AMENDMENTS" in t.upper())
             if h981 is not None:
@@ -8108,8 +10273,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 if _nh981 is not None:
                     try:
                         doc.Range(h981["para"].Range.End, _nh981["para"].Range.Start).Delete()
-                    except Exception:
-                        pass
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
                 p = _write_tmp_html(_freetext_html(sec981)); tmp_files.append(p)
                 _insert_after(doc, h981["para"], p)
                 _nh981 = _next_heading(idx, h981)
@@ -8192,8 +10357,9 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 try:
                     import csr_builder as _cbw
                     _wtext = _cbw._reflow_withdrawal(_wtext)
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
+                _wtext = _drop_s933_tail(_wtext)
                 _nh = _next_heading(idx, h_wdl)
                 if _wtext.strip():
                     # The template ships §9.3.3 with generic placeholder boilerplate ("Patients were
@@ -8203,8 +10369,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                     if _nh is not None:
                         try:
                             doc.Range(h_wdl["para"].Range.End, _nh["para"].Range.Start).Delete()
-                        except Exception:
-                            pass
+                        except Exception as _csr_exc:
+                            swallow(_csr_exc, "csr_export")
                     p = _write_tmp_html(_criteria_html(_wtext)); tmp_files.append(p)
                     _insert_after(doc, h_wdl["para"], p)
                     _nh = _next_heading(idx, h_wdl)
@@ -8279,8 +10445,11 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                         _dose_blocks, "9.4.4 Selection of Doses", tx.get("dose_selection")):
                 _s944_lifted = bool(_dose_blocks)
             _sec945_cv = types.SimpleNamespace(value=sec945) if (sec945 or "").strip() else None
+            # §9.4.5 must NOT re-render §9.4.4's dose block (that produced the duplicated second
+            # paragraph). It carries only its OWN content: the writer-supplied sec945 text, else the
+            # §9.4.5 fallback added below. The shared _dose_blocks stays in §9.4.4.
             _place94(lambda t: t.upper().strip() == "SELECTION AND TIMING OF DOSE FOR INDIVIDUAL PATIENTS",
-                     _dose_blocks, "9.4.5 Selection and Timing of Dose", _sec945_cv)
+                     [], "9.4.5 Selection and Timing of Dose", _sec945_cv)
             # 9.4.6 Blinding  <-  the Blinding subpart of protocol "Randomization and Blinding"
             _rb = _lift94(_RAND_BLIND_PATS, False)
             _blind_md = ""
@@ -8393,16 +10562,16 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         try:
             if page is not None and getattr(page, "study_design", None) and page.study_design.filled:
                 _dl += " " + (page.study_design.value or "")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         try:
             if synopsis is not None and getattr(synopsis, "fields", None):
                 for _k in ("methodology", "test_product", "phase", "active_ingredient", "study_description"):
                     _f = synopsis.fields.get(_k)
                     if _f is not None:
                         _dl += " " + (getattr(_f, "value", "") or "")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         _dl = _dl.lower()
         _is_device_study = "medical device" in _dl or "(device" in _dl
         _is_single_arm = bool(re.search(r"single[-\s]?arm|single[-\s]?group|one[-\s]?arm|non[-\s]?random", _dl))
@@ -8432,7 +10601,11 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         _sec_fallback(lambda t: t.upper().strip() == "SELECTION OF STUDY POPULATION", _pop_txt,
                       "9.3 Selection of Study Population"
                       + (" (protocol)" if _pop_lead else " (summary)"))
-        if (_soa_duplicate_sections_enabled()
+        # Dec-18 USER RULE: only the synopsis and the Schedule of Events are reproduced as TABLES
+        # from the protocol/SAP; the "Planned study population (protocol synopsis)" table (it lands at
+        # the end of §9.3, i.e. under §9.3.3) is removed. CSR_S93_POPULATION_TABLE=1 restores it.
+        if (os.environ.get("CSR_S93_POPULATION_TABLE", "0").strip().lower() in ("1", "true", "yes", "on")
+                and _soa_duplicate_sections_enabled()
                 and not _sec9_match_13nov_enabled()
                 and synopsis is not None):
             h93 = _find_heading(idx, lambda t: t.upper().strip() == "SELECTION OF STUDY POPULATION")
@@ -8494,6 +10667,15 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         _ss_text = ""
         try:
             _ss_text = _sample_size_text(sap_doc) if sap_doc is not None else ""
+            if not _ss_text and protocol_result is not None:
+                # Combined / embedded-SAP builds have no separate sap_doc, so the SAP path above
+                # yields nothing. The 'Determination of Sample Size' section still lives in the
+                # protocol itself (here: PEAS 60 participants, 90% power, Gehan's Wilcoxon), and
+                # _sample_size_text scans the whole document, so fall back to the protocol rather
+                # than leaving §9.7.2 as "Not Applicable". NOTE: this is _fill_once, whose protocol
+                # result is the `protocol_result` PARAMETER -- `_proto_result` is a local of
+                # fill_template and is NOT in scope here (referencing it raised a swallowed NameError).
+                _ss_text = _sample_size_text(protocol_result)
         except Exception:
             _ss_text = ""
         if _ss_text:
@@ -8517,6 +10699,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                     _insert_after(doc, _h972["para"], _p972)
                 placed.append("9.7.2 Determination of Sample Size (protocol calculation)")
 
+        _ptick("sec9 done; starting section 10")
         # --- 10 STUDY POPULATION: 10.1 Disposition of Patients + 10.2 Protocol Deviations, the
         #     protocol's PLANNED framework (the template's Table IV/V placeholders for the ACTUAL
         #     result counts are left in place for the writer). Narrative inserted after each heading. ---
@@ -8589,14 +10772,42 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                         p = _write_tmp_html(fig_html); tmp_files.append(p)
                         _insert_after(doc, h["para"], p)
                         placed.append(f"{_lab} (+{len(_figs)} routed figure(s))")
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
 
         # --- SECTION 12 (SAFETY) protocol source = VERBATIM evidence lifted by direct-heading
         #     match (csr_section12_evidence). Each subsection shows its source AS-IS with provenance;
         #     nothing is summarised/rewritten. The TLF result tables (below) stay verbatim too. ---
         s12 = getattr(page, "section12_evidence", {}) if page is not None else {}
         s12 = s12 or {}
+        # When a SUBSTANTIVE synthesised context paragraph exists for a §12 subsection (built above,
+        # or supplied by the caller), that 1-2 paragraph summary REPLACES the subsection's verbatim
+        # protocol lift: we render the summary (inserted later, under the heading) + only the
+        # section-relevant TLF tables/figures, instead of pages of lifted source text. A thin
+        # NO_SOURCE_CONTEXT paragraph is NOT substantive, so the verbatim lift is kept as a fallback.
+        _s12_summarise = os.environ.get("CSR_SECTION12_SUMMARY", "1").strip().lower() not in (
+            "0", "false", "no", "off")
+
+        def _s12_has_summary(sec: str) -> bool:
+            if not (_s12_summarise and contexts):
+                return False
+            cp = contexts.get(sec)
+            if cp is None:
+                return False
+            status = (getattr(cp, "status", "") or
+                      (cp.get("status", "") if isinstance(cp, dict) else ""))
+            if status == "NO_SOURCE_CONTEXT":
+                return False
+            txt = (getattr(cp, "text", "") or
+                   (cp.get("context_paragraph", {}).get("text", "")
+                    if isinstance(cp, dict) else "")).strip()
+            return bool(txt)
+
+        # Subsections that already carry a RESULTS narrative or table (so the planned-context
+        # paragraph is NOT also added on top — the reference CSR leads each §11/§12 subsection with
+        # the results summary of its table, not a separate planned paragraph). Both the §11 and §12
+        # fills add to this; the context-paragraph pass near the end of this function consults it.
+        _ctx_covered: set = set()
         # PHASE 1 SOURCE ISOLATION: gate the TLF candidates by STUDY IDENTITY before any Section-12
         # routing, so a table belonging to a DIFFERENT study (cross-study contamination) never
         # reaches the output. Same-study / identity-unknown tables pass; foreign ones are dropped
@@ -8635,8 +10846,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             result["section12_phase2"] = _s12c.build_phase2_report(
                 tlf_items, getattr(page, "study_context", None),
                 protocol_mapping=getattr(page, "section12_protocol_map", None))
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         # PHASE 3: structured, validated Section-12 RESULT layer (findings + evidence + validation +
         # audit). Written as machine-readable JSON artifacts alongside the .docx/.pdf (no prose).
         try:
@@ -8650,8 +10861,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 result["section12_reconcile"] = _rec
                 if _rec.get("status") == "FAIL":
                     placed.append(f"§12 reconciliation: {_rec['summary']} — review required")
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
             os.makedirs(out_dir, exist_ok=True)
             with open(os.path.join(out_dir, out_basename + "_section12_result.json"),
                       "w", encoding="utf-8") as _f:
@@ -8673,8 +10884,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             with open(os.path.join(out_dir, out_basename + "_section12_validation.json"),
                       "w", encoding="utf-8") as _f:
                 _json.dump(s12g.get("validation", {}), _f, indent=2, ensure_ascii=False)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
         # --- RULES-DRIVEN TLF SEARCH (per the referenced CSR rules doc): the SAME per-subsection rule
         #     terminology used to lift protocol content is applied to the TLF side. Each §12 subsection
@@ -8682,6 +10893,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         #     "Incidence") and adds any genuinely-related table (validated by table TYPE) that the
         #     STRUCTURAL routing did not already place. Structural routing keeps priority; the rules
         #     search only fills gaps, and a table is never rendered under two subsections. ---
+        _ptick("sec10 + s12 prep done; starting section 12")
         import section12_contracts as _s12c_rt
 
         def _tkey(t):
@@ -8711,9 +10923,90 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             for _lst in (_eff_pre.values() if isinstance(_eff_pre, dict) else []):
                 for _t in (_lst or []):
                     _structural_keys.add(_tkey(_t))
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         _rule_claimed = set()
+
+        # --- REFERENCE-DRIVEN §11/§12 PLACEMENT (opt-in via CSR_REFERENCE_DOC) ---
+        # When a reference CSR is supplied, its §11/§12 structure decides which
+        # subsection each input table lands in: NVIDIA LLM semantic matching for
+        # every table, with a deterministic caption-similarity fallback when the
+        # model is offline. This is PLACEMENT only -- narrative summaries still
+        # come from the context-synth layer, and a subsection the reference marks
+        # "Not Applicable"/negative is NEVER copied blindly: build_plan grounds it
+        # against the study's own Protocol/SAP/TLF and downgrades to "populate
+        # from input" when related content is actually present.
+        _ref_plan = None
+        try:
+            import csr_reference_map as _refmap
+            _rmap = _refmap.get_reference_map()
+            if _rmap is not None:
+                _ref_proto_txt = ""
+                for _attr in ("full_text", "text", "markdown"):
+                    try:
+                        _ref_proto_txt = str(getattr(protocol_result, _attr, "") or "")
+                    except Exception:
+                        _ref_proto_txt = ""
+                    if _ref_proto_txt:
+                        break
+                _ref_caps = [(getattr(_t, "name", "") or getattr(_t, "formal_caption", "") or "")
+                             for _t in (tlf_items or [])]
+                _ref_llm_on = (os.environ.get("CSR_CONTEXT_LLM", "1").strip()
+                               not in ("0", "false", "False", "no", "off"))
+                _ref_plan = _refmap.build_plan(
+                    _rmap,
+                    tables=list(tlf_items or []),
+                    figures=list(figures or []),
+                    protocol_text=_ref_proto_txt,
+                    sap_text="",
+                    tlf_captions=_ref_caps,
+                    use_llm=_ref_llm_on,
+                )
+                # claim every reference-placed table so sibling §12 subsections'
+                # structural routing never re-pulls one (one-slot-per-table).
+                for _its in _ref_plan.table_homes.values():
+                    for _t in _its:
+                        _structural_keys.add(_tkey(_t))
+                # §11.5.1 is rendered by the DEFERRED bulk-TLF path (built earlier,
+                # from the efficacy router) which bypasses the _fill_s11 override.
+                # Point it at the reference-plan selection so S8/S10 stay solely in
+                # §12.1/§12.5.1 and only the efficacy family lands in §11.5.1.
+                if _ref_plan.table_homes.get("11.5.1") and _e115_deferred:
+                    _e115_deferred[:] = _drop_nonresult_tables(
+                        _ref_plan.tables_for("11.5.1"))
+                    result.setdefault("early_tlf", {})["11.5.1"] = len(_e115_deferred)
+                placed.append(
+                    f"reference-map placement ON ({os.path.basename(_rmap.path)}): "
+                    + "; ".join(_ref_plan.notes[:3]))
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+            _ref_plan = None
+
+        # reference subsection numbers vs. the section keys _final_tables is
+        # called with (lab is addressed as "12.5" there but "12.5.1" in the map).
+        _REF_SECTION_ALIAS = {"12.5": "12.5.1"}
+
+        def _ref_tables_for(section):
+            """Reference-plan table list for a section, honouring the alias, or None."""
+            if _ref_plan is None:
+                return None
+            key = section if _ref_plan.table_homes.get(section) else _REF_SECTION_ALIAS.get(section)
+            if key and _ref_plan.table_homes.get(key):
+                return _ref_plan.tables_for(key)
+            return None
+
+        def _ref_suppresses_tables(section):
+            """True when the reference marks this subsection Not-Applicable/negative
+            AND build_plan confirmed (against the input Protocol/SAP/TLF) there is no
+            related content -- so no table should be routed here. A subsection the
+            grounding downgraded to 'content' (input has related data) is NOT
+            suppressed."""
+            if _ref_plan is None:
+                return False
+            key = (section if section in _ref_plan.shape_overrides
+                   else _REF_SECTION_ALIAS.get(section, section))
+            ov = _ref_plan.shape_overrides.get(key)
+            return bool(ov) and ov[0] in ("na", "negative")
 
         def _with_rule_tables(section, base_group):
             """base_group (structural) + rules-search matches for `section`, deduped & order-preserving,
@@ -8757,6 +11050,29 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             "12.5.1": ("12.5.1", "12.5"),
         }
 
+        def _s12_eff_guard(section, lst):
+            """Drop EFFICACY-domain tables from a §12 SAFETY subsection (Dec-15 review: S8/S9/S10
+            endpoint/PGI-C/AMRA tables and the primary-endpoint forest plot were landing in §12).
+            Only fires for §12.*; a table carrying any safety signal (AE/SAE/lab/vital/exposure) is
+            kept, so a legitimate safety table is never removed."""
+            if not section or not str(section).startswith("12"):
+                return lst
+            try:
+                import csr_table_intelligence as _tic_e
+            except Exception:
+                return lst
+            out = []
+            for t in (lst or []):
+                nm = getattr(t, "name", "") or ""
+                md = getattr(t, "markdown", "") or ""
+                fn = getattr(t, "footnote", "") or ""
+                cap = getattr(t, "caption", "") or getattr(t, "formal_caption", "") or ""
+                if _tic_e.table_is_efficacy_domain(nm, md, footnote=fn, formal_caption=cap):
+                    placed.append(f"{section} dropped efficacy table '{(nm or '')[:40]}' (→ §11)")
+                    continue
+                out.append(t)
+            return out
+
         def _final_tables(section, auto_list):
             """When the reviewer has a finalized composition, that section's composed list is
             AUTHORITATIVE (exact tables, exact order); otherwise fall back to the automatic
@@ -8767,6 +11083,17 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                     if comp:
                         return comp
                 return []
+            # Reference-driven plan is authoritative for §11/§12 placement (below
+            # an explicit reviewer composition) when CSR_REFERENCE_DOC is set.
+            if _ref_suppresses_tables(section):
+                placed.append(f"{section} tables suppressed "
+                              "(reference NA/negative confirmed vs input)")
+                return []
+            _rt = _ref_tables_for(section)
+            if _rt is not None:
+                _rt = _s12_eff_guard(section, _drop_nonresult_tables(_rt))
+                placed.append(f"{section} routing = reference map ({len(_rt)} table(s))")
+                return _rt
             bnd = _bundles.get(section) or _bundles.get(
                 _S12_COMP_KEYS.get(section, (section,))[0])
             if bnd is None and section in _S12_COMP_KEYS:
@@ -8775,11 +11102,14 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                     if bnd is not None:
                         break
             if bnd is not None and getattr(bnd, "authoritative", False):
-                selected = list(getattr(bnd, "selected_tables", []) or [])
+                selected = _s12_eff_guard(section, list(getattr(bnd, "selected_tables", []) or []))
                 placed.append(f"{section} routing = population map (authoritative, "
                               f"{len(selected)} table(s))")
                 return selected
-            return _augment_with_bundle(section, auto_list)
+            # Auto-routed set: drop protocol-furniture tables (treatment-error/objectives/ICE/
+            # abbreviation grids) so only genuine results land in §12 (composition/authoritative
+            # selections above are the reviewer's explicit choice and are left untouched).
+            return _s12_eff_guard(section, _drop_nonresult_tables(_augment_with_bundle(section, auto_list)))
 
         _ae_headline = (csr_assembly.ae_headline_summary(tlf_items, ae_ctx)
                         if tlf_items else None)
@@ -8842,6 +11172,19 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
 
         def _s12_figure_ok(f, section: str) -> bool:
             import csr_figures as _cf
+            # Efficacy figures (e.g. "Subgroup analyses for primary endpoint" forest plot) never
+            # belong in a §12 SAFETY subsection — keep them for §11 (Dec-15 review: Figure 5 was
+            # landing under 12.2.2 Incidence of Adverse Events).
+            if str(section).startswith("12"):
+                try:
+                    import csr_table_intelligence as _tic_fg
+                    _fn = (getattr(f, "name", "") or getattr(f, "title", "") or "")
+                    _fc = (getattr(f, "caption", "") or getattr(f, "formal_caption", "") or "")
+                    _fe = (getattr(f, "explanation", "") or getattr(f, "summary", "") or "")[:400]
+                    if _tic_fg.table_is_efficacy_domain(_fn, _fe, formal_caption=_fc):
+                        return False
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
             return _cf.figure_belongs_in_section(
                 f, section, tlf_items=tlf_items, table_sections=_s12_table_home_cache)
 
@@ -8872,8 +11215,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                     p = _write_tmp_html(fig_html); tmp_files.append(p)
                     _insert_after(doc, h["para"], p)
                     placed.append(f"{label} (+{len(figs)} figure(s))")
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
 
         def _fill_s12_subsection(
             h,
@@ -8894,6 +11237,14 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             blocks = list(blocks or [])
             tables = list(tables or [])
             prose = [p for p in (prose or []) if (p or "").strip()]
+            # Summary mode: the synthesised 1-2 paragraph context paragraph (inserted later, under
+            # the heading) replaces the verbatim protocol lift for this subsection, so drop the
+            # blocks and the "Not available" source note. The summary is substantive content, so
+            # the subsection is never treated as empty (no "no source evidence" fallback).
+            _summ = _s12_has_summary(section)
+            if _summ:
+                blocks = []
+                need_note = ""
             got = False
             if tables:
                 _insert_tlf_items_after(doc, h["para"], tables, tmp_files)
@@ -8913,10 +11264,19 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 got = True
             _place_s12_figures(h, section, label)
             if got:
+                # §12.2.1 "Brief Summary of Adverse Events" is definitionally a NARRATIVE summary:
+                # it must lead with its planned-context summary paragraph even though the overall-AE
+                # table also sits below it. So do NOT mark it covered (every other leaf with a table
+                # skips the planned paragraph so a results table is not topped by a planned para).
+                if (tables or prose) and section != "12.2.1":
+                    _ctx_covered.add(section)   # results narrative/table leads -> no planned para
                 placed.append(
                     label
                     + (f" ({len(blocks)} source block(s))" if blocks else "")
                     + (f" (+{len(tables)} table(s))" if tables else ""))
+                return True
+            if _summ:
+                placed.append(label + " (summary)")
                 return True
             mf = ((manual_fill or {}).get(manual_key or section) or "").strip()
             if mf:
@@ -8942,8 +11302,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             _sap_exp = _s12e.exposure_from_sap(sap_doc)
             if _sap_exp is not None and not _dup_of_blocks(_sap_exp, exp_blocks):
                 exp_blocks.append(_sap_exp)                 # SAP content = second paragraph
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         exp_tables = _final_tables("12.1", _with_rule_tables(
             "12.1", (exp_route.get("tables") or []) + (exp_route.get("listing") or [])))
         h_121 = _find_heading(idx, lambda t: t.upper().strip() == "EXTENT OF EXPOSURE")
@@ -8951,14 +11311,15 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             if exp_tables:
                 p = _write_tmp_html(_tlf_html(exp_tables)); tmp_files.append(p)
                 _insert_after(doc, h_121["para"], p)
+                _ctx_covered.add("12.1")
             # planned framework present but NO actual EXPOSURE table -> "Not available" note (G7)
-            if exp_blocks and not exp_tables:
+            if exp_blocks and not exp_tables and not _s12_has_summary("12.1"):
                 _need = ("Extent of exposure: Not available in the supplied sources. This summary is "
                          "taken from the exposure TLF (duration of exposure / number of procedures / "
                          "cumulative dose and the number of patients exposed, by treatment arm).")
                 p = _write_tmp_html(_introduction_html(_need)); tmp_files.append(p)
                 _insert_after(doc, h_121["para"], p)
-            if exp_blocks:
+            if exp_blocks and not _s12_has_summary("12.1"):
                 p = _write_tmp_html(_evidence_html(exp_blocks, out_dir)); tmp_files.append(p)
                 _insert_after(doc, h_121["para"], p)
             _place_s12_figures(h_121, "12.1", "12.1 Extent of Exposure")
@@ -8971,6 +11332,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 p = _write_tmp_html(_freetext_html(manual_fill["12.1"])); tmp_files.append(p)
                 _insert_after(doc, h_121["para"], p)
                 placed.append("12.1 Extent of Exposure (writer-supplied)")
+            elif _s12_has_summary("12.1"):
+                placed.append("12.1 Extent of Exposure (summary)")
             else:
                 p = _write_tmp_html(_introduction_html(_NO_SOURCE_MSG)); tmp_files.append(p)
                 _insert_after(doc, h_121["para"], p)
@@ -8997,14 +11360,42 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         _121_extra_tables = _final_tables(
             "12.2.1",
             _with_rule_tables("12.2.1", ([_ae_headline] if _ae_headline else [])))
+        def _narrate_from_summary(s: str) -> str:
+            """§12.2.1 is a NARRATIVE brief summary; its supporting prose must not open with a
+            'The table below presents …' lead-in when the table itself is displayed in §12.2.2
+            (Dec-15 review: orphan 'the table below' paragraphs with no table beneath them)."""
+            s = (s or "").strip()
+            s = re.sub(
+                r"(?i)^(?:the|this)\s+table\s+(?:below|above)?\s*"
+                r"(?:presents|summari[sz]es|shows|reports|lists|describes|documents|provides|"
+                r"explains(?:\s+about)?)\s+",
+                "", s)
+            if s and s[:1].islower():
+                s = s[:1].upper() + s[1:]
+            return s
+
         _121_prose = []
+        # When the overall-AE headline TABLE is displayed under §12.2.1, keep its summary as a
+        # table lead-in; otherwise (table shown elsewhere / none) render prose as standalone narrative.
+        _121_has_table = bool(_121_extra_tables)
         for _sup in csr_assembly.ae_summary_evidence(
                 tlf_items, primary=_ae_headline, ae_context=ae_ctx, limit=2):
             _ss = (getattr(_sup, "summary", "") or "").strip()
             if _ss:
-                _121_prose.append(_ss)
+                _121_prose.append(_narrate_from_summary(_ss))
         if _ae_headline and (getattr(_ae_headline, "summary", "") or "").strip():
-            _121_prose.append(_ae_headline.summary.strip())
+            _hs = _ae_headline.summary.strip()
+            if _121_has_table:
+                _121_prose.append(_hs)
+            else:
+                # The headline TABLE is displayed (with its full summary) in §12.2.2. §12.2.1 is a
+                # BRIEF summary: a grounded digest computed from the table itself (event totals per
+                # group + investigator-related events from its footnote) instead of a verbatim
+                # ~400-word duplicate of the §12.2.2 summary (Dec-17 §12 routing audit).
+                _brief = _ae_brief_summary(
+                    _ae_headline, _FULL_FOOTNOTES.get(getattr(_ae_headline, "key", None), "")
+                    or getattr(_ae_headline, "footnote", "") or "")
+                _121_prose.append(_brief or _narrate_from_summary(_hs))
         if h_ae is not None:
             _fill_s12_subsection(
                 h_ae, "12.2.1", "12.2.1 Brief Summary of Adverse Events",
@@ -9041,15 +11432,31 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             if tr_group:
                 p = _write_tmp_html(_tlf_html(tr_group)); tmp_files.append(p)
                 _insert_after(doc, h_1223["para"], p)
+                _ctx_covered.add("12.2.3")
+            else:
+                # No dedicated treatment-related TLF: state the investigator-assessed RELATED events
+                # quoted from the AE table's own footnote definition (S11 '§Considered related to
+                # study drug ...'). Grounded, never computed; the planned-context paragraph is later
+                # inserted above it (Dec-17 §12 routing audit).
+                for _it_rel in (tlf_items or []):
+                    _rel = _ae_related_sentence(
+                        _FULL_FOOTNOTES.get(getattr(_it_rel, "key", None), "")
+                        or getattr(_it_rel, "footnote", "") or "",
+                        (re.match(r"^(Table\s+\S+?)[:.]", getattr(_it_rel, "label", "") or "") or [None, ""])[1])
+                    if _rel:
+                        p = _write_tmp_html(_introduction_html(_rel)); tmp_files.append(p)
+                        _insert_after(doc, h_1223["para"], p)
+                        placed.append("12.2.3 related AEs (from table footnote)")
+                        break
             # causality framework present but NO treatment-related AE table -> "Not available" (G7)
-            if tr_blocks and not tr_group:
+            if tr_blocks and not tr_group and not _s12_has_summary("12.2.3"):
                 _need = ("Treatment-related adverse events: Not available in the supplied sources. "
                          "This summary is taken from the treatment-related AE TLF (adverse events "
                          "assessed as related to study treatment, by system organ class and "
                          "preferred term and by treatment arm).")
                 p = _write_tmp_html(_introduction_html(_need)); tmp_files.append(p)
                 _insert_after(doc, h_1223["para"], p)
-            if tr_blocks:
+            if tr_blocks and not _s12_has_summary("12.2.3"):
                 p = _write_tmp_html(_evidence_html(tr_blocks, out_dir)); tmp_files.append(p)
                 _insert_after(doc, h_1223["para"], p)
             _place_s12_figures(h_1223, "12.2.3", "12.2.3 Treatment Related Adverse Events")
@@ -9062,6 +11469,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 p = _write_tmp_html(_freetext_html(manual_fill["12.2.3"])); tmp_files.append(p)
                 _insert_after(doc, h_1223["para"], p)
                 placed.append("12.2.3 Treatment Related Adverse Events (writer-supplied)")
+            elif _s12_has_summary("12.2.3"):
+                placed.append("12.2.3 Treatment Related Adverse Events (summary)")
             else:
                 stmt = ("No directly matching treatment-related adverse event evidence was "
                         "identified for this section.")
@@ -9110,15 +11519,17 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             # Render SAE FIRST so it consumes 12.3.1..k, then the AE content continues 12.3.(k+1)…
             # (SAE ends up on top because inserts are last-on-top). Body text is untouched.
             _c123: list = []
+            _summ123 = _s12_has_summary("12.3")
             sae_html = _evidence_html(sae_blocks, out_dir, renumber=("12.3", _c123)) \
-                if sae_blocks else None
+                if (sae_blocks and not _summ123) else None
             ae_html = _evidence_html(ae_add, out_dir, renumber=("12.3", _c123)) \
-                if ae_add else None
+                if (ae_add and not _summ123) else None
             # Insert last-on-top: tables, then the added AE content, then the SAE content (so order
             # top-to-bottom is SAE source -> AE source -> tables).
             if sae_tables:
                 p = _write_tmp_html(_tlf_html(sae_tables)); tmp_files.append(p)
                 _insert_after(doc, h_sae["para"], p)
+                _ctx_covered.add("12.3")
             if ae_html is not None:
                 p = _write_tmp_html(ae_html); tmp_files.append(p)
                 _insert_after(doc, h_sae["para"], p)
@@ -9135,6 +11546,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 p = _write_tmp_html(_freetext_html(manual_fill["12.3"])); tmp_files.append(p)
                 _insert_after(doc, h_sae["para"], p)
                 placed.append("12.3 Serious Adverse Events (writer-supplied)")
+            elif _s12_has_summary("12.3"):
+                placed.append("12.3 Serious Adverse Events (summary)")
             else:
                 p = _write_tmp_html(_introduction_html(_NO_SOURCE_MSG)); tmp_files.append(p)
                 _insert_after(doc, h_sae["para"], p)
@@ -9151,7 +11564,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             if dth_tables:
                 p = _write_tmp_html(_tlf_html(dth_tables)); tmp_files.append(p)
                 _insert_after(doc, h_dth["para"], p)
-            if dth_blocks:
+                _ctx_covered.add("12.4")
+            if dth_blocks and not _s12_has_summary("12.4"):
                 p = _write_tmp_html(_evidence_html(dth_blocks, out_dir)); tmp_files.append(p)
                 _insert_after(doc, h_dth["para"], p)
             _place_s12_figures(h_dth, "12.4", "12.4 Deaths")
@@ -9163,6 +11577,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 p = _write_tmp_html(_freetext_html(manual_fill["12.4"])); tmp_files.append(p)
                 _insert_after(doc, h_dth["para"], p)
                 placed.append("12.4 Deaths (writer-supplied)")
+            elif _s12_has_summary("12.4"):
+                placed.append("12.4 Deaths (summary)")
             else:
                 p = _write_tmp_html(_introduction_html(_NO_SOURCE_MSG)); tmp_files.append(p)
                 _insert_after(doc, h_dth["para"], p)
@@ -9236,7 +11652,44 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 blocks=dedup_ev, tables=v126_tables, manual_key="12.6",
                 evidence_html_opts={"relabel": [("12.5.1", "12.6.1"), ("12.5", "12.6")]})
 
-        # --- 12.7 SAFETY CONCLUSIONS: a draft modelled on the referenced rules document (labelled a
+        # --- 12.7 CONCOMITANT MEDICATION: the template heading is "Concomittant Medication"; it must
+        #     NOT read "Not Applicable" (Dec-15 review). Prefer the synthesised Protocol+SAP context
+        #     paragraph; otherwise state the planned concomitant/rescue-medication framework with a
+        #     pointer to §9.4.7. Marked covered so the later context pass does not double-insert. ---
+        # Match ONLY the §12 safety heading ("Concomitant/Concomittant Medication"). A bare
+        # "CONCOMIT" substring hit §9.4.7 "PRIOR AND CONCOMITANT THERAPY" first, which put this
+        # §12.7 paragraph under §9.4.7 and left §12.7 as "Not Applicable" (Dec-17 audit fix).
+        h_conmed = _find_heading(idx, lambda t: "CONCOMIT" in t.upper()
+                                 and "PRIOR" not in t.upper() and "THERAP" not in t.upper())
+        if h_conmed is not None and "12.7" not in _ctx_covered:
+            _cp7 = contexts.get("12.7") if isinstance(contexts, dict) else None
+            _t7 = ""
+            if _cp7 is not None:
+                _t7 = (getattr(_cp7, "text", "")
+                       or (_cp7.get("context_paragraph", {}).get("text", "")
+                           if isinstance(_cp7, dict) else "")).strip()
+                _st7 = (getattr(_cp7, "status", "")
+                        or (_cp7.get("status", "") if isinstance(_cp7, dict) else ""))
+                if _st7 == "NO_SOURCE_CONTEXT":
+                    _t7 = ""
+            if not _t7:
+                _t7 = (
+                    "Concomitant and rescue medications used during the study were recorded in "
+                    "accordance with the protocol's medication rules (prior, concomitant, permitted, "
+                    "prohibited and rescue medication), including any long-term prophylaxis continued "
+                    "from before study entry and conventional on-demand therapy used as rescue "
+                    "medication during treated episodes. A quantitative summary of concomitant-"
+                    "medication use by treatment group is derived from the validated concomitant-"
+                    "medication dataset; based on the source documents provided for this report these "
+                    "validated outputs are pending. The planned medication rules are described in "
+                    "Section 9.4.7 (Prior and Concomitant Therapy)."
+                )
+            p = _write_tmp_html(_introduction_html(_t7)); tmp_files.append(p)
+            _insert_after(doc, h_conmed["para"], p)
+            _ctx_covered.add("12.7")
+            placed.append("12.7 Concomitant Medication")
+
+        # --- 12.8 SAFETY CONCLUSIONS: a draft modelled on the referenced rules document (labelled a
         #     template to verify against the study results; no automated study-specific verdict). ---
         h_127 = _find_heading(idx, lambda t: "SAFETY CONCLUSION" in t.upper())
         if h_127 is not None:
@@ -9246,8 +11699,13 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 s12_result=result.get("section12_result"))
             p = _write_tmp_html(_introduction_html(concl)); tmp_files.append(p)
             _insert_after(doc, h_127["para"], p)
-            placed.append("12.7 Safety Conclusions (evidence-gated draft)")
+            try:
+                _saf_num = (str(h_127["para"].Range.ListFormat.ListString or "").strip() or "12.8")
+            except Exception:
+                _saf_num = "12.8"
+            placed.append(f"{_saf_num} Safety Conclusions (evidence-gated draft)")
 
+        _ptick("section 12 done; starting sections 7/8/9")
         # --- 7 Introduction: populate the entire introduction below the §7 heading ---
         _has_71 = bool(page is not None and getattr(page, "therapeutic_area", None) and page.therapeutic_area.filled)
         _has_72 = bool(page is not None and getattr(page, "rationale", None) and page.rationale.filled)
@@ -9337,8 +11795,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 _seg = _hm.segment_flat_intro(_intro_full, drug=_drug)
                 if _seg and _seg.count("### ") >= 2:
                     _intro_7 = _seg
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
         # §7 Introduction lead: drop a bare "INTRODUCTION" label; keep the subtopics.
         _intro_7 = re.sub(r"(?im)^\s*introduction\s*$", "", _intro_7 or "").strip()
@@ -9427,6 +11885,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 missing.append("7.2 Rationale for the Study heading")
 
         # --- 8 Study Objectives (from the protocol's objectives section, incl. tables/figures) ---
+        _ptick("after sec7 intro/rationale")
         _obj_md = (getattr(objectives, "markdown", "") or "").strip() if objectives is not None else ""
         if not _obj_md and protocol_result is not None:
             _obj_md = _objectives_from_table3(protocol_result)
@@ -9472,6 +11931,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 missing.append("8 Study Objectives heading")
 
         # --- 9.6 Data Quality Assurance (from the protocol's quality/monitoring section) ---
+        _ptick("after sec8 objectives")
         if page is not None and getattr(page, "data_quality", None) and page.data_quality.filled:
             h_dq = _find_heading(idx, lambda t: re.match(r"^9\.6(?!\.\d)", t) is not None
                                  or "DATA QUALITY ASSURANCE" in t.upper())
@@ -9550,7 +12010,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                     _soa_hi = boundary.Range.Start if boundary is not None else doc.Content.End
                 except Exception:
                     _soa_lo, _soa_hi = None, None
-                for k in range(1, doc.InlineShapes.Count + 1):
+                for k in range(1, _safe_inline_count(doc) + 1):
                     try:
                         sh = doc.InlineShapes(k)
                         ps = sh.Range.Sections(1).PageSetup
@@ -9588,6 +12048,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 placed.append("9.5.1 (+ efficacy endpoints and definitions table)")
 
         # --- 9.5 EFFICACY AND SAFETY VARIABLES: the PROTOCOL narrative (csr_section95) -- 9.5.1
+        _ptick("after sec9.5.1 SoA")
         #     measurements assessed (inserted ABOVE the SoA), 9.5.2 appropriateness (explicit
         #     rationale or a NOT_STATED note), 9.5.3 efficacy variables. Protocol = WHAT; the SAP
         #     analysis (HOW) stays under 9.5.1 below, and the result TABLES live in §14 / §12. ---
@@ -9607,17 +12068,44 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             except Exception:
                 _blk951 = []
         m951 = _blk951 or (s95.get("9.5.1") or [])
+        # User rule (Dec-16): condense the long §9.5.1.1..9.5.1.13 measurements subsections into a
+        # 1-2 paragraph summary instead of a nested-subsection slab. Any markdown table / figure
+        # marker in the lift is preserved after the summary so no result artefact is dropped. Falls
+        # back to the full lift if the summary is unavailable.
+        if m951 and _sec9_summarize_enabled():
+            try:
+                _m951_md = "\n\n".join(
+                    (getattr(b, "markdown", "") or "").strip() for b in m951).strip()
+                _keep951 = "\n".join(
+                    ln for ln in _m951_md.splitlines()
+                    if ln.strip().startswith("|") or "[[[" in ln or ln.strip().startswith("!["))
+                _summ951 = _summarize_section_md(
+                    _m951_md, "the efficacy and safety measurements assessed", max_paras=2)
+                if _summ951:
+                    _merged951 = _summ951 + (("\n\n" + _keep951) if _keep951.strip() else "")
+                    m951 = [types.SimpleNamespace(markdown=_merged951)]
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         if m951:
             h = _find_heading(idx, lambda t: re.match(r"^9\.5\.1\b", t) is not None
                               or re.sub(r"^\s*\d+(?:\.\d+)*\.?\s*", "", t).upper().strip()
                               .startswith("EFFICACY AND SAFETY MEASUREMENTS"))
             if h is not None:
+                if soa is None:
+                    # 03.12.2026 template leaves a lone '.' stub under §9.5.1; drop it if SoA did not replace body.
+                    try:
+                        _nxt_p = h["para"].Next()
+                        if _nxt_p is not None and (_nxt_p.Range.Text or "").replace("\r", "").replace("\x07", "").strip() == ".":
+                            _nxt_p.Range.Delete()
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
                 p = _write_tmp_html(_evidence_html(
                     m951, out_dir, renumber=("9.5.1", _sec95_rn["9.5.1"]),
                     keep_csr_heading_num=True))
                 tmp_files.append(p)
                 _insert_after(doc, h["para"], p)
                 placed.append(f"9.5.1 Measurements Assessed ({len(m951)} source block(s))")
+        _ptick("after sec9.5.1 narr")
         # 9.5.2 appropriateness -> replace the template placeholder body.
         a952 = s95.get("9.5.2") or []
         if a952:
@@ -9633,6 +12121,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 else:
                     _insert_after(doc, h["para"], p)
                 placed.append("9.5.2 Appropriateness of Measurements")
+        _ptick("after sec9.5.2")
         # 9.5.3 efficacy variables -> replace the template placeholder body. When the unified
         # Protocol+SAP+TLF variable MODEL is available (Stage 2/3), render its enriched narrative
         # (variable definition + SAP analysis + related TLF outputs); otherwise the raw protocol lift.
@@ -9653,6 +12142,25 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 e953_md = _s95m.render_markdown(section95_model)
             except Exception:
                 e953_md = ""
+        # User rule (Dec-16): condense the long §9.5.3.1..9.5.3.x efficacy-variable / statistics
+        # subsections into a 1-2 paragraph summary (planned-content only), preserving any markdown
+        # table / figure markers. Falls back to the full lift when the summary is unavailable.
+        if _sec9_summarize_enabled() and (e953_md.strip() or e953):
+            try:
+                _m953_md = e953_md.strip() or "\n\n".join(
+                    (getattr(b, "markdown", "") or "").strip() for b in e953).strip()
+                _keep953 = "\n".join(
+                    ln for ln in _m953_md.splitlines()
+                    if ln.strip().startswith("|") or "[[[" in ln or ln.strip().startswith("!["))
+                _summ953 = _summarize_section_md(
+                    _m953_md, "the efficacy variables and their planned statistical analysis",
+                    max_paras=2)
+                if _summ953:
+                    _merged953 = _summ953 + (("\n\n" + _keep953) if _keep953.strip() else "")
+                    e953_md = ""
+                    e953 = [types.SimpleNamespace(markdown=_merged953)]
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
         if e953_md.strip() or e953:
             h = _find_heading(idx, lambda t: re.sub(r"^\s*\d+(?:\.\d+)*\.?\s*", "", t).upper()
                               .strip() == "EFFICACY VARIABLES")
@@ -9675,13 +12183,15 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 else:
                     _insert_after(doc, h["para"], p)
                 placed.append(f"9.5.3 Efficacy Variables ({note})")
+        _ptick("after sec9.5.3")
         try:
             _n95 = _apply_section95_decimal_markers(doc)
             if _n95:
                 placed.append(f"§9.5 side-heading numbering (decimal) — {_n95} label(s)")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
+        _ptick("sections 7/8/9 done; starting section 11")
         # --- 11 EFFICACY EVALUATIONS: protocol narrative (11.1 data sets, 11.4 study duration,
         #     11.5.6 conclusions note) + the study's efficacy/demographic/compliance/duration TLF
         #     tables routed by content (11.2/11.3/11.4/11.5), study-identity gated. Actual results
@@ -9695,6 +12205,10 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 tlf_items, study_ctx=getattr(page, "study_context", None)) if tlf_items else {}
         except Exception:
             eff_route = {}
+        # Drop protocol-furniture tables (objectives/endpoint-definition/ICE/abbreviation grids) from
+        # the §11 results routing so only genuine efficacy-results tables are placed (kept for §14).
+        if isinstance(eff_route, dict):
+            eff_route = {k: _drop_nonresult_tables(v) for k, v in eff_route.items()}
 
         _s11_table_homes: dict = {}
         _s11_fig_map: dict = {}
@@ -9754,9 +12268,13 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                             p = _write_tmp_html(fig_html); tmp_files.append(p)
                             _insert_after(doc, h["para"], p)
                             placed.append(f"{label} (+{len(_figs)} figure(s))")
-                    except Exception:
-                        pass
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
             if blocks or tables or (narrative_md and narrative_md.strip()):
+                if tables or (narrative_md and narrative_md.strip()):
+                    _m = re.match(r"\s*(\d+(?:\.\d+)*)", label)
+                    if _m:
+                        _ctx_covered.add(_m.group(1))   # results narrative/table leads -> no planned para
                 placed.append(label + (" (narrative)" if narrative_md and narrative_md.strip() else "")
                               + (f" ({len(blocks)} block(s))" if blocks else "")
                               + (f" (+{len(tables)} table(s))" if tables else ""))
@@ -9773,6 +12291,17 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
 
         _t112, _n112 = _s11_population("11.2", eff_route.get("11.2"))
         _t113, _n113 = _s11_population("11.3", eff_route.get("11.3"))
+        # reference map decides the §11.2 demographics table when enabled
+        if _ref_plan is not None and _ref_plan.table_homes.get("11.2"):
+            _t112 = _drop_nonresult_tables(_ref_plan.tables_for("11.2"))
+            placed.append(f"11.2 routing = reference map ({len(_t112)} table(s))")
+        # §11.3 Treatment Compliance: when the reference marks it NA and the input
+        # has no compliance table (grounded), suppress any router-leaked table
+        # (e.g. an efficacy table wrongly routed into Compliance).
+        if _ref_plan is not None and _ref_suppresses_tables("11.3"):
+            if _t113:
+                placed.append("11.3 tables suppressed (reference NA confirmed vs input)")
+            _t113 = []
         _fill_s11(lambda t: "DATA SETS ANALYSED" in t.upper() or "DATA SETS ANALYZED" in t.upper(),
                   blocks=s11.get("11.1"), label="11.1 Data Sets Analysed")
         _fill_s11(lambda t: "DEMOGRAPHIC" in t.upper() and "BASELINE" in t.upper(),
@@ -9783,12 +12312,9 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                   s11_fig_section="11.3")
         _t114 = eff_route.get("11.4") or []
         _n114 = ""
-        if s11.get("11.4") and not _t114:
-            _n114 = (
-                "The following describes the planned study duration from the protocol. Actual "
-                "treatment and follow-up durations by subject are reported from the study-duration "
-                "TLF when that output is available in the source package."
-            )
+        # NOTE: the §11.4 planned-duration lead is carried by the csr_section11 block (s11["11.4"]).
+        # A second export-side lead here duplicated it and, once a downstream sentence-scrub trimmed
+        # both, left a dangling "... was as follows. The" (Dec-15 review). Keep a single lead only.
         _fill_s11(lambda t: re.sub(r"^\s*\d+(?:\.\d+)*\.?\s*", "", t).upper().strip()
                   == "STUDY DURATION",
                   blocks=s11.get("11.4"), tables=_t114, narrative_md=_n114,
@@ -9811,29 +12337,26 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         # safe deterministic set rather than rendering a flagged selection.
         s11_5_tables = list(eff_route.get("11.5") or [])
         if not s11_5_tables:
-            s11_5_tables = _efficacy_tlf_candidates(tlf_population)
+            s11_5_tables = _drop_nonresult_tables(_efficacy_tlf_candidates(tlf_population))
+        # reference map decides the §11.5.1 efficacy tables when enabled
+        if _ref_plan is not None and _ref_plan.table_homes.get("11.5.1"):
+            s11_5_tables = _drop_nonresult_tables(_ref_plan.tables_for("11.5.1"))
+            placed.append(f"11.5.1 routing = reference map ({len(s11_5_tables)} table(s))")
         _b115_tables, s11_5_figs = _bundle_artifacts("11.5")
         if _b115_tables is not None:
             s11_5_tables = _b115_tables
             if getattr(_bundles.get("11.5"), "authoritative", False):
                 eff_results_md = getattr(_bundles.get("11.5"), "narrative_md", "") or ""
-            placed.append("11.5 routing = semantic ("
-                          + str(getattr(_bundles.get("11.5"), "validation_status", "")) + ")")
-        elif _bundles.get("11.5") is not None:
-            placed.append("11.5 routing = deterministic (router FAIL — safe fallback)")
-        # Per the §10/11/12 general-rules document, the Analysis of Efficacy (efficacy endpoint
-        # tables, treatment effects, CIs, p-values) belongs under §11.5.1 — NOT the §11.5 umbrella
-        # heading, which stays a container. Route the efficacy tables + narrative there.
-        _eff_match = _heading_is_analysis_of_efficacy
         # §11.5.1 body = routed efficacy TLFs (title → summary → table → footnotes). Skip the
         # auto-generated per-endpoint prose when tables are present — it duplicated SAP text and
         # “no validated TLF” placeholders above the real outputs.
+        _eff_match = _heading_is_analysis_of_efficacy
         _narr_1151 = eff_results_md if not s11_5_tables else ""
         if not result.get("early_tlf", {}).get("11.5.1"):
             _fill_s11(_eff_match, tables=s11_5_tables, narrative_md=_narr_1151,
                       label="11.5.1 Analysis of Efficacy", s11_fig_section="11.5.1")
         if not s11_5_tables and not result.get("early_tlf", {}).get("11.5.1") and tlf_population:
-            _fb = _efficacy_tlf_candidates(tlf_population)[:40]
+            _fb = _drop_nonresult_tables(_efficacy_tlf_candidates(tlf_population))[:40]
             if _fb:
                 _fill_s11(_eff_match, tables=_fb, label="11.5.1 Analysis of Efficacy (TLF fallback)",
                           s11_fig_section="11.5.1")
@@ -9842,12 +12365,21 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         # --- §11.5 MANDATED LEAF STATEMENTS (per the §10/11/12 general-rules document): the
         #     subsections that carry a fixed statement rather than aggregate data are never left
         #     blank. These leaves are not populated by any other path. ---
-        def _insert_statement(match, text, label):
+        def _insert_statement(match, text, label, *, replace_body: bool = False):
             h = _find_heading(idx, match)
             if h is None:
                 return False
             p = _write_tmp_html(_introduction_html(text)); tmp_files.append(p)
-            _insert_after(doc, h["para"], p)
+            if replace_body:
+                nxt = _next_heading(idx, h)
+                # _next_heading returns a heading INDEX ENTRY (dict); _replace_between needs the
+                # paragraph object, so pass nxt["para"], not the dict (else 'dict' has no .Range).
+                if nxt is not None and nxt.get("para") is not None:
+                    _replace_between(doc, h["para"], nxt["para"], p)
+                else:
+                    _insert_after(doc, h["para"], p)
+            else:
+                _insert_after(doc, h["para"], p)
             placed.append(label)
             return True
 
@@ -9859,14 +12391,29 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             "Not applicable. No statistical or analytical issues affecting the interpretation of the "
             "efficacy analyses were identified beyond the statistical methods described in Section 9.7 "
             "and the handling of missing data below.",
-            "11.5.2 Statistical/Analytical Issues (Not applicable)")
+            "11.5.2 Statistical/Analytical Issues (Not applicable)",
+            replace_body=True)
 
         # 11.5.2.1 Handling of Dropouts or Missing Data -> place the missing-data / imputation TLF
         # tables here (e.g. "Overview of missing values", "Variables included in the imputation
         # models") rather than leaving them in §14 only.
+        # The planned handling of dropouts / missing data (imputation of pre-treatment PGI-S, the
+        # intercurrent-event composite-variable strategy, treatment-failure conventions) is a real
+        # methodology stated in the protocol/SAP; surface it as narrative so §11.5.2.1 is not left as
+        # "Not Applicable" when the source actually specifies a method.
+        _s1521_narr = ""
+        try:
+            # _fill_once receives the protocol result as the `protocol_result` PARAMETER; the
+            # fill_template local `_proto_result` is NOT in scope here (its use raised a swallowed
+            # NameError, which is why §11.5.2.1 fell back to "Not Applicable").
+            if protocol_result is not None:
+                _s1521_narr = _missing_data_text(protocol_result)
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         _fill_s11(lambda t: "HANDLING OF DROPOUTS" in t.upper()
                   or (re.sub(r"^\s*\d+(?:\.\d+)*\.?\s*", "", t).upper().strip() == "MISSING DATA"),
                   tables=eff_route.get("11.5.2.1"),
+                  narrative_md=_s1521_narr,
                   label="11.5.2.1 Handling of Dropouts / Missing Data",
                   s11_fig_section="11.5.2.1")
 
@@ -9880,8 +12427,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 _json.dump(_s11_audit, _f, indent=2, ensure_ascii=False)
             if _s11_audit.get("issues"):
                 placed.append(f"11 placement audit ({len(_s11_audit['issues'])} issue(s))")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
         # 11.5.3 Tabulation of Individual Response Data -> rule: individual response data live in the
         # listings; populate the listing-pointer statement.
@@ -9889,7 +12436,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             lambda t: "TABULATION OF INDIVIDUAL RESPONSE" in t.upper(),
             "The individual response data for each patient are presented in the patient data "
             "listings (Section 16, Appendices).",
-            "11.5.3 Tabulation of Individual Response Data (listing pointer)")
+            "11.5.3 Tabulation of Individual Response Data (listing pointer)",
+            replace_body=True)
 
         # 11.5.4 Drug Dose and Relationship to Response -> rule: "Not applicable" unless the study
         # evaluated different dose/exposure levels (a dose-response table would be present).
@@ -9902,14 +12450,16 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 and "RELATIONSHIP" in t.upper(),
                 "Not applicable. The study did not evaluate different dose or exposure levels, so a "
                 "relationship between drug dose and response was not assessed.",
-                "11.5.4 Drug Dose and Relationship to Response (Not applicable)")
+                "11.5.4 Drug Dose and Relationship to Response (Not applicable)",
+                replace_body=True)
 
         # 11.5.5 By-Patient Displays -> rule: refer to the individual patient data in the listings.
         _insert_statement(
             lambda t: "BY-PATIENT DISPLAY" in t.upper() or "BY PATIENT DISPLAY" in t.upper(),
             "Individual patient data obtained during the study are presented in the patient data "
             "listings (Section 16, Appendices).",
-            "11.5.5 By-Patient Displays (listing pointer)")
+            "11.5.5 By-Patient Displays (listing pointer)",
+            replace_body=True)
 
         # 11.1 Data Sets Analysed -> rule: SHORT SUMMARY of the analysis populations (no tables).
         # When the protocol/SAP narrative did not yield blocks, state the framework honestly without
@@ -10001,6 +12551,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 else:
                     missing.append(f"{gnum} {gname} heading")
 
+        _ptick("section 11/SAP done; starting sections 13-16")
         # --- 13 DISCUSSION AND OVERALL CONCLUSIONS: a precomputed, validated synthesis of §7-§12
         #     evidence (section13_synthesis). VALIDATED claims only; an empty/REVIEW result yields an
         #     explicit REVIEW_REQUIRED note — never fabricated conclusions. GPT-OSS is NOT called here
@@ -10119,7 +12670,11 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         # Full TLF display set: same 4-part blocks as inline home subsections (name → summary →
         # verbatim table → caption), each tagged with home subsection; mirrored verbatim per v4.1.
         idx = _heading_index(doc)
-        tlf_14 = list(tlf_population or tlf_items or [])
+        # §14 is the TLF results display set — governance/site/reference/abbreviation/synopsis
+        # furniture (which was fabricating clinical numbers in its summaries) does NOT belong here.
+        tlf_14 = [t for t in (tlf_population or tlf_items or [])
+                  if not _is_nonresult_furniture_table(t)
+                  and not _is_source_doc_table(t)]       # Dec-18: §14 = TLF tables only
         h_14 = _find_heading(idx, lambda t: re.match(r"^14(?!\.\d)\b", t.strip()) is not None
                              or "TABLES, FIGURES AND GRAPHS" in t.upper()
                              or "TABLES, FIGURES, AND GRAPHS" in t.upper())
@@ -10137,7 +12692,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 if cov:
                     p = _write_tmp_html(cov)
                     tmp_files.append(p)
-                _insert_after(doc, h_14["para"], p)
+                    _insert_after(doc, h_14["para"], p)
                 placed.append(f"14 Tables, Figures and Graphs ({len(tlf_14)} tables, v4.1 display set)")
             else:
                 missing.append("14 Tables, Figures and Graphs heading")
@@ -10153,6 +12708,15 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                     _insert_before(doc, boundary, p)
                 else:
                     _insert_after(doc, h_14["para"], p)
+                # Cap the §14 figures to section width NOW (mid-export): the final global
+                # fit-to-width pass can silently no-op when InlineShapes.Count glitches at
+                # end-of-export, which left §14 schematics at native 96-dpi size (17-18in)
+                # overflowing the page. Running here (COM still healthy) fixes that; §9
+                # figures already fit, so this is a no-op for them.
+                try:
+                    _fit_inline_images_to_width(doc)
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
                 placed.append(f"14 Figures ({len(figures)} figure(s) with explanations)")
 
         # --- 15 REFERENCES: the protocol's/SAP's own bibliography, lifted verbatim as a list ---
@@ -10187,12 +12751,10 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             # Lead statement so §16 is not just a bare index -- explains what the appendices are and
             # how they are provided (the documents themselves are attached separately to the report).
             _appx_lead = (
-                "The appendices comprise the study's source and supporting documents — the study "
-                "protocol and any amendments, the statistical analysis plan, the sample case report "
-                "form, the ethics-committee and regulatory documentation, the list and credentials "
-                "of investigators and study personnel, and the patient data listings. Each appendix "
-                "is provided as a separate attachment to this report; the reference list is given in "
-                "Section 15. The index below identifies the documents that make up the appendices.")
+                "The appendices are listed below in the structure of this report's template. For each "
+                "appendix, the availability status and the supporting source document (version, date "
+                "and source pages) are stated; items marked NOT PROVIDED were not included in the "
+                "source documents supplied for this report. The reference list is given in Section 15.")
             p = _write_tmp_html(_introduction_html(_appx_lead)); tmp_files.append(p)
             _insert_after(doc, h16["para"], p)
             placed.append("16 Appendices (lead statement)")
@@ -10200,9 +12762,14 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             missing.append("16 Appendices heading")
 
         # --- §10/§11/§12 SYNTHESISED PROTOCOL+SAP CONTEXT paragraphs (csr_context_synth). Inserted
-        #     at the TOP of each subsection (right under its heading), ABOVE that subsection's
-        #     tables/figures — planned context only, never observed results. Runs LAST so inserting
-        #     after the heading places the paragraph on top of the already-inserted content. ---
+        #     at the TOP of a subsection ONLY when that subsection does NOT already lead with a
+        #     results narrative or table (reference CSR: each §11/§12 subsection leads with the
+        #     results summary of its own table, not a separate planned paragraph). So this pass adds
+        #     a short planned-context paragraph only to subsections with no table/results content
+        #     (e.g. §11.1, §11.4, a §12 leaf whose source has only planned methodology). Parent
+        #     overview headings and empty (NO_SOURCE_CONTEXT) paragraphs are skipped; a truly empty
+        #     subsection keeps its own neutral source-based fallback rather than a planned paragraph. ---
+        _CTX_PARENTS = {"10", "11", "11.5", "12", "12.2"}
         if contexts:
             _norm = lambda t: re.sub(r"^\s*\d+(?:\.\d+)*\.?\s*", "", t).upper().strip()
             _ctx_matchers = [
@@ -10217,7 +12784,9 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                  or "TABULATION" in t.upper()) and "CONCLUSION" not in t.upper()),
                 ("12", lambda t: _norm(t) == "SAFETY EVALUATION"),
                 ("12.1", lambda t: _norm(t) == "EXTENT OF EXPOSURE"),
-                ("12.2", lambda t: _norm(t) == "ADVERSE EVENTS"),
+                ("12.2", lambda t: _norm(t).startswith("ADVERSE EVENT")
+                 and not any(_k in t.upper() for _k in
+                             ("BRIEF", "INCIDENC", "RELATED", "LISTING", "SERIOUS"))),
                 ("12.2.1", lambda t: _norm(t) == "BRIEF SUMMARY OF ADVERSE EVENTS"),
                 ("12.2.2", lambda t: _norm(t) == "INCIDENCE OF ADVERSE EVENTS"),
                 ("12.2.3", lambda t: "RELATED" in t.upper() and "ADVERSE" in t.upper()
@@ -10229,12 +12798,40 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 ("12.5.1", lambda t: "EVALUATION" in t.upper() and "EACH" in t.upper()),
                 ("12.6", lambda t: "VITAL SIGN" in t.upper()
                  or ("PHYSICAL" in t.upper() and "SAFETY" in t.upper())),
-                ("12.7", lambda t: "SAFETY CONCLUSION" in t.upper()),
+                ("12.7", lambda t: "CONCOMIT" in t.upper() and "PRIOR" not in t.upper()
+                 and "THERAP" not in t.upper()),
+                ("12.8", lambda t: "SAFETY CONCLUSION" in t.upper()),
             ]
             for _sec, _match in _ctx_matchers:
+                # Skip parent overviews and any subsection that already leads with a results
+                # narrative / table (tracked in _ctx_covered) — avoids a planned paragraph on top.
+                if _sec in _CTX_PARENTS or _sec in _ctx_covered:
+                    continue
+                # §11.4 (Dec-18 user rule): the protocol's own planned-duration lines ("As planned
+                # in the protocol, the study duration was as follows. The average duration …") are
+                # sufficient; the synthesised context paragraph above them ("The Protocol specified
+                # that all adverse events … death") is off-topic AE follow-up text -> not added.
+                if _sec == "11.4" and s11.get("11.4"):
+                    continue
                 cp = contexts.get(_sec)
+                # Skip empty (NO_SOURCE_CONTEXT) paragraphs: let the subsection's own neutral
+                # fallback (no-source note / Section-16 cross-reference) stand instead.
+                _status = (getattr(cp, "status", "") or
+                           (cp.get("status", "") if isinstance(cp, dict) else "")) if cp else ""
+                if _status == "NO_SOURCE_CONTEXT":
+                    continue
                 text = (getattr(cp, "text", "") or (cp.get("context_paragraph", {}).get("text", "")
                         if isinstance(cp, dict) else "")).strip() if cp else ""
+                # Strip the trailing TLF-transition sentence ("The following table(s) present …" /
+                # "No validated TLF table was identified …"). In the reference CSR these planned
+                # paragraphs appear ONLY where no table follows the subsection, so a "the following
+                # tables present …" promise is misleading and is where garbage table-name lists
+                # (e.g. "Table 7:; Table; Table 2:") leaked into the prose.
+                _trans = (getattr(cp, "tlf_transition", "") or
+                          (cp.get("tlf_transition", "") if isinstance(cp, dict) else "")) if cp else ""
+                if _trans and _trans in text:
+                    text = text.replace(_trans, "").strip()
+                text = re.sub(r"(?m)^\s*[a-z]\.\s+", "", text).strip()   # drop stray list-letter crumbs
                 if not text:
                     continue
                 h = _find_heading(idx, _match)
@@ -10245,14 +12842,36 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 _insert_after(doc, h["para"], p)
                 placed.append(f"{_sec} Protocol+SAP context paragraph")
 
+        _ptick("sections 13-16 + contexts done; starting cleanup")
         # Writer-supplied text for headings the build left empty. Does not set POPULATED.
         if manual_fill:
             import csr_manual_fill as _mf
             for _sid, _head, _body in _mf.export_items(
                     manual_fill, placed, sec5_subs=sec5_subs, sec6_subs=sec6_subs,
                     sec912=sec912, sec945=sec945, sec981=sec981):
+                # Place the writer's modification under ITS section heading, matched robustly so a
+                # modification is NEVER silently dropped. The old exact-only match discarded a
+                # writer's text whenever the template heading text differed at all from the rulebook
+                # heading (the inline handlers match leniently, so this trailing pass was the weak
+                # link). Tiers: (1) exact normalized match; (2) the UNIQUE heading whose normalized
+                # text contains / is contained by the target -- used ONLY when exactly one heading
+                # qualifies, so a modification can never land in the wrong section; (3) if still
+                # unresolved, surface it in the build log + placed list instead of dropping it.
                 h_m = _find_heading(idx, _mf.heading_predicate(_head))
                 if h_m is None:
+                    _needle = _mf._norm_heading(_head)
+                    _cands = [e for e in idx if e["text"] and _needle and (
+                        _needle in _mf._norm_heading(e["text"])
+                        or _mf._norm_heading(e["text"]) in _needle)]
+                    if len(_cands) == 1:
+                        h_m = _cands[0]
+                if h_m is None:
+                    placed.append(f"{_sid} {_head} (writer-supplied -- HEADING NOT FOUND, review)")
+                    try:
+                        print(f"[CSR build] manual-fill: no heading matched {_sid} '{_head}'; "
+                              f"writer text NOT placed (review).", flush=True)
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
                     continue
                 p = _write_tmp_html(_freetext_html(_body)); tmp_files.append(p)
                 _insert_after(doc, h_m["para"], p)
@@ -10264,44 +12883,43 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         #     repeats the row ONLY when the table actually breaks across a page, so a single-page
         #     table shows its header once (no double header). Small template/admin tables (few rows,
         #     or the personnel table) are left untouched. ---
-        try:
-            _tcount = doc.Tables.Count
-        except Exception:
-            _tcount = 0
-        for _ti in range(1, _tcount + 1):
+        if not _defer_bulk_tlf:
             try:
-                _t = doc.Tables(_ti)
-                _rows = _t.Rows.Count
-            except Exception:
-                continue
-            try:
-                _cols = _t.Columns.Count                      # raises on mixed-width tables
-            except Exception:
-                try:
-                    _cols = _t.Rows(1).Cells.Count
-                except Exception:
-                    _cols = 0
-            if _cols < 2 or _rows < 6:                        # only tables big enough to span pages
-                continue
-            _tl = (_t.Range.Text or "").lower()
-            if "name and affiliation" in _tl or "principal investigator" in _tl:
-                continue                                      # the §6 personnel admin table
-            _is_synopsis = ("name of sponsor" in _tl
-                            or ("name of active ingredient" in _tl and "title of study" in _tl))
-            if _is_synopsis:
-                # Allow tall ICH cells to break across pages but do NOT repeat row 1 (sponsor row)
-                # on each continuation — that was showing sponsor/name on every synopsis page.
-                try:
-                    _t.Rows(1).HeadingFormat = False
-                    _t.Rows.AllowBreakAcrossPages = True
-                except Exception:
-                    pass
-                continue
-            try:
-                _t.Rows(1).HeadingFormat = True
-                _t.Rows.AllowBreakAcrossPages = True
+                for _ti_i, _t in enumerate(list(doc.Tables), 1):
+                    if _ti_i % 5 == 0:
+                        _wd_bump()
+                    try:
+                        _rows = _t.Rows.Count
+                    except Exception:
+                        continue
+                    if _rows < 6:
+                        continue
+                    try:
+                        _cols = _t.Rows(1).Cells.Count
+                    except Exception:
+                        _cols = 0
+                    if _cols < 2:
+                        continue
+                    _tl = (_t.Range.Text or "").lower()
+                    if "name and affiliation" in _tl or "principal investigator" in _tl:
+                        continue
+                    _is_synopsis = ("name of sponsor" in _tl
+                                    or ("name of active ingredient" in _tl and "title of study" in _tl))
+                    if _is_synopsis:
+                        try:
+                            _t.Rows(1).HeadingFormat = False
+                            _t.Rows.AllowBreakAcrossPages = True
+                        except Exception as _csr_exc:
+                            swallow(_csr_exc, "csr_export")
+                        continue
+                    try:
+                        _t.Rows(1).HeadingFormat = True
+                        _t.Rows.AllowBreakAcrossPages = True
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_export")
             except Exception:
                 pass
+        _ptick("repeat headers done (or deferred)")
 
         # Each top-level (outline level 1) section must begin on a fresh page so a
         # section's content can't share a page with the next section's heading. Set
@@ -10327,27 +12945,17 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 fnd.MatchWildcards = False
                 if fnd.Execute():
                     fr.Text = ""         # fr is now the found break; clearing it removes the break
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
 
         # Final safety net: fit EVERY inline image to its section's text width (a wide SoA grid or
         # study-schema figure otherwise imports at native size and overflows the right margin).
         # doc.PageSetup.PageWidth is the "undefined" sentinel in a multi-section doc, so read the
         # width from each shape's OWN section.
-        for k in range(1, doc.InlineShapes.Count + 1):
-            try:
-                sh = doc.InlineShapes(k)
-                ps = sh.Range.Sections(1).PageSetup
-                usable = ps.PageWidth - ps.LeftMargin - ps.RightMargin
-                usable_h = ps.PageHeight - ps.TopMargin - ps.BottomMargin - 24
-                if 0 < usable < sh.Width:
-                    sh.LockAspectRatio = True
-                    sh.Width = usable
-                if usable_h > 60 and sh.Height > usable_h:
-                    sh.LockAspectRatio = True
-                    sh.Height = usable_h
-            except Exception:
-                continue
+        try:
+            _fit_inline_images_to_width(doc)
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
         seen_top = False
         for e in idx:
@@ -10361,8 +12969,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             hp = e["para"]
             try:
                 hp.Range.ParagraphFormat.PageBreakBefore = True
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
             # PageBreakBefore now guarantees this section starts a new page, so any MANUAL
             # page break the template left immediately before the heading -- as the heading's
             # own leading character, or in one/two empty paragraphs just above it -- is
@@ -10394,15 +13002,17 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         # spaces, e.g. "EFFICACYRESULTS", "INCIDENCE OFADVERSE EVENTS"). Done in the OUTPUT doc
         # only — the template file is never modified. Runs before the TOC refresh so the regenerated
         # TOC picks up the corrected heading text.
+        _ptick("images & pagebreaks done")
         _repair_template_headings(doc)
         try:
             _fix_footer_template(doc)                    # footer: 'Clinical Study Report Template' -> '... Report'
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         try:
             _remove_template_instructions(doc)           # drop §11.5.2.1 'How if any dropouts...' etc.
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+        _ptick("repair/footer/instructions done")
         # PHASE 7 (Option A): insert RAG-pipeline narratives into any section the RAG selector
         # populated that would OTHERWISE BE EMPTY. Deterministic sections that already have content
         # are never overwritten (no downgrade); tables/numbers come from the bundles, not this text.
@@ -10423,8 +13033,19 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                         _pp = _write_tmp_html(_introduction_html(_text)); tmp_files.append(_pp)
                         _insert_after(doc, _hh["para"], _pp)
                         placed.append(f"RAG narrative -> {_num} {_title}")
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
+
+        # Display hygiene: keep Word repagination/redraw OFF across the heading crawl + empty-section
+        # sweeps below. These are pure DISPLAY toggles (Range offsets, text, tables and auto-numbering
+        # are unaffected), so the produced DOCX CONTENT is byte-identical. NOTE: timing instrumentation
+        # showed Pagination is already OFF here, so this is defensive only -- the real cost in this phase
+        # is the _heading_index() re-crawl below (~640s), not repagination.
+        try:
+            doc.Application.ScreenUpdating = False
+            doc.Application.Options.Pagination = False
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
         # Completeness sweep (user rule): keep every heading (blank ones included) and ensure no
         # LEAF heading is left empty -- any that received no content/table/figure gets "Not available".
@@ -10432,31 +13053,35 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             _ncont = _fill_empty_containers(doc, idx, tmp_files)
             if _ncont:
                 placed.append(f"added a lead sentence to {_ncont} empty container heading(s)")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+        _ptick("empty containers done")
         try:
             idx = _heading_index(doc)
-            _nleaf = _fill_empty_leaves(doc, idx, out_dir, tmp_files)
+            _ptick("empty-leaf reindex done")
+            _nleaf = _fill_empty_leaves(doc, idx, out_dir, tmp_files, defer_tlf_headings=_defer_bulk_tlf)
             if _nleaf:
                 placed.append(f"marked {_nleaf} empty leaf heading(s) 'Not available'")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+        _ptick("empty-leaf sweep done")
 
         # Layout cleanup (user rule): drop unfilled template diagram shells (§10 disposition
         # flowchart) and unfilled 'Group A/B' shell tables, then collapse the large empty-paragraph
         # runs. Order matters: remove objects first (they leave blank paragraphs), then collapse.
-        # ScreenUpdating/pagination are disabled around the many deletes so Word does not repaginate
-        # on every one (that made the pass take many minutes on the 31-table document).
+        # ScreenUpdating/pagination stay disabled from here through deferred TLF + doc-wide fixups
+        # so Word only repaginates ONCE at TOC update.
         try:
             try:
                 doc.Application.ScreenUpdating = False
                 doc.Application.Options.Pagination = False
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
             _nd = _remove_empty_diagrams(doc)
             _nt = _remove_shell_tables(doc)
             _ncap = _remove_orphan_captions(doc)
             _nref = _remove_placeholder_refs(doc)
+            _ptick("object/placeholder cleanup done")
             # Nested numbering for the lifted side-headings ACROSS THE WHOLE REPORT (user rule):
             # promote each to the Heading style under its section so Word auto-numbers them
             # (9.1 -> 9.1.1, 12.2 -> 12.2.1 ...). Default ON; disable with CSR_NUMBER_SIDEHEADINGS=0,
@@ -10476,44 +13101,112 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             # Letter markers: CSR_SIDEHEAD_LETTER_SECTIONS only (off by default).
             # §9.5 always uses 9.5.1.x decimals — never 9.5.1(a) (see CSR_SIDEHEAD_DECIMAL_ONLY_PREFIXES).
             _nst = 0
-            _strip_scope = os.environ.get("CSR_STRIP_SIDEHEADING_MARKERS", "7,9").strip()
+            _strip_scope = os.environ.get("CSR_STRIP_SIDEHEADING_MARKERS", "7,8,9").strip()
             if _strip_scope:
                 try:
                     _nst = _strip_side_heading_markers(doc, section_prefix=_strip_scope)
                     if _nst:
                         placed.append(f"numbering: {_nst} §7/§9 side-heading(s) unnumbered")
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
             _nsh = 0
             if os.environ.get("CSR_NUMBER_SIDEHEADINGS", "1").strip().lower() in ("1", "true", "yes", "on"):
                 _letter_pfx = os.environ.get("CSR_SIDEHEAD_LETTER_SECTIONS", "").strip()
-                _decimal_pfx = os.environ.get("CSR_SIDEHEAD_DECIMAL_SECTIONS", "7,9").strip()
+                # §8 -> 8.1/8.2/8.3, §9 -> 9.1.1 ...; §7 Introduction subtopics stay UNNUMBERED.
+                _decimal_pfx = os.environ.get("CSR_SIDEHEAD_DECIMAL_SECTIONS", "8,9").strip()
                 try:
                     if _letter_pfx:
                         _nsh += _number_side_headings(doc, section_prefix=_letter_pfx,
                                                       mode="marker", marker_style="letter")
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
                 try:
                     if _decimal_pfx:
                         _nsh += _number_side_headings(doc, section_prefix=_decimal_pfx,
                                                       mode="marker", marker_style="decimal")
-                except Exception:
-                    pass
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
                 if _nsh:
                     placed.append(f"numbering: {_nsh} §7/§9 side-heading(s) (markers applied)")
             _np = _collapse_empty_paragraphs(doc)
-            try:
-                doc.Application.Options.Pagination = True
-                doc.Application.ScreenUpdating = True
-            except Exception:
-                pass
+            _ptick("sidehead numbering & blank-para collapse done")
             if _nd or _nt or _ncap or _nref or _np:
                 placed.append(f"cleanup: {_nd} empty diagram(s), {_nt} shell table(s), "
                               f"{_ncap} orphan caption(s), {_nref} placeholder ref(s), "
                               f"{_np} blank paragraph(s) removed")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+
+        # --- Deferred bulk §11.5.1 + §14 TLF placement (now that all COM heading crawls,
+        #     side-heading numbering, and empty-section sweeps are already complete on the compact doc). ---
+        if _defer_bulk_tlf:
+            _ptick("deferred bulk TLF (§11.5.1 + §14) started")
+            try:
+                _wd_bump()
+                idx_bulk = _heading_index(doc)
+                _h115 = _find_heading(idx_bulk, _heading_is_analysis_of_efficacy)
+                if _h115 is not None and _e115_deferred:
+                    _insert_tlf_items_after(doc, _h115["para"], _e115_deferred, tmp_files)
+                    placed.append(f"11.5.1 Analysis of Efficacy (early, +{len(_e115_deferred)} table(s))")
+                _ptick("deferred 11.5.1 TLF done")
+                _h14e = _find_heading(
+                    idx_bulk,
+                    lambda t: re.match(r"^14(?!\.\d)\b", t.strip()) is not None
+                    or "TABLES, FIGURES AND GRAPHS" in t.upper()
+                    or "TABLES, FIGURES, AND GRAPHS" in t.upper())
+                if _h14e is not None:
+                    _tlf_14e = [t for t in (tlf_population or [])
+                                if not _is_nonresult_furniture_table(t)
+                                and not _is_source_doc_table(t)]   # Dec-18: §14 = TLF only
+                    _insert_tlf_items_after(
+                        doc, _h14e["para"], _tlf_14e, tmp_files, tag_home_subsection=False)
+                    placed.append(
+                        f"14 Tables, Figures and Graphs (early, {len(_tlf_14e)} tables, v4.1)")
+                    _ptick("deferred 14 TLF tables done")
+                    if figures:
+                        fig_html = _figures_html(figures, out_dir)
+                        if fig_html:
+                            p = _write_tmp_html(fig_html)
+                            tmp_files.append(p)
+                            _insert_after(doc, _h14e["para"], p)
+                            placed.append(f"14 Figures (early, {len(figures)} figure(s))")
+                try:
+                    for _ti_i, _t in enumerate(list(doc.Tables), 1):
+                        if _ti_i % 5 == 0:
+                            _wd_bump()
+                        if _t.Rows.Count < 6 or _t.Rows(1).Cells.Count < 2:
+                            continue
+                        # Same guards as the non-deferred "REPEAT HEADER ROWS" pass: the personnel
+                        # table and the §2 synopsis label/value table have a DATA first row (not a
+                        # column header), so repeating it would stamp "Name of Sponsor/Company |
+                        # Pharvaris …" at the top of every continuation page. Leave those alone.
+                        _tl = (_t.Range.Text or "").lower()
+                        if "name and affiliation" in _tl or "principal investigator" in _tl:
+                            continue
+                        _is_synopsis = ("name of sponsor" in _tl
+                                        or ("name of active ingredient" in _tl and "title of study" in _tl))
+                        if _is_synopsis:
+                            try:
+                                _t.Rows(1).HeadingFormat = False
+                                _t.Rows.AllowBreakAcrossPages = True
+                            except Exception as _csr_exc:
+                                swallow(_csr_exc, "csr_export")
+                            continue
+                        _t.Rows(1).HeadingFormat = True
+                        _t.Rows.AllowBreakAcrossPages = True
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
+                _ptick("deferred TLF + header repeat done")
+            except Exception as _ete:
+                placed.append(f"deferred TLF placement ({type(_ete).__name__}: {_ete})")
+
+        # --- Full-justify body paragraphs doc-wide: deferred to a post-SAVE python-docx
+        #     pass (_justify_saved_docx), NOT done here over COM. The old in-session COM
+        #     pass made ~5 COM round-trips per paragraph (incl. a pagination-recomputing
+        #     Range.Information probe) and, on this 7000-paragraph / 66-table document, ran
+        #     for 3.5 hours before the RPC channel died (com_error -2147023174). The
+        #     file-level pass runs after the docx is saved below -- milliseconds, no COM. ---
+        _ptick("body paragraphs justify deferred to post-save")
 
         # Terminology (user rule): the absent-data placeholder reads "Not Applicable", not "Not
         # available". Applied doc-wide at the very end so it catches every section, table cell,
@@ -10531,8 +13224,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                     _na_hits += 1
             if _na_hits:
                 placed.append("terminology: 'Not available' -> 'Not Applicable' (doc-wide)")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
         try:
             if page is not None:
@@ -10543,8 +13236,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             _nhl = _strip_highlighting(doc)
             if _dfx or _nhl:
                 placed.append(f"doc-wide fixup: replace_passes={_dfx}, highlights_cleared={_nhl}")
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
 
         # Table numbering (USER RULE 2026-11-10, reverses the earlier sequential choice): RETAIN each
         # table's ORIGINAL source number -- 'Table S1' from the supplement, 'Table 1-7' from the
@@ -10558,23 +13251,65 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 _ntbl = _renumber_tables_sequential(doc)
                 if _ntbl:
                     placed.append(f"numbering: {_ntbl} table caption(s) -> sequential 'Table 1..{_ntbl}'")
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")
 
         _ptick("assembly done (all content + renumber placed)")
         if export_timer is not None:
             export_timer.mark("word_body_assembly_done")
+        # Embed linked figure/SoA images INTO the docx so the file is portable. Word's HTML
+        # InsertFile places each <img src="file:///…png"> as a LINKED inline shape (r:link, no bytes
+        # stored), so the picture breaks the moment the temp PNGs are cleaned or the file is opened on
+        # another machine. SavePictureWithDocument=True caches the image bytes in the document; the
+        # following BreakLink drops the external dependency, leaving a self-contained embedded picture.
+        try:
+            _emb = 0
+            for _sh in list(doc.InlineShapes):
+                try:
+                    if int(_sh.Type) != 4:        # wdInlineShapeLinkedPicture only
+                        continue
+                    _lf = _sh.LinkFormat
+                    _lf.SavePictureWithDocument = True
+                    _lf.BreakLink()
+                    _emb += 1
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
+            if _emb:
+                placed.append(f"figures: embedded {_emb} linked image(s) into the document")
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+        # FINAL catch-all image fit — AFTER embedding (BreakLink can reset a picture to native size)
+        # and AFTER the deferred §11.5.1/§14 bulk placement (whose figures are inserted at line ~12129
+        # and were NOT covered by the mid-export fit passes, which live in the inline §14 block that is
+        # SKIPPED when CSR_EARLY_TLF_PLACEMENT defers §14). This is why §14 schematics shipped at native
+        # 96-dpi size (17-18in). Runs with COM healthy, just before the single save, so every embedded
+        # image ends up capped to the page's usable width/height.
+        try:
+            _nfit_final = _fit_inline_images_to_width(doc)
+            if _nfit_final:
+                placed.append(f"figures: final fit-to-width shrank {_nfit_final} oversized image(s)")
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+        _ptick("figures embedded")
         os.makedirs(out_dir, exist_ok=True)
         docx_path = os.path.abspath(os.path.join(out_dir, out_basename + ".docx"))
         try:
+            doc.Application.Options.Pagination = True
             doc.Application.ScreenUpdating = False       # keep redraw off through the TOC repagination
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+        _wd_bump()
         _t0_save = _time.perf_counter()
         toc_status = _update_toc(doc)                    # refresh TOC + cross-ref fields ONCE
         _ptick("TOC + fields updated")
+        _wd_bump()
         _save_docx(doc, docx_path)                        # single save, after the TOC is current
         _ptick("docx saved")
+        # Full-justify body paragraphs is DEFERRED to the finally block (after Word closes the
+        # document and this export's Word PID is reaped). It cannot run here: Word's COM session
+        # still holds docx_path open, so python-docx's rewrite hits PermissionError and justifies
+        # NOTHING -- which is why every prior build shipped a ragged right edge. Dec-16 justify fix.
+        _ptick("body paragraphs justify deferred to post-close")
         if _WORD_FILL_PROF is not None:
             _WORD_FILL_PROF["toc_save_s"] = round(_time.perf_counter() - _t0_save, 2)
         if export_timer is not None:
@@ -10590,8 +13325,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 with open(_rp, "w", encoding="utf-8") as _f:
                     _f.write(_rep)
                 result["claude_review"] = _rp
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         # Produce the PDF alongside the .docx (default ON; disable with CSR_EXPORT_PDF=0). The PDF
         # render is the slow tail on a 150-page CSR, so use ExportAsFixedFormat optimised for
         # ON-SCREEN (downsamples images to screen DPI, no heading bookmarks) -- faster and smaller
@@ -10639,18 +13374,89 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 )
         return result
     finally:
+        _WORD_FILL_ACTIVE = False
         _WORD_FILL_PROF = None
+        _WORD_WD_CALLBACK = None
+        try:            # stop the export watchdog (no-op if it never started or already fired)
+            _wd_stop.set()
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         try:
             if doc is not None:
                 doc.Close(False)
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         try:
             app.Quit()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+        # GUARANTEED backstop: force-terminate THIS export's own Word process. If the export
+        # crashed mid-run (or Word wedged), doc.Close/app.Quit above can silently fail and leave
+        # an invisible zombie WINWORD holding the COM server -- which then poisons the NEXT
+        # DispatchEx with 0x80080005 CO_E_SERVER_EXEC_FAILURE and walls off every retry (and the
+        # next build). _wd_word_pid is the dedicated instance THIS call spawned (PID-diffed across
+        # DispatchEx), never the user's interactive Word, so killing it here is always safe: a no-op
+        # if Quit already exited it, a clean reap if it wedged. This is the root-cause fix for the
+        # "leaked zombie walls off the retry" cascade that _preflight_word_cleanup missed (that guard
+        # spares any Word with a window handle, which a crashed automation Word can still have).
+        try:
+            if _wd_word_pid:
+                _kill_word_pid(_wd_word_pid)
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
+        # Full-justify body paragraphs on the SAVED file via python-docx (NO COM) -- done HERE,
+        # after Word Closed/Quit and this export's Word PID was reaped, because python-docx cannot
+        # rewrite docx_path while the COM session holds it open (PermissionError -> 0 justified every
+        # build -> ragged right edge). Flushes both margins across all prose incl. the deferred
+        # §11.5.1/§14 narratives; table cells, headings, TOC, captions and centred figures are left
+        # untouched. The short retry covers the lag between app.Quit and the OS releasing the file
+        # handle; it retries ONLY on a lock failure (-1), never on an already-justified doc (0).
+        # Dec-16 justify fix.
+        try:
+            if docx_path and os.path.isfile(docx_path):
+                # Post-save content cleanup (NO COM): drop the redundant §6 personnel lead line and
+                # collapse any doubled table label ("Table 3Table 3 ..."). Retries on a lock failure.
+                for _attempt in range(6):
+                    _ns = _scrub_saved_docx_content(docx_path)
+                    if _ns >= 0:
+                        if _ns:
+                            try:
+                                placed.append(f"cleanup: {_ns} content paragraph(s) scrubbed")
+                            except Exception:
+                                pass
+                        break
+                    _time.sleep(0.4)
+                # §15 References (only CITED works, verbatim from the source reference lists) and §16
+                # Appendices (template headings kept; evidence-based status line under each) + the
+                # traceability / validation report next to the DOCX. Post-save python-docx, no COM.
+                try:
+                    import csr_s15_s16 as _s1516
+                    _srcs = [d.get("result") for d in (package_docs or [])
+                             if isinstance(d, dict) and d.get("result") is not None]
+                    if not _srcs and protocol_result is not None:
+                        _srcs = [protocol_result]
+                    if _srcs:
+                        _r1516 = _s1516.apply_s15_s16(
+                            docx_path, _srcs, [getattr(t, "label", "") for t in (tlf_items or [])])
+                        placed.append(f"15 References: {_r1516.get('s15', 0)} cited reference(s); "
+                                      f"16 Appendices: {_r1516.get('s16', 0)} status line(s); "
+                                      f"report: {os.path.basename(_r1516.get('report') or '')}")
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export")
+                for _attempt in range(6):
+                    _nj = _justify_saved_docx(docx_path)
+                    if _nj >= 0:
+                        if _nj:
+                            try:
+                                placed.append(f"formatting: {_nj} body paragraph(s) justified")
+                            except Exception:
+                                pass
+                        break
+                    _time.sleep(0.4)   # docx_path still locked by Word -- wait for handle release
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export")
         for f in tmp_files:
             try:
                 os.remove(f)
-            except Exception:
-                pass
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export")

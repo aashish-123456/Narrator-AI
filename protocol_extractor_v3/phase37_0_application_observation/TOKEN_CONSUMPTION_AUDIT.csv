@@ -1,0 +1,15 @@
+build_id,model,provider,input_tokens,output_tokens,measured,note
+743471f933e348c0,google/gemma-4-31b-it,ollama,10948,169,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,6688,387,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,2555,302,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,7129,610,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,5997,520,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,3125,413,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,1324,7,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,2976,258,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,1068,675,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,5892,121,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,457,34,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,985,98,1,partial hook sample not full build
+743471f933e348c0,google/gemma-4-31b-it,ollama,2703,2958,1,partial hook sample not full build
+FULL_E2E,—,—,NOT_MEASURED,NOT_MEASURED,0,Word+intake not in hook sample

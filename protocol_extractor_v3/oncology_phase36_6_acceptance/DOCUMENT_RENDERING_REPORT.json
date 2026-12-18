@@ -1,0 +1,23 @@
+{
+  "status": "INSPECTED",
+  "fresh_docx_pdf": "NOT_GENERATED",
+  "reason": "A new CSR was not generated because the mixed CAD/TLF/SAP set did not complete extract_pdf and is not one study.",
+  "inspected_ui": {
+    "protocol": "cardiology_protocol_v1.pdf",
+    "study_id": "SYN-P36-CARD-1001",
+    "studio": "PASS",
+    "review": "PASS widgets rendered; no section-labelled draft",
+    "csr_composer": "PASS page opened; Study Package Integrity INCOMPLETE",
+    "intake": "PASS upload widget present"
+  },
+  "prior_phase_36_5_csr": {
+    "path": "oncology_phase36_5_acceptance/rendered/synthetic_review_csr.pdf",
+    "overwritten": false,
+    "reused_as_this_phase_output": false
+  },
+  "mixed_package_identity": {
+    "protocol": "ELCA-1016 MATCH",
+    "tlf": "FOREIGN Supplementary appendix Moraleda et al.",
+    "sap": "UNKNOWN SAP_002 Common Warts first page has no text layer"
+  }
+}

@@ -20,6 +20,7 @@ from __future__ import annotations
 import re
 
 from csr_section12_evidence import EvidenceBlock, SubsectionSpec, build_evidence
+from csr_exc import swallow
 
 
 def _extract_safety_lab_tests_block(result) -> EvidenceBlock | None:
@@ -63,8 +64,8 @@ def _extract_safety_lab_tests_block(result) -> EvidenceBlock | None:
                         physical_page=pi + 1
                     )
         doc.close()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section95")
     return None
 
 
@@ -102,8 +103,8 @@ def _extract_table_s1_block(result) -> EvidenceBlock | None:
                             physical_page=pi + 1
                         )
         doc.close()
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_section95")
     return None
 
 

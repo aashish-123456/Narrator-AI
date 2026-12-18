@@ -6,7 +6,7 @@ ROOT = Path(r"c:\Users\aashish\Downloads\AI-Tool-Stack\protocol_extractor_v2")
 sys.path.insert(0, str(ROOT))
 
 INPUT_PDF = Path(r"C:\Users\aashish\.gemini\antigravity\brain\1748423e-2b75-4e66-ad5d-bd641830f9ad\.user_uploaded\media_1793249290758_a4270f60.pdf")
-TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_Version 2.0.doc")
+TEMPLATE = Path(r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
 OUT_DIR = ROOT / "test_cad_out"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -67,8 +67,8 @@ sap_951 = csr_assembly.sap_analysis_items(sap_result) if sap_result else []
 figures = []
 try:
     figures = csr_figures.collect_figures(proto_result, tlf_views, sap_result, getattr(page, "study_context", None))
-except Exception:
-    pass
+except Exception as _csr_exc:
+    swallow(_csr_exc, "run_benchmark_csr_build")
 
 section95_model = None
 try:
@@ -77,8 +77,8 @@ try:
         getattr(page, "section95", {}), sap_result, tlf_items, figures,
         getattr(page, "study_context", None)
     )
-except Exception:
-    pass
+except Exception as _csr_exc:
+    swallow(_csr_exc, "run_benchmark_csr_build")
 
 abbr_rows = csr_assembly.abbreviations_table([x for x in [proto_result, sap_result] + tlf_views if x is not None])
 
@@ -90,9 +90,10 @@ print(f"[{datetime.now().strftime('%H:%M:%S')}] Stage 2 completed in {time_stage
 t0_stage3 = time.perf_counter()
 print(f"[{datetime.now().strftime('%H:%M:%S')}] Stage 3: Rendering CSR into Word template via Word COM...")
 import csr_export
+from csr_exc import swallow
 
 tpl_work = OUT_DIR / "_template_working.doc"
-if not tpl_work.is_file():
+if not tpl_work.is_file() or tpl_work.stat().st_size != TEMPLATE.stat().st_size:
     shutil.copy2(TEMPLATE, tpl_work)
 
 export_res = csr_export.fill_template(

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import csr_export as ce
+from csr_exc import swallow
 
 SEC93_LEAD = (
     "The study population comprised patients meeting the protocol's eligibility criteria "
@@ -52,14 +53,14 @@ def main() -> int:
     finally:
         try:
             word.Quit()
-        except Exception:
-            pass
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tool/phase38_1_refill_sec93_only")
     try:
         import os
 
         os.remove(html)
-    except Exception:
-        pass
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_tool/phase38_1_refill_sec93_only")
     return 0
 
 
