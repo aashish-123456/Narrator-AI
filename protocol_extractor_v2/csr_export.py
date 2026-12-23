@@ -30,10 +30,13 @@ import csr_assembly
 import csr_builder
 from csr_exc import swallow
 
-DEFAULT_TEMPLATE = os.environ.get(
-    "CSR_TEMPLATE",
-    r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc",
-)
+# CSR Word template: the CSR_TEMPLATE setting if given, else the copy shipped in this repo
+# (templates/), else the original location on the development machine.
+_REPO_TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates",
+                              "Clinical_Study_Report_template_03.12.2026.doc")
+DEFAULT_TEMPLATE = os.environ.get("CSR_TEMPLATE") or (
+    _REPO_TEMPLATE if os.path.exists(_REPO_TEMPLATE)
+    else r"C:\Users\aashish\Downloads\Clinical_Study_Report_template_03.12.2026.doc")
 
 
 class StudyPackageBlocked(Exception):
