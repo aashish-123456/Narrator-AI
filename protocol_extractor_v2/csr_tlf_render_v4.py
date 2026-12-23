@@ -37,10 +37,22 @@ def table_display_name(item) -> str:
     return "Table"
 
 
+# USER (Dec-22): set per export by csr_export -- callable(item, footnote) -> footnote that checks the
+# footnote really sits on the table's OWN source page(s) and corrects / clears a mis-bound one.
+FOOTNOTE_VERIFIER = None
+
+
 def table_footnote_text(item) -> str:
     foot = (getattr(item, "footnote", None) or "").strip()
     if not foot:
         return ""
+    if FOOTNOTE_VERIFIER is not None:
+        try:
+            foot = (FOOTNOTE_VERIFIER(item, foot) or "").strip()
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_tlf_render_v4 footnote verify")
+        if not foot:
+            return ""
     try:
         import csr_protocol_ref_scrub as _prs
 
@@ -298,7 +310,11 @@ def render_figure_block_v4(
     parts = [f"<p style='{P_FIG_TITLE}'>{esc(name)}</p>"]
     orig = (getattr(figure, "orig_number", "") or "").strip()
     src = (getattr(figure, "source_document", "") or "").strip()
-    if orig and orig != (getattr(figure, "number", "") or "").strip():
+    # "(Source: Protocol Figure S1)" provenance line is OFF by default (user, Dec-22: no source lines
+    # anywhere in the CSR). Re-enable with CSR_FIGURE_SOURCE=1.
+    import os as _os
+    _show_src = _os.environ.get("CSR_FIGURE_SOURCE", "0").strip().lower() in ("1", "true", "yes", "on")
+    if _show_src and orig and orig != (getattr(figure, "number", "") or "").strip():
         parts.append(
             f"<p style='margin:0 0 6pt;font-size:8.5pt;color:#555;'>"
             f"{esc(f'(Source: {src} Figure {orig})' if src else f'(Source figure {orig})')}</p>"

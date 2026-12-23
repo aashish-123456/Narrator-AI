@@ -402,7 +402,7 @@ def _is_flattened_row(s: str) -> bool:
     return len(toks) >= 7 and singles / len(toks) >= 0.45
 
 
-def _reflow_wrapped(text: str) -> str:
+def _reflow_wrapped(text: str, strict: bool = False) -> str:
     """Join hard-wrapped continuation lines so a bullet or sentence is not split across lines (the
     protocol's text layer breaks a single point into several physical lines, e.g. "... together with
     an" / "assessment"). A line is a CONTINUATION of the previous when the previous line is 'open'
@@ -414,7 +414,10 @@ def _reflow_wrapped(text: str) -> str:
         if not st:
             out.append("")
             continue
-        if _is_flattened_row(st):          # garbled flattened SoA/tick-grid row -> drop the text;
+        # strict (USER Dec-22): only a real tick grid (>=2 'X' ticks) is a flattened row -- a prose
+        # line full of short tokens ("... of 3 ml, containing 30 mg solution for sc") is kept.
+        if (_is_flattened_row(st) if not strict
+                else sum(1 for t in st.split() if re.fullmatch(r"[Xx]\d{0,2}\.?", t)) >= 2):
             continue                        # the SoA is shown as its image under §12.5.1/§12.6
         new_struct = (bool(re.match(r"^[••▪◦*\-–]\s+", st))
                       or bool(re.match(r"^\d+[.)]\s+\S", st))
@@ -427,6 +430,12 @@ def _reflow_wrapped(text: str) -> str:
             # (e.g. "... ICH-GCP (E6, step" + "5) guidelines ...") -- the "5)" closes the paren, it is
             # NOT a new numbered list item, so join it even though it matches the N) pattern.
             open_paren = prev.count("(") > prev.count(")")
+            # strict: a short stand-alone sub-label line ("Day 1 Visit", "Treatment Phase") that
+            # follows a closed sentence / blank line is a label, not a wrapped line -- keep it alone.
+            if strict and open_prev and len(prev) <= 40 and len(prev.split()) <= 5 and (
+                    len(out) < 2 or not out[-2].strip() or out[-2].rstrip()[-1:] in ".;:!?)"
+                    or _looks_heading(out[-2])):
+                open_prev = False
             if open_prev and (not new_struct or open_paren):
                 out[-1] = prev + " " + st
                 continue
@@ -976,7 +985,7 @@ def _child_num(num: str, root: str) -> bool:
     return bool(num) and num != root and num.startswith(root + ".")
 
 
-def _capture_section_full(result, i: int, root: str):
+def _capture_section_full(result, i: int, root: str, strict: bool = False):
     """Capture a whole section from heading line `i` to the NEXT REAL SECTION, robust to long
     ENUMERATED LISTS inside it. `csr_builder._intro_capture` treats an enumerated item like
     "14. Known or suspected Pregnancy" as the start of section 14 and truncates -- so a chapter
@@ -1024,7 +1033,7 @@ def _capture_section_full(result, i: int, root: str):
         total += len(lj)
         if total > 45000:
             break
-    return B._clean_block("\n".join(buf), running), root
+    return B._clean_block("\n".join(buf), running, strict=strict), root
 
 
 def _renumber_children(text: str, base: str, root: str) -> str:
@@ -1075,7 +1084,8 @@ def _strip_running_furniture(text: str) -> str:
 
 def lift_section_blocks(result, pats, domain: str = "GENERIC", *,
                         bold_headings: bool = True, include_figures: bool = True,
-                        max_table_pages: int = 16) -> list:
+                        max_table_pages: int = 16, strict: bool = False,
+                        include_tables: bool = True) -> list:
     """GENERIC source-faithful lift of a WHOLE protocol section (first heading whose title matches
     `pats`) into a list of EvidenceBlock for `_evidence_html`: the section's lead + ALL nested
     sub-headings (rendered as BOLD titles, protocol numbers stripped so they never collide with the
@@ -1095,10 +1105,12 @@ def lift_section_blocks(result, pats, domain: str = "GENERIC", *,
         return []
     i, num, title = hit
     root = num or ""
-    win, _rt = _capture_section_full(result, i, root)
+    # strict (USER Dec-22, §9.4.7/§9.4.8): keep body lines that merely mention the drug name that
+    # also appears in the running header.
+    win, _rt = _capture_section_full(result, i, root, strict=strict)
     if len(win.strip()) <= len(title) + 20:
         return []
-    win = _reflow_wrapped(B._join_orphan_bullets(win))
+    win = _reflow_wrapped(B._join_orphan_bullets(win), strict=strict)
     body = win.split("\n")
     if body:
         first = B._DQ_NUMPFX.sub("", body[0].strip()).strip()
@@ -1128,7 +1140,7 @@ def lift_section_blocks(result, pats, domain: str = "GENERIC", *,
             s_pg, e_pg, _ = span
             tstream = _section_tables(result, s_pg, min(e_pg, s_pg + max_table_pages))
             figs = [p for (k, p) in tstream if k == "figure"] if include_figures else []
-            tbls = [p for (k, p) in tstream if k == "table"]
+            tbls = [p for (k, p) in tstream if k == "table"] if include_tables else []
             if figs:
                 prose_md = _place_figures(prose_md, figs)
             if tbls:

@@ -734,7 +734,7 @@ def _flatten_regions(result) -> list[tuple[int, str, str]]:
     return items
 
 
-def _clean_block(text: str, running: set[str]) -> str:
+def _clean_block(text: str, running: set[str], strict: bool = False) -> str:
     """Drop running-header/footer lines that leaked into a captured block.
 
     A leaked line matches if it equals a known header fragment, or a header
@@ -759,7 +759,11 @@ def _clean_block(text: str, running: set[str]) -> str:
             continue
         # Containment either direction, guarded by length so a real short
         # criterion is never eaten by a long header fragment.
-        if len(n) >= 8 and any(n in frag or frag in n for frag in running if len(frag) >= 8):
+        # `strict` (USER Dec-22, §7 Introduction): a short header fragment such as the drug name
+        # ("deucrictibant") must not delete every BODY line that merely mentions it -- a line is
+        # dropped by containment only when the header fragment is most of the line.
+        if len(n) >= 8 and any(n in frag or (frag in n and (not strict or len(frag) >= 0.6 * len(n)))
+                               for frag in running if len(frag) >= 8):
             continue
         kept.append(ln.rstrip())
     return "\n".join(kept).strip()
@@ -2217,7 +2221,8 @@ def _intro_reflow(block: str) -> str:
     return "\n\n".join(dedup_out)
 
 
-def _intro_capture(lines: list[str], i: int, running: set[str]) -> tuple[str, str, str]:
+def _intro_capture(lines: list[str], i: int, running: set[str],
+                   strict: bool = False) -> tuple[str, str, str]:
     """Capture the whole Introduction section starting at heading line `i`. The heading is often
     UNNUMBERED in the text layer ("INTRODUCTION", the "2" lost), while its subsections are
     numbered ("2.1 Study Rationale") -- so when the heading has no number, infer the section's
@@ -2267,11 +2272,11 @@ def _intro_capture(lines: list[str], i: int, running: set[str]) -> tuple[str, st
         total += len(lj)
         if total > 30000:
             break
-    return _clean_block("\n".join(buf), running), root_num, ""
+    return _clean_block("\n".join(buf), running, strict=strict), root_num, ""
 
 
 def _intro_fitz_window(result, running: set[str], pats=None, strong: bool = False,
-                       allow_sub: bool = False) -> tuple[str, str, str]:
+                       allow_sub: bool = False, strict: bool = False) -> tuple[str, str, str]:
     """Find a section whose heading title matches `pats` (first match wins) and capture its
     complete content from the clean text layer. `strong` requires the heading to be a real
     section heading (numbered or ALL-CAPS), so a bare synopsis cell like "Objective" is not
@@ -2294,7 +2299,7 @@ def _intro_fitz_window(result, running: set[str], pats=None, strong: bool = Fals
         if strong and " " not in title and not (num or (s.isupper() and len(s) > 4)):
             continue
         if any(p.match(title) for p in pats):
-            win, rn, rt = _intro_capture(lines, i, running)
+            win, rn, rt = _intro_capture(lines, i, running, strict=strict)
             if len(win.strip()) > len(s) + 30:     # captured real body, not just the heading
                 return win, rn, rt
     return "", "", ""
@@ -2306,7 +2311,7 @@ def _extract_introduction(result) -> CSRValue:
     if not _has_text_layer(result):
         return CSRValue("", SRC_TODO, "No text layer (scanned PDF) — enter §7 manually")
     running = _running_lines(result) | _repeated_lines(result)
-    window, _rn, _rt = _intro_fitz_window(result, running)
+    window, _rn, _rt = _intro_fitz_window(result, running, strict=True)
     if window.strip():
         return CSRValue(_intro_reflow(_join_orphan_bullets(window)), SRC_PROTOCOL)
     return CSRValue("", SRC_TODO, "No Introduction/Background section found in the protocol")
@@ -3721,10 +3726,25 @@ def _protocol_design_rationale(result) -> str:
         if not raw:
             return ""
         doc = fitz.open(stream=raw, filetype="pdf")
-        text = "\n".join(doc[i].get_text("text") or "" for i in range(doc.page_count))
+        _pages = [doc[i].get_text("text") or "" for i in range(doc.page_count)]
         doc.close()
     except Exception:
         return ""
+    # USER (Dec-22): strip running page headers/footers (lines recurring on >=30% of pages, bare page
+    # numbers, 'Page x of y') BEFORE finding the section end -- the header date line ('17 January
+    # 2025') looked like a numbered heading and cut §7.2 at the page break, losing the next page.
+    from collections import Counter as _Ctr
+    _norm = lambda x: " ".join(x.split()).lower()
+    _freq = _Ctr()
+    for _pt in _pages:
+        _freq.update({_norm(l) for l in _pt.splitlines() if _norm(l)})
+    _thr = max(3, int(len(_pages) * 0.30))
+    _run = {k for k, c in _freq.items() if c >= _thr}
+    text = "\n".join(
+        "\n".join(l for l in _pt.splitlines()
+                  if not (_norm(l) in _run or re.fullmatch(r"\s*\d{1,3}\s*", l)
+                          or re.fullmatch(r"(?i)\s*page\s+\d+\s+of\s+\d+\s*", l)))
+        for _pt in _pages)
     hdr = re.compile(
         r"(?im)^\s*(?:\d+(?:\.\d+)*\.?\s+)?(rationale\s+for\s+(?:the\s+)?(?:study|trial)[^\n]*|"
         r"(?:study|trial|design)\s+rationale)\s*$")
@@ -3737,9 +3757,9 @@ def _protocol_design_rationale(result) -> str:
         body = re.sub(r"(?:(?<=\s)|^)\d{1,3}\s+/\s+\d{1,3}(?=\s|$)", " ", body)   # drop page footers
         body = re.sub(r"\s*\n\s*", " ", re.sub(r"[ \t]+", " ", body)).strip()
         if len(body) >= 150 and "...." not in body:
-            if len(body) > 2500:
-                cut = body.rfind(". ", 0, 2500)
-                body = body[:cut + 1] if cut > 400 else body[:2500]
+            if len(body) > 6000:
+                cut = body.rfind(". ", 0, 6000)
+                body = body[:cut + 1] if cut > 400 else body[:6000]
             return body
     return ""
 

@@ -3227,3 +3227,29 @@ FIX 8 — USER RULE: only TWO tables from Protocol/SAP (SYNOPSIS + SCHEDULE OF E
 
 TOOLING — fill-input snapshot now written only for real exports (template file exists); unit tests had
   overwritten the tool's snapshot with dummy inputs. prove_all.py gained group G (G1-G6) for these items.
+
+==== 2026-12-21 USER BATCH: typography / plain-language / figure numbers / synopsis alignment ====
+(isolated; nothing else changed)
+1. TYPOGRAPHY (csr_export._apply_csr_typography, post-save python-docx inside _justify_saved_docx, NO COM;
+   CSR_TYPOGRAPHY=0 disables): Times New Roman everywhere. Paragraphs 12 / table cells 10 / footnotes 9
+   (body paras whose runs are all <10pt) / Heading 1 14 / Heading 2-9 12 (style + linked numbering lvl +
+   paragraph mark). TOC untouched; title-page display lines (>=13pt) keep size. Schema-ordered inserts
+   (get_or_add_rFonts/sz, szCs addnext, pPr.get_or_add_ind) -- verified 0 new out-of-order elements.
+2. "In plain language:" note under figures REMOVED (csr_export._figures_html; CSR_FIGURE_LAYMAN=1 restores).
+3. FIGURE SUMMARIES (csr_figures _FIG_RULES/_FIG_CONTRACT): paragraph 2 must cite displayed numbers with
+   their groups/timepoints/stages, explain them and COMPARE them (exact-arithmetic proportions only);
+   flow/disposition diagrams with counts included. Prompt change = new cache key (fresh summaries).
+4. SYNOPSIS:
+   a. ROOT CAUSE empty "Protocol Number" label: _scrub_synopsis_cell_value drops lines starting
+      "Protocol Number" (running-header furniture) -> blanked the real row label. Fix: _syn_label_text
+      keeps the raw label when scrubbing empties it (only label site: _synopsis_verbatim_html).
+   b. Study Design / Efficacy / Safety / Statistical Methods (+Methodology/Criteria for evaluation) cells
+      were ONE paragraph of raw PDF lines (hard wraps, typed bullets, lone '−' sub-bullet markers).
+      New _syn_reflow_items/_syn_reflow_cell_html re-flow wraps (85th-pct line width), rejoin
+      hyphenation, one <p> per paragraph/bullet; _synopsis_hanging_bullets (post-save) gives bullets
+      hanging indent 360/360 (sub-bullets 720/360) + TAB after glyph. Other synopsis rows untouched.
+   Tests: 146/146. Verified offline on the 17:57 export + 16:54 fill snapshot.
+   c. (Dec-21 follow-up) "Criteria for evaluation" = ONE block as in the protocol: _syn_merge_criteria_eval
+      folds the split Efficacy/Safety/PK/Exploratory sub-label rows back into the (empty) criteria row as
+      bold sub-headings (_SYN_EVAL_SUBHEAD); bullet indents = protocol (• glyph 0.25"/text 0.5",
+      – glyph 0.5"/text 0.75").

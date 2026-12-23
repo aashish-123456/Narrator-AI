@@ -3837,6 +3837,27 @@ def sap_full_content(result) -> "CSRItem | None":
                    "Statistical and Analytical Plans", md)
 
 
+def _roster_name_lines(page, rect) -> str:
+    """USER (Dec-23): the 'Sub-investigator or site staff names' cell lists ONE NAME PER LINE in the
+    protocol. Each name is its own text BLOCK (paragraph) in the PDF; a long name that wraps stays
+    inside one block ('Maria Fernanda' / 'Villavicencio Jimenez'). Rebuild the cell block by block:
+    lines within a block are joined with a space, blocks are joined with '<br>' (one name per line)."""
+    import fitz as _fz
+    words = page.get_text("words", clip=_fz.Rect(rect))
+    if not words:
+        return ""
+    blocks: dict = {}
+    for w in words:
+        blocks.setdefault(w[5], []).append(w)
+    names: list = []
+    for _bn, ws in sorted(blocks.items(), key=lambda kv: (min(x[1] for x in kv[1]), min(x[0] for x in kv[1]))):
+        ws = sorted(ws, key=lambda x: (x[6], x[0]))
+        txt = " ".join(x[4] for x in ws).strip()
+        if txt:
+            names.append(txt)
+    return "<br>".join(names)
+
+
 def _collect_site_roster_rows(result) -> tuple[list[str], list[list[str]]] | None:
     """Merge investigator/site roster table rows from every page in the package PDF."""
     try:
@@ -3875,8 +3896,17 @@ def _collect_site_roster_rows(result) -> tuple[list[str], list[list[str]]] | Non
                 if header is None:
                     header = hdr
                 ncol = len(header)
-                for r in data[1:]:
+                for _ri, r in enumerate(data[1:], 1):
                     cells = [re.sub(r"\s+", " ", (c or "").replace("\n", " ")).strip() for c in r]
+                    # names column: one name per line, as in the protocol (USER Dec-23)
+                    try:
+                        _rc = tb.rows[_ri].cells[1] if len(tb.rows) > _ri else None
+                        if _rc and len(cells) > 1 and cells[1]:
+                            _nl = _roster_name_lines(doc[i], _rc)
+                            if _nl and re.sub(r"\s+|<br>", "", _nl) == re.sub(r"\s+", "", cells[1]):
+                                cells[1] = _nl
+                    except Exception as _csr_exc:
+                        swallow(_csr_exc, "csr_assembly roster name lines")
                     cells = (cells + [""] * ncol)[:ncol]
                     if not any(cells):
                         continue
@@ -3885,6 +3915,17 @@ def _collect_site_roster_rows(result) -> tuple[list[str], list[list[str]]] | Non
                     pi = cells[0] if ncol > 0 else ""
                     site = cells[2] if ncol > 2 else ""
                     loc = cells[3] if ncol > 3 else ""
+                    # USER RULE (Dec-22): a row split across a PDF page break continues at the top of
+                    # the next page with NO investigator / location / count (e.g. '' | 'Weily Soong').
+                    # Join it onto the previous row instead of dropping it (names were going missing).
+                    if (merged and not pi and not loc and not (cells[-1] if ncol > 4 else "")
+                            and any(cells)):
+                        prev = merged[-1]
+                        for ci, extra in enumerate(cells):
+                            if extra:
+                                _sep = "<br>" if ci == 1 else " "
+                                prev[ci] = (prev[ci] + _sep + extra).strip() if prev[ci] else extra
+                        continue
                     if re.search(r"(?i)for active treatment", site):
                         continue
                     if not site and not loc and not pi:

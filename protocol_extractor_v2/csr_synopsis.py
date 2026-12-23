@@ -364,17 +364,239 @@ def split_protocol_synopsis_tables(region: str) -> tuple[str, str, str]:
     return t1_full, t2, tail
 
 
+_SYN_OCR_CACHE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "csr_tool",
+                                   "_synopsis_ocr_cache.json")
+_SYN_OCR_SYSTEM = (
+    "You transcribe a scanned clinical-protocol page EXACTLY. Copy the running body text word for word "
+    "(no paraphrase, no corrections, no additions), keep each paragraph separate with one blank line "
+    "between paragraphs, and keep bullet points as lines starting with '\u2022 '. Leave out the page "
+    "header and footer (drug name, sponsor, protocol number/amendment, date, 'Confidential', 'Page x of "
+    "y'). If the page shows a diagram, schematic or figure, STOP before it: do not output its heading "
+    "(e.g. 'Study Design Schematic:', 'Adults:', 'Adolescents:') or any of its box labels. "
+    "Reply with one JSON object only: {\"text\": \"...\"}. Use an empty string if the page has no "
+    "running text.")
+
+
+def _ocr_synopsis_page(png: bytes) -> str:
+    """USER (Dec-23): a synopsis page that is a SCANNED IMAGE (no text layer) -- e.g. the second page of
+    the Study Design cell -- is transcribed by the vision model so the synopsis is not cut short.
+    Cached on disk by image hash. Returns '' when no vision model is available."""
+    import hashlib as _hl
+    import json as _js
+    key = _hl.sha256(png).hexdigest()
+    cache = {}
+    try:
+        if os.path.exists(_SYN_OCR_CACHE_PATH):
+            with open(_SYN_OCR_CACHE_PATH, encoding="utf-8") as fh:
+                cache = _js.load(fh)
+    except Exception:
+        cache = {}
+    if key in cache:
+        return cache[key]
+    text = ""
+    # TEMPORARY (USER Dec-23): the figure-only override provider (CSR_FIGURE_VISION_*, e.g. OpenRouter)
+    # is also used for this scanned-page transcription, while NVIDIA image screening is down.
+    try:
+        import csr_figures as _cf_ov
+        _ov = _cf_ov._figure_vision_override(_SYN_OCR_SYSTEM, "Transcribe this protocol synopsis page.",
+                                             png, required=("text",))
+        if _ov and str(_ov.get("text") or "").strip():
+            text = str(_ov.get("text")).strip()
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_synopsis ocr override")
+    if not text:
+        try:
+            import pip_bridge
+            gw = pip_bridge.vision_json_gateway()
+            call = getattr(pip_bridge, "_REAL_JSON", None) or getattr(pip_bridge, "_ORIG_JSON", None)
+            if call is None:
+                return ""
+            resp = pip_bridge.run_sync(call(gw, system=_SYN_OCR_SYSTEM,
+                                            prompt="Transcribe this protocol synopsis page.",
+                                            images=[png], max_tokens=3000))
+            if resp is not None and isinstance(getattr(resp, "data", None), dict):
+                text = str(resp.data.get("text") or "").strip()
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_synopsis ocr")
+            return ""
+    if text:
+        try:
+            cache[key] = text
+            os.makedirs(os.path.dirname(_SYN_OCR_CACHE_PATH), exist_ok=True)
+            with open(_SYN_OCR_CACHE_PATH, "w", encoding="utf-8") as fh:
+                _js.dump(cache, fh, ensure_ascii=False)
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_synopsis ocr cache")
+    return text
+
+
+def _tesseract_synopsis_page(page) -> str:
+    """Local OCR fallback (Tesseract via PyMuPDF) for a scanned synopsis page when the vision model is
+    unavailable. Page header/footer lines are dropped and the text stops at a diagram heading
+    ('... Schematic:'), mirroring the vision instructions."""
+    try:
+        import shutil
+        tessdata = os.environ.get("TESSDATA_PREFIX", "")
+        if not tessdata:
+            for cand in (r"C:\Program Files\Tesseract-OCR\tessdata",
+                         r"C:\Program Files (x86)\Tesseract-OCR\tessdata"):
+                if os.path.isdir(cand):
+                    tessdata = cand
+                    break
+        if not tessdata and not shutil.which("tesseract"):
+            return ""
+        tp = page.get_textpage_ocr(language="eng", dpi=300, full=True,
+                                   **({"tessdata": tessdata} if tessdata else {}))
+        # one Tesseract block = one paragraph; keep blank lines between paragraphs
+        raw = "\n\n".join((b[4] or "").strip() for b in page.get_text("blocks", textpage=tp)
+                           if (b[4] or "").strip())
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_synopsis tesseract")
+        return ""
+    out = []
+    for ln in raw.splitlines():
+        st = ln.strip()
+        if re.search(r"(?i)schematic\s*:?$", st):
+            break
+        if (not st or re.match(r"(?i)^(confidential|page\s+\d+(\s+of\s+\d+)?)$", st)
+                or re.match(r"(?i)^protocol\s+(amendment|version)\b", st)
+                or re.match(r"(?i)^\d{1,2}\s+(january|february|march|april|may|june|july|august|"
+                            r"september|october|november|december)\s+\d{4}$", st)
+                or re.search(r"(?i)\b(b\.v\.|inc\.|gmbh|ltd\.?)\s*$", st)
+                or re.fullmatch(r"[A-Z][a-z]+", st) and len(out) == 0):
+            if not st and out and out[-1] != "":
+                out.append("")
+            continue
+        out.append(st)
+    return "\n".join(out).strip()
+
+
+def _ocr_continuation_only(text: str) -> str:
+    """Keep only the OCR text that CONTINUES the open synopsis cell: stop at the first stand-alone label
+    line ('Adolescents:', 'Inclusion Criteria:', 'Study Design Schematic:')."""
+    out = []
+    for ln in (text or "").splitlines():
+        if re.match(r"^\s*[A-Z][^:\n]{1,60}:\s*$", ln):
+            break
+        out.append(ln)
+    return "\n".join(out).strip()
+
+
+def _snap_ocr_to_text_layer(ocr: str, pages_txt: list, skip: set) -> str:
+    """Replace OCR'd text with the protocol's OWN text-layer wording of the same passage (OCR misreads
+    symbols: ±->+, ≥->>, 5L->SL). The passage is located by its first and last 40 letters/digits
+    (symbols/spacing ignored) in the text-layer pages; page header/footer lines are removed. Returns ''
+    when no exact match is found (unverified OCR text is not used)."""
+    o_norm = re.sub(r"[^a-z0-9]", "", (ocr or "").lower())
+    if len(o_norm) < 60:
+        return ""
+    from collections import Counter as _C
+    n_pages = max(1, len(pages_txt))
+    freq = _C()
+    for t in pages_txt:
+        freq.update({" ".join(l.split()).lower() for l in t.splitlines() if l.strip()})
+    running = {k for k, c in freq.items() if c >= max(3, int(n_pages * 0.3))}
+    for pi, t in enumerate(pages_txt):
+        if pi in skip:
+            continue
+        # this page + the next (a passage may continue over a page break)
+        block = "\n".join(l for l in (t + "\n" + (pages_txt[pi + 1] if pi + 1 < len(pages_txt) else "")).splitlines()
+                          if " ".join(l.split()).lower() not in running
+                          and not re.fullmatch(r"\s*(page\s+\d+(\s+of\s+\d+)?|\d{1,3})\s*", l, re.I))
+        idx = [k for k, ch in enumerate(block) if ch.isalnum()]
+        b_norm = "".join(block[k].lower() for k in idx)
+        a = b_norm.find(o_norm[:40])
+        if a < 0:
+            continue
+        z = b_norm.find(o_norm[-40:], a)
+        if z < 0:
+            continue
+        z_end = z + 40
+        if abs((z_end - a) - len(o_norm)) > max(15, int(len(o_norm) * 0.05)):
+            continue
+        return block[idx[a]: idx[z_end - 1] + 1].strip()
+    return ""
+
+
+_OCR_CONFUSIONS = {("+", "\u00b1"), (">", "\u2265"), ("<", "\u2264"), ("S", "5"), ("s", "5"),
+                   ("O", "0"), ("l", "1"), ("I", "1")}
+
+
+def _repair_ocr_symbols(ocr: str, reference: str, pages_txt: list) -> str:
+    """Correct ONLY known OCR character confusions (+/±, >/≥, </≤, S/5, O/0, l/1) in Tesseract text by
+    aligning it word-by-word with a text-layer copy of the same passage; every other word stays as
+    OCR'd (the synopsis keeps its own wording). Line structure is preserved (paragraphs re-flow
+    later). Words split by OCR ('Euro Qol') are re-joined when the joined form occurs in the protocol
+    text layer and the split form does not; a line-end hyphen ('double-' / 'blinded') is re-joined."""
+    import difflib as _dl
+    layer = "\n".join(pages_txt)
+    vocab = set(re.findall(r"[A-Za-z][A-Za-z0-9]*", layer))
+    flat = re.sub(r"\s+", " ", layer)
+    toks = re.findall(r"\S+|\n", ocr or "")
+    # re-join line-end hyphenation and OCR-split words (newline markers between them are dropped)
+    out_t, k = [], 0
+    while k < len(toks):
+        t = toks[k]
+        nxt = k + 1
+        while nxt < len(toks) and toks[nxt] == "\n":
+            nxt += 1
+        if t != "\n" and nxt < len(toks):
+            n2 = toks[nxt]
+            if t.endswith("-") and len(t) > 2 and n2[:1].islower():
+                out_t.append(t + n2); k = nxt + 1; continue
+            _wa, _wb = re.sub(r"[^A-Za-z0-9]", "", t), re.sub(r"[^A-Za-z0-9]", "", n2)
+            if (_wa and _wb and (_wa + _wb) in vocab and (t + " " + n2) not in flat
+                    and t[:1].isupper() and t[-1:].isalpha() and n2[:1].isalpha()):
+                out_t.append(t + n2); k = nxt + 1; continue
+        out_t.append(t); k += 1
+    toks = out_t
+    words = [t for t in toks if t != "\n"]
+    r_tok = (reference or "").split()
+    core = lambda t: re.sub(r"[^A-Za-z0-9\u00b1\u2264\u2265+<>]", "", t)
+    fixed = list(words)
+    if r_tok:
+        sm = _dl.SequenceMatcher(None, [core(t) for t in words], [core(t) for t in r_tok], autojunk=False)
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            if op != "replace":
+                continue
+            for oi in range(i1, i2):
+                for rj in range(j1, j2):
+                    a, b = core(words[oi]), core(r_tok[rj])
+                    if len(a) != len(b) or a == b:
+                        continue
+                    diffs = [(x, y) for x, y in zip(a, b) if x != y]
+                    if diffs and all((x, y) in _OCR_CONFUSIONS for x, y in diffs):
+                        it = iter(b)
+                        fixed[oi] = "".join((next(it) if (ch.isalnum() or ch in "+<>\u00b1\u2264\u2265") else ch)
+                                            for ch in words[oi])
+                        break
+    res, wi = [], 0
+    for t in toks:
+        if t == "\n":
+            res.append("\n")
+        else:
+            res.append(fixed[wi]); wi += 1
+    return re.sub(r"[ ]*\n[ ]*", "\n", " ".join(res)).strip()
+
+
 def _synopsis_region_text(result) -> str:
     """Protocol STUDY SYNOPSIS table only (ICH §2 source), not body chapters or supplement."""
     raw = getattr(result, "pdf_bytes", None)
     if not raw:
         return ""
+    _pages_txt: list = []
+    _scanned: list = []
     try:
         import fitz
 
         doc = fitz.open(stream=raw, filetype="pdf")
-        txt = "\n".join((doc[i].get_text("text") or "") for i in range(doc.page_count))
-        doc.close()
+        for i in range(doc.page_count):
+            t_i = doc[i].get_text("text") or ""
+            _pages_txt.append(t_i)
+            if len(t_i.strip()) < 20 and doc[i].get_images():
+                _scanned.append(i)
+        txt = "\n".join(_pages_txt)
+        _doc_keep = doc
     except Exception:
         return ""
     if not txt.strip():
@@ -419,6 +641,48 @@ def _synopsis_region_text(result) -> str:
     tail = txt[start:]
     end = _synopsis_region_end(tail, start)
     region = txt[start:end]
+    # USER (Dec-23): splice in the transcription of SCANNED (image-only) pages that fall inside the
+    # synopsis, at their own position, so content on such a page is not lost.
+    try:
+        if _scanned and os.environ.get("CSR_SYNOPSIS_OCR", "1").strip().lower() not in ("0", "false", "no", "off"):
+            offs, o = [], 0
+            for t_i in _pages_txt:
+                offs.append(o)
+                o += len(t_i) + 1
+            inserts = []
+            for i in _scanned:
+                if start <= offs[i] <= end:
+                    png = _doc_keep[i].get_pixmap(dpi=150).tobytes("png")
+                    _vis = _ocr_continuation_only(_ocr_synopsis_page(png))
+                    if _vis:
+                        ocr = _vis                                    # vision read (exact symbols)
+                    else:
+                        _tes = _ocr_continuation_only(_tesseract_synopsis_page(_doc_keep[i]))
+                        ocr = ""
+                        if _tes:
+                            # fix OCR symbol confusions against the protocol's own text-layer copy of
+                            # the passage (whole block, else blank-line paragraphs); unmatched text is
+                            # not used.
+                            _ref = _snap_ocr_to_text_layer(_tes, _pages_txt, set(_scanned))
+                            if _ref:
+                                ocr = _repair_ocr_symbols(_tes, _ref, _pages_txt)
+                            else:
+                                _fixed = []
+                                for _pp in [x for x in re.split(r"\n\s*\n", _tes) if x.strip()]:
+                                    _r2 = _snap_ocr_to_text_layer(_pp, _pages_txt, set(_scanned))
+                                    if _r2:
+                                        _fixed.append(_repair_ocr_symbols(_pp, _r2, _pages_txt))
+                                ocr = "\n\n".join(_fixed)
+                    if ocr:
+                        inserts.append((offs[i] - start, ocr))
+            for pos, ocr in sorted(inserts, reverse=True):
+                region = region[:pos] + "\n" + ocr + "\n" + region[pos:]
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_synopsis scanned pages")
+    try:
+        _doc_keep.close()
+    except Exception:
+        pass
     lines = []
     for ln in region.splitlines():
         s = ln.strip()

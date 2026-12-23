@@ -305,7 +305,18 @@ def run_csr_word_export(
                 "sections": _rag_report,
             }
     except Exception as exc:
-        _log(f"RAG unavailable ({type(exc).__name__}); evidence-router only.")
+        # Name the actual cause (e.g. the missing module) and keep the full traceback on disk, so a
+        # "ModuleNotFoundError" is diagnosable instead of an anonymous type name.
+        _why = (getattr(exc, "name", None) or str(exc) or "").strip()
+        _log(f"RAG unavailable ({type(exc).__name__}: {_why[:160]}); evidence-router only.")
+        try:
+            import time
+            import traceback as _tb_rag
+            _rag_log = os.path.join(os.path.dirname(os.path.abspath(__file__)), "csr_tool", "_rag_error.log")
+            with open(_rag_log, "a", encoding="utf-8") as _fh_rag:
+                _fh_rag.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} ===\n{_tb_rag.format_exc()}")
+        except Exception:
+            pass
     timer.mark("rag_optional")
     p37.sync_mark(p37_rec, timer, role="export")
 

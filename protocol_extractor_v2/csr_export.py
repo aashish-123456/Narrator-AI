@@ -300,6 +300,15 @@ def _title_html(page) -> str:
         val = (v.value or "").strip() if v else ""
         if csr_builder._title_value_is_placeholder(val):
             val = ""
+        if key == "protocol" and val:
+            # USER RULE (Dec-22): title-page Protocol Number = the synopsis trial code
+            # (PHA022121-C306), never a bare amendment label ('amendment 4.1').
+            try:
+                _pn = _protocol_number_for_cover(page)
+                if _pn and "[Study" not in _pn:
+                    val = _pn
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export title protocol number")
         if not val:
             if key == "gcp_statement":
                 val = csr_builder.GCP_STATEMENT
@@ -317,7 +326,8 @@ def _title_html(page) -> str:
         rows.append(
             f"<tr><td style='padding:3pt 8pt;vertical-align:top;width:34%;"
             f"font-weight:bold;'>{_esc(csr_builder.FIELD_LABELS[key])}</td>"
-            f"<td style='padding:3pt 8pt;vertical-align:top;'>"
+            f"<td style='padding:3pt 8pt;vertical-align:top;"
+            f"{'text-align:justify;' if key == 'study_title' else ''}'>"   # USER RULE (Dec-22)
             f"{_esc(val).replace(chr(10), '<br>')}</td></tr>"
         )
     table = ("<table style='border-collapse:collapse;width:100%;'>"
@@ -364,6 +374,9 @@ _STUDY_DRUG_DESC_PATS = [re.compile(r"^description\s+of\s+study\s+drug$", re.I),
                          re.compile(r"^study\s+drug(?:s)?$", re.I)]
 _RAND_BLIND_PATS = [re.compile(r"^randomi[sz]ation\s+and\s+blinding$", re.I),
                     re.compile(r"^randomi[sz]ation,?\s+and\s+blinding$", re.I)]
+# USER (Dec-22): §9.4.7 / §9.4.8 lifted verbatim from the protocol's own sections.
+_CONMED_PATS = [re.compile(r"^(?:prior\s+and\s+)?concomitant\s+(?:medications?|therap(?:y|ies)|treatments?)$", re.I)]
+_COMPLIANCE_PATS = [re.compile(r"^(?:treatment|study\s+drug|study\s+treatment)\s+compliance$", re.I)]
 _DOSE_TIMING_PATS = [re.compile(r"^selection\s+and\s+timing\s+of\s+dose"
                                 r"(?:\s+for\s+(?:each\s+participant|individual\s+"
                                 r"(?:patient|participant)s?))?$", re.I)]
@@ -1458,6 +1471,10 @@ def _is_source_doc_table(it) -> bool:
     name = (getattr(it, "name", "") or "").strip()
     if re.match(r"(?i)^table\s+s\d+", name):
         return False
+    # §9.1.2 participating-centres roster (PI | site | location | N enrolled) is study-results data
+    # from the publication supplement/TLF, not a protocol table -- it stays a TABLE (user, Dec-21).
+    if (getattr(it, "key", "") or "") == "site_roster_912":
+        return False
     src = (getattr(it, "source", "") or "").lower()
     if src in ("protocol", "sap"):
         return True
@@ -1637,6 +1654,19 @@ def _tlf_html(items, *, tag_home_subsection: bool = False) -> str:
         )
 
     items = list(items or [])
+    if _BOLD_MARKER is not None:                     # USER (Dec-23): source-bold rows stay bold
+        _bi = []
+        for _it in items:
+            try:
+                _nm = _BOLD_MARKER(_it)
+                if _nm and _nm != (getattr(_it, "markdown", "") or ""):
+                    import copy as _cp_b
+                    _it = _cp_b.copy(_it)
+                    _it.markdown = _nm
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export source bold")
+            _bi.append(_it)
+        items = _bi
     if not any(_is_source_doc_table(i) for i in items):
         return _v4r(items)
     parts, grp = [], []
@@ -2746,9 +2776,11 @@ def _figures_html(figures, img_dir=None) -> str:
                 swallow(_csr_exc, "csr_export")
         parts.append(_v4.render_figure_block_v4(f, i, esc=_esc, img_html=img_tag))
         # Plain-language (layman) explanation -- a labelled block below the figure so a non-expert
-        # reader gets the takeaway in simple terms (master-prompt rule). Rendered only when present.
+        # reader gets the takeaway in simple terms (master-prompt rule). USER RULE (Dec-21): the
+        # "In plain language:" note under figures is REMOVED from the CSR; opt back in with
+        # CSR_FIGURE_LAYMAN=1.
         _lay = (getattr(f, "layman", "") or "").strip()
-        if _lay:
+        if _lay and os.environ.get("CSR_FIGURE_LAYMAN", "0").strip().lower() in ("1", "true", "yes", "on"):
             parts.append(
                 f"<p style='margin:2pt 0 10pt;font-size:9.5pt;'>"
                 f"<b><i>In plain language:</i></b> {_esc(_lay)}</p>"
@@ -3242,6 +3274,32 @@ def _find_heading(index, predicate):
         if e["text"] and predicate(e["text"]):
             return e
     return None
+
+
+def _dedupe_same_table(items):
+    """USER (Dec-23): the same numbered table must appear only ONCE in a subsection (Table S8 was
+    placed twice in §11.5.1, the second copy without footnotes). Items are the same table when their
+    'Table <label>' caption matches; the first is kept, and it inherits the footnote of a later copy
+    when it has none. Unnumbered items are never merged."""
+    import copy as _cp_d
+    out, seen = [], {}
+    for it in items or []:
+        nm = (getattr(it, "formal_caption", None) or getattr(it, "name", None) or "").strip()
+        m = re.match(r"(?i)^\s*table\s+(s?\d+(?:\.\d+)*)\b", nm)
+        if not m:
+            out.append(it)
+            continue
+        k = m.group(1).upper()
+        if k in seen:
+            first = out[seen[k]]
+            if not (getattr(first, "footnote", "") or "").strip() and (getattr(it, "footnote", "") or "").strip():
+                first = _cp_d.copy(first)
+                first.footnote = it.footnote
+                out[seen[k]] = first
+            continue
+        seen[k] = len(out)
+        out.append(it)
+    return out
 
 
 def _heading_is_analysis_of_efficacy(t: str) -> bool:
@@ -4157,7 +4215,10 @@ _META_CLAUSES = [
 _META_SENTENCE_RE = re.compile(
     r"(?:footnote|symbol)\s+markers?\s+such\s+as|not\s+present\s+in\s+any\s+cell|"
     r"does\s+not\s+provide\s+(?:patient\s+counts|denominators)|no\s+quantitative\s+between-group|"
-    r"no\s+standard\s+laboratory\s+analytes", re.I)
+    r"no\s+standard\s+laboratory\s+analytes|"
+    # USER (Dec-22): footnote-absence / derivation boilerplate (e.g. Table S2 summary)
+    r"no\s+footnote\s+(?:symbols?|markers?)\s+(?:appear|are\s+present)|non-censored\s+observations|"
+    r"percentages\s+are\s+calculated\s+precisely|counts\s+are\s+derived\s+from\s+the\s+total", re.I)
 _UNIT_ATTACK_CLAIM_RE = re.compile(
     r"counting\s+unit\s+is\s+treated\s+attacks|treated\s+attacks\s+rather\s+than\s+participants|"
     r"counts\s+of\s+treated\s+attacks", re.I)
@@ -4186,6 +4247,264 @@ def _scrub_summary_meta(summary: str, item_text: str = "") -> str:
     s = " ".join(x.strip() for x in out if x.strip())
     s = re.sub(r"\s+([.,;])", r"\1", re.sub(r"\.\s*\.", ".", s))
     return re.sub(r"\s{2,}", " ", s).strip()
+
+
+def _make_footnote_verifier(results):
+    """USER (Dec-22): a table's footnote must come from THAT table's own source page(s). Tables were
+    showing another table's footnote (S2 <- S8, S3 <- S9 ... S9 <- the protocol abbreviation list).
+    For a numbered table ('Table S2', 'Table 5') locate its caption page in the source PDF (skipping
+    table-of-contents pages) and its continuation pages (up to the next table caption). Keep the
+    footnote when its text is printed there; otherwise re-read the footnote below the table on its
+    own page, or show none when that page has no footnote. Returns callable(item, foot) or None."""
+    import fitz as _fz
+    import csr_assembly as _ca_v
+    srcs = []
+    for r in results or []:
+        raw = getattr(r, "pdf_bytes", None)
+        if not raw or r is None:
+            continue
+        try:
+            with _fz.open(stream=raw, filetype="pdf") as _d:
+                txt = [(_d[i].get_text("text") or "") for i in range(_d.page_count)]
+        except Exception:
+            continue
+        srcs.append((r, txt, [re.sub(r"[^a-z0-9]", "", t.lower()) for t in txt]))
+    if not srcs:
+        return None
+    _cap_any = re.compile(r"(?im)^\s*table\s+s?\d+(?:\.\d+)*\s*[:.]")
+    _cache: dict = {}
+
+    def _span(label):
+        if label in _cache:
+            return _cache[label]
+        rx = re.compile(rf"(?im)^\s*table\s+{re.escape(label)}\s*[:.]")
+        found = None
+        for r, txt, ntxt in srcs:
+            for i, t in enumerate(txt):
+                if not rx.search(t) or len(_cap_any.findall(t)) > 4:   # >4 captions = a TOC page
+                    continue
+                if re.search(r"\.{4,}\s*\d", t[rx.search(t).start():rx.search(t).start() + 200]):
+                    continue                                          # dotted TOC leader
+                pages = [i]
+                _ser = re.search(r"(?i)\bpage\s+\d+\s+of\s+(\d+)", t)
+                k = i + 1
+                while k < len(txt) and k < i + 8 and not _cap_any.search(txt[k]):
+                    # continuation pages stay in the SAME document (same 'Page x of N' series)
+                    _sk = re.search(r"(?i)\bpage\s+\d+\s+of\s+(\d+)", txt[k])
+                    if _ser and (not _sk or _sk.group(1) != _ser.group(1)):
+                        break
+                    if not _ser and k > i + 2:
+                        break
+                    pages.append(k)
+                    k += 1
+                found = (r, txt, ntxt, pages)
+                break
+            if found:
+                break
+        _cache[label] = found
+        return found
+
+    def _on_pages(text, ntxt, pages):
+        key = re.sub(r"[^a-z0-9]", "", (text or "").lower())[:60]
+        return bool(key) and any(key in ntxt[j] for j in pages)
+
+    _defn = re.compile(r"(?:^|[\s.;])[A-Za-z][\w\-\u2019'/]{0,15}\s?=\s?\S")
+
+    def _legend_prefix(txt, pages, foot):
+        """USER (Dec-23): the abbreviation-definition lines printed directly ABOVE the first footnote
+        line ('AMRA= ... LS= ... N refers to ...') belong to the footnote too (Table S8 lost them)."""
+        key = re.sub(r"\s+", " ", (foot or "").strip())[:30]
+        if not key:
+            return ""
+        for pg in pages:
+            lines = [l.strip() for l in txt[pg].split("\n")]
+            for i, l in enumerate(lines):
+                if re.sub(r"\s+", " ", l).startswith(key):
+                    got, k = [], i - 1
+                    while k >= 0 and lines[k]:
+                        cur = lines[k]
+                        if _defn.search(cur) or (k >= 1 and _defn.search(lines[k - 1])
+                                                 and not lines[k - 1].rstrip().endswith(".")):
+                            got.insert(0, cur)
+                            k -= 1
+                        else:
+                            break
+                    pre = " ".join(got).strip()
+                    return pre if pre and pre[:30] not in (foot or "") else ""
+        return ""
+
+    def _verify(item, foot):
+        out = _verify_core(item, foot)
+        try:
+            name = (getattr(item, "formal_caption", None) or getattr(item, "name", None) or "").strip()
+            m = re.match(r"(?i)^\s*table\s+(s?\d+(?:\.\d+)*)\b", name)
+            sp = _span(m.group(1)) if (m and out) else None
+            if sp is not None:
+                pre = _legend_prefix(sp[1], sp[3], out)
+                if pre:
+                    out = pre + " " + out
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export footnote legend prefix")
+        return out
+
+    def _verify_core(item, foot):
+        name = (getattr(item, "formal_caption", None) or getattr(item, "name", None) or "").strip()
+        m = re.match(r"(?i)^\s*table\s+(s?\d+(?:\.\d+)*)\b", name)
+        if not m:
+            return foot
+        sp = _span(m.group(1))
+        if sp is None:
+            return foot
+        r, txt, ntxt, pages = sp
+        if _on_pages(foot, ntxt, pages):
+            return foot
+        # mis-bound: re-read the footnote below the table on its own (last) page
+        fixed = ""
+        try:
+            for pg in reversed(pages):
+                pnum = pg + 1
+                pv = next((p for p in getattr(r, "pages", []) if p.number == pnum), None)
+                if pv is None:
+                    continue
+                tabs = [x for x in _ca_v.visible_tables(pv.regions) if getattr(x, "table_grid", None)]
+                if not tabs:
+                    continue
+                cand = _ca_v._footnote_below(r, pnum, list(tabs[-1].bbox), {})
+                if cand and _on_pages(cand, ntxt, pages):
+                    fixed = cand
+                    break
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export footnote re-read")
+        print(f"[CSR footnote-verify] {name[:40]!r}: footnote not on its source page(s) "
+              f"{[x + 1 for x in pages]} -> {'re-read' if fixed else 'removed'}", flush=True)
+        return fixed
+
+    return _verify
+
+
+_BOLD_MARKER = None   # USER (Dec-23): callable(item) -> markdown with source-bold rows bolded (per export)
+
+
+def _make_bold_marker(results):
+    """USER (Dec-23): rows printed in BOLD in the source table (group labels such as 'Within 12 hours',
+    'Genetic variant', a sub-header row 'n (%) | No. of events') must be bold in the CSR too. For a
+    numbered table, read the bold lines on its OWN source page(s) (caption page + continuation pages in
+    the same 'Page x of N' series) and bold the matching data-row cells. Column headers are excluded so
+    a header word ('Total', 'Placebo') never bolds a data row. Returns callable(item) -> md or None."""
+    import fitz as _fz
+    srcs = []
+    for r in results or []:
+        raw = getattr(r, "pdf_bytes", None) if r is not None else None
+        if not raw:
+            continue
+        try:
+            srcs.append(_fz.open(stream=raw, filetype="pdf"))
+        except Exception:
+            continue
+    if not srcs:
+        return None
+    _cap_any = re.compile(r"(?im)^\s*table\s+s?\d+(?:\.\d+)*\s*[:.]")
+    _norm = lambda t: re.sub(r"[^a-z0-9]", "", (t or "").lower())
+    _cache: dict = {}
+
+    def _bold_lines(label):
+        if label in _cache:
+            return _cache[label]
+        rx = re.compile(rf"(?im)^\s*table\s+{re.escape(label)}\s*[:.]")
+        out = []
+        for doc in srcs:
+            txt = [doc[i].get_text("text") or "" for i in range(doc.page_count)]
+            for i, t in enumerate(txt):
+                mm = rx.search(t)
+                if not mm or len(_cap_any.findall(t)) > 4:
+                    continue
+                if re.search(r"\.{4,}\s*\d", t[mm.start():mm.start() + 200]):
+                    continue
+                pages = [i]
+                ser = re.search(r"(?i)\bpage\s+\d+\s+of\s+(\d+)", t)
+                k = i + 1
+                while k < len(txt) and k < i + 8 and not _cap_any.search(txt[k]):
+                    sk = re.search(r"(?i)\bpage\s+\d+\s+of\s+(\d+)", txt[k])
+                    if (ser and (not sk or sk.group(1) != ser.group(1))) or (not ser and k > i + 2):
+                        break
+                    pages.append(k)
+                    k += 1
+                for pg in pages:
+                    for b in doc[pg].get_text("dict").get("blocks", []):
+                        for ln in b.get("lines", []):
+                            sp = [x for x in ln.get("spans", []) if (x.get("text") or "").strip()]
+                            if sp and all((x.get("flags", 0) & 16) or "bold" in (x.get("font") or "").lower()
+                                          for x in sp):
+                                tx = "".join(x["text"] for x in sp).strip()
+                                if tx and not re.match(r"(?i)table\s+s?\d|page\s+\d", tx):
+                                    out.append(tx)
+                break
+            if out:
+                break
+        _cache[label] = out
+        return out
+
+    def _mark(item):
+        md = getattr(item, "markdown", "") or ""
+        name = (getattr(item, "formal_caption", None) or getattr(item, "name", None) or "").strip()
+        m = re.match(r"(?i)^\s*table\s+(s?\d+(?:\.\d+)*)\b", name)
+        if not m or "|" not in md:
+            return md
+        raw_bold = _bold_lines(m.group(1))
+        if not raw_bold:
+            return md
+        _light = lambda t: re.sub(r"\s+", "", (t or "").replace("**", "").lower())
+        bold = [_norm(x) for x in raw_bold if len(_norm(x)) >= 3]
+        lines = md.split("\n")
+        hdr_i = next((j for j, l in enumerate(lines) if l.strip().startswith("|")), None)
+        if hdr_i is None:
+            return md
+        _cells = lambda l: [c for c in re.split(r"(?<!\\)\|", l.strip())[1:-1]]
+        hdr_norm = {_norm(c.replace("**", "")) for c in _cells(lines[hdr_i]) if c.strip()}
+        hdr_light = {_light(c) for c in _cells(lines[hdr_i]) if c.strip()}
+        bold = [b for b in bold if b not in hdr_norm and not any(h and (h.startswith(b) and len(b) < 12) for h in hdr_norm)]
+        bexact = {_light(x) for x in raw_bold} - hdr_light       # short cells, e.g. 'n (%)'
+        if not bold and not bexact:
+            return md
+        bset = set(bold)
+
+        def _is_bold(cell):
+            c = _norm(re.sub(r"<br>", " ", cell.replace("**", "")))
+            if len(c) < 3:
+                return False
+            if c in bset:
+                return True
+            return any(len(b) >= 12 and (c.startswith(b) or b.startswith(c) and len(c) >= 12) for b in bold)
+
+        changed = False
+        for j in range(hdr_i + 1, len(lines)):
+            l = lines[j]
+            if not l.strip().startswith("|") or re.fullmatch(r"\s*\|?[\s:|-]+\|?\s*", l):
+                continue
+            cs = _cells(l)
+            if not cs:
+                continue
+            nonempty = [k for k, c in enumerate(cs) if c.strip()]
+            if not nonempty:
+                continue
+            _ex = [k for k in nonempty if _light(cs[k]) in bexact]
+            if all(_is_bold(cs[k]) for k in nonempty) and len(nonempty) > 1:
+                targets = nonempty                     # a bold sub-header row
+            elif len(_ex) >= 2 and len(_ex) * 2 >= len(nonempty):
+                targets = _ex                          # sub-header row (bold column labels)
+            elif _is_bold(cs[nonempty[0]]):
+                targets = [nonempty[0]]                # a bold row label
+            else:
+                continue
+            for k in targets:
+                c = cs[k].strip()
+                if not (c.startswith("**") and c.endswith("**")):
+                    cs[k] = " **" + c.replace("**", "") + "** "
+                    changed = True
+            lines[j] = "|" + "|".join(cs) + "|"
+        return "\n".join(lines) if changed else md
+
+    return _mark
 
 
 def _complete_footnotes(items, results):
@@ -4479,6 +4798,562 @@ def _apply_old_template_heading_indents(d) -> int:
     return changed
 
 
+# USER RULE (Dec-21) CSR typography -- Times New Roman everywhere, sized by role:
+#   paragraphs 12 pt · tables 10 pt · footnotes 9 pt · Heading 1 14 pt · sub-headings (H2-H9) 12 pt.
+# Applied post-save with python-docx (NO COM), like the justify / heading-indent passes. The TOC and
+# the title-page display lines (explicit >= 13 pt) keep their sizes. Disable with CSR_TYPOGRAPHY=0.
+_TYPO_FONT = "Times New Roman"
+_TYPO_BODY_PT, _TYPO_TABLE_PT, _TYPO_FOOTNOTE_PT = 12.0, 10.0, 9.0
+_TYPO_H1_PT, _TYPO_SUBHEAD_PT = 14.0, 12.0
+_TYPO_SYMBOL_FONTS = {"symbol", "wingdings", "wingdings 2", "wingdings 3", "webdings"}
+
+
+def _typography_enabled() -> bool:
+    return os.environ.get("CSR_TYPOGRAPHY", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _typo_set_rpr(rPr, size_pt) -> None:
+    """Force Times New Roman (+ size when given) on a w:rPr element; symbol-font runs keep their font."""
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+
+    rf = rPr.find(qn("w:rFonts"))
+    if rf is not None and (rf.get(qn("w:ascii")) or "").strip().lower() in _TYPO_SYMBOL_FONTS:
+        return
+    if rf is None:
+        rf = rPr.get_or_add_rFonts()                  # schema-ordered insert (first child)
+    for a in ("w:asciiTheme", "w:hAnsiTheme", "w:cstheme", "w:eastAsiaTheme"):
+        if rf.get(qn(a)) is not None:
+            del rf.attrib[qn(a)]
+    for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+        rf.set(qn(a), _TYPO_FONT)
+    if size_pt is not None:
+        hp = str(int(round(size_pt * 2)))
+        sz = rPr.get_or_add_sz()                      # schema-ordered insert
+        sz.set(qn("w:val"), hp)
+        szcs = rPr.find(qn("w:szCs"))
+        if szcs is None:
+            szcs = OxmlElement("w:szCs")
+            sz.addnext(szcs)                          # szCs always directly follows sz
+        szcs.set(qn("w:val"), hp)
+
+
+def _typo_mark_rpr(p_el):
+    """The paragraph-mark w:rPr inside w:pPr (created in schema position: before sectPr/pPrChange)."""
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+
+    pPr = p_el.get_or_add_pPr()
+    rp = pPr.find(qn("w:rPr"))
+    if rp is None:
+        rp = OxmlElement("w:rPr")
+        nxt = pPr.find(qn("w:sectPr"))
+        if nxt is None:
+            nxt = pPr.find(qn("w:pPrChange"))
+        if nxt is not None:
+            nxt.addprevious(rp)
+        else:
+            pPr.append(rp)
+    return rp
+
+
+def _typo_paragraph(p, size_pt) -> None:
+    """Apply font (+size) to every run of a paragraph and to its paragraph mark (which also drives
+    the font of an auto-numbered heading's number)."""
+    from docx.oxml.ns import qn
+
+    for r in p._p.iter(qn("w:r")):
+        _typo_set_rpr(r.get_or_add_rPr(), size_pt)
+    try:
+        _typo_set_rpr(_typo_mark_rpr(p._p), size_pt)
+    except Exception:
+        pass
+
+
+def _typo_run_sizes(p) -> list:
+    out = []
+    for r in p.runs:
+        if (r.text or "").strip():
+            out.append(r.font.size.pt if r.font.size is not None else None)
+    return out
+
+
+def _apply_csr_typography(d) -> int:
+    """USER RULE (Dec-21) typography pass over the saved CSR (see _TYPO_* above). Returns #items set."""
+    from docx.oxml.ns import qn
+
+    n = 0
+    # 1) Heading styles (and their linked numbering levels, so "9.1" matches its heading text).
+    hsize = {}
+    for s in d.styles:
+        name = getattr(s, "name", "") or ""
+        m = re.fullmatch(r"(?i)heading\s+([1-9])", name)
+        if not m:
+            continue
+        pt = _TYPO_H1_PT if m.group(1) == "1" else _TYPO_SUBHEAD_PT
+        hsize[name.lower()] = pt
+        try:
+            _typo_set_rpr(s.element.get_or_add_rPr(), pt)
+            n += 1
+        except Exception:
+            pass
+        try:
+            numxml = d.part.numbering_part.element
+            sid = s.style_id
+            for lv in numxml.iter(qn("w:lvl")):
+                ps = lv.find(qn("w:pStyle"))
+                if ps is not None and ps.get(qn("w:val")) == sid:
+                    lr = lv.find(qn("w:rPr"))
+                    if lr is None:
+                        from docx.oxml import OxmlElement
+                        lr = OxmlElement("w:rPr")
+                        lv.append(lr)
+                    _typo_set_rpr(lr, pt)
+        except Exception:
+            pass
+    # 2) Body paragraphs (top level): headings / paragraphs / footnotes.
+    for p in d.paragraphs:
+        try:
+            sn = (p.style.name or "").lower() if p.style is not None else ""
+        except Exception:
+            sn = ""
+        if sn.startswith("toc") or "contents" in sn:
+            continue                                   # TOC keeps its own styling
+        if not (p.text or "").strip():
+            continue
+        if sn in hsize:
+            _typo_paragraph(p, hsize[sn])
+            n += 1
+            continue
+        sizes = [x for x in _typo_run_sizes(p) if x is not None]
+        if sizes and max(sizes) >= 13.0:
+            _typo_paragraph(p, None)                   # title-page display line: keep its size
+        elif sizes and max(sizes) < 10.0:
+            _typo_paragraph(p, _TYPO_FOOTNOTE_PT)      # table/figure footnotes & source notes
+        else:
+            _typo_paragraph(p, _TYPO_BODY_PT)
+        n += 1
+    # 3) Every table cell (incl. nested tables) -> 10 pt.
+    body = d.element.body
+    for tc in body.iter(qn("w:tc")):
+        for pe in tc.iter(qn("w:p")):
+            for r in pe.iter(qn("w:r")):
+                _typo_set_rpr(r.get_or_add_rPr(), _TYPO_TABLE_PT)
+            n += 1
+    return n
+
+
+# USER RULE (Dec-21) synopsis alignment: the protocol-verbatim synopsis rows listed here are rendered
+# as real paragraphs (PDF line-wraps re-flowed) with bullets / dashed sub-bullets on HANGING indents,
+# so wrapped bullet lines align under the bullet text exactly as in the protocol.
+_SYN_REFLOW_LABELS = re.compile(
+    r"(?i)^\s*(study\s+design|methodology|efficacy|safety|statistical\s+methods?|"
+    r"criteria\s+for\s+evaluation|(?:test|rescue)\s+therapy\b[^:]{0,60})\s*:?\s*$")
+# twips (left, hanging) -- protocol layout: bullet glyph at 0.25", text at 0.5"; dash sub-bullet
+# glyph at 0.5", text at 0.75".
+_SYN_BULLET_IND = {"•": (720, 360), "–": (1080, 360)}
+
+
+def _synopsis_hanging_bullets(d) -> int:
+    """Post-save: in the §2 synopsis table, give the re-flowed rows' bullet paragraphs a hanging
+    indent and put a TAB after the glyph (aligns at the indent). Returns #paragraphs set."""
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+
+    n = 0
+    for t in d.tables:
+        try:
+            if "name of sponsor" not in (t.rows[0].cells[0].text or "").lower():
+                continue
+        except Exception:
+            continue
+        for row in t.rows:
+            try:
+                cells = row.cells
+                if len(cells) < 2 or not _SYN_REFLOW_LABELS.match(cells[0].text or ""):
+                    continue
+            except Exception:
+                continue
+            for p in cells[-1].paragraphs:
+                txt = p.text or ""
+                g = txt[:1]
+                if g not in _SYN_BULLET_IND or txt[1:2] not in ("\xa0", " ", "\t"):
+                    continue
+                left, hang = _SYN_BULLET_IND[g]
+                pPr = p._p.get_or_add_pPr()
+                ind = pPr.get_or_add_ind()             # schema-ordered (before rPr/jc etc.)
+                for a in list(ind.attrib):
+                    del ind.attrib[a]
+                ind.set(qn("w:left"), str(left))
+                ind.set(qn("w:hanging"), str(hang))
+                # glyph + nbsp/space separator -> glyph + TAB. The glyph and the separator may sit
+                # in the same text node or in consecutive ones.
+                seen_glyph = False
+                for tnode in list(p._p.iter(qn("w:t"))):
+                    tx = tnode.text or ""
+                    if not tx:
+                        continue
+                    if not seen_glyph:
+                        if tx[:1] != g:
+                            break
+                        seen_glyph = True
+                        tnode.text = g
+                        rest = tx[1:]
+                        r = tnode.getparent()
+                        idx = list(r).index(tnode)
+                        r.insert(idx + 1, OxmlElement("w:tab"))
+                        rest = rest.lstrip("\xa0 ")
+                        if rest:
+                            t2 = OxmlElement("w:t")
+                            t2.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+                            t2.text = rest
+                            r.insert(idx + 2, t2)
+                            break
+                        continue                        # separator (if any) is in the next node
+                    stripped = tx.lstrip("\xa0 ")
+                    if stripped != tx:
+                        tnode.text = stripped
+                        if stripped:
+                            tnode.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+                    break
+                n += 1
+    return n
+
+
+# USER RULE (Dec-21): tables in §9-§12 that run onto the next page repeat their column-header row
+# on every page (Word "Repeat Header Rows" = w:tblHeader on row 1). Scoped to §9 INVESTIGATIONAL
+# PLAN .. §12 SAFETY EVALUATION only; every other section is left exactly as it is.
+_TRPR_AFTER_TBLHEADER = ("tblCellSpacing", "jc", "hidden", "ins", "del", "trPrChange")
+
+
+# USER RULE (Dec-22): in the §2 synopsis table, justify the value cell of Objectives, Study Design,
+# Criteria for Evaluation and Statistical Methods only. Nothing else in the synopsis changes.
+_SYN_JUSTIFY_LABELS = re.compile(
+    r"^\s*(?:objectives?|study\s+design|criteria\s+for\s+evaluation|statistical\s+methods?)\s*:?\s*$", re.I)
+
+
+def _split_para_at_breaks(p_el) -> list:
+    """Split one w:p at its manual line breaks (w:br, not page/column breaks) into consecutive w:p
+    siblings that share the original paragraph properties. Text and order are unchanged; a justified
+    paragraph then no longer stretches the short line before each break. Returns the new paragraphs."""
+    import copy
+    from docx.oxml.ns import qn as _qn
+    def _is_line_br(el):
+        return el.tag == _qn("w:br") and (el.get(_qn("w:type")) in (None, "textWrapping"))
+    if not any(_is_line_br(b) for b in p_el.iter(_qn("w:br"))):
+        return [p_el]
+    ppr = p_el.find(_qn("w:pPr"))
+    segments = [[]]
+    for child in list(p_el):
+        if child is ppr:
+            continue
+        if child.tag != _qn("w:r") or not any(_is_line_br(b) for b in child.iter(_qn("w:br"))):
+            segments[-1].append(child)
+            continue
+        rpr = child.find(_qn("w:rPr"))
+        cur = copy.deepcopy(child)
+        for c in list(cur):
+            if c.tag != _qn("w:rPr"):
+                cur.remove(c)
+        for c in list(child):
+            if c.tag == _qn("w:rPr"):
+                continue
+            if _is_line_br(c):
+                segments[-1].append(cur)
+                segments.append([])
+                cur = copy.deepcopy(child)
+                for cc in list(cur):
+                    if cc.tag != _qn("w:rPr"):
+                        cur.remove(cc)
+            else:
+                cur.append(copy.deepcopy(c))
+        segments[-1].append(cur)
+    new_ps = []
+    for seg in segments:
+        np_ = copy.deepcopy(p_el)
+        for c in list(np_):
+            np_.remove(c)
+        if ppr is not None:
+            np_.append(copy.deepcopy(ppr))
+        for el in seg:
+            np_.append(el)
+        new_ps.append(np_)
+    prev = p_el
+    for np_ in new_ps:
+        prev.addnext(np_)
+        prev = np_
+    p_el.getparent().remove(p_el)
+    return new_ps
+
+
+def _synopsis_justify_rows(d) -> int:
+    from docx.enum.text import WD_ALIGN_PARAGRAPH as _AL
+    from docx.oxml.ns import qn as _qn_j
+    n = 0
+    for t in d.tables:
+        try:
+            labels = [(r.cells[0].text or "").strip().lower() for r in t.rows]
+        except Exception:
+            continue
+        is_t1 = bool(labels) and "name of sponsor" in labels[0]
+        # synopsis Table 2 (Study Endpoints / Efficacy Results / ... / Conclusion) -- USER Dec-22
+        is_t2 = any(re.match(r"^study\s+endpoints\s*:?$", x) for x in labels) and any(
+            x.startswith(("efficacy result", "conclusion", "safety result")) for x in labels)
+        if not (is_t1 or is_t2):
+            continue
+        for r in t.rows:
+            cells = r.cells
+            lab0 = cells[0].text or ""
+            if len(cells) < 2 or not (_SYN_JUSTIFY_LABELS.match(lab0)
+                                      or re.match(r"(?i)^\s*study\s+endpoints\s*:?\s*$", lab0)):
+                continue
+            seen = set()
+            for c in cells[1:]:
+                if id(c._tc) in seen:
+                    continue
+                seen.add(id(c._tc))
+                for _pe in list(c._tc.iter(_qn_j("w:p"))):
+                    if len(_split_para_at_breaks(_pe)) > 1:
+                        n += 1
+                for p in c.paragraphs:
+                    if p.text.strip() and p.alignment != _AL.JUSTIFY:
+                        p.alignment = _AL.JUSTIFY
+                        n += 1
+    return n
+
+
+# USER RULE (Dec-22): in §9.1 (INVESTIGATIONAL PLAN .. up to §9.2 DISCUSSION OF STUDY DESIGN) the study
+# population reads "HAE type 1 or type 2 (HAE-1/2)" -- not "HAE (type 1, type 2, or type 3)". Only the
+# §9.1 paragraphs change; inclusion criteria, amendments and every other section are untouched.
+_S91_HAE_TYPES = re.compile(r"HAE\s*\(\s*type\s*1\s*,\s*type\s*2\s*,?\s*or\s+type\s*3\s*\)", re.I)
+_S91_HAE_NEW = "HAE type 1 or type 2 (HAE-1/2)"
+
+
+def _s91_hae_type_wording(d) -> int:
+    from docx.oxml.ns import qn as _qn
+    n = 0
+    on = False
+    for el in d.element.body.iterchildren():
+        if el.tag != _qn("w:p"):
+            continue
+        ps = el.find(_qn("w:pPr"))
+        st = ""
+        if ps is not None and ps.find(_qn("w:pStyle")) is not None:
+            st = (ps.find(_qn("w:pStyle")).get(_qn("w:val")) or "").replace(" ", "").lower()
+        txt = "".join(x.text or "" for x in el.iter(_qn("w:t")))
+        if st.startswith("heading"):
+            up = txt.strip().upper()
+            if st == "heading1":
+                if on:
+                    break
+                on = "INVESTIGATIONAL PLAN" in up
+            elif on and "DISCUSSION OF STUDY DESIGN" in up:
+                break
+            continue
+        if not on or not _S91_HAE_TYPES.search(txt):
+            continue
+        ts = list(el.iter(_qn("w:t")))
+        while True:
+            full = "".join(t.text or "" for t in ts)
+            m = _S91_HAE_TYPES.search(full)
+            if not m:
+                break
+            pos, first = 0, True
+            for t in ts:
+                tx = t.text or ""
+                a, b = pos, pos + len(tx)
+                pos = b
+                if b <= m.start() or a >= m.end():
+                    continue
+                lo, hi = max(m.start(), a) - a, min(m.end(), b) - a
+                t.text = tx[:lo] + (_S91_HAE_NEW if first else "") + tx[hi:]
+                t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+                first = False
+            n += 1
+    return n
+
+
+# USER RULE (Dec-22): §9.6 DATA QUALITY ASSURANCE -- drop the empty "(see also )" left after the
+# protocol section number was scrubbed ("The study will be monitored (see also )." -> "... monitored.").
+_S96_EMPTY_SEE = re.compile(r"\s*\((?:see|refer\s+to)(?:\s+also)?\s*[,;]?\s*\)", re.I)
+
+
+def _s96_drop_empty_see_also(d) -> int:
+    from docx.oxml.ns import qn as _qn
+    n = 0
+    on = False
+    for el in d.element.body.iterchildren():
+        if el.tag != _qn("w:p"):
+            continue
+        ps = el.find(_qn("w:pPr"))
+        st = ""
+        if ps is not None and ps.find(_qn("w:pStyle")) is not None:
+            st = (ps.find(_qn("w:pStyle")).get(_qn("w:val")) or "").replace(" ", "").lower()
+        ts = list(el.iter(_qn("w:t")))
+        full = "".join(t.text or "" for t in ts)
+        if st.startswith("heading"):
+            if on:
+                break
+            on = "DATA QUALITY ASSURANCE" in full.strip().upper()
+            continue
+        if not on:
+            continue
+        while True:
+            full = "".join(t.text or "" for t in ts)
+            m = _S96_EMPTY_SEE.search(full)
+            if not m:
+                break
+            pos = 0
+            for t in ts:
+                tx = t.text or ""
+                a, b = pos, pos + len(tx)
+                pos = b
+                if b <= m.start() or a >= m.end():
+                    continue
+                lo, hi = max(m.start(), a) - a, min(m.end(), b) - a
+                t.text = tx[:lo] + tx[hi:]
+                t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+            n += 1
+    return n
+
+
+def _section_paragraph_elements(d, title_pred):
+    """w:p elements under the first heading whose text satisfies title_pred, up to the next heading."""
+    from docx.oxml.ns import qn as _qn
+    out, on = [], False
+    for el in d.element.body.iterchildren():
+        if el.tag != _qn("w:p"):
+            continue
+        ps = el.find(_qn("w:pPr"))
+        st = ""
+        if ps is not None and ps.find(_qn("w:pStyle")) is not None:
+            st = (ps.find(_qn("w:pStyle")).get(_qn("w:val")) or "").replace(" ", "").lower()
+        if st.startswith("heading"):
+            if on:
+                break
+            on = bool(title_pred("".join(x.text or "" for x in el.iter(_qn("w:t"))).strip().upper()))
+            continue
+        if on:
+            out.append(el)
+    return out
+
+
+def _std_body_spacing(p):
+    """The CSR's standard body-paragraph spacing: 0 before, 6 pt after, 1.15 lines."""
+    from docx.shared import Pt as _Pt
+    pf = p.paragraph_format
+    pf.space_before = _Pt(0)
+    pf.space_after = _Pt(6)
+    pf.line_spacing = 1.15
+
+
+# USER RULE (Dec-23): §9.6 DATA QUALITY ASSURANCE paragraphs ran together (0 pt after, single line
+# spacing). Give them the standard body spacing. Only §9.6 changes.
+def _s96_spacing(d) -> int:
+    from docx.text.paragraph import Paragraph as _P
+    n = 0
+    for el in _section_paragraph_elements(d, lambda t: "DATA QUALITY ASSURANCE" in t):
+        p = _P(el, d)
+        if p.text.strip():
+            _std_body_spacing(p)
+            n += 1
+    return n
+
+
+# USER RULE (Dec-23): §9.8.1 PROTOCOL AMENDMENTS -- spacing / justification. Sentences were broken by
+# hard line breaks ("... participants with HAE type" / "3. This change ..."), body paragraphs had an
+# 8 pt indent and were left-aligned. Re-join wrapped lines (a short title line such as "Summary of
+# protocol amendments" stays its own line), justify, and give body paragraphs the standard indent /
+# spacing. Bullet lines keep their bullet indent. Only §9.8.1 changes.
+def _s981_tidy(d) -> int:
+    from docx.oxml.ns import qn as _qn
+    from docx.oxml import OxmlElement as _OE
+    from docx.text.paragraph import Paragraph as _P
+    from docx.enum.text import WD_ALIGN_PARAGRAPH as _AL
+    from docx.shared import Pt as _Pt
+    n = 0
+    pred = lambda t: t == "PROTOCOL AMENDMENTS" or t.endswith(" PROTOCOL AMENDMENTS")
+    for el in list(_section_paragraph_elements(d, pred)):
+        pieces = _split_para_at_breaks(el)
+        if len(pieces) < 2:
+            continue
+        n += 1
+        merged = [pieces[0]]
+        for cur in pieces[1:]:
+            prev = merged[-1]
+            pt = "".join(x.text or "" for x in prev.iter(_qn("w:t"))).rstrip()
+            ct = "".join(x.text or "" for x in cur.iter(_qn("w:t"))).strip()
+            if pt and ct and len(pt) > 40 and not re.match(r"^[\u2022\u2212\u2013\-\u25aa\u25cf]", ct):
+                sp = _OE("w:r"); tt = _OE("w:t"); tt.text = " "
+                tt.set("{http://www.w3.org/XML/1998/namespace}space", "preserve"); sp.append(tt)
+                prev.append(sp)
+                for r in [c for c in cur if c.tag != _qn("w:pPr")]:
+                    prev.append(r)
+                cur.getparent().remove(cur)
+            else:
+                merged.append(cur)
+    for el in _section_paragraph_elements(d, pred):
+        p = _P(el, d)
+        t = p.text.strip()
+        if not t:
+            continue
+        if p.alignment != _AL.JUSTIFY:
+            p.alignment = _AL.JUSTIFY
+            n += 1
+        if not re.match(r"^[\u2022\u2212\u2013\-\u25aa\u25cf]", t):      # body paragraph (not a bullet)
+            p.paragraph_format.left_indent = _Pt(0)
+            p.paragraph_format.first_line_indent = None
+            _std_body_spacing(p)
+    return n
+
+
+def _repeat_headers_s9_12(d) -> int:
+    from docx.oxml.ns import qn as _qn
+    from docx.oxml import OxmlElement as _OE
+    n = 0
+    on = False
+    after_safety = False
+    for el in d.element.body.iterchildren():
+        if el.tag == _qn("w:p"):
+            ps = el.find(_qn("w:pPr"))
+            st = ""
+            if ps is not None and ps.find(_qn("w:pStyle")) is not None:
+                st = ps.find(_qn("w:pStyle")).get(_qn("w:val")) or ""
+            if st.replace(" ", "").lower() == "heading1":
+                t = "".join(x.text or "" for x in el.iter(_qn("w:t"))).strip().upper()
+                if after_safety:
+                    break
+                if "INVESTIGATIONAL PLAN" in t:
+                    on = True
+                if on and "SAFETY EVALUATION" in t:
+                    after_safety = True
+            continue
+        if not on or el.tag != _qn("w:tbl"):
+            continue
+        rows = el.findall(_qn("w:tr"))
+        if len(rows) < 2 or len(rows[0].findall(_qn("w:tc"))) < 2:
+            continue
+        tr = rows[0]
+        trPr = tr.find(_qn("w:trPr"))
+        if trPr is None:
+            trPr = _OE("w:trPr")
+            first = tr[0] if len(tr) else None
+            if first is not None and first.tag == _qn("w:tblPrEx"):
+                first.addnext(trPr)
+            else:
+                tr.insert(0, trPr)
+        if trPr.find(_qn("w:tblHeader")) is not None:
+            continue
+        th = _OE("w:tblHeader")
+        nxt = next((c for c in trPr if c.tag in {_qn("w:" + k) for k in _TRPR_AFTER_TBLHEADER}), None)
+        if nxt is not None:
+            nxt.addprevious(th)
+        else:
+            trPr.append(th)
+        n += 1
+    return n
+
+
 def _justify_saved_docx(path: str) -> int:
     """Full-justify body paragraphs in the SAVED .docx via python-docx (in-memory XML,
     NO COM). This replaces the old in-session COM pass (_justify_body_paragraphs): that
@@ -4577,6 +5452,41 @@ def _justify_saved_docx(path: str) -> int:
             n += 1
         except Exception:
             continue
+    # USER RULE (Dec-21): synopsis bullet hanging indents, then the CSR typography pass (TNR;
+    # paragraphs 12 / tables 10 / footnotes 9 / H1 14 / sub-headings 12). Last edits before save.
+    try:
+        n += _synopsis_hanging_bullets(d)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export synopsis hanging bullets")
+    try:
+        n += _synopsis_justify_rows(d)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export synopsis justify")
+    try:
+        n += _s91_hae_type_wording(d)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export s9.1 HAE wording")
+    try:
+        n += _s96_drop_empty_see_also(d)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export s9.6 see-also")
+    try:
+        n += _s96_spacing(d)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export s9.6 spacing")
+    try:
+        n += _s981_tidy(d)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export s9.8.1 tidy")
+    try:
+        n += _repeat_headers_s9_12(d)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export s9-12 repeat headers")
+    if _typography_enabled():
+        try:
+            n += _apply_csr_typography(d)
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export typography")
     if n:
         try:
             d.save(path)
@@ -4755,6 +5665,33 @@ def _fix_footer_template(doc) -> None:
                     continue
 
 
+def _soe_summary_generic(text: str) -> str:
+    """USER (Dec-22): the Schedule of Events summary stays GENERIC -- no footnote superscript letters
+    (a, b, c ...) and no footnote-by-footnote explanations (the footnotes are printed under the table),
+    no participant/attack counts (a schedule has none), and no sentence cut off mid-way."""
+    t = re.sub(r"\s+", " ", (text or "")).strip()
+    if not t:
+        return t
+    sents = re.split(r"(?<=[.!?])\s+(?=[A-Z])", t)
+    keep = []
+    for se in sents:
+        if re.search(r"(?i)\bfootnotes?\s+[a-z]\b|\bfootnotes?\s+(?:indicate|specif|permit|note)", se):
+            continue
+        if re.search(r"(?i)\bcounting unit\b|\b\d+\s+(?:treated\s+)?(?:attacks|participants|patients|subjects)\b", se):
+            continue
+        keep.append(se)
+    t = " ".join(keep)
+    # footnote markers: a lone letter after a word/closing bracket, followed by punctuation/'(' (any
+    # letter), or by another word (b..z only -- a lone 'a' before a word is the article).
+    t = re.sub(r"(?<=[A-Za-z0-9)\]])\s+[a-z](?=\s*[,;:.)]|\s+\()", "", t)
+    t = re.sub(r"(?<=[A-Za-z0-9)\]])\s+[b-z](?=\s+[A-Za-z])", "", t)
+    t = re.sub(r"\s{2,}", " ", t).strip()
+    if t and t[-1] not in ".!?":
+        cut = max(t.rfind(". "), t.rfind("! "), t.rfind("? "))
+        t = t[:cut + 1] if cut > 80 else t
+    return t
+
+
 def _soa_html(item, img_dir=None, *, wrap: bool = True) -> str:
     """CSR §9.5.1 Schedule of Assessments in the required display format
     (NAME -> SUMMARY -> TABLE/figure -> CAPTION). The SoA is rendered as a REAL TABLE when the
@@ -4773,6 +5710,10 @@ def _soa_html(item, img_dir=None, *, wrap: bool = True) -> str:
                 item.summary = _soa_summ
         except Exception as _csr_exc:
             swallow(_csr_exc, "csr_export")
+    try:
+        _soa_summ = _soe_summary_generic(_soa_summ) or _soa_summ
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export soe summary")
     # Table form: schedule_of_assessments emitted "**<caption>**\n\n| ... |" blocks.
     if "|" in md and re.search(r"(?m)^\s*\|.*\|\s*$", md):
         parts = []
@@ -6338,6 +7279,9 @@ _SYN_MAJOR_LABELS = (
     "duration of treatment", "duration of study", "duration", "criteria for evaluation", "efficacy",
     "safety", "pharmacokinetic", "immunogenicity", "statistical methods", "statistical analysis",
     "statistics",
+    # USER (Dec-22): protocol synopsis rows that follow Exclusion criterion 12 -- were swallowed into
+    # the Exclusion row and lost when that row was replaced by the clean protocol-body criteria.
+    "test therapy", "rescue therapy",
 )
 _SYN_SUBLABELS = ("primary", "secondary", "exploratory", "tertiary", "from", "to", "planned",
                   "analysed", "analyzed", "key secondary", "other", "primary efficacy endpoint",
@@ -6626,6 +7570,17 @@ def _enrich_verbatim_criteria(syn, rows: list) -> list:
     exc = (getattr(syn, "_clean_exclusion", "") or "").strip()
     if not inc and not exc:
         return rows
+    # USER (Dec-23): keep the protocol synopsis' own Exclusion lead-in sentence ("Participants who
+    # meet any of the following criteria will be excluded from the study.") above item 1.
+    try:
+        _reg = (getattr(syn, "verbatim_table1_region", "") or getattr(syn, "verbatim_region", "") or "")
+        _ml = re.search(r"(?is)exclusion\s+criteria\s*:?\s*\n(.{10,300}?)\n\s*1\.", _reg)
+        _lead = re.sub(r"\s+", " ", _ml.group(1)).strip() if _ml else ""
+        if (exc and _lead and not re.match(r"^\d", _lead)
+                and _lead[:40].lower() not in exc[:400].lower()):
+            exc = _lead + "\n" + exc
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export exclusion lead-in")
     out: list = []
     inserted = False
     for lab, val in rows:
@@ -6839,6 +7794,130 @@ def _parse_synopsis_verbatim(region: str) -> list:
     return rows
 
 
+def _syn_label_text(label: str) -> str:
+    """Synopsis LEFT-column label. The running-header scrubber drops any line starting 'Protocol
+    Number' (header furniture) -- which also blanked the genuine 'Protocol Number' row label (USER
+    Dec-21). Labels are kept as-is when scrubbing would empty them."""
+    raw = (label or "").strip()
+    out = _fix_text_spacing(_scrub_synopsis_cell_value(raw))
+    return out if out.strip() else _fix_text_spacing(raw)
+
+
+# Sub-headings INSIDE the protocol's "Criteria for evaluation" block (bold, as in the protocol).
+_SYN_EVAL_SUBHEAD = re.compile(
+    r"(?i)^\s*(efficacy|safety|pk|pharmacokinetics?|pharmacodynamics?|exploratory|immunogenicity|"
+    r"other)(?:\s*\([^)]{1,40}\))?\s*:?\s*$")
+
+
+def _syn_merge_criteria_eval(rows: list) -> list:
+    """USER (Dec-21): the protocol shows 'Criteria for evaluation' as ONE block with bold sub-headings
+    (Efficacy:, Safety:, PK ...:, Exploratory ...:). The parser split those sub-labels into separate
+    rows, leaving an EMPTY 'Criteria for evaluation' row. Fold the following sub-label rows back into
+    that row (sub-label kept as a bold sub-heading line)."""
+    out: list = []
+    i = 0
+    while i < len(rows):
+        lab, val = rows[i]
+        if re.match(r"(?i)^\s*criteria\s+for\s+evaluation\s*:?\s*$", lab or ""):
+            parts = [val.strip()] if (val or "").strip() else []
+            j = i + 1
+            while j < len(rows) and _SYN_EVAL_SUBHEAD.match(rows[j][0] or ""):
+                sub = (rows[j][0] or "").strip().rstrip(":").strip() + ":"
+                parts.append(sub + "\n" + (rows[j][1] or "").strip())
+                j += 1
+            if j > i + 1:
+                out.append((lab, "\n\n".join(parts)))
+                i = j
+                continue
+        out.append((lab, val))
+        i += 1
+    return out
+
+
+def _syn_reflow_items(v: str) -> list:
+    """Re-flow a protocol-verbatim synopsis cell into logical items, undoing the PDF's hard line
+    wraps: [(kind, text)] with kind in {'p', 'h', 'b1', 'b2'} (paragraph, bold sub-heading, bullet,
+    dashed sub-bullet). A line continues the previous item when the previous line ran to (near) the
+    right margin or the next line starts lower-case; short lines / sentence ends close an item."""
+    raw = _fix_text_spacing(_scrub_synopsis_cell_value(v))
+    raw = re.sub(r"[ \t]*•[ \t]*", "\n• ", raw)
+    lines = [ln.strip() for ln in raw.split("\n")]
+    content = sorted(len(ln) for ln in lines if len(ln) >= 30)
+    # Typical FULL line width = 85th percentile of substantive line lengths (robust to a few
+    # over-long merged lines, which made max() overestimate the margin and split wrapped lines).
+    maxlen = max(60, content[int(len(content) * 0.85)] if content else 60)
+    items: list = []
+    cur = None                      # [kind, text]
+    prev_wrapped = False
+    pending = None                  # 'b1' / 'b2' marker seen alone on its line
+
+    def _close():
+        nonlocal cur
+        if cur and cur[1].strip():
+            items.append((cur[0], cur[1].strip()))
+        cur = None
+
+    for s in lines:
+        if not s:
+            _close()
+            prev_wrapped = False
+            continue
+        if s == "•":
+            _close(); pending = "b1"; prev_wrapped = False
+            continue
+        if s in ("−", "–", "—"):
+            _close(); pending = "b2"; prev_wrapped = False
+            continue
+        mb = re.match(r"^[•●▪]\s*(.*)$", s)
+        md = re.match(r"^[−–—]\s+(.*)$", s)
+        if mb or md or pending:
+            _close()
+            kind = "b1" if mb else ("b2" if md else pending)
+            cur = [kind, (mb or md).group(1) if (mb or md) else s]
+            pending = None
+        elif _SYN_BOLD_LINE.match(s) or _SYN_EVAL_SUBHEAD.match(s):
+            _close()
+            items.append(("h", s.strip()))             # bold sub-heading, colon kept as in protocol
+            prev_wrapped = False
+            continue
+        elif re.match(r"^\d{1,2}[.)]\s+\S", s):
+            _close()                                   # a numbered item always starts a new item
+            cur = ["p", s]
+        elif cur is not None and (
+                prev_wrapped or re.match(r"^[a-z(]", s)
+                or (re.match(r"^[<≤≥\d]", s) and not re.match(r"^\d{1,2}[.)]\s", s)
+                    and not re.search(r"[.:;?!]$", cur[1]))):
+            if re.search(r"[A-Za-z0-9]-$", cur[1]) and re.match(r"^[A-Za-z0-9]", s):
+                cur[1] += s                            # re-join a line-end hyphenation (Follow-|up)
+            else:
+                cur[1] += " " + s
+        else:
+            _close()
+            cur = ["p", s]
+        ends_sentence = bool(re.search(r"[.:;?!]$", s))
+        n = len(s)
+        prev_wrapped = (not s.endswith(":")) and (
+            n >= 0.88 * maxlen or (n >= 0.70 * maxlen and not ends_sentence))
+    _close()
+    return items
+
+
+def _syn_reflow_cell_html(v: str) -> str:
+    """Render a re-flowed synopsis cell: one <p> per paragraph / sub-heading / bullet. Bullets carry
+    'glyph + nbsp'; _synopsis_hanging_bullets() turns them into hanging indents post-save."""
+    out = []
+    for kind, txt in _syn_reflow_items(v):
+        if kind == "h":
+            out.append(f"<p style='margin:0 0 3pt 0;'><b>{_esc(txt)}</b></p>")
+        elif kind == "b1":
+            out.append(f"<p style='margin:0 0 2pt 36pt;text-indent:-18pt;'>&#8226;&#160;{_esc(txt)}</p>")
+        elif kind == "b2":
+            out.append(f"<p style='margin:0 0 2pt 54pt;text-indent:-18pt;'>&#8211;&#160;{_esc(txt)}</p>")
+        else:
+            out.append(f"<p style='margin:0 0 6pt 0;'>{_esc(txt)}</p>")
+    return "".join(out)
+
+
 def _synopsis_verbatim_html(syn):
     """CSR §2 Synopsis reproduced VERBATIM from the protocol's own synopsis table (user rule): the
     protocol's labels and values exactly, no empty ICH 'result' rows. Returns None when the protocol
@@ -6850,15 +7929,32 @@ def _synopsis_verbatim_html(syn):
     if len(rows) < 4:
         return None
     rows = _enrich_verbatim_criteria(syn, rows)
+    rows = _syn_merge_criteria_eval(rows)
     lab = ("border:0.5pt solid #000;padding:3pt 6pt;text-align:left;vertical-align:top;"
            "font-weight:bold;width:30%;")
     val = "border:0.5pt solid #000;padding:3pt 6pt;text-align:left;vertical-align:top;"
 
     def _cell(label: str, v: str) -> str:
-        return _syn_criteria_cell_html(v) if _syn_is_criteria_label(label) else _synopsis_cell_html(v)
+        if _syn_is_criteria_label(label):
+            return _syn_criteria_cell_html(v)
+        if _SYN_REFLOW_LABELS.match(label or ""):
+            return _syn_reflow_cell_html(v)
+        if re.match(r"(?i)^\s*objectives?\s*:?\s*$", label or ""):
+            # USER (Dec-23): re-join the PDF's hard-wrapped lines so each objective is one sentence;
+            # rendering (bold sub-headings, bullets) stays exactly as before.
+            try:
+                _lines = []
+                for _k, _t in _syn_reflow_items(v):
+                    _lines.append(("\u2022 " + _t) if _k == "b1" else
+                                  ("\u2013 " + _t) if _k == "b2" else _t)
+                if _lines:
+                    v = "\n".join(_lines)
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export objectives unwrap")
+        return _synopsis_cell_html(v)
 
     body = "".join(
-        f"<tr><td style='{lab}'>{_esc(_fix_text_spacing(_scrub_synopsis_cell_value(label)))}</td>"
+        f"<tr><td style='{lab}'>{_esc(_syn_label_text(label))}</td>"
         f"<td style='{val}'>{_cell(label, value)}</td></tr>"
         for label, value in rows if (label or "").strip())
     _prov = (getattr(syn, "synopsis_amendment_label", "") or "").strip()
@@ -7875,6 +8971,25 @@ def _t2_defs_only(s: str) -> str:
     return t
 
 
+def _syn_endpoints_unwrap(text: str) -> str:
+    """USER (Dec-22): §2 Table 2 'Study Endpoints' carried the PDF's hard line wraps, so part of a
+    numbered endpoint (e.g. secondary #8) was pushed onto its own line. Re-join each endpoint into ONE
+    line, keeping headings, bullets and the blank line before each endpoint group."""
+    out: list = []
+    for kind, t in _syn_reflow_items(text):
+        if kind == "h":
+            if out:
+                out.append("")
+            out.append(t)
+        elif kind == "b1":
+            out.append("\u2022 " + t)
+        elif kind == "b2":
+            out.append("\u2013 " + t)
+        else:
+            out.append(t)
+    return "\n".join(out).strip()
+
+
 def _synopsis_table2_template_values(syn) -> dict[str, str]:
     """User rule: in §2 Table 2 the endpoint DEFINITIONS live under a 'Study Endpoints' row, while
     the 'Efficacy Results' / 'Safety Results' rows carry ONLY the observed results (entered manually
@@ -7900,6 +9015,11 @@ def _synopsis_table2_template_values(syn) -> dict[str, str]:
 
     se_parts = [p for p in (eff_defs, saf_defs) if p.strip()]
     study_endpoints = "\n\n".join(se_parts) if se_parts else "[to be entered from protocol]"
+    if se_parts:
+        try:
+            study_endpoints = _syn_endpoints_unwrap(study_endpoints) or study_endpoints
+        except Exception as _csr_exc:
+            swallow(_csr_exc, "csr_export endpoints unwrap")
 
     # Results rows: ONLY the observed results (manual override wins, else placeholder).
     eff_res = (bo.get("efficacy") or bo.get("results_line") or bo.get("results") or "").strip() or "[to be entered]"
@@ -8883,6 +10003,18 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
             tlf_items = _ca_tbl.enrich_table_captions_and_footnotes(list(tlf_items), _tlf_result)
         except Exception as _csr_exc:
             swallow(_csr_exc, "csr_export")
+    # USER (Dec-22): footnotes must come from each table's own source page(s) -- verified at render.
+    try:
+        import csr_tlf_render_v4 as _v4fn
+        _fn_srcs = [d.get("result") for d in (package_docs or [])
+                    if isinstance(d, dict) and d.get("result") is not None]
+        if _proto_result is not None and _proto_result not in _fn_srcs:
+            _fn_srcs.insert(0, _proto_result)
+        _v4fn.FOOTNOTE_VERIFIER = _make_footnote_verifier(_fn_srcs)
+        global _BOLD_MARKER
+        _BOLD_MARKER = _make_bold_marker(_fn_srcs)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export footnote verifier")
     # NUMERIC GROUNDING GUARD: every decimal / range in a TLF table must exist verbatim in the
     # source PDF text layer. Vision reads occasionally swap the decimal middle-dot / en-dash
     # ("3·37 (2·56–4·95)" read as "3:37 (2:56-4-95)"). Restore the source form when exactly ONE
@@ -9561,6 +10693,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 _e115_deferred = list(_eroute.get("11.5") or [])
                 if not _e115_deferred:
                     _e115_deferred = _efficacy_tlf_candidates(tlf_population)
+                _e115_deferred = _dedupe_same_table(_e115_deferred)      # USER Dec-23: once only
                 if _e115_deferred:
                     result["early_tlf"]["11.5.1"] = len(_e115_deferred)
                 result["early_tlf"]["14"] = len(tlf_population)
@@ -10389,13 +11522,14 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
         if page is not None:
             tx = getattr(page, "treatments", None) or {}
 
-            def _lift94(_pats, _incl_figs=True):
+            def _lift94(_pats, _incl_figs=True, _strict=False):
                 if protocol_result is None:
                     return []
                 try:
                     import csr_section12_evidence as _ev94
                     return _ev94.lift_section_blocks(protocol_result, _pats, "TREATMENT",
-                                                     include_figures=_incl_figs)
+                                                     include_figures=_incl_figs, strict=_strict,
+                                                     include_tables=not _strict)
                 except Exception:
                     return []
 
@@ -10480,9 +11614,25 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                              tx.get("blinding"))
             else:
                 missing.append("9.4.6 Blinding heading")
-            # 9.4.7 Prior and Concomitant Therapy (kept: the earlier-populated content)
+            # 9.4.7 Prior and Concomitant Therapy  <-  the protocol's own "Concomitant Medications"
+            # section, verbatim with its sub-headings (USER Dec-22); earlier content only as fallback.
             _place94(lambda t: t.upper().strip() == "PRIOR AND CONCOMITANT THERAPY",
-                     [], "9.4.7 Prior and Concomitant Therapy", tx.get("prior_concomitant"))
+                     _lift94(_CONMED_PATS, False, True), "9.4.7 Prior and Concomitant Therapy",
+                     tx.get("prior_concomitant"))
+            # 9.4.8 Treatment Compliance  <-  the protocol's own "Treatment Compliance" section
+            # (USER Dec-22), replacing the template's generic drug-accountability text. Kept when absent.
+            _comp_blocks = _lift94(_COMPLIANCE_PATS, False, True)
+            if _comp_blocks:
+                _h948p = _find_heading(idx, lambda t: t.upper().strip() == "TREATMENT COMPLIANCE")
+                if _h948p is not None:
+                    _b948p = _section_boundary(idx, _h948p)
+                    p = _write_tmp_html(_evidence_html(_comp_blocks, out_dir, strip_num=True))
+                    tmp_files.append(p)
+                    if _b948p is not None:
+                        _replace_between(doc, _h948p["para"], _b948p, p)
+                    else:
+                        _insert_after(doc, _h948p["para"], p)
+                    placed.append("9.4.8 Treatment Compliance (protocol)")
 
         # 9.4.4 Selection of Doses -- fallback when the protocol stated no dose-selection rationale:
         # a device/no-dose study states "Not applicable"; a drug study gets an honest note. The
@@ -10972,8 +12122,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 # Point it at the reference-plan selection so S8/S10 stay solely in
                 # §12.1/§12.5.1 and only the efficacy family lands in §11.5.1.
                 if _ref_plan.table_homes.get("11.5.1") and _e115_deferred:
-                    _e115_deferred[:] = _drop_nonresult_tables(
-                        _ref_plan.tables_for("11.5.1"))
+                    _e115_deferred[:] = _dedupe_same_table(_drop_nonresult_tables(
+                        _ref_plan.tables_for("11.5.1")))
                     result.setdefault("early_tlf", {})["11.5.1"] = len(_e115_deferred)
                 placed.append(
                     f"reference-map placement ON ({os.path.basename(_rmap.path)}): "
@@ -12340,7 +13490,7 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
             s11_5_tables = _drop_nonresult_tables(_efficacy_tlf_candidates(tlf_population))
         # reference map decides the §11.5.1 efficacy tables when enabled
         if _ref_plan is not None and _ref_plan.table_homes.get("11.5.1"):
-            s11_5_tables = _drop_nonresult_tables(_ref_plan.tables_for("11.5.1"))
+            s11_5_tables = _dedupe_same_table(_drop_nonresult_tables(_ref_plan.tables_for("11.5.1")))
             placed.append(f"11.5.1 routing = reference map ({len(s11_5_tables)} table(s))")
         _b115_tables, s11_5_figs = _bundle_artifacts("11.5")
         if _b115_tables is not None:
