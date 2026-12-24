@@ -1241,6 +1241,9 @@ def _downscale_png(png: bytes, max_side: int | None = None) -> bytes:
         s = max_side / max(w, h)
         img = img.resize((max(1, round(w * s)), max(1, round(h * s))), Image.LANCZOS)
     buf = BytesIO(); img.save(buf, format="JPEG", quality=qual, optimize=True)
+    return buf.getvalue()   # (was missing: every figure vision call was sent WITHOUT its image)
+
+
 def _prompt(fig: FigureItem, section: str, vision: bool = False) -> str:
     focus = _TYPE_FOCUS.get(fig.figure_type, "the subject, major elements and the relationship shown")
     band_label, band_min, band_max = _length_band(fig)
@@ -1290,6 +1293,44 @@ def _prompt(fig: FigureItem, section: str, vision: bool = False) -> str:
         "on the figure — read them off the image. "
         "Synthesise naturally — never write 'the Protocol/SAP/TLF states', and never print the checklist."
     )
+
+
+def _ocr_figure_text(png: bytes) -> str:
+    """USER (Dec-24): read the labels and values PRINTED on a figure image with Tesseract OCR (free,
+    no API, no daily limit; installed in the Docker images). Returns '' when OCR is unavailable."""
+    try:
+        import csr_synopsis as _cs
+        import ocr_preprocess as _op
+        tessdata = _cs.find_tessdata()
+        if tessdata is None and not _op.find_tesseract_binary():
+            return ""
+        # OpenCV clean-up + Tesseract "sparse text" mode (measured best for charts / forest plots);
+        # falls back to PyMuPDF's built-in OCR call when the tesseract program is not on the system.
+        clean = _op.preprocess_for_ocr(png)
+        txt = _op.tesseract_cli(clean, psm=11) or _op.ocr_image(clean, tessdata)
+        # publication decimals use a middle dot ("1·30"), which OCR reads as a hyphen ("1-30",
+        # "1-05-1-54"): restore the decimal point for digit + separator + exactly two digits.
+        txt = re.sub(r"(?<![\d.])(\d{1,3})[-\u00b7\u2022\u2219](\d{2})(?!\d)", r"\1.\2", txt)
+        return re.sub(r"[ \t]+", " ", txt).strip()
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_figures ocr")
+        return ""
+
+
+def _drop_unsupported_numbers(text: str, allowed: str) -> str:
+    """Remove every sentence that quotes a number not present in `allowed` (the figure's OCR text +
+    caption + source text). Decimal commas/middle dots are treated alike. Protects a figure summary
+    written without viewing the image from invented values."""
+    if not (text or "").strip():
+        return text or ""
+    norm = lambda v: v.replace("\u00b7", ".").replace(",", ".")
+    ok = {norm(v) for v in re.findall(r"\d+(?:[.,\u00b7]\d+)?", allowed or "")}
+    keep = []
+    for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z(])", text):
+        nums = [norm(v) for v in re.findall(r"\d+(?:[.,\u00b7]\d+)?", sent)]
+        if all(n in ok for n in nums):
+            keep.append(sent)
+    return " ".join(keep).strip()
 
 
 def _fallback(fig: FigureItem) -> tuple[str, str, str]:
@@ -1391,7 +1432,10 @@ def explain_figure(
         # model when the system prompt carries the table/OCR marker; a figure prompt has neither, so
         # the gate silently DROPS the image and the model answers "without the image" (no statistics).
         # _REAL_JSON (captured pre-patch) delivers the image, so the model actually reads the plot.
-        vision_call = getattr(pip_bridge, "_REAL_JSON", None) or orig
+        # vision_json_with_fallback = the genuine gateway.json (NVIDIA first) + the free OpenRouter
+        # vision fallback when an NVIDIA image request fails (USER Dec-24).
+        vision_call = (getattr(pip_bridge, "vision_json_with_fallback", None)
+                       or getattr(pip_bridge, "_REAL_JSON", None) or orig)
         # 1) vision pass: read the figure image directly when one is present
         if use_vision and getattr(fig, "png", None) and vision_call is not None:
             try:
@@ -1404,13 +1448,43 @@ def explain_figure(
                         (resp.data.get("paragraph_1") or resp.data.get("paragraph_2")):
                     data = resp.data
                     used_vision = True
+                # USER (Dec-24): an INCOMPLETE NVIDIA reply (a paragraph missing) is unusable -> ask
+                # the free vision fallback models for a complete explanation; keep NVIDIA's partial
+                # reply only if no fallback model gives a complete one.
+                _complete = lambda r: (isinstance(getattr(r, "data", None), dict)
+                                       and str(r.data.get("paragraph_1") or "").strip()
+                                       and str(r.data.get("paragraph_2") or "").strip())
+                if not (data and str(data.get("paragraph_1") or "").strip()
+                        and str(data.get("paragraph_2") or "").strip()) \
+                        and hasattr(pip_bridge, "vision_json_fallback_only"):
+                    _fbr = pip_bridge.run_sync(pip_bridge.vision_json_fallback_only(
+                        system=_FIG_SYSTEM_VISION, prompt=_prompt(fig, section, vision=True) + nonce,
+                        images=imgs, max_tokens=2000, accept=_complete))
+                    if _fbr is not None:
+                        data = _fbr.data
+                        used_vision = True
             except Exception:
-                data = None
-        # 2) text-only pass (no image, or vision unavailable/empty)
+                data = data if data else None
+        # 2) text-only pass (no image, or vision unavailable/empty). USER (Dec-24): the figure image
+        #    is first OCR'd (Tesseract -- free, unlimited, works in the Docker deployment) so the text
+        #    model sees the values PRINTED on the figure; numbers it was not given are removed below.
+        _ocr = ""
+        if data is None and getattr(fig, "png", None):
+            _ocr = _ocr_figure_text(fig.png)
+            fig._ocr_text = _ocr
         if data is None and orig is not None:
+            _p = _prompt(fig, section)
+            if _ocr:
+                _p += ("\n\nTEXT READ FROM THE FIGURE IMAGE BY OCR (the figure itself could not be "
+                       "viewed). Use it ONLY to name what the figure shows (endpoints, groups, subgroups, "
+                       "axes). OCR mixes up which value belongs to which row, so do NOT quote any number "
+                       "from it -- quote numbers only if they appear in the source text above:\n"
+                       + _ocr[:4000])
+            else:
+                _p += ("\n\nThe figure image could not be read. Do NOT state any numeric value that "
+                       "does not appear in the source text above.")
             resp = pip_bridge.run_sync(
-                orig(gw, system=_FIG_SYSTEM, prompt=_prompt(fig, section) + nonce,
-                     images=None, max_tokens=1100))
+                orig(gw, system=_FIG_SYSTEM, prompt=_p + nonce, images=None, max_tokens=1100))
             if resp is not None and isinstance(resp.data, dict):
                 data = resp.data
     except Exception:
@@ -1419,6 +1493,15 @@ def explain_figure(
     if data:
         fig.para1 = str(data.get("paragraph_1", "") or "").strip()
         fig.para2 = str(data.get("paragraph_2", "") or "").strip()
+        if not used_vision:
+            # USER (Dec-24): written WITHOUT viewing the figure -> keep only numbers present in the
+            # caption / source text (OCR numbers are NOT trusted: rows get mixed up); flag for review.
+            _allowed = " ".join([fig.title or "",
+                                 fig.caption if hasattr(fig, "caption") else "", fig.surrounding or "",
+                                 getattr(fig, "footnote", "") or ""])
+            fig.para1 = _drop_unsupported_numbers(fig.para1, _allowed)
+            fig.para2 = _drop_unsupported_numbers(fig.para2, _allowed)
+            fig._needs_number_review = True
         fig.short_explanation = str(data.get("short_explanation", "") or "").strip()
         fig.layman = str(data.get("layman_explanation", "") or "").strip()
         fig.key_takeaway = str(data.get("key_takeaway", "") or "").strip()
@@ -1458,6 +1541,8 @@ def explain_figure(
                     else ""
             fig.vision_read = used_vision
             fig.review_status = "REVIEW_REQUIRED" if fig.confidence < 0.6 else "GENERATED"
+            if getattr(fig, "_needs_number_review", False):
+                fig.review_status = "REVIEW_REQUIRED"     # written without viewing the image
             return fig
     # fallback
     fig.para1, fig.para2, fig.key_takeaway = _fallback(fig)

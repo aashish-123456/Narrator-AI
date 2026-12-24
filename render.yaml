@@ -6,16 +6,21 @@ services:
   # Backend API Service
   - type: web
     name: pip-backend
-    runtime: python
+    runtime: docker
     plan: free
     region: oregon
-    buildCommand: |
-      pip install -r pip-platform/apps/api/requirements.txt
-    startCommand: |
-      cd pip-platform/apps/api && python -m uvicorn pip_api.main:app --host 0.0.0.0 --port $PORT
+    # Docker image (root Dockerfile) so system packages such as Tesseract OCR -- the local vision
+    # fallback -- are installed; the plain Python runtime cannot install them.
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: sh -c "cd pip-platform/apps/api && python -m uvicorn pip_api.main:app --host 0.0.0.0 --port ${PORT:-8000}"
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.0
+      - key: NVIDIA_API_KEY
+        sync: false        # secret: set the value in the Render dashboard
+      - key: OPENROUTER_API_KEY
+        sync: false        # secret: free vision fallback (OpenRouter free models)
+      - key: GEMINI_API_KEY
+        sync: false        # secret: free vision fallback (Google Gemini free tier)
       - key: CSR_LLM_PROVIDER
         value: nvidia
       - key: CSR_LLM_ROUTING
@@ -60,17 +65,19 @@ services:
   # Frontend Streamlit Service
   - type: web
     name: pip-frontend
-    runtime: python
+    runtime: docker
     plan: free
     region: oregon
-    buildCommand: |
-      pip install -r protocol_extractor_v2/requirements.txt
-      pip install -e pip-platform/apps/api
-    startCommand: |
-      cd protocol_extractor_v2 && streamlit run protocol_extractor.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true --server.fileWatcherType=none --server.maxUploadSize=2048
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: sh -c "cd protocol_extractor_v2 && streamlit run protocol_extractor.py --server.port=${PORT:-8501} --server.address=0.0.0.0 --server.headless=true --server.fileWatcherType=none --server.maxUploadSize=2048"
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.0
+      - key: NVIDIA_API_KEY
+        sync: false        # secret: set the value in the Render dashboard
+      - key: OPENROUTER_API_KEY
+        sync: false        # secret: free vision fallback (OpenRouter free models)
+      - key: GEMINI_API_KEY
+        sync: false        # secret: free vision fallback (Google Gemini free tier)
       - key: CSR_LLM_PROVIDER
         value: nvidia
       - key: CSR_LLM_ROUTING

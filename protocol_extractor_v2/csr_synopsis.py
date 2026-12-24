@@ -408,7 +408,8 @@ def _ocr_synopsis_page(png: bytes) -> str:
         try:
             import pip_bridge
             gw = pip_bridge.vision_json_gateway()
-            call = getattr(pip_bridge, "_REAL_JSON", None) or getattr(pip_bridge, "_ORIG_JSON", None)
+            call = (getattr(pip_bridge, "vision_json_with_fallback", None)
+                or getattr(pip_bridge, "_REAL_JSON", None) or getattr(pip_bridge, "_ORIG_JSON", None))
             if call is None:
                 return ""
             resp = pip_bridge.run_sync(call(gw, system=_SYN_OCR_SYSTEM,
@@ -430,26 +431,44 @@ def _ocr_synopsis_page(png: bytes) -> str:
     return text
 
 
+def find_tessdata() -> str | None:
+    """Locate Tesseract's language data on Windows (laptop) or Linux (Docker deployment). Returns the
+    tessdata folder, '' when tesseract is on PATH with its default data, or None when unavailable."""
+    import glob
+    import shutil
+    env = os.environ.get("TESSDATA_PREFIX", "").strip()
+    if env and os.path.isdir(env):
+        return env
+    for cand in (r"C:\Program Files\Tesseract-OCR\tessdata", r"C:\Program Files (x86)\Tesseract-OCR\tessdata",
+                 *sorted(glob.glob("/usr/share/tesseract-ocr/*/tessdata"), reverse=True),
+                 "/usr/share/tessdata", "/usr/local/share/tessdata"):
+        if os.path.isdir(cand) and os.path.exists(os.path.join(cand, "eng.traineddata")):
+            return cand
+    return "" if shutil.which("tesseract") else None
+
+
 def _tesseract_synopsis_page(page) -> str:
     """Local OCR fallback (Tesseract via PyMuPDF) for a scanned synopsis page when the vision model is
     unavailable. Page header/footer lines are dropped and the text stops at a diagram heading
     ('... Schematic:'), mirroring the vision instructions."""
     try:
-        import shutil
-        tessdata = os.environ.get("TESSDATA_PREFIX", "")
-        if not tessdata:
-            for cand in (r"C:\Program Files\Tesseract-OCR\tessdata",
-                         r"C:\Program Files (x86)\Tesseract-OCR\tessdata"):
-                if os.path.isdir(cand):
-                    tessdata = cand
-                    break
-        if not tessdata and not shutil.which("tesseract"):
+        tessdata = find_tessdata()
+        if tessdata is None:
             return ""
-        tp = page.get_textpage_ocr(language="eng", dpi=300, full=True,
-                                   **({"tessdata": tessdata} if tessdata else {}))
-        # one Tesseract block = one paragraph; keep blank lines between paragraphs
-        raw = "\n\n".join((b[4] or "").strip() for b in page.get_text("blocks", textpage=tp)
-                           if (b[4] or "").strip())
+        # OpenCV clean-up of the page image, then Tesseract; one Tesseract block = one paragraph
+        # (blank lines between paragraphs). Falls back to OCR of the raw page if that fails.
+        raw = ""
+        try:
+            import ocr_preprocess as _op
+            raw = _op.ocr_image(_op.preprocess_for_ocr(page.get_pixmap(dpi=200).tobytes("png")),
+                                tessdata, blocks=True)
+        except Exception:
+            raw = ""
+        if not raw.strip():
+            tp = page.get_textpage_ocr(language="eng", dpi=300, full=True,
+                                       **({"tessdata": tessdata} if tessdata else {}))
+            raw = "\n\n".join((b[4] or "").strip() for b in page.get_text("blocks", textpage=tp)
+                               if (b[4] or "").strip())
     except Exception as _csr_exc:
         swallow(_csr_exc, "csr_synopsis tesseract")
         return ""

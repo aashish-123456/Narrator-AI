@@ -763,6 +763,234 @@ _LLM_RETRIES = int(os.getenv("CSR_LLM_RETRIES", "4"))
 _LLM_RETRY_BASE = float(os.getenv("CSR_LLM_RETRY_BASE", "3.0"))   # exp backoff 3,6,12,24s
 
 
+# ---- VISION FALLBACK (USER Dec-23): NVIDIA is always tried first. When an IMAGE request to NVIDIA
+# fails (e.g. its "content safety screening is temporarily unavailable" 503), the same request is
+# tried on OpenRouter vision models in order until one answers. Text-only requests never re-route.
+#   OPENROUTER_API_KEY          key for openrouter.ai (fallback is off when unset)
+#   CSR_VISION_FALLBACK_MODELS  comma-separated, tried in order (default below)
+#   CSR_VISION_FALLBACK=0       turn the fallback off
+# Default order: particle-1 transcribed a scanned protocol page with 100% word accuracy incl. ±/≥/≤
+# (benchmark Dec-23); openrouter/free auto-picks any free model with capacity; Gemma 4 as last resort.
+_VISION_FB_DEFAULT = ("particle-ai/particle-1:free,openrouter/free,"
+                      "google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free")
+_VISION_FB_GWS: dict = {}
+_VISION_FB_LOCK = threading.Lock()
+
+
+def _vision_fallback_gateways() -> list:
+    if os.getenv("CSR_VISION_FALLBACK", "1").strip().lower() in ("0", "false", "no", "off"):
+        return []
+    key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    models = [] if not key else [m.strip() for m in (os.getenv("CSR_VISION_FALLBACK_MODELS", "").strip()
+                                  or os.getenv("CSR_VISION_FALLBACK_MODEL", "").strip()
+                                  or _VISION_FB_DEFAULT).split(",") if m.strip()]
+    out = []
+    with _VISION_FB_LOCK:
+        for m in models:
+            gw = _VISION_FB_GWS.get(m)
+            if gw is None:
+                gw = _llm.LLMGateway(_llm.OllamaProvider(m, "https://openrouter.ai/api", key),
+                                     budget=10 ** 9)
+                _VISION_FB_GWS[m] = gw
+            out.append(gw)
+    # USER (Dec-23): Hugging Face router, NVIDIA's own vision model (Nemotron-3.5-Super-VL) hosted by
+    # third-party providers (independent of NVIDIA's API). Inserted right after the first OpenRouter
+    # model. Needs HF_TOKEN in .env; model overridable with CSR_VISION_FALLBACK_HF_MODEL.
+    hf_key = (os.getenv("HF_TOKEN", "") or os.getenv("HUGGINGFACE_API_KEY", "")).strip()
+    if not hf_key:                                   # older setting name, only if it IS an HF token
+        _fvk = os.getenv("CSR_FIGURE_VISION_KEY", "").strip()
+        hf_key = _fvk if _fvk.startswith("hf_") else ""
+    if hf_key and os.getenv("CSR_VISION_FALLBACK_HF", "1").strip().lower() not in ("0", "false", "no", "off"):
+        hf_model = (os.getenv("CSR_VISION_FALLBACK_HF_MODEL", "").strip()
+                    or "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16")
+        with _VISION_FB_LOCK:
+            hf_gw = _VISION_FB_GWS.get("hf:" + hf_model)
+            if hf_gw is None:
+                hf_gw = _llm.LLMGateway(_llm.OllamaProvider(hf_model, "https://router.huggingface.co",
+                                                            hf_key), budget=10 ** 9)
+                _VISION_FB_GWS["hf:" + hf_model] = hf_gw
+        out.insert(min(1, len(out)), hf_gw)
+    # USER (Dec-24): Google Gemini (free tier) as the THIRD fallback, after the OpenRouter models.
+    # Measured on the deucrictibant protocol: gemini-flash-lite-latest read Table S2 49/49 (0
+    # invented), Figure S2 20/20 and the forest plot S4 60/60 values. Needs GEMINI_API_KEY.
+    gem_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not gem_key:                                   # older setting name, only if it IS a Google key
+        _gk = os.getenv("CSR_FIGURE_VISION_KEY", "").strip()
+        gem_key = _gk if _gk.startswith(("AIza", "AQ.")) else ""
+    if gem_key and os.getenv("CSR_VISION_FALLBACK_GEMINI", "1").strip().lower() not in ("0", "false", "no", "off"):
+        gem_models = [m.strip() for m in (os.getenv("CSR_VISION_FALLBACK_GEMINI_MODELS", "").strip()
+                      or "gemini-flash-lite-latest,gemini-flash-latest,gemma-4-31b-it").split(",") if m.strip()]
+        with _VISION_FB_LOCK:
+            for m in gem_models:
+                gw = _VISION_FB_GWS.get("gemini:" + m)
+                if gw is None:
+                    gw = _llm.LLMGateway(_GeminiProvider(m, gem_key), budget=10 ** 9)
+                    _VISION_FB_GWS["gemini:" + m] = gw
+                out.append(gw)
+    return out
+
+
+class _GeminiProvider(_llm.OllamaProvider):
+    """Google Gemini through its OpenAI-compatible endpoint. Same request/response code as the other
+    hosted providers; only the endpoint address differs (it has no '/v1' suffix)."""
+    _GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai/"
+
+    def __init__(self, model: str, api_key: str):
+        super().__init__(model, self._GEMINI_BASE.rstrip("/"), api_key)
+
+    def _get_client(self):
+        from openai import AsyncOpenAI
+        return AsyncOpenAI(api_key=self.api_key, base_url=self._GEMINI_BASE,
+                           timeout=float(os.getenv("CSR_VISION_FALLBACK_TIMEOUT", "180")))
+
+
+def _resp_empty(resp) -> bool:
+    return resp is None or (getattr(resp, "data", None) is None
+                            and not (getattr(resp, "text", "") or "").strip())
+
+
+async def _nvidia_stream_json(target, *, system, prompt, images, max_tokens):
+    """USER (Dec-24): NVIDIA image request as a STREAM. If NVIDIA starts answering (first content
+    chunk) within CSR_VISION_FIRST_RESPONSE_SECONDS (default 40 s), keep reading until it finishes;
+    if it is silent for that long, raise TimeoutError so the caller hands over to the free fallback.
+    The request is built exactly like the engine adapter's _openai_complete (same image encoding,
+    thinking disabled, same token floor) and the reply is parsed with the adapter's _coerce_json."""
+    import asyncio as _aio
+    import base64 as _b64
+    prov = target.provider
+    try:
+        first_s = float(os.getenv("CSR_VISION_FIRST_RESPONSE_SECONDS", "40"))
+    except Exception:
+        first_s = 40.0
+    content = [{"type": "text", "text": prompt}]
+    for img in _llm._nonempty_images(images):
+        content.append({"type": "image_url", "image_url": {
+            "url": f"data:{_llm._image_media_type(img)};base64,{_b64.b64encode(img).decode()}"}})
+    client = prov._get_client()
+    try:
+        stream = await _aio.wait_for(client.chat.completions.create(
+            model=prov.model, max_tokens=max(max_tokens or 0, 6144), stream=True,
+            response_format={"type": "json_object"},
+            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": content}]),
+            timeout=first_s)
+        it = stream.__aiter__()
+        parts: list = []
+        loop = _aio.get_event_loop()
+        deadline = loop.time() + first_s
+        started = False
+        while True:
+            try:
+                if started:
+                    chunk = await it.__anext__()
+                else:
+                    chunk = await _aio.wait_for(it.__anext__(), timeout=max(0.1, deadline - loop.time()))
+            except StopAsyncIteration:
+                break
+            delta = chunk.choices[0].delta if getattr(chunk, "choices", None) else None
+            piece = (getattr(delta, "content", None) or "") if delta is not None else ""
+            if piece:
+                parts.append(piece)
+                if not started:
+                    started = True
+                    print(f"[vision] NVIDIA started answering -> waiting for the full reply", flush=True)
+            elif not started and loop.time() >= deadline:
+                raise _aio.TimeoutError()
+        text = "".join(parts)
+    finally:
+        try:
+            await client.close()
+        except Exception:
+            pass
+    r = _llm.LLMResponse(text, prov.name, prov.model, 0, 0, cost_usd=0.0)
+    r.data = _llm._coerce_json(text)
+    return r
+
+
+async def vision_json_with_fallback(target, *, system, prompt, images=None, max_tokens=4096):
+    """NVIDIA (primary gateway) first; for an IMAGE request that comes back empty (provider error), try
+    the OpenRouter fallback models in order. Same signature / return value as gateway.json."""
+    if images and _vision_fallback_gateways() and os.getenv("CSR_VISION_PREFER_FALLBACK", "0").strip().lower() in (
+            "1", "true", "yes", "on"):
+        # USER (Dec-24): while NVIDIA's image service is degraded (hangs / invents values), image
+        # requests can go to the free fallback models FIRST; NVIDIA is tried only if they all fail.
+        _r = await vision_json_fallback_only(system=system, prompt=prompt, images=images,
+                                             max_tokens=max_tokens)
+        if _r is not None:
+            return _r
+    if images and _vision_fallback_gateways():
+        # USER (Dec-24): NVIDIA image requests can HANG instead of failing (no reply for minutes; the
+        # provider timeout is OLLAMA_TIMEOUT_SECONDS, e.g. 40 min). Cap the NVIDIA image attempt so a
+        # hang hands over to the fallback quickly. Normal NVIDIA image reads take ~18-40 s.
+        import asyncio as _aio
+        _base = (getattr(getattr(target, "provider", None), "base_url", "") or "").lower()
+        if "integrate.api.nvidia.com" in _base:
+            # wait up to CSR_VISION_FIRST_RESPONSE_SECONDS (40 s) for NVIDIA to START answering
+            try:
+                resp = await _nvidia_stream_json(target, system=system, prompt=prompt, images=images,
+                                                 max_tokens=max_tokens)
+            except _aio.TimeoutError:
+                print("[vision-fallback] NVIDIA did not start answering within "
+                      f"{os.getenv('CSR_VISION_FIRST_RESPONSE_SECONDS', '40')}s", flush=True)
+                resp = None
+            except Exception as _e:
+                print(f"[vision-fallback] NVIDIA image request failed ({type(_e).__name__})", flush=True)
+                resp = None
+        else:
+            try:
+                _cap = float(os.getenv("CSR_VISION_PRIMARY_TIMEOUT", "150"))
+            except Exception:
+                _cap = 150.0
+            try:
+                resp = await _aio.wait_for(
+                    _REAL_JSON(target, system=system, prompt=prompt, images=images, max_tokens=max_tokens),
+                    timeout=_cap)
+            except _aio.TimeoutError:
+                print(f"[vision-fallback] image request gave no answer in {int(_cap)}s", flush=True)
+                resp = None
+            except Exception:
+                resp = None
+    else:
+        resp = await _REAL_JSON(target, system=system, prompt=prompt, images=images, max_tokens=max_tokens)
+    if images and _resp_empty(resp):
+        for fb in _vision_fallback_gateways():
+            if fb is target:
+                continue
+            _m = getattr(getattr(fb, "provider", None), "model", "")
+            print(f"[vision-fallback] NVIDIA image request failed -> trying fallback {_m}", flush=True)
+            try:
+                import asyncio as _aio2
+                resp2 = await _aio2.wait_for(
+                    _REAL_JSON(fb, system=system, prompt=prompt, images=images, max_tokens=max_tokens),
+                    timeout=float(os.getenv("CSR_VISION_FALLBACK_TIMEOUT", "180")))
+            except Exception:
+                resp2 = None
+            if not _resp_empty(resp2):
+                print(f"[vision-fallback] answered by {_m}", flush=True)
+                return resp2
+    return resp
+
+
+async def vision_json_fallback_only(*, system, prompt, images, max_tokens=4096, accept=None):
+    """Run ONLY the free vision fallback chain (NVIDIA skipped). Used when NVIDIA DID reply but the
+    reply is unusable (e.g. a figure explanation missing paragraph 2). `accept(resp)` -> bool decides
+    whether a fallback reply is good enough; the first acceptable reply is returned, else None."""
+    import asyncio as _aio3
+    for fb in _vision_fallback_gateways():
+        _m = getattr(getattr(fb, "provider", None), "model", "")
+        print(f"[vision-fallback] NVIDIA reply unusable -> trying fallback {_m}", flush=True)
+        try:
+            r = await _aio3.wait_for(
+                _REAL_JSON(fb, system=system, prompt=prompt, images=images, max_tokens=max_tokens),
+                timeout=float(os.getenv("CSR_VISION_FALLBACK_TIMEOUT", "180")))
+        except Exception:
+            r = None
+        if not _resp_empty(r) and (accept is None or accept(r)):
+            print(f"[vision-fallback] answered by {_m}", flush=True)
+            return r
+    return None
+
+
 async def _json_with_retry(target, *, system, prompt, images, max_tokens):
     """Call the real gateway.json, retrying when it returns an EMPTY response (data None AND no text)
     -- the fingerprint of a swallowed HTTP error (500/429/timeout) that would otherwise SILENTLY DROP
@@ -771,7 +999,8 @@ async def _json_with_retry(target, *, system, prompt, images, max_tokens):
     import asyncio as _a
     last = None
     for attempt in range(_LLM_RETRIES + 1):
-        resp = await _REAL_JSON(target, system=system, prompt=prompt, images=images, max_tokens=max_tokens)
+        resp = await vision_json_with_fallback(target, system=system, prompt=prompt, images=images,
+                                               max_tokens=max_tokens)
         last = resp
         if resp is not None and (getattr(resp, "data", None) is not None
                                  or (getattr(resp, "text", "") or "").strip()):
