@@ -135,58 +135,13 @@ os.environ.setdefault("EVENT_BACKEND", "memory")
 import csr_llm_routing as _llm_route  # noqa: E402
 
 _routing_mode = _llm_route.routing_mode()
-_HYBRID = False                                 # set below for CSR_LLM_PROVIDER=hybrid
-if os.getenv("CSR_LLM_PROVIDER", "").strip().lower() == "hybrid" and os.getenv("ANTHROPIC_API_KEY"):
-    # HYBRID: local Ollama does the cheap TEXT work (what it does well); Claude (Anthropic) does the
-    # VISION reads -- table/figure images that Ollama hallucinates -- AND rescues any Ollama call that
-    # fails or returns nothing. Default gateway is local Ollama; the Claude gateway is built on demand
-    # in _cached_json. Enable with CSR_LLM_PROVIDER=hybrid + ANTHROPIC_API_KEY (+ a local Ollama).
-    _local_url = os.getenv("OLLAMA_LOCAL_URL", "http://127.0.0.1:11434").strip()
-    os.environ["LLM_PROVIDER"] = "ollama"
-    os.environ["OLLAMA_BASE_URL"] = _local_url
-    os.environ.setdefault("OLLAMA_MODEL", "gemma4:latest")
-    os.environ.pop("OLLAMA_API_KEY", None)      # local Ollama needs no key; never use Ollama Cloud here
-    os.environ["CSR_TEXT_MODEL"] = ""           # no extra Ollama text-model routing
-    os.environ.setdefault("ANTHROPIC_MODEL", "claude-opus-5-5")
-    os.environ["CSR_LLM_ROUTE_STATUS"] = "HYBRID"
-    _HYBRID = True
-elif os.getenv("CSR_LLM_PROVIDER", "").strip().lower() == "anthropic" and os.getenv("ANTHROPIC_API_KEY"):
-    # Use the Anthropic API (Claude) for extraction AND table/figure VISION instead of Ollama. The
-    # built-in AnthropicProvider sends images natively and reads clinical tables accurately, and it is
-    # pay-per-use (no 402 "add credits" quota wall that Ollama Cloud hits). Enable with
-    # CSR_LLM_PROVIDER=anthropic + ANTHROPIC_API_KEY (+ optional ANTHROPIC_MODEL, default below).
-    os.environ["LLM_PROVIDER"] = "anthropic"
-    os.environ.setdefault("ANTHROPIC_MODEL", "claude-opus-5-5")
-    os.environ["CSR_TEXT_MODEL"] = ""          # disable Ollama text-model routing (_route_target)
-    os.environ.pop("OLLAMA_API_KEY", None)      # make sure nothing re-routes back to Ollama Cloud
-    os.environ["CSR_LLM_ROUTE_STATUS"] = "ANTHROPIC"
-elif os.getenv("CSR_LLM_PROVIDER", "").strip().lower() == "openrouter" and os.getenv("OPENROUTER_API_KEY"):
-    # OPENROUTER cloud for the WHOLE build (text + table/figure VISION). Runs big models (default
-    # google/gemma-4-31b-it) in the cloud with NO local RAM limit. OpenRouter is OpenAI-compatible at
-    # /api/v1; OllamaProvider pointed at openrouter.ai takes the _openai_complete path (chat.completions,
-    # images as image_url). Text + vision both on OPENROUTER_MODEL (CSR_TEXT_MODEL/OLLAMA_VISION_MODEL
-    # cleared so a stale local model name can't leak onto the cloud endpoint). _json_with_retry handles
-    # the free tier's 429s; the PAID google/gemma-4-31b-it slug has no shared-pool throttle.
-    _or_model = os.getenv("OPENROUTER_MODEL", "google/gemma-4-31b-it").strip()
-    os.environ["LLM_PROVIDER"]    = "ollama"
-    os.environ["OLLAMA_BASE_URL"] = "https://openrouter.ai/api"   # provider appends "/v1"
-    os.environ["OLLAMA_MODEL"]    = _or_model
-    os.environ["OLLAMA_CHAT_MODEL"] = _or_model
-    os.environ["OLLAMA_API_KEY"]  = os.getenv("OPENROUTER_API_KEY", "")
-    os.environ["CSR_LLM_ROUTING"] = "hosted"                      # NOT local -> hosted_call_blocked() False
-    os.environ["CSR_TEXT_MODEL"] = ""                             # no stale local text-model routing
-    os.environ["OLLAMA_VISION_MODEL"] = ""                        # no stale local vision-model routing
-    # SINGLE-MODEL ENFORCEMENT (user rule): EVERY table/figure/text/population call must be this one
-    # cloud model -- NO Anthropic (Claude) and NO other local Ollama model. Turn OFF the Claude QC
-    # review, the GPT-OSS reasoning side-model, and the local-embedding RAG (nomic-embed), and point
-    # the borderless-TLF fallback at the SAME model. Drop ANTHROPIC_API_KEY so claude_json_sync no-ops.
-    os.environ["CSR_CLAUDE_REVIEW"]    = "0"
-    os.environ["CSR_REASONING_ENABLED"] = "0"
-    os.environ["CSR_RAG_NARRATIVES"]   = "0"
-    os.environ["CSR_TLF_FALLBACK_MODEL"] = _or_model
-    os.environ.pop("ANTHROPIC_API_KEY", None)
-    os.environ["CSR_LLM_ROUTE_STATUS"] = "OPENROUTER"
-elif os.getenv("CSR_LLM_PROVIDER", "").strip().lower() == "nvidia" and os.getenv("NVIDIA_API_KEY"):
+_HYBRID = False                                 # hybrid (Ollama + Claude) mode removed (USER Dec-24)
+# USER (Dec-24): NVIDIA is the ONLY main model. Ollama (local / cloud), Hugging Face, OpenRouter and
+# AnyRouter routes were removed so nothing is sent to them and no "not reachable" / 402 errors appear.
+# Image requests that NVIDIA cannot answer fall back to Google Gemini (see _vision_fallback_gateways).
+for _stale in ("OPENROUTER_API_KEY", "ANYROUTER_API_KEY", "HF_TOKEN", "HUGGINGFACE_API_KEY"):
+    os.environ.pop(_stale, None)
+if os.getenv("NVIDIA_API_KEY"):
     # NVIDIA cloud (https://integrate.api.nvidia.com/v1) -- OpenAI-compatible, free developer tier.
     # Default google/gemma-3-27b-it is a FREE, VISION-capable endpoint (bigger than local 12b).
     # NOTE: gemma-4-31b-it is "Downloadable" on NVIDIA (self-host), not a free hosted endpoint, so it
@@ -207,45 +162,11 @@ elif os.getenv("CSR_LLM_PROVIDER", "").strip().lower() == "nvidia" and os.getenv
     os.environ["CSR_TLF_FALLBACK_MODEL"] = _nv_model
     os.environ.pop("ANTHROPIC_API_KEY", None)
     os.environ["CSR_LLM_ROUTE_STATUS"] = "NVIDIA"
-elif os.getenv("CSR_LLM_PROVIDER", "").strip().lower() == "anyrouter" and os.getenv("ANYROUTER_API_KEY"):
-    # ANYROUTER cloud (https://anyrouter.dev/api/v1) for the WHOLE build (text + vision). Same
-    # OpenAI-compatible path as OpenRouter: OllamaProvider pointed at anyrouter.dev takes
-    # _openai_complete (chat.completions, images as image_url). Default model dots-3-note-preview is
-    # a FREE, non-BYOK (can_route), vision-capable route that read a dense clinical table at 100%
-    # number recall (44 s/call). _json_with_retry handles free-route 429/502; the model emits a
-    # "Thinking Process:" preamble before the JSON, which _coerce_json salvages.
-    _ar_model = os.getenv("ANYROUTER_MODEL", "dots-studio/dots-3-note-preview").strip()
-    os.environ["LLM_PROVIDER"]    = "ollama"
-    os.environ["OLLAMA_BASE_URL"] = "https://anyrouter.dev/api"   # provider appends "/v1"
-    os.environ["OLLAMA_MODEL"]    = _ar_model
-    os.environ["OLLAMA_CHAT_MODEL"] = _ar_model
-    os.environ["OLLAMA_API_KEY"]  = os.getenv("ANYROUTER_API_KEY", "")
-    os.environ["CSR_LLM_ROUTING"] = "hosted"                      # NOT local -> hosted_call_blocked() False
-    os.environ["CSR_TEXT_MODEL"] = ""                             # no stale local text-model routing
-    os.environ["OLLAMA_VISION_MODEL"] = ""                        # no stale local vision-model routing
-    os.environ["CSR_CLAUDE_REVIEW"]    = "0"
-    os.environ["CSR_REASONING_ENABLED"] = "0"
-    os.environ["CSR_RAG_NARRATIVES"]   = "0"
-    os.environ["CSR_TLF_FALLBACK_MODEL"] = _ar_model
-    os.environ.pop("ANTHROPIC_API_KEY", None)
-    os.environ["CSR_LLM_ROUTE_STATUS"] = "ANYROUTER"
-elif os.getenv("OLLAMA_API_KEY") and _routing_mode != "local":
-    # Hard-assign (not setdefault) so these values win even if the shell or a
-    # prior Streamlit run already exported something into the environment.
-    os.environ["LLM_PROVIDER"]   = "ollama"
-    os.environ["OLLAMA_BASE_URL"] = "https://ollama.com"
-    # gemma4:31b is vision-capable on Ollama Cloud; override with OLLAMA_VISION_MODEL.
-    os.environ["OLLAMA_MODEL"]    = os.getenv("OLLAMA_VISION_MODEL", "gemma4:31b")
-    os.environ["OLLAMA_API_KEY"]  = os.getenv("OLLAMA_API_KEY", "")
-elif _routing_mode == "local":
-    _local_url = os.getenv("OLLAMA_LOCAL_URL", "http://127.0.0.1:11434").strip()
+else:
+    # No NVIDIA key: never fall through to Ollama. The Build preflight reports the missing key.
     os.environ.pop("OLLAMA_API_KEY", None)
-    if _llm_route.is_local_url(_local_url):
-        os.environ["LLM_PROVIDER"] = "ollama"
-        os.environ["OLLAMA_BASE_URL"] = _local_url
-        os.environ["CSR_LLM_ROUTE_STATUS"] = "LOCAL"
-    else:
-        os.environ["CSR_LLM_ROUTE_STATUS"] = "BLOCKED_NON_LOCAL_URL"
+    os.environ["LLM_PROVIDER"] = "none"            # no "auto" -> no local-Ollama probe
+    os.environ["CSR_LLM_ROUTE_STATUS"] = "NO_NVIDIA_KEY"
 
 import fitz  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
@@ -317,6 +238,67 @@ from pip_api.db.models import (  # noqa: E402
     User,
 )
 from pip_api.services.bootstrap import bootstrap_org  # noqa: E402
+
+
+# ---------------------------------------------------------------- sign-in / document owners
+import narrator_auth  # noqa: E402,F401  -- registers app_accounts/app_sessions/document_owners before init_db
+from narrator_auth import ownership as _ownership  # noqa: E402
+
+
+def _auth_user():
+    """The signed-in user (narrator_auth.context), or None outside a signed-in Streamlit run
+    (CLI tools, tests) -- None means no filtering, exactly the pre-login behaviour."""
+    try:
+        from narrator_auth.context import current_user
+        return current_user()
+    except Exception:
+        return None
+
+
+# Documents this process is extracting right now. A second upload of the same file waits for that
+# run (shared extraction) instead of deleting it and extracting again.
+_IN_FLIGHT: set = set()
+
+
+def _reuse_decision(old, *, force: bool) -> str:
+    """'reuse' (already extracted), 'wait' (another upload is extracting it now), 'replace' (a failed
+    or abandoned attempt, or force), or 'new' (never seen)."""
+    if old is None:
+        return "new"
+    if old.id in _IN_FLIGHT and old.status in (DocStatus.QUEUED, DocStatus.PROCESSING):
+        return "wait"
+    if old.status in (DocStatus.COMPLETE, DocStatus.NEEDS_REVIEW) and not force:
+        return "reuse"
+    return "replace"
+
+
+def _wait_until_done(doc_id, *, timeout_s: float = 4 * 3600, poll_s: float = 5.0, progress=None) -> bool:
+    """Block until the in-flight extraction of doc_id finishes (True) or the timeout passes (False)."""
+    import time as _t
+    t0 = _t.monotonic()
+    while doc_id in _IN_FLIGHT:
+        if _t.monotonic() - t0 > timeout_s:
+            return False
+        if progress is not None:
+            try:
+                progress("Waiting — a colleague is already extracting this file", 0.5)
+            except Exception:
+                pass
+        _t.sleep(poll_s)
+    return True
+
+
+def _record_owner(document_id, via: str) -> None:
+    su = _auth_user()
+    if su is None:
+        return
+    try:
+        with session_scope() as _odb:
+            _ownership.add_owner(_odb, document_id, su.user_id, via)
+    except Exception as _own_exc:
+        print(f"[auth] could not record document owner: {type(_own_exc).__name__}", flush=True)
+
+
 from pip_api.services.pipeline import run_extraction  # noqa: E402
 
 
@@ -547,8 +529,8 @@ def repair_vision_gateway():
     """Separate vision gateway for selective extraction repair (defaults to integrate.api.nvidia.com).
 
     Env:
-      CSR_VISION_REPAIR_PROVIDER — ``nvidia`` (default), ``openrouter``, or ``same`` to reuse ``gateway()``.
-      CSR_VISION_REPAIR_MODEL — overrides ``NVIDIA_MODEL`` / ``OPENROUTER_MODEL`` for this path only.
+      CSR_VISION_REPAIR_PROVIDER — ``nvidia`` (default) or ``same`` to reuse ``gateway()``.
+      CSR_VISION_REPAIR_MODEL — overrides ``NVIDIA_MODEL`` for this path only.
     """
     prov = os.getenv("CSR_VISION_REPAIR_PROVIDER", "nvidia").strip().lower()
     if prov in ("", "0", "off", "false", "no", "same", "default", "mirror"):
@@ -563,16 +545,6 @@ def repair_vision_gateway():
         )
         base = os.getenv("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com").strip()
         cache_key = f"nvidia:{model}"
-    elif prov == "openrouter":
-        key = os.getenv("OPENROUTER_API_KEY", "").strip()
-        if not key:
-            return _llm.gateway()
-        model = (
-            os.getenv("CSR_VISION_REPAIR_MODEL", "").strip()
-            or os.getenv("OPENROUTER_MODEL", "google/gemma-4-31b-it").strip()
-        )
-        base = "https://openrouter.ai/api"
-        cache_key = f"openrouter:{model}"
     else:
         return _llm.gateway()
 
@@ -763,16 +735,14 @@ _LLM_RETRIES = int(os.getenv("CSR_LLM_RETRIES", "4"))
 _LLM_RETRY_BASE = float(os.getenv("CSR_LLM_RETRY_BASE", "3.0"))   # exp backoff 3,6,12,24s
 
 
-# ---- VISION FALLBACK (USER Dec-23): NVIDIA is always tried first. When an IMAGE request to NVIDIA
-# fails (e.g. its "content safety screening is temporarily unavailable" 503), the same request is
-# tried on OpenRouter vision models in order until one answers. Text-only requests never re-route.
-#   OPENROUTER_API_KEY          key for openrouter.ai (fallback is off when unset)
-#   CSR_VISION_FALLBACK_MODELS  comma-separated, tried in order (default below)
-#   CSR_VISION_FALLBACK=0       turn the fallback off
-# Default order: particle-1 transcribed a scanned protocol page with 100% word accuracy incl. ±/≥/≤
-# (benchmark Dec-23); openrouter/free auto-picks any free model with capacity; Gemma 4 as last resort.
-_VISION_FB_DEFAULT = ("particle-ai/particle-1:free,openrouter/free,"
-                      "google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free")
+# ---- VISION FALLBACK (USER Dec-24): NVIDIA is the only main model and is always tried first. When an
+# IMAGE request to NVIDIA fails or stays silent, the same request goes to Google Gemini (free tier).
+# Text-only requests never re-route. Ollama, Hugging Face and OpenRouter are NOT used.
+#   GEMINI_API_KEY                      key for Gemini (fallback is off when unset)
+#   CSR_VISION_FALLBACK_GEMINI_MODELS   comma-separated, tried in order (default below)
+#   CSR_VISION_FALLBACK=0               turn the fallback off
+# Measured on the deucrictibant protocol: gemini-flash-lite-latest read Table S2 49/49 (0 invented),
+# Figure S2 20/20 and the forest plot S4 60/60 values.
 _VISION_FB_GWS: dict = {}
 _VISION_FB_LOCK = threading.Lock()
 
@@ -780,53 +750,22 @@ _VISION_FB_LOCK = threading.Lock()
 def _vision_fallback_gateways() -> list:
     if os.getenv("CSR_VISION_FALLBACK", "1").strip().lower() in ("0", "false", "no", "off"):
         return []
-    key = os.getenv("OPENROUTER_API_KEY", "").strip()
-    models = [] if not key else [m.strip() for m in (os.getenv("CSR_VISION_FALLBACK_MODELS", "").strip()
-                                  or os.getenv("CSR_VISION_FALLBACK_MODEL", "").strip()
-                                  or _VISION_FB_DEFAULT).split(",") if m.strip()]
-    out = []
-    with _VISION_FB_LOCK:
-        for m in models:
-            gw = _VISION_FB_GWS.get(m)
-            if gw is None:
-                gw = _llm.LLMGateway(_llm.OllamaProvider(m, "https://openrouter.ai/api", key),
-                                     budget=10 ** 9)
-                _VISION_FB_GWS[m] = gw
-            out.append(gw)
-    # USER (Dec-23): Hugging Face router, NVIDIA's own vision model (Nemotron-3.5-Super-VL) hosted by
-    # third-party providers (independent of NVIDIA's API). Inserted right after the first OpenRouter
-    # model. Needs HF_TOKEN in .env; model overridable with CSR_VISION_FALLBACK_HF_MODEL.
-    hf_key = (os.getenv("HF_TOKEN", "") or os.getenv("HUGGINGFACE_API_KEY", "")).strip()
-    if not hf_key:                                   # older setting name, only if it IS an HF token
-        _fvk = os.getenv("CSR_FIGURE_VISION_KEY", "").strip()
-        hf_key = _fvk if _fvk.startswith("hf_") else ""
-    if hf_key and os.getenv("CSR_VISION_FALLBACK_HF", "1").strip().lower() not in ("0", "false", "no", "off"):
-        hf_model = (os.getenv("CSR_VISION_FALLBACK_HF_MODEL", "").strip()
-                    or "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16")
-        with _VISION_FB_LOCK:
-            hf_gw = _VISION_FB_GWS.get("hf:" + hf_model)
-            if hf_gw is None:
-                hf_gw = _llm.LLMGateway(_llm.OllamaProvider(hf_model, "https://router.huggingface.co",
-                                                            hf_key), budget=10 ** 9)
-                _VISION_FB_GWS["hf:" + hf_model] = hf_gw
-        out.insert(min(1, len(out)), hf_gw)
-    # USER (Dec-24): Google Gemini (free tier) as the THIRD fallback, after the OpenRouter models.
-    # Measured on the deucrictibant protocol: gemini-flash-lite-latest read Table S2 49/49 (0
-    # invented), Figure S2 20/20 and the forest plot S4 60/60 values. Needs GEMINI_API_KEY.
     gem_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not gem_key:                                   # older setting name, only if it IS a Google key
         _gk = os.getenv("CSR_FIGURE_VISION_KEY", "").strip()
         gem_key = _gk if _gk.startswith(("AIza", "AQ.")) else ""
-    if gem_key and os.getenv("CSR_VISION_FALLBACK_GEMINI", "1").strip().lower() not in ("0", "false", "no", "off"):
-        gem_models = [m.strip() for m in (os.getenv("CSR_VISION_FALLBACK_GEMINI_MODELS", "").strip()
-                      or "gemini-flash-lite-latest,gemini-flash-latest,gemma-4-31b-it").split(",") if m.strip()]
-        with _VISION_FB_LOCK:
-            for m in gem_models:
-                gw = _VISION_FB_GWS.get("gemini:" + m)
-                if gw is None:
-                    gw = _llm.LLMGateway(_GeminiProvider(m, gem_key), budget=10 ** 9)
-                    _VISION_FB_GWS["gemini:" + m] = gw
-                out.append(gw)
+    if not gem_key:
+        return []
+    gem_models = [m.strip() for m in (os.getenv("CSR_VISION_FALLBACK_GEMINI_MODELS", "").strip()
+                  or "gemini-flash-lite-latest,gemini-flash-latest,gemma-4-31b-it").split(",") if m.strip()]
+    out = []
+    with _VISION_FB_LOCK:
+        for m in gem_models:
+            gw = _VISION_FB_GWS.get("gemini:" + m)
+            if gw is None:
+                gw = _llm.LLMGateway(_GeminiProvider(m, gem_key), budget=10 ** 9)
+                _VISION_FB_GWS["gemini:" + m] = gw
+            out.append(gw)
     return out
 
 
@@ -907,9 +846,41 @@ async def _nvidia_stream_json(target, *, system, prompt, images, max_tokens):
     return r
 
 
+_NV_VIS_LOCK = threading.Lock()
+_NV_VIS_STATE = {"fails": 0, "skip_until": 0.0}
+
+
+def _nv_vision_cooling() -> bool:
+    """True while NVIDIA image requests are paused after repeated failures (circuit breaker).
+    After CSR_VISION_NVIDIA_FAIL_LIMIT (2) failures in a row, image requests skip NVIDIA for
+    CSR_VISION_NVIDIA_COOLDOWN_S (600 s) and go to Gemini; then NVIDIA is tried again, so it is used
+    again as soon as it recovers. CSR_VISION_NVIDIA_FAIL_LIMIT=0 disables the breaker."""
+    import time as _t
+    with _NV_VIS_LOCK:
+        return _t.monotonic() < _NV_VIS_STATE["skip_until"]
+
+
+def _nv_vision_record(ok: bool) -> None:
+    import time as _t
+    try:
+        limit = int(os.getenv("CSR_VISION_NVIDIA_FAIL_LIMIT", "2"))
+        cool = float(os.getenv("CSR_VISION_NVIDIA_COOLDOWN_S", "600"))
+    except Exception:
+        limit, cool = 2, 600.0
+    with _NV_VIS_LOCK:
+        if ok:
+            _NV_VIS_STATE["fails"] = 0
+            return
+        _NV_VIS_STATE["fails"] += 1
+        if limit > 0 and _NV_VIS_STATE["fails"] >= limit:
+            _NV_VIS_STATE["skip_until"] = _t.monotonic() + cool
+            print(f"[vision-fallback] NVIDIA image service failed {_NV_VIS_STATE['fails']}x in a row -> "
+                  f"sending images straight to Gemini for {int(cool)}s, then retrying NVIDIA", flush=True)
+
+
 async def vision_json_with_fallback(target, *, system, prompt, images=None, max_tokens=4096):
     """NVIDIA (primary gateway) first; for an IMAGE request that comes back empty (provider error), try
-    the OpenRouter fallback models in order. Same signature / return value as gateway.json."""
+    the Gemini fallback models in order. Same signature / return value as gateway.json."""
     if images and _vision_fallback_gateways() and os.getenv("CSR_VISION_PREFER_FALLBACK", "0").strip().lower() in (
             "1", "true", "yes", "on"):
         # USER (Dec-24): while NVIDIA's image service is degraded (hangs / invents values), image
@@ -924,7 +895,11 @@ async def vision_json_with_fallback(target, *, system, prompt, images=None, max_
         # hang hands over to the fallback quickly. Normal NVIDIA image reads take ~18-40 s.
         import asyncio as _aio
         _base = (getattr(getattr(target, "provider", None), "base_url", "") or "").lower()
-        if "integrate.api.nvidia.com" in _base:
+        if "integrate.api.nvidia.com" in _base and _nv_vision_cooling():
+            # NVIDIA image service failed repeatedly just now -> go straight to Gemini for a while
+            # instead of paying a 40 s wait on every image (Dec-28: figures stage took 24 min).
+            resp = None
+        elif "integrate.api.nvidia.com" in _base:
             # wait up to CSR_VISION_FIRST_RESPONSE_SECONDS (40 s) for NVIDIA to START answering
             try:
                 resp = await _nvidia_stream_json(target, system=system, prompt=prompt, images=images,
@@ -936,6 +911,7 @@ async def vision_json_with_fallback(target, *, system, prompt, images=None, max_
             except Exception as _e:
                 print(f"[vision-fallback] NVIDIA image request failed ({type(_e).__name__})", flush=True)
                 resp = None
+            _nv_vision_record(not _resp_empty(resp))
         else:
             try:
                 _cap = float(os.getenv("CSR_VISION_PRIMARY_TIMEOUT", "150"))
@@ -972,7 +948,7 @@ async def vision_json_with_fallback(target, *, system, prompt, images=None, max_
 
 
 async def vision_json_fallback_only(*, system, prompt, images, max_tokens=4096, accept=None):
-    """Run ONLY the free vision fallback chain (NVIDIA skipped). Used when NVIDIA DID reply but the
+    """Run ONLY the Gemini vision fallback chain (NVIDIA skipped). Used when NVIDIA DID reply but the
     reply is unusable (e.g. a figure explanation missing paragraph 2). `accept(resp)` -> bool decides
     whether a fallback reply is good enough; the first acceptable reply is returned, else None."""
     import asyncio as _aio3
@@ -2002,8 +1978,9 @@ def extract_pdf(
 
     with session_scope() as db:
         org = db.query(Organization).filter(Organization.slug == "default").one()
-        user = db.query(User).filter(User.org_id == org.id).first()
-        org_id, user_id = org.id, user.id
+        _su = _auth_user()
+        user_id = _su.user_id if _su is not None else db.query(User).filter(User.org_id == org.id).first().id
+        org_id = org.id
 
         # Filter by org too: the unique constraint is (org_id, file_hash), and
         # .first() rather than .one_or_none() tolerates duplicate rows a past
@@ -2015,52 +1992,72 @@ def extract_pdf(
             .first()
         )
 
-        if old and old.status in _READY and not force:
+        _decision = _reuse_decision(old, force=force)
+        if _decision == "wait":
+            _wait_id = old.id
+        if _decision == "reuse":
             # Already extracted successfully: reuse it, no re-run, no insert.
             if _xtrace is not None:
                 _xtrace.note("image_page_render", "NOT_EXECUTED", input_artifact_id=digest, output_status="cache_reuse", render_count=0)
             reused = _collect(old.id, pdf_bytes)
             _finish_extraction_trace(digest, reused)
+            _record_owner(old.id, "reuse")          # shared extraction: same file, no re-run
             return reused
 
-        if old:
+        if _decision == "wait":
+            pass
+        elif old:
             # A prior attempt exists but failed / is stale / a re-run was asked
             # for. Remove it (and its objects) before inserting the fresh row.
             storage().delete_prefix(f"{old.org_id}/{old.id}")
             db.delete(old)
             db.flush()
 
-        doc_id = uuid.uuid4()
-        key = doc_key(org_id, doc_id, "source", "original.pdf")
-        storage().put(key, pdf_bytes)
-        db.add(
-            Document(
-                id=doc_id, org_id=org_id, filename=filename, file_hash=digest,
-                file_size=len(pdf_bytes), storage_key=key,
-                status=DocStatus.QUEUED, uploaded_by=user_id,
+        if _decision != "wait":
+            doc_id = uuid.uuid4()
+            key = doc_key(org_id, doc_id, "source", "original.pdf")
+            storage().put(key, pdf_bytes)
+            db.add(
+                Document(
+                    id=doc_id, org_id=org_id, filename=filename, file_hash=digest,
+                    file_size=len(pdf_bytes), storage_key=key,
+                    status=DocStatus.QUEUED, uploaded_by=user_id,
+                )
             )
-        )
-        try:
-            db.commit()
-        except IntegrityError:
-            # A concurrent script-rerun beat us to the insert. Roll back and use
-            # whatever row that other run committed rather than crashing.
-            db.rollback()
-            other = (
-                db.query(Document)
-                .filter(Document.org_id == org_id, Document.file_hash == digest)
-                .order_by(Document.created_at.desc())
-                .first()
-            )
-            if other is None:
-                raise
-            if other.status in _READY:
-                if _xtrace is not None:
-                    _xtrace.note("image_page_render", "NOT_EXECUTED", input_artifact_id=digest, output_status="cache_reuse", render_count=0)
-                reused = _collect(other.id, pdf_bytes)
-                _finish_extraction_trace(digest, reused)
-                return reused
-            doc_id = other.id  # the other run is mid-flight; fall through to wait on it
+            try:
+                db.commit()
+                _record_owner(doc_id, "upload")
+            except IntegrityError:
+                # A concurrent script-rerun beat us to the insert. Roll back and use
+                # whatever row that other run committed rather than crashing.
+                db.rollback()
+                other = (
+                    db.query(Document)
+                    .filter(Document.org_id == org_id, Document.file_hash == digest)
+                    .order_by(Document.created_at.desc())
+                    .first()
+                )
+                if other is None:
+                    raise
+                if other.status in _READY:
+                    if _xtrace is not None:
+                        _xtrace.note("image_page_render", "NOT_EXECUTED", input_artifact_id=digest, output_status="cache_reuse", render_count=0)
+                    reused = _collect(other.id, pdf_bytes)
+                    _finish_extraction_trace(digest, reused)
+                    _record_owner(other.id, "reuse")
+                    return reused
+                doc_id = other.id  # the other run is mid-flight
+                if other.id in _IN_FLIGHT:           # ...in this process: wait for it, don't re-run
+                    _decision, _wait_id = "wait", other.id
+
+    if _decision == "wait":
+        # Shared extraction: another upload of the same file is being extracted right now.
+        if _wait_until_done(_wait_id, progress=progress):
+            _record_owner(_wait_id, "reuse")
+            reused = _collect(_wait_id, pdf_bytes)
+            _finish_extraction_trace(digest, reused)
+            return reused
+        doc_id = _wait_id   # the other run never finished in time: fall back to running it here
 
     pixmap_calls = {"n": 0}
     original_pixmap = fitz.Page.get_pixmap
@@ -2070,9 +2067,11 @@ def extract_pdf(
         return original_pixmap(page, *args, **kwargs)
 
     fitz.Page.get_pixmap = _counted_pixmap
+    _IN_FLIGHT.add(doc_id)
     try:
         asyncio.run(_run_with_progress(doc_id, progress))
     finally:
+        _IN_FLIGHT.discard(doc_id)
         fitz.Page.get_pixmap = original_pixmap
         if _xtrace is not None:
             _xtrace.note(
@@ -2273,30 +2272,19 @@ def population_llm_status() -> tuple[bool, str]:
     """Whether §1/§2 CSR population can call the configured LLM right now."""
     _refresh_llm_settings()
     try:
-        from pip_api.adapters.llm import _ollama_ready, build_provider, gateway
+        from pip_api.adapters.llm import build_provider, gateway
 
+        # USER (Dec-24): NVIDIA is the only main model -- no Ollama reachability probe any more.
+        if os.environ.get("CSR_LLM_ROUTE_STATUS", "") != "NVIDIA":
+            return False, (
+                f"No NVIDIA key configured — add NVIDIA_API_KEY to {_ROOT / '.env'} "
+                "(or the hosting secrets) and restart the app"
+            )
         p = build_provider()
-        if p.name == "none":
-            return False, (
-                "No LLM configured — add OLLAMA_API_KEY (or ANTHROPIC/OPENAI keys) to "
-                f"{_ROOT / '.env'} and restart the app"
-            )
-        # Skip the LOCAL Ollama reachability probe for a HOSTED endpoint (OpenRouter / Ollama Cloud):
-        # OpenRouter runs THROUGH the OllamaProvider (p.name == "ollama"), but _ollama_ready() pings an
-        # Ollama /api/tags health route that hosted providers do not serve, so it false-negatives even
-        # though chat.completions works. Hosted = OPENROUTER route status, or a non-local base URL.
-        _or_base = (os.environ.get("OLLAMA_BASE_URL", "") or "")
-        _is_hosted = (os.environ.get("CSR_LLM_ROUTE_STATUS", "") == "OPENROUTER"
-                      or ("127.0.0.1" not in _or_base and "localhost" not in _or_base and _or_base.strip() != ""))
-        if p.name == "ollama" and not _is_hosted and not _ollama_ready():
-            return False, (
-                f"Ollama ({p.model}) not reachable — start Ollama or check OLLAMA_BASE_URL / "
-                "OLLAMA_API_KEY in .env, then run Build again"
-            )
         gw = gateway()
         if not gw.available:
             return False, "LLM call budget exhausted for this session — restart the app"
-        return True, f"{p.name} · {p.model}"
+        return True, f"nvidia · {p.model}"
     except Exception as exc:
         return False, f"LLM check failed: {exc}"
 
@@ -2309,7 +2297,7 @@ def provider_info() -> dict:
     p = build_provider()
     ready, _detail = population_llm_status()
     return {
-        "provider": p.name,
+        "provider": "nvidia" if p.name == "ollama" else p.name,   # engine class name is "ollama"
         "model": p.model,
         "vision_available": p.name != "none",
         "population_ready": ready,
@@ -2328,19 +2316,8 @@ def vision_available() -> bool:
     try:
         from pip_api.config import get_settings
 
-        s = get_settings()
-        prov = (getattr(s, "llm_provider", "") or "").lower()
-        if prov == "ollama":
-            return True                                  # cloud key or local URL set by pip_bridge
-        if prov == "anthropic":
-            return bool(getattr(s, "anthropic_api_key", ""))
-        if prov == "openai":
-            return bool(getattr(s, "openai_api_key", ""))
-        if prov == "auto":
-            # configured if any credential/endpoint exists — decided WITHOUT a probe
-            return bool(getattr(s, "anthropic_api_key", "") or getattr(s, "openai_api_key", "")
-                        or getattr(s, "ollama_api_key", "") or getattr(s, "ollama_base_url", ""))
-        return False
+        # USER (Dec-24): NVIDIA is the only main model.
+        return os.environ.get("CSR_LLM_ROUTE_STATUS", "") == "NVIDIA" and bool(get_settings().ollama_api_key)
     except Exception:
         return False
 
@@ -2421,13 +2398,20 @@ def list_library() -> list[dict]:
     _ensure_db()
     bootstrap_org()
     out: list[dict] = []
+    _su = _auth_user()
     with session_scope() as db:
+        if _su is not None:
+            _ownership.backfill_bootstrap_documents(db)
+        _visible = _ownership.visible_document_ids(db, _su)
         rows = (
             db.query(Document)
             .filter(Document.status.in_(_LIBRARY_READY))
             .order_by(Document.created_at.desc())
             .all()
         )
+        if _visible is not None:
+            rows = [d for d in rows if d.id in _visible]
+        _owners = _ownership.owners_by_document(db, [d.id for d in rows])
         for d in rows:
             n_review = (
                 db.query(Region)
@@ -2457,6 +2441,8 @@ def list_library() -> list[dict]:
                 "review_count": int(n_review),
                 "created_at": created,
                 "sponsor": (meta.get("sponsor") or "").strip() or None,
+                "owners": _owners.get(d.id, []),
+                "uploaded_by": (_owners.get(d.id) or [""])[0],
             })
     return out
 
@@ -2466,6 +2452,8 @@ def load_document(doc_id: str) -> ExtractionResult:
     _ensure_db()
     uid = uuid.UUID(str(doc_id))
     with session_scope() as db:
+        if not _ownership.can_open(db, uid, _auth_user()):
+            raise LookupError("Document not found")
         doc = db.query(Document).filter(Document.id == uid).one()
         key = doc.storage_key
     pdf_bytes = storage().get(key)
@@ -2537,10 +2525,26 @@ def review_region(region_id: str, status: str) -> str:
     with session_scope() as db:
         region = db.query(Region).filter(Region.id == uid).one()
         page = db.query(Page).filter(Page.id == region.page_id).one()
+        _su = _auth_user()
+        if not _ownership.can_open(db, page.document_id, _su):
+            raise LookupError("Document not found")
+        _doc = db.query(Document).filter(Document.id == page.document_id).one()
         doc_id = str(page.document_id)
+        _before = region.status.value if hasattr(region.status, "value") else str(region.status)
         region.status = want
         if want == RegionStatus.EXTRACTED:
             region.confidence = 100.0
             region.extracting_agent = "human:review"
         _rescore_page(db, page)
+        # M7: record WHO made the review decision (authenticated identity on hosted deployments).
+        try:
+            from pip_api.core import audit as _audit
+            _audit.record(
+                db, org_id=_doc.org_id, action="region.review", target_table="regions",
+                target_id=region.id, actor_id=_su.user_id if _su is not None else None,
+                actor_label=_su.username if _su is not None else "local user",
+                before={"status": _before}, after={"status": want.value},
+            )
+        except Exception as _aud_exc:
+            print(f"[audit] review decision not recorded: {type(_aud_exc).__name__}", flush=True)
     return doc_id

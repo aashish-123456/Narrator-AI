@@ -17,8 +17,56 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 settings = get_settings()
 
 
+# M3: brute-force guard. In-memory sliding window per account AND per client IP (single-node
+# deployment; put a shared store behind it if the API is ever scaled out). Tunable with
+# LOGIN_MAX_FAILURES (default 5) within LOGIN_WINDOW_SECONDS (default 900).
+import os as _os
+import threading as _threading
+import time as _time
+
+_LOGIN_FAILS: dict[str, list[float]] = {}
+_LOGIN_LOCK = _threading.Lock()
+
+
+def _login_limits() -> tuple[int, float]:
+    try:
+        return (int(_os.environ.get("LOGIN_MAX_FAILURES", "5")),
+                float(_os.environ.get("LOGIN_WINDOW_SECONDS", "900")))
+    except ValueError:
+        return 5, 900.0
+
+
+def _login_blocked(keys: list[str]) -> bool:
+    limit, window = _login_limits()
+    now = _time.monotonic()
+    with _LOGIN_LOCK:
+        for k in keys:
+            hits = [t for t in _LOGIN_FAILS.get(k, []) if now - t < window]
+            _LOGIN_FAILS[k] = hits
+            if len(hits) >= limit:
+                return True
+    return False
+
+
+def _login_failed(keys: list[str]) -> None:
+    now = _time.monotonic()
+    with _LOGIN_LOCK:
+        for k in keys:
+            _LOGIN_FAILS.setdefault(k, []).append(now)
+
+
+def _login_reset(keys: list[str]) -> None:
+    with _LOGIN_LOCK:
+        for k in keys:
+            _LOGIN_FAILS.pop(k, None)
+
+
 @router.post("/login", response_model=TokenResponse)
 def login(body: LoginRequest, request: Request, db: Session = Depends(get_db)):
+    _keys = [f"email:{body.email.lower()}", f"ip:{client_ip(request) or '?'}"]
+    if _login_blocked(_keys):
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS,
+                            "Too many failed sign-in attempts. Try again later.")
     user = db.query(User).filter(User.email == body.email.lower()).one_or_none()
 
     # Same error and (roughly) the same work for "no such user" and "wrong
@@ -26,7 +74,9 @@ def login(body: LoginRequest, request: Request, db: Session = Depends(get_db)):
     if user is None or not verify_password(body.password, user.password_hash):
         if user is None:
             hash_password(body.password)  # burn equivalent time
+        _login_failed(_keys)
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Incorrect email or password")
+    _login_reset(_keys)
 
     if not user.is_active:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Account is deactivated")

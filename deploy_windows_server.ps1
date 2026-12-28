@@ -183,7 +183,7 @@ $frontendScript = @"
 `$env:UVPY = "$uvPythonPath"
 
 cd "$frontendPath"
-& `$env:UVPY -m streamlit run protocol_extractor.py `
+& `$env:UVPY -m streamlit run narrator_app.py `
     --server.port=8501 `
     --server.headless=true `
     --server.enableStaticServing=true `
@@ -212,7 +212,7 @@ $csrScript = @"
 `$env:CSR_ALLOW_FOREIGN_POPULATION = "1"
 
 cd "$frontendPath"
-& `$env:UVPY -m streamlit run protocol_extractor.py `
+& `$env:UVPY -m streamlit run narrator_app.py `
     --server.port=8501 `
     --server.headless=true `
     --server.enableStaticServing=true `

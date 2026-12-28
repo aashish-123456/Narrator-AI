@@ -25,18 +25,22 @@ COPY protocol_extractor_v2/requirements.txt ./requirements-frontend.txt
 
 # Install Python dependencies
 RUN pip install --no-cache-dir -r requirements-api.txt && \
-    pip install --no-cache-dir -r requirements-frontend.txt
+    pip install --no-cache-dir -r requirements-frontend.txt && \
+    apt-get purge -y --auto-remove build-essential && rm -rf /var/lib/apt/lists/*
 
 # Copy application code
 COPY . .
 
 # Create directories for data
-RUN mkdir -p /app/pip-platform/var-v2 /app/protocol_extractor_v2/storage /app/protocol_extractor_v2/cache
+RUN mkdir -p /app/pip-platform/var-v2 /app/protocol_extractor_v2/storage /app/protocol_extractor_v2/cache \
+    /app/protocol_extractor_v2/.streamlit
 
 # Create supervisor config to run both services
 RUN echo "[supervisord]\n\
 nodaemon=true\n\
 logfile=/dev/stdout\n\
+logfile_maxbytes=0\n\
+pidfile=/tmp/supervisord.pid\n\
 loglevel=info\n\
 \n\
 [program:backend]\n\
@@ -46,16 +50,25 @@ autostart=true\n\
 autorestart=true\n\
 stdout_logfile=/dev/stdout\n\
 stderr_logfile=/dev/stderr\n\
-environment=CSR_DB_PATH=/app/pip-platform/var-v2/pip.db,CSR_STORAGE_ROOT=/app/protocol_extractor_v2/storage,CSR_JSON_CACHE=1,CSR_LLM_PROVIDER=nvidia,CSR_LLM_ROUTING=hosted,NVIDIA_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,OLLAMA_EMBED_MODEL=nomic-embed-text\n\
+environment=ENVIRONMENT=staging,CSR_SNAPSHOT_FILL_INPUTS=0,TRUSTED_PROXY_HOPS=1,CSR_DB_PATH=/app/pip-platform/var-v2/pip.db,CSR_STORAGE_ROOT=/app/protocol_extractor_v2/storage,CSR_JSON_CACHE=1,CSR_LLM_PROVIDER=nvidia,CSR_LLM_ROUTING=hosted,NVIDIA_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning\n\
 \n\
 [program:frontend]\n\
-command=streamlit run protocol_extractor.py --server.port=7861 --server.address=0.0.0.0 --server.headless=true --server.fileWatcherType=none --server.maxUploadSize=2048\n\
+command=sh -c \"exec streamlit run narrator_app.py --server.port=7861 --server.address=0.0.0.0 --server.headless=true --server.fileWatcherType=none --server.runOnSave=false --server.enableXsrfProtection=true --server.maxUploadSize=2048 --browser.gatherUsageStats=false\"\n\
 directory=/app/protocol_extractor_v2\n\
 autostart=true\n\
 autorestart=true\n\
 stdout_logfile=/dev/stdout\n\
 stderr_logfile=/dev/stderr\n\
-environment=PIP_API_URL=http://localhost:7860,CSR_DB_PATH=/app/pip-platform/var-v2/pip.db,CSR_STORAGE_ROOT=/app/protocol_extractor_v2/storage,CSR_JSON_CACHE=1,CSR_LLM_PROVIDER=nvidia,CSR_LLM_ROUTING=hosted,NVIDIA_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning,OLLAMA_EMBED_MODEL=nomic-embed-text\n" > /etc/supervisor/conf.d/supervisord.conf
+environment=ENVIRONMENT=staging,CSR_SNAPSHOT_FILL_INPUTS=0,TRUSTED_PROXY_HOPS=1,CSR_DB_PATH=/app/pip-platform/var-v2/pip.db,CSR_STORAGE_ROOT=/app/protocol_extractor_v2/storage,CSR_JSON_CACHE=1,CSR_LLM_PROVIDER=nvidia,CSR_LLM_ROUTING=hosted,NVIDIA_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning\n" > /etc/supervisor/conf.d/supervisord.conf
+
+# M6: never run as root (HF Spaces runs containers as uid 1000). The app writes caches next to its
+# code, so /app is owned by this unprivileged user (same as the root Dockerfile).
+# Only NVIDIA_API_KEY / GEMINI_API_KEY are needed as Space secrets. Without JWT_SECRET /
+# BOOTSTRAP_ADMIN_PASSWORD random values are generated at start (never the public defaults).
+# Optional: GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET secrets enable "Continue with Google".
+# The first-run setup code for the first administrator is printed in the Space logs.
+RUN useradd -m -u 1000 user && chown -R user:user /app
+USER user
 
 # Expose port 7860 (HF Spaces default)
 EXPOSE 7860

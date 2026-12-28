@@ -1432,7 +1432,7 @@ def explain_figure(
         # model when the system prompt carries the table/OCR marker; a figure prompt has neither, so
         # the gate silently DROPS the image and the model answers "without the image" (no statistics).
         # _REAL_JSON (captured pre-patch) delivers the image, so the model actually reads the plot.
-        # vision_json_with_fallback = the genuine gateway.json (NVIDIA first) + the free OpenRouter
+        # vision_json_with_fallback = the genuine gateway.json (NVIDIA first) + the free Google Gemini
         # vision fallback when an NVIDIA image request fails (USER Dec-24).
         vision_call = (getattr(pip_bridge, "vision_json_with_fallback", None)
                        or getattr(pip_bridge, "_REAL_JSON", None) or orig)

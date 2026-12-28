@@ -6591,6 +6591,134 @@ def _attach_sap_to_pdf(pdf_path: str, filename: str, sap_bytes: bytes) -> None:
         swallow(_csr_exc, "csr_export")
 
 
+def _disable_word_hw_acceleration() -> None:
+    """Turn OFF Word's hardware graphics acceleration (HKCU ...\\Office\\<ver>\\Common\\Graphics
+    DisableHardwareAcceleration=1) before the export launches Word.
+
+    Dec-28 root cause: the invisible export Word CRASHED in dcomp.dll (DirectComposition, exception
+    0xc000027b, same fault offset every time) ~1 h into each attempt -> com_error -2147023174 'RPC
+    server is unavailable', three times in a row (12:48, 13:47, 14:56). GPU composition is a known
+    trigger of that crash in a headless Word; software rendering avoids it and has no effect on the
+    document content. Per-user Office setting (also applies to interactive Word; reversible by
+    deleting the value). Disable this guard with CSR_WORD_DISABLE_HWACCEL=0."""
+    if os.environ.get("CSR_WORD_DISABLE_HWACCEL", "1").strip().lower() in ("0", "false", "no", "off"):
+        return
+    try:
+        import winreg
+    except ImportError:
+        return
+    for ver in ("16.0", "15.0"):
+        try:
+            k = winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER,
+                                   rf"Software\Microsoft\Office\{ver}\Common\Graphics", 0,
+                                   winreg.KEY_SET_VALUE | winreg.KEY_QUERY_VALUE)
+            try:
+                try:
+                    cur = winreg.QueryValueEx(k, "DisableHardwareAcceleration")[0]
+                except OSError:
+                    cur = None
+                if cur != 1:
+                    winreg.SetValueEx(k, "DisableHardwareAcceleration", 0, winreg.REG_DWORD, 1)
+                    print(f"[CSR build] Word {ver}: hardware graphics acceleration disabled "
+                          "(prevents the dcomp.dll crash)", flush=True)
+            finally:
+                winreg.CloseKey(k)
+        except OSError as _csr_exc:
+            swallow(_csr_exc, "csr_export hwaccel")
+
+
+# Latest mid-build checkpoint saved by _word_checkpoint() in the CURRENT export attempt:
+# {"path", "stage", "rank"}. fill_template copies it aside after a failed attempt so a Word crash
+# late in a long build still delivers a document instead of nothing.
+_WORD_LAST_CHECKPOINT: dict | None = None
+
+
+def _word_checkpoint(doc, out_dir: str, out_basename: str, stage: str, rank: int) -> None:
+    """Save the in-progress document to <out_basename>_checkpoint.docx (best-effort, never fails the
+    export). Disable with CSR_WORD_CHECKPOINT=0."""
+    global _WORD_LAST_CHECKPOINT
+    if os.environ.get("CSR_WORD_CHECKPOINT", "1").strip().lower() in ("0", "false", "no", "off"):
+        return
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        p = os.path.abspath(os.path.join(out_dir, out_basename + "_checkpoint.docx"))
+        t0 = time.perf_counter()
+        doc.SaveAs2(p, _WD_DOCX)
+        _WORD_LAST_CHECKPOINT = {"path": p, "stage": stage, "rank": int(rank)}
+        print(f"[CSR build] checkpoint saved ({stage}) in {time.perf_counter() - t0:.1f}s -> {p}",
+              flush=True)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export checkpoint")
+
+
+def _embed_linked_images_docx(path: str) -> int:
+    """python-docx (no Word): turn LINKED pictures (<a:blip r:link> -> file:///...png) into embedded
+    ones, so a checkpoint saved before Word's own embed step stays portable. Returns the count."""
+    from urllib.parse import unquote
+    from docx import Document
+    from docx.opc.constants import RELATIONSHIP_TYPE as _RT
+    _R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+    d = Document(path)
+    part = d.part
+    links = {}
+    for rid, rel in list(part.rels.items()):
+        if rel.is_external and rel.reltype == _RT.IMAGE:
+            ref = rel.target_ref or ""
+            fp = unquote(ref[8:] if ref.lower().startswith("file:///") else ref).replace("/", os.sep)
+            if os.path.isfile(fp):
+                links[rid] = fp
+    if not links:
+        return 0
+    n = 0
+    new_ids: dict = {}
+    for blip in part.element.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}blip"):
+        rid = blip.get(_R + "link")
+        if rid not in links:
+            continue
+        if rid not in new_ids:
+            new_ids[rid] = part.get_or_add_image(links[rid])[0]
+        blip.set(_R + "embed", new_ids[rid])
+        del blip.attrib[_R + "link"]
+        n += 1
+    if n:
+        for rid in new_ids:
+            try:
+                part.drop_rel(rid)          # drops only when no longer referenced
+            except Exception as _csr_exc:
+                swallow(_csr_exc, "csr_export embed")
+        d.save(path)
+    return n
+
+
+def _finish_partial_docx(path: str, package_docs=None, protocol_result=None, tlf_items=None) -> None:
+    """Run the same post-save python-docx fixes (no Word) that a normal export applies, on a
+    checkpoint document delivered after a Word crash."""
+    try:
+        _n_emb = _embed_linked_images_docx(path)
+        if _n_emb:
+            print(f"[CSR build] partial document: embedded {_n_emb} linked image(s)", flush=True)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export partial")
+    try:
+        _scrub_saved_docx_content(path)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export partial")
+    try:
+        import csr_s15_s16 as _s1516
+        _srcs = [d.get("result") for d in (package_docs or [])
+                 if isinstance(d, dict) and d.get("result") is not None]
+        if not _srcs and protocol_result is not None:
+            _srcs = [protocol_result]
+        if _srcs:
+            _s1516.apply_s15_s16(path, _srcs, [getattr(t, "label", "") for t in (tlf_items or [])])
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export partial")
+    try:
+        _justify_saved_docx(path)
+    except Exception as _csr_exc:
+        swallow(_csr_exc, "csr_export partial")
+
+
 def _preflight_word_cleanup() -> None:
     """Clear the Word crash-recovery state that makes an automated Documents.Open hang.
 
@@ -9872,8 +10000,11 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
     Dispatch, so nothing about the normal speed changes."""
     # Snapshot the EXACT inputs of this export (app or CLI) so offline verification replays what the
     # tool really passed -- replays of an old CLI package missed tool-only paths (Dec-18). Best-effort:
-    # never affects the export. Disable with CSR_SNAPSHOT_FILL_INPUTS=0.
-    if (os.environ.get("CSR_SNAPSHOT_FILL_INPUTS", "1").strip().lower() not in ("0", "false", "no", "off")
+    # never affects the export. Disable with CSR_SNAPSHOT_FILL_INPUTS=0. Security review H6: the
+    # snapshot holds study content, so it is ON by default only on a developer laptop
+    # (ENVIRONMENT=local); hosted deployments default it OFF.
+    _snap_default = "1" if (os.environ.get("ENVIRONMENT") or "local").strip().lower() == "local" else "0"
+    if (os.environ.get("CSR_SNAPSHOT_FILL_INPUTS", _snap_default).strip().lower() not in ("0", "false", "no", "off")
             and os.path.isfile(str(template_path or ""))):     # real exports only (not unit tests)
         try:
             import pickle as _pk
@@ -10174,6 +10305,7 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
     # Self-heal Word's crash-recovery state (kills invisible orphan Word, clears the
     # DocumentRecovery/DisabledItems dialog) so a leftover from a prior run can't hang
     # Documents.Open. Runs once per export; a healthy setup is a no-op.
+    _disable_word_hw_acceleration()   # Dec-28: stops the headless-Word dcomp.dll crash
     _preflight_word_cleanup()
 
     pythoncom.CoInitialize()
@@ -10196,7 +10328,19 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
     _TRANSIENT = (-2147418111, -2147417846, -2147467261, -2147023170, -2147023174, -2147023169,
                   -2146959355, -2147417848)
     last = None
+    # Dec-28 crash fallback: the furthest mid-build checkpoint from any failed attempt is copied to
+    # <out_basename>_PARTIAL.docx; if every attempt fails it is DELIVERED (flagged partial) instead of
+    # throwing the whole multi-hour build away.
+    global _WORD_LAST_CHECKPOINT
+    _partial = None            # {"path", "stage", "rank"}
+    try:
+        _long_s = float(os.environ.get("CSR_WORD_LONG_ATTEMPT_S", "1200"))
+    except (TypeError, ValueError):
+        _long_s = 1200.0
+    _long_crashes = 0
     for attempt in range(3):
+        _WORD_LAST_CHECKPOINT = None
+        _att_t0 = time.monotonic()
         try:
             _phase("Writing: sections → TLF → figures…", 0.35 if attempt == 0 else 0.45)
             _res = _fill_once(win32, template_path, page, tlf_items, sap_951,
@@ -10242,11 +10386,38 @@ def fill_template(template_path: str, page, tlf_items, out_basename: str,
                 _tb_ex.print_exc()
             except Exception as _csr_exc:
                 swallow(_csr_exc, "csr_export")
+            # Keep this attempt's checkpoint (Word is dead/killed, so the file is no longer held) if it
+            # got further than any earlier one.
+            _ck = _WORD_LAST_CHECKPOINT
+            if _ck and os.path.isfile(_ck["path"]) and (_partial is None or _ck["rank"] >= _partial["rank"]):
+                try:
+                    import shutil as _sh_ck
+                    _pp = os.path.abspath(os.path.join(out_dir, out_basename + "_PARTIAL.docx"))
+                    _sh_ck.copy2(_ck["path"], _pp)
+                    _partial = {"path": _pp, "stage": _ck["stage"], "rank": _ck["rank"]}
+                    print(f"[CSR build] kept checkpoint ({_ck['stage']}) as {_pp}", flush=True)
+                except Exception as _csr_exc:
+                    swallow(_csr_exc, "csr_export checkpoint copy")
             is_retryable = (
                 isinstance(e, AttributeError)
                 or (isinstance(e, pywintypes.com_error) and bool(e.args) and e.args[0] in _TRANSIENT)
             )
-            if not (is_retryable and attempt < 2):
+            # A crash after a LONG attempt (default >20 min) is retried only ONCE: three 1-hour
+            # attempts that die at the same step cost 3+ hours for nothing (Dec-28).
+            if time.monotonic() - _att_t0 > _long_s:
+                _long_crashes += 1
+            if not (is_retryable and attempt < 2 and _long_crashes < 2):
+                if _partial is not None:
+                    print(f"[CSR build] Word export failed ({type(e).__name__}: {e}) -- delivering the "
+                          f"checkpoint document saved at '{_partial['stage']}'", flush=True)
+                    _phase("Word failed — saving the checkpoint document…", 0.88)
+                    _finish_partial_docx(_partial["path"], package_docs, _proto_result, tlf_items)
+                    return {"docx": _partial["path"], "pdf": None,
+                            "placed": [f"PARTIAL: Word crashed; document saved at stage "
+                                       f"'{_partial['stage']}'"],
+                            "missing": [], "partial": True, "partial_stage": _partial["stage"],
+                            "export_error": f"{type(e).__name__}: {e}",
+                            "package_warning": _pkg_warning}
                 raise
             # Give crashed COM server / Office C2R a clean settle before relaunching Word. After a
             # Word CRASH (RPC call failed / server unavailable / disconnected) or a LAUNCH failure
@@ -13996,6 +14167,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 placed.append(f"{_sec} Protocol+SAP context paragraph")
 
         _ptick("sections 13-16 + contexts done; starting cleanup")
+        _word_checkpoint(doc, out_dir, out_basename, "all sections placed (before cleanup)", 1)
+        _wd_bump()
         # Writer-supplied text for headings the build left empty. Does not set POPULATED.
         if manual_fill:
             import csr_manual_fill as _mf
@@ -14408,6 +14581,8 @@ def _fill_once(win32, template_path, page, tlf_items, sap_951, out_basename, out
                 swallow(_csr_exc, "csr_export")
 
         _ptick("assembly done (all content + renumber placed)")
+        _word_checkpoint(doc, out_dir, out_basename, "assembly done (before TOC update)", 2)
+        _wd_bump()
         if export_timer is not None:
             export_timer.mark("word_body_assembly_done")
         # Embed linked figure/SoA images INTO the docx so the file is portable. Word's HTML

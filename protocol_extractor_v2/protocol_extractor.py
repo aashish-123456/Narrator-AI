@@ -38,6 +38,16 @@ st.set_page_config(
 # Imported after set_page_config: Streamlit requires the page config call to be
 # the first Streamlit command in the script, and the UI module touches st at
 # import time via the theme.
+import app_security  # noqa: E402
+
+app_security.apply_deployment_defaults()
+
+# Sign-in (2026-12-28): narrator_app.py serves the login pages and blocks signed-out browsers;
+# this check stops the page if the session ended while the tab was open.
+from narrator_auth.context import require_user  # noqa: E402
+
+require_user()
+
 from pdf_extractor_ui import render_pdf_extractor  # noqa: E402
 
 render_pdf_extractor()

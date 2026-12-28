@@ -45,7 +45,7 @@ class LocalStorage(StorageBackend):
     def _p(self, key: str) -> Path:
         # Refuse traversal out of the storage root.
         p = (self.root / key).resolve()
-        if not str(p).startswith(str(self.root.resolve())):
+        if not p.is_relative_to(self.root.resolve()):   # L6: path-aware, not a string prefix
             raise ValueError(f"storage key escapes root: {key}")
         return p
 

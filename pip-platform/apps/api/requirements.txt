@@ -1,19 +1,19 @@
 # --- Protocol Intelligence Platform :: API core ---
 # Runs as-is on Windows with no Docker, no system libraries, no GPU.
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-python-multipart==0.0.20
-sqlalchemy==2.0.36
-pydantic==2.10.4
-pydantic-settings==2.7.0
-PyJWT==2.10.1
+fastapi==0.169.1        # security review H3: current Starlette (old <0.42 pin held back fixes)
+uvicorn[standard]==0.54.0      # Streamlit 1.69 websocket handshake needs >=0.52
+python-multipart==0.0.37   # H3: CVE-2026-24486 path traversal + DoS fixes
+sqlalchemy==2.0.49        # aligned with the frontend pin (one image)
+pydantic==2.14.4          # mcp (frontend) needs >=2.11; one resolved set per image
+pydantic-settings==2.16.3
+PyJWT==2.15.1             # H3: auth-bypass / forged-JWT CVEs fixed
 httpx==0.28.1
 
 # --- PDF / document understanding (pure-python, pip-installable on Windows) ---
 PyMuPDF==1.25.1          # native text, glyphs, rasterisation, segment PDF authoring
-pdfplumber==0.11.4       # ruled + heuristic table extraction, word geometry
-Pillow==11.0.0
-numpy==2.2.1
+pdfplumber==0.11.11      # ruled + heuristic tables; >=0.11.11 brings pdfminer.six 20260107 (PYSEC-2026-1761/1762)
+Pillow==13.0.0            # H3: decoder RCE CVEs fixed (untrusted PDFs/images)
+numpy==1.26.4             # aligned with the frontend pin (one image)
 
 # --- LLM providers (both wired; whichever key is present is used) ---
 anthropic==0.42.0
@@ -26,5 +26,4 @@ openai==1.59.3
 # redis==5.2.1                # EVENT_BACKEND=redis  (multi-worker WS fan-out)
 # boto3==1.35.90              # STORAGE_BACKEND=s3
 email-validator==2.2.0
-pytest==8.3.4
-pytest-asyncio==0.25.0
+# test tools live in requirements-dev.txt (not shipped in the runtime image)

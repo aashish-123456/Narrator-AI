@@ -94,7 +94,7 @@ def ask_json(
     if not gw.available:
         return None, (
             f"no LLM configured (provider='{gw.provider.name}'). "
-            "Set OLLAMA_API_KEY or other keys in .env."
+            "Set NVIDIA_API_KEY in .env."
         )
 
     last_err = ""

@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     # Rotate in production. RBAC + API keys + audit trail all key off this.
     jwt_secret: str = "dev-only-insecure-secret-change-me"
     jwt_algorithm: str = "HS256"
-    jwt_ttl_minutes: int = 60 * 12
+    jwt_ttl_minutes: int = 60          # M5: was 12 h; short-lived tokens limit replay of a leaked token
     bootstrap_admin_email: str = "admin@pip.local"
     bootstrap_admin_password: str = "ChangeMe!123"
 
@@ -112,9 +112,51 @@ class Settings(BaseSettings):
         return self.database_url.startswith("postgres")
 
 
+_INSECURE_JWT_SECRETS = {"dev-only-insecure-secret-change-me", "", "changeme", "secret"}
+_INSECURE_ADMIN_PASSWORDS = {"ChangeMe!123", "", "admin", "password"}
+
+
+class InsecureConfigError(RuntimeError):
+    """Raised at startup when a non-local deployment still uses a default credential."""
+
+
+def _assert_secure(s: "Settings") -> None:
+    """Outside local mode, never run with the PUBLIC default JWT signing secret or bootstrap owner
+    password (anyone could mint an OWNER token or log in as owner) -- security review C2.
+
+    No extra setup is required: when JWT_SECRET / BOOTSTRAP_ADMIN_PASSWORD are not set (or are the
+    default / too short), a strong random value is generated for this process instead. Tokens then
+    stop working after a restart, and the bootstrap owner password is unknown to everyone (the
+    Streamlit UI does not use API logins). Set both explicitly to keep them stable. Values are never
+    logged. Set API_STRICT_SECRETS=1 to refuse to start instead."""
+    if s.environment == "local":
+        return
+    import logging
+    import os
+    import secrets as _secrets
+    log = logging.getLogger("pip.config")
+    strict = os.environ.get("API_STRICT_SECRETS", "").strip().lower() in ("1", "true", "yes", "on")
+    problems = []
+    if s.jwt_secret in _INSECURE_JWT_SECRETS or len(s.jwt_secret) < 32:
+        problems.append("JWT_SECRET")
+        if not strict:
+            s.jwt_secret = _secrets.token_urlsafe(48)
+    if s.bootstrap_admin_password in _INSECURE_ADMIN_PASSWORDS or len(s.bootstrap_admin_password) < 12:
+        problems.append("BOOTSTRAP_ADMIN_PASSWORD")
+        if not strict:
+            s.bootstrap_admin_password = _secrets.token_urlsafe(24)
+    if problems and strict:
+        raise InsecureConfigError(
+            f"Refusing to start in ENVIRONMENT={s.environment}: {', '.join(problems)} "
+            "is the default or too short")
+    if problems:
+        log.warning("%s not set (or default) -- using a random per-process value", " and ".join(problems))
+
+
 @lru_cache
 def get_settings() -> Settings:
     s = Settings()
+    _assert_secure(s)
     (ROOT / "var").mkdir(parents=True, exist_ok=True)
     if s.storage_backend == "local":
         s.storage_root.mkdir(parents=True, exist_ok=True)

@@ -109,6 +109,20 @@ def update_user(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
     if user.id == principal.id and is_active is False:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "You cannot deactivate yourself")
+    # M4: you may only change users at or below your own rank (an ADMIN must not demote or
+    # deactivate an OWNER), and the organisation must always keep one active OWNER.
+    if not _can_grant(principal.role, Role(user.role)):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Cannot modify a user above your own role")
+    if Role(user.role) == Role.OWNER and ((role is not None and role != Role.OWNER.value)
+                                          or is_active is False):
+        other_owners = (
+            db.query(User)
+            .filter(User.org_id == principal.org_id, User.id != user.id,
+                    User.role == Role.OWNER, User.is_active.is_(True))
+            .count()
+        )
+        if other_owners == 0:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, "Cannot remove the last active owner")
 
     before = audit.snapshot(user)
     if role is not None:

@@ -492,8 +492,16 @@ def run_csr_word_export(
             _pdf_job = None
 
     download_path = ""
+    _partial_tag = ""
+    if res.get("partial"):
+        # Dec-28: Word crashed on every attempt; fill_template delivered the mid-build checkpoint.
+        _partial_tag = "_PARTIAL"
+        _log(f"WARNING: Word crashed ({res.get('export_error', '')}). Delivered the checkpoint document "
+             f"saved at '{res.get('partial_stage', '')}' — content is complete up to that stage; the TOC "
+             "needs an update in Word (right-click TOC → Update Field). To get the full document without "
+             "rebuilding: python csr_tool/reexport_last_build.py")
     try:
-        _dl = Path.home() / "Downloads" / f"{slug}_CSR_{_build_tag}.docx"
+        _dl = Path.home() / "Downloads" / f"{slug}_CSR_{_build_tag}{_partial_tag}.docx"
         shutil.copy2(res["docx"], _dl)
         download_path = str(_dl)
     except OSError as copy_exc:
@@ -531,6 +539,9 @@ def run_csr_word_export(
             "build_tag": _build_tag,
             "comp_version": _comp_ver,
             "legacy_routing": not use_composition,
+            "partial": bool(res.get("partial")),
+            "partial_stage": res.get("partial_stage", ""),
+            "export_error": res.get("export_error", ""),
         },
         "csr_section_validation": validation,
         "csr_section_validation_md": validation_md,

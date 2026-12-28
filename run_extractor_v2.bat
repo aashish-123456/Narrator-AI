@@ -16,6 +16,6 @@ if not exist "venv\Scripts\streamlit.exe" (
 echo Starting Protocol Intelligence Platform (v2 working copy)...
 echo.
 
-venv\Scripts\streamlit.exe run protocol_extractor_v2\protocol_extractor.py
+venv\Scripts\streamlit.exe run protocol_extractor_v2\narrator_app.py
 
 pause

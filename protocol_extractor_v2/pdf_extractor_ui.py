@@ -26,6 +26,21 @@ def _esc(s) -> str:
     """Escape a short string for inline HTML (filenames, labels)."""
     return html.escape("" if s is None else str(s))
 
+
+_SAFE_TAG_RE = None
+
+
+def _safe_md(s) -> str:
+    """M1: document / LLM text rendered with unsafe_allow_html. Escape ALL markup, then restore only
+    attribute-free formatting tags (<br>, <b>, <i>, <sup> ...), so a crafted PDF cannot inject
+    <img onerror=...> / <script> into a reviewer's session. Markdown syntax is untouched."""
+    global _SAFE_TAG_RE
+    if _SAFE_TAG_RE is None:
+        import re as _re
+        _SAFE_TAG_RE = _re.compile(r"&lt;(/?)(br|b|i|em|strong|u|sup|sub|p)\s*/?&gt;", _re.I)
+    t = html.escape("" if s is None else str(s), quote=False)
+    return _SAFE_TAG_RE.sub(lambda m: f"<{m.group(1)}{m.group(2).lower()}>", t)
+
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -77,10 +92,12 @@ NAV = [
     ("csr",        "CSR Composer",       "pencil"),
     ("validation", "Validation",         "list"),
     ("exports",    "Package",            "download"),
+    ("users",      "Users",              "shield"),
 ]
 _NAV_CRUMB = {k: lbl for k, lbl, _ in NAV}
 
 PAGE_META = {
+    "users":      ("Users", "Create accounts for your team, reset passwords and choose who can see everyone's files."),
     "library":    ("Study Library", "Open a saved extraction or start a new intake."),
     "intake":     ("Intake", "Upload Protocol, SAP and TLF. The 18-agent pipeline classifies, extracts and validates every page."),
     "studio":     ("Extraction Studio", "Review the document beside its extracted content — text, tables, JSON and per-region provenance."),
@@ -106,6 +123,14 @@ def _result_store() -> dict:
     local user, so one 'last' slot is the right model.
     """
     return {}
+
+
+def _tenant_store() -> dict:
+    """H1: the process-global store, partitioned per signed-in user ('local' on a laptop) so a
+    reload never rehydrates another user's documents."""
+    from narrator_auth.context import current_user
+    _su = current_user()
+    return _result_store().setdefault(_su.username if _su is not None else "local", {})
 
 
 # --- typed multi-document state (Protocol / SAP / TLF) -----------------------
@@ -153,8 +178,8 @@ def _sap_source_result():
 
 def _sync_store() -> None:
     st.session_state["pip_result"] = _primary_result()
-    _result_store()["docs"] = _docs()
-    _result_store()["last"] = st.session_state["pip_result"]
+    _tenant_store()["docs"] = _docs()
+    _tenant_store()["last"] = st.session_state["pip_result"]
 
 
 def _add_doc(kind: str, result, name: str) -> None:
@@ -182,7 +207,7 @@ def render_pdf_extractor() -> None:
     pip_theme.inject()
     # Rehydrate the whole doc set after a reload-based nav click dropped the session.
     if not st.session_state.get("pip_docs"):
-        stored = _result_store().get("docs")
+        stored = _tenant_store().get("docs")
         if stored:
             st.session_state["pip_docs"] = stored
     docs = _docs()
@@ -206,7 +231,7 @@ def render_pdf_extractor() -> None:
     st.session_state.pip_nav = active
 
     # Keep the Protocol as the "primary" (CSR slug, cross-doc defaults).
-    st.session_state["pip_result"] = _primary_result() or _result_store().get("last")
+    st.session_state["pip_result"] = _primary_result() or _tenant_store().get("last")
 
     # The active document the per-document views render, chosen by ?doc=<index> in
     # the sidebar's Sources group. Defaults to the Protocol, else the first upload.
@@ -251,6 +276,10 @@ def render_pdf_extractor() -> None:
 
     if active == "library":
         _library_view()
+    elif active == "users":
+        from narrator_auth import users_view
+        from narrator_auth.context import current_user
+        users_view.render(current_user())
     elif active == "intake":
         _intake_view(active_result)
     elif active == "review" and st.query_params.get("preview") == "identity-queue":
@@ -465,11 +494,21 @@ def _sidebar(result, active: str, docs: list, doc_idx) -> None:
         else '<div class="pip-side-status"><span class="dot"></span>'
         "No vision model configured</div>"
     )
+    from narrator_auth.context import current_user
+    _su = current_user()
+    if _su is not None and _su.is_admin:
+        nav += ('<div class="pip-navlabel">Admin</div><div class="pip-nav">'
+                + _navlink("users", "Users", "shield", active, doc_idx) + "</div>")
+    _nm = _su.display_name if _su is not None else "Local user"
+    _ini = "".join(w[0] for w in _nm.split()[:2]).upper() or "?"
+    _role = ("Administrator" if _su.is_admin else "User") if _su is not None else "Not signed in"
     user = (
-        '<div class="pip-userbox"><div class="pip-avatar">AD</div>'
-        '<div class="u"><div class="n">Aashish D.</div>'
-        '<div class="r">Medical Writer</div></div>'
-        f'<span class="cv">{_svg("chev")}</span></div>'
+        f'<div class="pip-userbox"><div class="pip-avatar">{_esc(_ini)}</div>'
+        f'<div class="u"><div class="n">{_esc(_nm)}</div>'
+        f'<div class="r">{_esc(_role)}</div></div>'
+        + ('<a href="/logout" target="_self" style="font-size:13px;font-weight:600;color:#4f46e5;'
+           'text-decoration:none;white-space:nowrap">Sign out</a>' if _su is not None else "")
+        + '</div>'
     )
 
     st.sidebar.markdown(brand + nav + status + user, unsafe_allow_html=True)
@@ -653,7 +692,8 @@ def _extract_batch(files) -> None:
                 res = extract_pdf(data, f.name, cb)
             _add_doc(kind, res, f.name)
         except Exception as e:
-            st.error(f"{f.name} — {type(e).__name__}: {e}")
+            import app_security as _aps
+            st.error(_aps.user_error(f.name, e))
     prog.empty()
     primary = _primary_result()
     land = "review" if primary is not None and primary.review_count else "studio"
@@ -830,7 +870,8 @@ def _open_library_doc(item: dict) -> None:
     try:
         result = load_document(item["id"])
     except Exception as e:
-        st.error(f"Could not open — {type(e).__name__}: {e}")
+        import app_security as _aps
+        st.error(_aps.user_error("Could not open", e))
         return
     kind = (item.get("document_type") or _guess_kind(item["filename"])).lower()
     if kind not in ("protocol", "sap", "tlf"):
@@ -909,13 +950,11 @@ def _library_view() -> None:
     try:
         rows = list_library()
     except Exception as e:
-        st.warning(f"Library unavailable — {type(e).__name__}: {e}")
+        import app_security as _aps
+        st.warning(_aps.user_error("Library unavailable", e))
 
     # Header row: search on the left, the primary New-study CTA on the right.
-    srch, act = st.columns([3, 1])
-    with srch:
-        q = st.text_input("Search studies", key="lib_search", label_visibility="collapsed",
-                          placeholder="Search studies by name, number or sponsor…")
+    _sp, act = st.columns([3, 1])
     with act:
         if st.button("➕  New study", type="primary", use_container_width=True):
             st.session_state.pip_nav = "intake"
@@ -936,6 +975,12 @@ def _library_view() -> None:
             for job in _supervisor.JobStore().reconcile().list_jobs()
             if job.get("state") != "COMPLETED"
         ]
+        # H1: non-admins see only their own files in the job list
+        from narrator_auth import library_view as _lv, ownership as _own
+        from narrator_auth.context import current_user as _cu
+        from pip_api.db.base import session_scope as _ss
+        with _ss() as _jdb:
+            _jobs = _lv.visible_jobs(_jobs, _own.owned_file_hashes(_jdb, _cu()))
     except Exception:
         _jobs = []
     if _jobs:
@@ -959,20 +1004,10 @@ def _library_view() -> None:
             unsafe_allow_html=True,
         )
         return
-    ql = (q or "").strip().lower()
-    shown = rows
-    if ql:
-        def _match(it: dict) -> bool:
-            hay = " ".join(str(it.get(k) or "") for k in
-                           ("protocol_number", "filename", "sponsor", "document_type")).lower()
-            return ql in hay
-        shown = [it for it in rows if _match(it)]
-    if not shown:
-        st.markdown(f'<div class="pip-empty">No studies match “{_esc(q)}”.</div>',
-                    unsafe_allow_html=True)
-        return
-    st.markdown('<div class="pip-lib">' + "".join(_lib_card_html(it) for it in shown) + "</div>",
-                unsafe_allow_html=True)
+    # Sign-in (2026-12-28): ownership-aware table -- admins see every file, users their own.
+    from narrator_auth import library_view
+    from narrator_auth.context import current_user
+    library_view.render(rows, user=current_user())
 
 
 def _review_items(result: ExtractionResult) -> list:
@@ -1005,7 +1040,8 @@ def _apply_review(result: ExtractionResult, region_id: str, status: str) -> None
         fresh = load_document(result.document_id)
         _replace_result(fresh)
     except Exception as e:
-        st.error(f"Could not save review — {type(e).__name__}: {e}")
+        import app_security as _aps
+        st.error(_aps.user_error("Could not save review", e))
         return
     st.rerun()
 
@@ -1313,7 +1349,8 @@ def _run(uploaded, *, kind: str = "protocol", force: bool = False) -> None:
     except Exception as e:
         bar.empty()
         strip.empty()
-        st.error(f"Extraction failed — {type(e).__name__}: {e}")
+        import app_security as _aps
+        st.error(_aps.user_error("Extraction failed", e))
         return
 
     strip.empty()
@@ -1419,7 +1456,7 @@ def _segments(r: ExtractionResult) -> None:
     rows = "".join(
         f'<div style="padding:7px 0;border-bottom:1px solid #e4e7ec;font-size:13px;'
         f'color:#101828;padding-left:{(e["level"] - 1) * 22}px;">'
-        f'{"<b>" if e["level"] == 1 else ""}{e["title"]}{"</b>" if e["level"] == 1 else ""}'
+        f'{"<b>" if e["level"] == 1 else ""}{_esc(e["title"])}{"</b>" if e["level"] == 1 else ""}'
         f'<span style="float:right;color:#8b96a5;font-size:11.5px;'
         f'font-family:ui-monospace,Menlo,monospace;">'
         f'{"p." + str(e["page"]) if e.get("page") else ""}</span></div>'
@@ -1428,7 +1465,7 @@ def _segments(r: ExtractionResult) -> None:
     st.markdown(f'<div class="pip-card">{rows}</div>', unsafe_allow_html=True)
     st.markdown(
         f'<div class="pip-prov">{len(r.index)} entries · source '
-        f'<b>{r.index[0]["source"]}</b> · each level-1 section is downloadable as its own '
+        f'<b>{_esc(r.index[0]["source"])}</b> · each level-1 section is downloadable as its own '
         "PDF from the <b>Export</b> tab.</div>",
         unsafe_allow_html=True,
     )
@@ -2095,7 +2132,7 @@ def _csr(r: ExtractionResult) -> None:
         _timer.mark("protocol_title_synopsis")
         _p37.sync_mark(_p37_rec, _timer, role="content")
         if by["tlf"]:
-            progress(0.16, "TLF — tables + OpenRouter summaries…")
+            progress(0.16, "TLF — tables + summaries…")
 
             def _tlf_prog(f, t):
                 progress(0.16 + 0.48 * float(f), t)
@@ -2566,7 +2603,7 @@ def _csr(r: ExtractionResult) -> None:
                     # only -- so Markdown shows the '*' literally instead of treating it as
                     # emphasis -- while keeping **bold** section labels and leaving
                     # it.markdown untouched for the Word export.
-                    st.markdown(_display_table_md(it.markdown), unsafe_allow_html=True)
+                    st.markdown(_safe_md(_display_table_md(it.markdown)), unsafe_allow_html=True)
                     # Table
                     if it.footnote:
                         st.markdown(f'<div class="pip-tblnote">{_esc(it.footnote)}</div>',
@@ -3044,7 +3081,7 @@ def _csr_table_review_panel(tlf_items, page, proto):
                            f"{'AI-recommended' if t.ai_recommended else 'manual'}"
                            + (f"  ·  {t.source_table_number}" if t.source_table_number else ""))
                 if it is not None and getattr(it, "markdown", ""):
-                    st.markdown(_display_table_md(it.markdown), unsafe_allow_html=True)
+                    st.markdown(_safe_md(_display_table_md(it.markdown)), unsafe_allow_html=True)
 
         # ---- finalize: immutable snapshot + history ----
         f1, f2 = st.columns([1.4, 3])
@@ -3632,7 +3669,16 @@ def _csr_export(page, tlf_items, sap_951=None, sap_doc=None, sap_url="", abbr_ro
         if payload.get("tlf_placement_audit_md"):
             st.session_state["csr_tlf_placement_audit_md"] = payload["tlf_placement_audit_md"]
         _dp = payload.get("download_path") or ""
-        if _dp:
+        _ex_p = payload.get("csr_export") or {}
+        if _ex_p.get("partial"):
+            st.warning(
+                f"Word crashed during the export ({_ex_p.get('export_error', '')}). The document saved at "
+                f"stage **{_ex_p.get('partial_stage', '')}** was kept"
+                + (f" → **{_dp}**" if _dp else "")
+                + ". Update the TOC in Word. For the full document WITHOUT rebuilding, run "
+                "`python csr_tool/reexport_last_build.py` (re-runs only the Word step from the saved inputs).",
+                icon="⚠️")
+        elif _dp:
             st.success(f"CSR saved to **{_dp}**", icon="✅")
         elif payload.get("csr_export", {}).get("docx"):
             st.success("CSR build complete — download below.", icon="✅")
@@ -4192,7 +4238,7 @@ def _csr_abbrev_view(all_docs) -> None:
     n_ai = sum(1 for r in abbr_rows if len(r) > 2 and r[2] == "ai")
     st.caption(f"{len(abbr_rows)} abbreviations / terms — {len(abbr_rows) - n_ai} from the "
                f"documents (verbatim), {n_ai} AI-supplied (marked † — review once).")
-    st.markdown(csr_assembly.abbreviations_markdown(abbr_rows), unsafe_allow_html=True)
+    st.markdown(_safe_md(csr_assembly.abbreviations_markdown(abbr_rows)), unsafe_allow_html=True)
 
 
 # Default sub-headings the template ships for §5 (used only to SEED the editor -- every one is
@@ -5571,8 +5617,7 @@ def _section12_generated_panel(page) -> None:
         except Exception:
             rc = None
         if rc is None or not rc.available():
-            st.caption("🧠 GPT-OSS:20B independent review — unavailable "
-                       "(set CSR_REASONING_ENABLED=true and ensure Ollama has gpt-oss:20b).")
+            st.caption("🧠 Independent second-model review — off (NVIDIA-only mode).")
         else:
             gid = (gen.get("generation_metadata", {}) or {}).get("generation_id") \
                 or (s12r.get("study_id") or "s12")

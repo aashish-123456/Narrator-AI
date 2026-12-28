@@ -83,4 +83,4 @@ curl -s -m 300 http://127.0.0.1:11434/api/chat -d "{\"model\":\"gemma3:12b\",\"m
 echo Warm-up done.
 
 REM ---------------------------------------------------------------------------
-"%UVPY%" -m streamlit run "%~dp0protocol_extractor.py" --server.port=8501 --server.headless=true --server.enableStaticServing=true --server.fileWatcherType=none --server.runOnSave=false --server.maxUploadSize=2048 --browser.gatherUsageStats=false
+"%UVPY%" -m streamlit run "%~dp0narrator_app.py" --server.port=8501 --server.headless=true --server.enableStaticServing=true --server.fileWatcherType=none --server.runOnSave=false --server.maxUploadSize=2048 --browser.gatherUsageStats=false

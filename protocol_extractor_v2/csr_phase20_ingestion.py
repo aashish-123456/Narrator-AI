@@ -7,6 +7,7 @@ does not turn the page into empty clinical evidence.
 from __future__ import annotations
 
 import hashlib
+import os
 import io
 import shutil
 import zipfile
@@ -209,7 +210,15 @@ def ingest_docx(payload: bytes, filename: str, *, package_id: str = "", source_t
     digest = file_hash(payload)
     try:
         archive = zipfile.ZipFile(io.BytesIO(payload))
-        xml = archive.read("word/document.xml")
+        # M3 zip-bomb guard: refuse a document.xml that inflates beyond the cap (default 200 MB)
+        _cap = int(os.environ.get("CSR_DOCX_XML_MAX_BYTES", str(200 * 1024 * 1024)))
+        _info = archive.getinfo("word/document.xml")
+        if _info.file_size > _cap:
+            raise ValueError(f"word/document.xml inflates to {_info.file_size} bytes (cap {_cap})")
+        with archive.open(_info) as _fh:
+            xml = _fh.read(_cap + 1)
+        if len(xml) > _cap:
+            raise ValueError("word/document.xml exceeds the size cap")
     except Exception as exc:
         return _result(payload, filename, "docx", "UNSUPPORTED", warnings=["DOCX_OPEN_FAILED"], unsupported=[type(exc).__name__])
     root = ET.fromstring(xml)

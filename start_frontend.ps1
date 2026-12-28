@@ -33,7 +33,7 @@ Write-Host "URL: http://localhost:8501" -ForegroundColor Green
 Write-Host ""
 
 Set-Location $FrontendPath
-& $UVPython -m streamlit run protocol_extractor.py `
+& $UVPython -m streamlit run narrator_app.py `
     --server.port=8501 `
     --server.headless=true `
     --server.enableStaticServing=true `

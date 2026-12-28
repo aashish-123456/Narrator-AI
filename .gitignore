@@ -32,3 +32,39 @@ synopsis_*preview*.png
 synopsis_*preview*.jpg
 synopsis_preview_part*.jpg
 .vscode/
+
+# --- security review Dec-23 (H2/H7): secrets + clinical data must never be committed ---
+**/.env
+**/.env.*
+!**/.env.example
+**/.streamlit/secrets.toml
+*.pkl
+**/*.pkl
+**/*.sqlite
+**/csr_tool/studies/
+
+# --- study data / build outputs untracked Dec-28 (security review H2): keep them out of git ---
+*.pdf
+*.doc
+*.docx
+*.xlsx
+*.xls
+*.db
+*.sqlite3
+*.log
+*.zip
+*.exe
+**/oncology_phase*_acceptance/
+**/regression_outputs/
+# kept on purpose: the CSR Word template and the synthetic test fixtures
+!protocol_extractor_v2/templates/
+!protocol_extractor_v2/templates/*.doc
+!**/fixtures/*
+!protocol_extractor_v2/csr_tool/_disposable_template.docx
+
+# --- local tool output / study caches (Dec-28) ---
+.playwright-mcp/
+.superpowers/
+protocol_extractor_v2/csr_tool/_*_cache.json
+protocol_extractor_v2/compositions/
+protocol_extractor_v2/phase37_performance_optimization/builds/*/

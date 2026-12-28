@@ -63,6 +63,16 @@ def _get_doc(db: Session, doc_id: uuid.UUID, principal: Principal) -> Document:
     return doc
 
 
+def _content_disposition(kind: str, filename: str | None) -> str:
+    """L3: RFC 6266 header. The ASCII fallback has quotes, backslashes and control characters
+    removed (no header/parameter injection); the real name goes in RFC 5987 filename*."""
+    import re as _re
+    from urllib.parse import quote as _quote
+    name = (filename or "download").strip() or "download"
+    ascii_name = _re.sub(r'[\x00-\x1f\x7f"\\;]', "_", name).encode("ascii", "replace").decode("ascii")
+    return f"{kind}; filename=\"{ascii_name}\"; filename*=UTF-8''{_quote(name, safe='')}"
+
+
 @router.post("", response_model=DocumentOut, status_code=status.HTTP_202_ACCEPTED)
 async def upload(
     request: Request,
@@ -71,11 +81,20 @@ async def upload(
     principal: Principal = Depends(require(Permission.DOC_WRITE)),
     db: Session = Depends(get_db),
 ):
-    raw = await file.read()
+    # M3: read in 1 MB chunks with a running byte count so an oversized upload is rejected as soon
+    # as it passes MAX_BYTES, instead of being held whole in memory before the size check.
+    buf = bytearray()
+    while True:
+        chunk = await file.read(1 << 20)
+        if not chunk:
+            break
+        buf.extend(chunk)
+        if len(buf) > MAX_BYTES:
+            raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "File exceeds 300 MB")
+    raw = bytes(buf)
+    del buf
     if not raw:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Empty file")
-    if len(raw) > MAX_BYTES:
-        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "File exceeds 300 MB")
     if not raw.startswith(b"%PDF"):
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Not a PDF")
 
@@ -101,7 +120,10 @@ async def upload(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, f"Corrupt or unreadable PDF: {e}")
+        # L4: log the detail server-side; never echo parser internals to the client
+        import logging
+        logging.getLogger("pip.documents").warning("unreadable PDF upload: %s", e)
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Corrupt or unreadable PDF")
 
     doc_id = uuid.uuid4()
     key = doc_key(principal.org_id, doc_id, "source", "original.pdf")
@@ -172,7 +194,7 @@ def get_pdf(
     return Response(
         content=data,
         media_type="application/pdf",
-        headers={"Content-Disposition": f'inline; filename="{doc.filename}"'},
+        headers={"Content-Disposition": _content_disposition("inline", doc.filename)},
     )
 
 
@@ -353,7 +375,7 @@ def download_export(
     return StreamingResponse(
         io.BytesIO(data),
         media_type=media,
-        headers={"Content-Disposition": f'attachment; filename="{name}"'},
+        headers={"Content-Disposition": _content_disposition("attachment", name)},
     )
 
 

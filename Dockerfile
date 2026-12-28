@@ -48,5 +48,8 @@ USER appuser
 # Expose ports
 EXPOSE 8000 8501
 
+# pip_api must be importable for the default uvicorn CMD (review §2.3)
+ENV PYTHONPATH=/app/pip-platform/apps/api PYTHONUNBUFFERED=1
+
 # Default command (overridden by render.yaml)
 CMD ["python", "-m", "uvicorn", "pip_api.main:app", "--host", "0.0.0.0", "--port", "8000"]

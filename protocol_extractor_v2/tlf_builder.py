@@ -193,7 +193,7 @@ def _read_crops(title: str, crops: list, *, use_repair_vision: bool = False) -> 
     gw = pip_bridge.vision_json_gateway(repair=use_repair_vision)
     orig = getattr(pip_bridge, "_ORIG_JSON", None)
     if not gw.available or orig is None:
-        return "", "", "no vision model configured (set OLLAMA_API_KEY)"
+        return "", "", "no vision model configured (set NVIDIA_API_KEY)"
     parts: list[str] = []
     foots: list[str] = []
     for i, crop in enumerate(crops, 1):

@@ -96,6 +96,21 @@ def session_scope() -> Iterator[Session]:
         db.close()
 
 
+def protect_audit_log(eng=None) -> None:
+    """Make audit_log append-only (security review M9): the database itself refuses UPDATE and
+    DELETE on audit entries, so the trail cannot be edited by the app or a script using its
+    connection. SQLite triggers here; on Postgres revoke UPDATE/DELETE from the app role instead."""
+    eng = eng or engine
+    if eng.dialect.name != "sqlite":
+        return
+    from sqlalchemy import text
+    with eng.begin() as conn:
+        for op in ("UPDATE", "DELETE"):
+            conn.execute(text(
+                f"CREATE TRIGGER IF NOT EXISTS audit_log_no_{op.lower()} BEFORE {op} ON audit_log "
+                "BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END"))
+
+
 def init_db() -> None:
     from . import models  # noqa: F401  (register mappers)
 
@@ -106,3 +121,4 @@ def init_db() -> None:
             conn.execute(text('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"'))
             conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.create_all(engine)
+    protect_audit_log()

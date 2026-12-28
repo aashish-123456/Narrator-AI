@@ -1,0 +1,17 @@
+# Secrets-scan configuration (security review §1.4). Extends the default gitleaks rules and
+# allowlists the known false positives so CI can fail on real findings:
+#   - content hashes named cache_key / page_cache_key in benchmark JSON
+#   - synthetic test fixtures (encrypted-PDF passwords, OIDC placeholder values)
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Known false positives (see narrator-ai-security-and-staging-plan.md §1.4)"
+regexes = [
+  '''"(page_)?cache_key"\s*:\s*"[0-9a-f]{16,}"''',
+]
+paths = [
+  '''oncology_phase[^/]*/''',
+  '''tests/tests_phase18_compatibility\.py''',
+  '''tests/tests_phase36_9_security\.py''',
+]

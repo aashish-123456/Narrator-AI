@@ -15,10 +15,17 @@ services:
     dockerContext: .
     dockerCommand: sh -c "cd pip-platform/apps/api && python -m uvicorn pip_api.main:app --host 0.0.0.0 --port ${PORT:-8000}"
     envVars:
+      # --- security (review C2): Render generates strong random values; nothing to enter ---
+      - key: ENVIRONMENT
+        value: staging
+      - key: JWT_SECRET
+        generateValue: true
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        generateValue: true
+      - key: CSR_SNAPSHOT_FILL_INPUTS
+        value: "0"
       - key: NVIDIA_API_KEY
         sync: false        # secret: set the value in the Render dashboard
-      - key: OPENROUTER_API_KEY
-        sync: false        # secret: free vision fallback (OpenRouter free models)
       - key: GEMINI_API_KEY
         sync: false        # secret: free vision fallback (Google Gemini free tier)
       - key: CSR_LLM_PROVIDER
@@ -27,10 +34,6 @@ services:
         value: hosted
       - key: NVIDIA_MODEL
         value: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
-      - key: OLLAMA_LOCAL_URL
-        value: ""  # Empty = use hosted embeddings fallback
-      - key: OLLAMA_EMBED_MODEL
-        value: nomic-embed-text
       - key: PIP_VISION_CONCURRENCY
         value: "4"
       - key: CSR_HIGH_PARALLEL
@@ -70,12 +73,27 @@ services:
     region: oregon
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    dockerCommand: sh -c "cd protocol_extractor_v2 && streamlit run protocol_extractor.py --server.port=${PORT:-8501} --server.address=0.0.0.0 --server.headless=true --server.fileWatcherType=none --server.maxUploadSize=2048"
+    # narrator_app.py = the tool behind its sign-in page. The first-run setup code for the first
+    # administrator is printed in the service log.
+    dockerCommand: sh -c "cd protocol_extractor_v2 && streamlit run narrator_app.py --server.port=${PORT:-8501} --server.address=0.0.0.0 --server.headless=true --server.fileWatcherType=none --server.runOnSave=false --server.enableXsrfProtection=true --server.maxUploadSize=2048 --browser.gatherUsageStats=false"
     envVars:
+      # --- security (review C2/H6): generated automatically; nothing to enter ---
+      - key: ENVIRONMENT
+        value: staging
+      - key: JWT_SECRET
+        generateValue: true
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        generateValue: true
+      - key: CSR_SNAPSHOT_FILL_INPUTS
+        value: "0"
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"         # Render's proxy adds the visitor address to X-Forwarded-For
+      - key: GOOGLE_CLIENT_ID
+        sync: false        # optional: enables "Continue with Google" (redirect https://<host>/auth/google/callback)
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
       - key: NVIDIA_API_KEY
         sync: false        # secret: set the value in the Render dashboard
-      - key: OPENROUTER_API_KEY
-        sync: false        # secret: free vision fallback (OpenRouter free models)
       - key: GEMINI_API_KEY
         sync: false        # secret: free vision fallback (Google Gemini free tier)
       - key: CSR_LLM_PROVIDER
@@ -84,12 +102,6 @@ services:
         value: hosted
       - key: NVIDIA_MODEL
         value: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
-      - key: OLLAMA_LOCAL_URL
-        value: ""
-      - key: OLLAMA_EMBED_MODEL
-        value: nomic-embed-text
-      - key: PIP_API_URL
-        value: https://pip-backend.onrender.com
       - key: CSR_JSON_CACHE
         value: "1"
       - key: CSR_DB_PATH

@@ -41,4 +41,4 @@ REM Testing bypass for the study-package gate (delete for production builds):
 set "CSR_ALLOW_FOREIGN_POPULATION=1"
 
 REM ---------------------------------------------------------------------------
-"%UVPY%" -m streamlit run "%~dp0protocol_extractor.py" --server.port=8501 --server.headless=true --server.enableStaticServing=true --server.fileWatcherType=none --server.runOnSave=false --server.maxUploadSize=2048 --browser.gatherUsageStats=false
+"%UVPY%" -m streamlit run "%~dp0narrator_app.py" --server.port=8501 --server.headless=true --server.enableStaticServing=true --server.fileWatcherType=none --server.runOnSave=false --server.maxUploadSize=2048 --browser.gatherUsageStats=false

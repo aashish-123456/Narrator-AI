@@ -93,7 +93,16 @@ def get_principal(
 
 
 def client_ip(request: Request) -> str | None:
+    # L1: the FIRST X-Forwarded-For entry is client-supplied (spoofable). Trust the entry added by
+    # our own proxy: TRUSTED_PROXY_HOPS (default 1 = one load balancer) entries from the right.
     fwd = request.headers.get("x-forwarded-for")
     if fwd:
-        return fwd.split(",")[0].strip()
+        import os
+        parts = [p.strip() for p in fwd.split(",") if p.strip()]
+        try:
+            hops = max(1, int(os.environ.get("TRUSTED_PROXY_HOPS", "1")))
+        except ValueError:
+            hops = 1
+        if parts:
+            return parts[-hops] if len(parts) >= hops else parts[0]
     return request.client.host if request.client else None

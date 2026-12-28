@@ -51,7 +51,16 @@ async def document_stream(websocket: WebSocket, document_id: str, token: str = Q
             .filter(Document.id == doc_uuid)
             .one_or_none()
         )
-        if doc is None or str(doc.org_id) != payload.get("org"):
+        # M5: re-check the user like get_principal does -- a deactivated user (or one moved to
+        # another org) must not keep streaming on a still-valid token; tenancy comes from the DB.
+        try:
+            user = db.query(User).filter(User.id == uuid.UUID(str(payload.get("sub")))).one_or_none()
+        except (ValueError, TypeError):
+            user = None
+        if user is None or not user.is_active:
+            await websocket.close(code=4401, reason="User not found or deactivated")
+            return
+        if doc is None or doc.org_id != user.org_id:
             await websocket.close(code=4404, reason="Document not found")
             return
 

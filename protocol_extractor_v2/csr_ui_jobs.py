@@ -1,7 +1,7 @@
 """Background CSR build jobs (survive Streamlit tab / nav reruns).
 
 Runs heavy work in a module-level thread pool so switching sidebar tabs does not
-cancel an in-flight OpenRouter vision pass or Word export.
+cancel an in-flight vision pass or Word export.
 
 `_POOL` stays **max_workers=1** so only one Word COM apartment runs at a time.
 Multi-document PDF extraction parallelism lives in `pdf_extractor_ui` (CSR_TABLE_WORKERS).

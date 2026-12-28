@@ -22,12 +22,17 @@ try:
 except ModuleNotFoundError:
     # PyJWT is not installed. The extraction pipeline never calls create_access_token
     # or decode_access_token (those are FastAPI-only paths), so a minimal shim is safe.
-    import types as _types, hmac as _hmac, hashlib as _hashlib
-    jwt = _types.SimpleNamespace(
-        encode=lambda payload, secret, algorithm=None: "stub-token",
-        decode=lambda token, secret, algorithms=None: {},
-        PyJWTError=Exception,
-    )
+    # L5: the shim FAILS CLOSED -- it can never mint a token, and every token is rejected -- so a
+    # broken install cannot silently disable authentication in API mode.
+    import types as _types
+
+    class _NoPyJWT(Exception):
+        pass
+
+    def _no_jwt(*_a, **_k):
+        raise _NoPyJWT("PyJWT is not installed -- JWT authentication is unavailable")
+
+    jwt = _types.SimpleNamespace(encode=_no_jwt, decode=_no_jwt, PyJWTError=_NoPyJWT)
 
 from ..config import get_settings
 

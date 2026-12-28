@@ -28,7 +28,7 @@ Write-Host "Installing PIP-Backend service..." -ForegroundColor Yellow
 
 # Install Frontend Service
 Write-Host "Installing PIP-Frontend service..." -ForegroundColor Yellow
-$streamlitArgs = "-m streamlit run protocol_extractor.py --server.port=8501 --server.headless=true --server.enableStaticServing=true --server.fileWatcherType=none --server.runOnSave=false --server.maxUploadSize=2048 --browser.gatherUsageStats=false"
+$streamlitArgs = "-m streamlit run narrator_app.py --server.port=8501 --server.headless=true --server.enableStaticServing=true --server.fileWatcherType=none --server.runOnSave=false --server.maxUploadSize=2048 --browser.gatherUsageStats=false"
 & $NSSMPath install PIP-Frontend $UVPython $streamlitArgs
 & $NSSMPath set PIP-Frontend AppDirectory $FrontendPath
 & $NSSMPath set PIP-Frontend AppEnvironmentExtra "PYTHONPATH=$PythonPath"

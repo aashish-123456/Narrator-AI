@@ -48,3 +48,18 @@ synopsis_*preview*.jpg
 synopsis_preview_part*.jpg
 protocol_extractor_v2/csr_tool/*.docx
 protocol_extractor_v2/tests/
+# --- security review Dec-23 (H2/H6/H7/M6): never bake secrets or study data into an image ---
+**/.env
+**/.env.*
+!**/.env.example
+**/.streamlit/secrets.toml
+**/*.pkl
+**/*.sqlite
+**/*.sqlite3
+**/var/
+**/var-v2/
+**/logs/
+**/csr_tool/studies/
+protocol_extractor_v3/
+*.exe
+*.zip

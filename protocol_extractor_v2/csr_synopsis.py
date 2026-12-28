@@ -394,16 +394,7 @@ def _ocr_synopsis_page(png: bytes) -> str:
     if key in cache:
         return cache[key]
     text = ""
-    # TEMPORARY (USER Dec-23): the figure-only override provider (CSR_FIGURE_VISION_*, e.g. OpenRouter)
-    # is also used for this scanned-page transcription, while NVIDIA image screening is down.
-    try:
-        import csr_figures as _cf_ov
-        _ov = _cf_ov._figure_vision_override(_SYN_OCR_SYSTEM, "Transcribe this protocol synopsis page.",
-                                             png, required=("text",))
-        if _ov and str(_ov.get("text") or "").strip():
-            text = str(_ov.get("text")).strip()
-    except Exception as _csr_exc:
-        swallow(_csr_exc, "csr_synopsis ocr override")
+    # NVIDIA first, Google Gemini as the vision fallback (pip_bridge.vision_json_with_fallback).
     if not text:
         try:
             import pip_bridge
