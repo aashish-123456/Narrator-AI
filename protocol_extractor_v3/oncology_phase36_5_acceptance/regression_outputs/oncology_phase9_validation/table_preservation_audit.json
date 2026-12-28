@@ -1,9 +1,0 @@
-{
-  "gate_version": "CSR_PHASE9_GATE_V1",
-  "counts": {
-    "PASSED": 0,
-    "FAILED": 0,
-    "UNVERIFIED": 0
-  },
-  "checks": []
-}
