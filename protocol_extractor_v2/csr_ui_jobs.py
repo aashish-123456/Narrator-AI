@@ -40,6 +40,7 @@ class CsrBuildJob:
     progress_frac: float = 0.0
     phase: str = "Starting…"
     started_at: float = field(default_factory=time.time)
+    owner: str = ""   # signed-in username that started the job (reattach after a reconnect)
 
     def append(self, msg: str) -> None:
         self.log.append(msg)
@@ -55,10 +56,11 @@ class CsrBuildJob:
 def start_job(
     label: str,
     fn: Callable[[Callable[[str], None], Callable[[float, str], None]], Any],
+    owner: str = "",
 ) -> str:
     """Run ``fn(log, set_progress)`` in the background; returns job_id."""
     job_id = uuid.uuid4().hex[:12]
-    job = CsrBuildJob(job_id=job_id, label=label, future=None)  # type: ignore
+    job = CsrBuildJob(job_id=job_id, label=label, future=None, owner=owner)  # type: ignore
 
     def _log(msg: str) -> None:
         job.append(msg)
@@ -252,6 +254,22 @@ def render_progress_panel(
     title = "Live build log (newest at bottom)" if hero else "Live build log"
     with st.expander(title, expanded=True):
         st.code("\n".join(tail) or "(waiting for first step…)", language=None)
+
+
+def reattach(session_state, key: str, label: str, owner: str) -> str | None:
+    """After a browser reconnect the new Streamlit session has no job id, so the page showed no
+    progress although the build kept running (user report 2026-12-29). Give the session back the
+    newest not-yet-consumed job with this label that the SAME user started. A job is consumed
+    (clear_job) once a page has applied its result, so it is never applied twice."""
+    have = session_state.get(key)
+    if have:
+        return have
+    mine = [j for j in list(_JOBS.values()) if j.label == label and j.owner == owner]
+    if not mine:
+        return None
+    job = max(mine, key=lambda j: j.started_at)
+    session_state[key] = job.job_id
+    return job.job_id
 
 
 def get_job(job_id: str | None) -> CsrBuildJob | None:

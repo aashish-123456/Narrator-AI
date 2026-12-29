@@ -253,6 +253,17 @@ def render_pdf_extractor() -> None:
     if title:
         pip_theme.page_header(title, desc)
 
+    # After a browser reconnect (laptop lock, network blip) the new session has no job id; pick up
+    # this user's own running / unconsumed build so progress and results show again (2026-12-29).
+    try:
+        import app_security as _aps_re
+        import csr_ui_jobs as _cj_re
+        _me = _aps_re.current_user_id()
+        _cj_re.reattach(st.session_state, "csr_content_job_id", "CSR content", _me)
+        _cj_re.reattach(st.session_state, "csr_export_job_id", "CSR Word export", _me)
+    except Exception as _re_exc:  # never block the page
+        from csr_exc import swallow as _sw_re
+        _sw_re(_re_exc, "csr_job_reattach")
     _g_cjid = st.session_state.get("csr_content_job_id")
     _g_ejid = st.session_state.get("csr_export_job_id")
     if _g_cjid or _g_ejid:
@@ -2342,8 +2353,9 @@ def _csr(r: ExtractionResult) -> None:
                    "csr_tlf_placement_audit_md"):
             st.session_state.pop(_k, None)
         if st.session_state.get("csr_bg_build", False):
+            import app_security as _aps_job
             st.session_state["csr_content_job_id"] = _cjobs.start_job(
-                "CSR content", _content_build_worker)
+                "CSR content", _content_build_worker, owner=_aps_job.current_user_id())
             st.rerun()
         else:
             with st.status("Building CSR content…", expanded=True) as status:
@@ -3760,8 +3772,9 @@ def _csr_export(page, tlf_items, sap_951=None, sap_doc=None, sap_url="", abbr_ro
                          "Add TLF in Intake" if _n_tlf_ready == 0 else (pkg_reason or "Cannot export."))))))\
             and (pkg_ok or not _enforce_pkg):
         if st.session_state.get("csr_bg_build", True):
+            import app_security as _aps_job
             st.session_state["csr_export_job_id"] = _cjobs_export.start_job(
-                "CSR Word export", _csr_document_build_worker)
+                "CSR Word export", _csr_document_build_worker, owner=_aps_job.current_user_id())
             st.rerun()
         else:
             with st.spinner("Building CSR — Word template (sections → TLF → figures)…"):
