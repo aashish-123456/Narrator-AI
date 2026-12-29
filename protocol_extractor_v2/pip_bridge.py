@@ -51,6 +51,9 @@ if str(_V2) not in sys.path:
 if str(_ENGINE) not in sys.path:
     sys.path.insert(0, str(_ENGINE))
 
+# Needed by the module-level error handlers below (they ran before the later import -> NameError
+# at start-up if a guarded step failed; deployment fix 2026-12-29).
+from csr_exc import swallow  # noqa: E402
 from dotenv import load_dotenv  # noqa: E402
 
 load_dotenv(_ROOT / ".env")
