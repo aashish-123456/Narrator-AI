@@ -1,53 +1,26 @@
-"""Protocol Intelligence Platform — standalone app.
+"""Narrator AI — full app entry point (sign-in + Study Library + CSR workspace).
 
-The same PDF-extraction workspace that lives inside the Healthcare Assistant, but
-running on its own with no other tools around it. Everything real lives in the
-shared modules; this file only owns the page shell:
+    venv\\Scripts\\streamlit.exe run protocol_extractor_v2\\protocol_extractor.py
 
-    protocol_extractor.py  -> page config + render_pdf_extractor()
-        pdf_extractor_ui    (screen)
-        pdf_workspace       (split-pane viewer)
-        table_render        (table HTML / PDF / JSON)
-        pip_theme           (design system)
-        pip_bridge          -> pip-platform/.../pip_api (the 18-agent pipeline)
-
-Run it:
-    venv\\Scripts\\streamlit.exe run protocol_extractor.py
-or double-click run_extractor.bat
+Same app as narrator_app.py (both work). Streamlit sees the `app = st.App(...)` line below and serves
+the page script (narrator_page.py) with the sign-in routes (/login, /setup, /change-password,
+/logout, /auth/google...) and the gate that sends signed-out browsers to /login.
 """
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-_V2_ROOT = Path(__file__).resolve().parent
-if str(_V2_ROOT) not in sys.path:
-    sys.path.insert(0, str(_V2_ROOT))
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
 
-import streamlit as st
+import pip_bridge  # noqa: E402,F401  -- loads .env and the app database settings first
+import streamlit as st  # noqa: E402
+from starlette.middleware import Middleware  # noqa: E402
 
-st.set_page_config(
-    page_title="Protocol Intelligence Platform",
-    page_icon="📄",
-    # Wide + collapsed sidebar: standalone, there is no tool-picker to show, so
-    # the whole viewport goes to the document workspace.
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
+from narrator_auth import web  # noqa: E402
+from narrator_auth.headers import SecurityHeaders  # noqa: E402
 
-# Imported after set_page_config: Streamlit requires the page config call to be
-# the first Streamlit command in the script, and the UI module touches st at
-# import time via the theme.
-import app_security  # noqa: E402
-
-app_security.apply_deployment_defaults()
-
-# Sign-in (2026-12-28): narrator_app.py serves the login pages and blocks signed-out browsers;
-# this check stops the page if the session ended while the tab was open.
-from narrator_auth.context import require_user  # noqa: E402
-
-require_user()
-
-from pdf_extractor_ui import render_pdf_extractor  # noqa: E402
-
-render_pdf_extractor()
+app = st.App(str(_HERE / "narrator_page.py"), routes=web.auth_routes(),
+             middleware=[Middleware(SecurityHeaders), Middleware(web.AuthGate)])

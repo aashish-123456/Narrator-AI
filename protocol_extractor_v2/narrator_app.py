@@ -2,7 +2,7 @@
 
     streamlit run narrator_app.py
 
-Wraps the unchanged page script (protocol_extractor.py) in st.App with the sign-in routes
+Wraps the page script (narrator_page.py) in st.App with the sign-in routes
 (/login, /setup, /change-password, /logout, /auth/google...) and the gate that sends signed-out
 browsers to /login and refuses their websocket.
 """
@@ -22,5 +22,5 @@ from starlette.middleware import Middleware  # noqa: E402
 from narrator_auth import web  # noqa: E402
 from narrator_auth.headers import SecurityHeaders  # noqa: E402
 
-app = st.App(str(_HERE / "protocol_extractor.py"), routes=web.auth_routes(),
+app = st.App(str(_HERE / "narrator_page.py"), routes=web.auth_routes(),
              middleware=[Middleware(SecurityHeaders), Middleware(web.AuthGate)])

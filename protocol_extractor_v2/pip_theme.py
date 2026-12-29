@@ -447,8 +447,11 @@ details.pip-group > summary:has(.grouplink.on){
 }
 
 /* ======================================================= progress */
-.stProgress > div > div > div > div{background:var(--pip-accent);}
-.stProgress > div > div > div{background:var(--pip-soft2);}
+/* Streamlit 1.69: track = [data-testid=stProgressBarTrack], fill = its child (moved by translateX).
+   The old depth selectors (.stProgress > div > div > div) now hit the FILL and painted it the
+   pale track colour, hiding progress (user report 2026-12-29). */
+.stProgress [data-testid="stProgressBarTrack"]{background:var(--pip-soft2);}
+.stProgress [data-testid="stProgressBarTrack"] > div{background:var(--pip-accent);}
 
 /* ========================================================= misc */
 [data-testid="stDataFrame"]{border:1px solid var(--pip-line);border-radius:10px;overflow:hidden;}
@@ -621,8 +624,8 @@ hr{margin:14px 0!important;border-color:var(--pip-line)!important;}
   background:#e3e5fe!important;border-color:var(--pip-accent)!important;}
 
 /* Progress bar in brand indigo. */
-.stProgress > div > div > div > div{background:linear-gradient(90deg,#6366f1,#7c5cf0);}
-.stProgress > div > div > div{background:var(--pip-soft2);}
+.stProgress [data-testid="stProgressBarTrack"]{background:var(--pip-soft2);}
+.stProgress [data-testid="stProgressBarTrack"] > div{background:linear-gradient(90deg,#6366f1,#7c5cf0);}
 
 /* Restyle st.info/success/warning as soft, bordered notices (not the loud default). */
 [data-testid="stAlert"]{border-radius:12px;border:1px solid var(--pip-line);

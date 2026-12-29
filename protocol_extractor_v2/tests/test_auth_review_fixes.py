@@ -42,7 +42,8 @@ def test_wait_until_done_returns_when_other_run_finishes():
 
 
 def test_no_launcher_starts_the_page_script_directly():
-    """Review #6: protocol_extractor.py now requires the sign-in gate (narrator_app.py)."""
+    """Review #6: launchers must not start the bare page script (it has no sign-in routes).
+    protocol_extractor.py is now the full entry point (st.App + sign-in), so it is allowed."""
     repo = ROOT.parent
     files = ["install_services.ps1", "install_services_admin.ps1", "start_frontend.ps1",
              "deploy_windows_server.ps1", "build_csr.ps1", "run_extractor_v2.bat",
@@ -50,6 +51,6 @@ def test_no_launcher_starts_the_page_script_directly():
     bad = []
     for f in files:
         p = repo / f
-        if p.is_file() and re.search(r"streamlit\S*\s+run\s+\S*protocol_extractor\.py", p.read_text(errors="ignore")):
+        if p.is_file() and re.search(r"streamlit\S*\s+run\s+\S*narrator_page\.py", p.read_text(errors="ignore")):
             bad.append(f)
     assert bad == []

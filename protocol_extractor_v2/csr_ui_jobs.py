@@ -67,6 +67,14 @@ def start_job(
         job.set_progress(frac, msg)
 
     ctx = get_script_run_ctx() if get_script_run_ctx else None
+    if ctx is not None and getattr(ctx, "parallel_coordinator", None) is not None:
+        # Streamlit >= 1.69: a thread carrying the page run's parallel coordinator is cancelled
+        # (StopException at its next st.session_state access) as soon as the page reruns — and
+        # Build CSR reruns right after starting the job. Give the job a copy of the context with
+        # the same session but without that page-run stop signal (user report 2026-12-29).
+        import copy as _copy
+        ctx = _copy.copy(ctx)
+        ctx.parallel_coordinator = None
 
     def _run():
         # Attach the Streamlit session to this worker so st.session_state writes work

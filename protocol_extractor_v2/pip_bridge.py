@@ -2277,7 +2277,7 @@ def population_llm_status() -> tuple[bool, str]:
         # USER (Dec-24): NVIDIA is the only main model -- no Ollama reachability probe any more.
         if os.environ.get("CSR_LLM_ROUTE_STATUS", "") != "NVIDIA":
             return False, (
-                f"No NVIDIA key configured — add NVIDIA_API_KEY to {_ROOT / '.env'} "
+                f"No NVIDIA key configured — add NVIDIA_API_KEY to `{_ROOT / '.env'}` "
                 "(or the hosting secrets) and restart the app"
             )
         p = build_provider()
